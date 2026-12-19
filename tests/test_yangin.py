@@ -10,6 +10,7 @@ from mekanik_hesap.yangin import (
     hidrant_hatti,
     pompa_secimi,
     su_deposu,
+    _gazli_miktar,
     fm200,
     co2_miktar,
     novec1230,
@@ -45,6 +46,8 @@ class TestYangin(unittest.TestCase):
         self.assertAlmostEqual(su_deposu(60.0, 60.0), 60.0)
 
     def test_gazli(self):
+        # Genel toplam-basma bagintisi icin ayri cebirsel referans.
+        self.assertAlmostEqual(_gazli_miktar(100.0, 10.0, 0.1), 100.0 * 10.0 / (0.1 * 90.0))
         m, n = fm200(100.0, alan_m2=60.0)
         self.assertTrue(m > 0 and n == 2)
         self.assertTrue(co2_miktar(100.0) == 120.0)
