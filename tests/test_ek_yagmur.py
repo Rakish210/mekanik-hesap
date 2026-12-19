@@ -34,6 +34,9 @@ class TestYagmur(unittest.TestCase):
         self.assertAlmostEqual(ag["toplam_Ls"], 12.5)
         self.assertEqual(len(ag["branslar"]), 2)
         self.assertEqual(ag["ana_cap"], yagmur_boru_capi(12.5))
+        # Her dal 25 L/s altında olsa da toplam ana kol 25 L/s'yi aşarsa reddedilir.
+        with self.assertRaises(ValueError):
+            ag_hesabi([600.0, 600.0], 150.0)
 
 
 if __name__ == "__main__":
