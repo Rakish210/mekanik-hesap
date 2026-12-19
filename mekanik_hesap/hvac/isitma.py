@@ -145,15 +145,28 @@ def balans_kv(debi_m3h: Union[int, float], dp_bar: Union[int, float]) -> float:
 
 
 def uc_yollu_kvs(
-    debi_m3h: Union[int, float], dp_bar: Union[int, float], otorite_min: float = 0.25
+    debi_m3h: Union[int, float],
+    dp_vana_bar: Union[int, float],
+    dp_diger_bar: Union[int, float] | None = None,
+    otorite_min: float = 0.25,
 ) -> tuple[float, bool]:
-    """Uc yollu vana Kvs, m3/h. Pratik: Kvs = V/kok(dp), otorite >= 0.25.
+    """Uc yollu vana Kvs ve otorite kontrolu.
 
-    Donus: (kvs, otorite_ok). Otorite kontrolu icin vana dp / devre dp
-    orani disaridan verilir; burada alt sinir notu duser [STANDART-TEYIT: TS EN 12831, TS 2164].
+    dp_vana_bar vana uzerindeki basinc kaybi, dp_diger_bar devrenin
+    kalanindaki basinc kaybidir. Otorite = dp_vana/(dp_vana+dp_diger).
+    Devre kaybi verilmezse gercek otorite hesaplanamayacagindan ValueError.
+    Donus: (Kvs, otorite_esigi_saglandi).
     """
-    kvs = balans_kv(debi_m3h, dp_bar)
-    return kvs, float(otorite_min) >= 0.25
+    dp_vana = float(dp_vana_bar)
+    if dp_diger_bar is None:
+        raise ValueError("otorite icin devrenin diger basinc kaybi gereklidir")
+    dp_diger = float(dp_diger_bar)
+    esik = float(otorite_min)
+    if dp_vana <= 0 or dp_diger < 0 or not (0 < esik <= 1):
+        raise ValueError("basinc kayiplari ve otorite esigi gecerli olmali")
+    kvs = balans_kv(debi_m3h, dp_vana)
+    otorite = dp_vana / (dp_vana + dp_diger)
+    return kvs, otorite >= esik
 
 
 def esanjor_kapasite(
@@ -209,16 +222,19 @@ def yalitim_kalinligi(
 
 
 def zon_debi_dagilimi(
-    q_zon_list: list[Union[int, float]],
+    q_zon_list: list[Union[int, float]], dt_k: float = 8.0
 ) -> tuple[float, list[float], list[float]]:
-    """Kollektor zon debileri: (toplam_kW, [oran, ...], [debi_m3h, ...]).
+    """Kollektor zon dagilimi: (toplam_kW, [oran, ...], [debi_m3h, ...]).
 
-    Debi orani yuk orani ile aynidir; su rejimi tum zonlarda esit
-    kabul edilir (pratik, TS 2164).
+    Debiler Q=m_dot*c_p*dT bagintisiyla hesaplanir; su icin
+    1.161 kWh/(m3 K) kullanilir. Tum zonlarda ayni sicaklik farki
+    varsayilir; dt_k zon gidiş-dönüş sicaklik farkidir.
     """
     yukler = [float(q) for q in q_zon_list]
-    if not yukler or any(q < 0 for q in yukler) or sum(yukler) <= 0:
-        raise ValueError("zon yukleri gecerli olmali")
+    dt = float(dt_k)
+    if not yukler or any(q < 0 for q in yukler) or sum(yukler) <= 0 or dt <= 0:
+        raise ValueError("zon yukleri ve sicaklik farki gecerli olmali")
     toplam = sum(yukler)
     oranlar = [q / toplam for q in yukler]
-    return toplam, oranlar, oranlar
+    debiler = [q * 1000.0 / (1161.0 * dt) for q in yukler]
+    return toplam, oranlar, debiler
