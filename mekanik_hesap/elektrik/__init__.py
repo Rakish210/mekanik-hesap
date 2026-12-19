@@ -312,8 +312,10 @@ def ups_secimi(
     hucre: float = 32.0,
 ) -> tuple[float, float]:
     """UPS ve aku: (ups_kVA, aku_Ah). UPS bir ust %25 payla secilir;
-    aku Ah=S t/(V hucre verim)*1000/60 pratik bagintidir
-    [STANDART-TEYIT: TS HD 60364, IEC 60364]; aku yaslanma payi projede eklenir.
+    aku Ah=VA*(t/60)/(V*seri_aku_adedi*verim) yaklasimidir.
+    VA degerinin W yerine kullanilmasi guvenli tarafta basit onsecimdir;
+    yuk guc faktoru, DC gerilim araligi, deşarj karakteristigi, sicaklik,
+    yaslanma ve rezerv paylari akü üreticisi verileriyle ayrıca kontrol edilir.
     """
     s = float(yuk_va)
     t = float(otonomi_dk)
@@ -325,7 +327,7 @@ def ups_secimi(
     if not (0 < ver <= 1.0):
         raise ValueError("verim (0,1] araliginda olmali")
     ups = s * 1.25 / 1000.0
-    ah = s * (t / 60.0) / (v * n * ver) * 1000.0
+    ah = s * (t / 60.0) / (v * n * ver)
     return ups, ah
 
 
