@@ -113,6 +113,11 @@ def birincil_enerji(
         if key not in YAKIT_KATSAYI:
             raise ValueError("bilinmeyen yakit: %r" % (yakit,))
         k = YAKIT_KATSAYI[key][0]
+        if k is None:
+            raise ValueError(
+                "Bu yakıt için birincil enerji katsayısı tanımlı değil; "
+                "cevrim= değeri girilmelidir"
+            )
     else:
         k = float(cevrim)
         if not math.isfinite(k) or k <= 0:
