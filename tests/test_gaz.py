@@ -5,6 +5,7 @@ import unittest
 from mekanik_hesap import gas
 from mekanik_hesap.gaz import (
     gaz_yogunlugu,
+    hbk_hiz,
     basinc_kaybi,
     boru_capi,
     sayac_secimi,
