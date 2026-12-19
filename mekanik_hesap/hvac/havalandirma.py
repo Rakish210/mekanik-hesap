@@ -1,9 +1,12 @@
 """Havalandirma hesaplari (KATALOG.md 3. baslik, 12 hesap).
 
-Dayanak: TS EN 13779 (bina havalandirmasi), ASHRAE 62.1 (kabul
-edilebilir ic hava kalitesi), VDI 2052 (mutfak), EN 12101 (duman
-kontrolu). Kisi basi debi ve pratik katsayilar [STANDART-TEYIT: TS EN 13779, ASHRAE 62.1]
-ile isaretlidir; standart uydurulmaz.
+Dayanak adaylari: EN 16798-1:2019 (ic ortam tasarim girdileri),
+EN 16798-3:2017 (konut-disi havalandirma sistemleri), ASHRAE 62.1
+(ic hava kalitesi), VDI 2052 (mutfak egzozu) ve EN 12101-13:2022
+(basinc farkli duman kontrol sistemleri). EN 13779 geri cekilmis ve
+EN 16798 serisiyle degistirilmistir. Ulusal TS benimseme ve madde
+teyidi [STANDART-TEYIT] kapsamindadir. Kisi basi debi ve pratik
+katsayilar proje kabulu olup standart degeri olarak sunulmaz.
 
 Duman tahliyesi ve merdiven basinc landirmasi fonksiyonlari yalnizca
 basit debi tahminleridir. Duman tabakasi, yangin senaryosu, kapi acilma
@@ -15,9 +18,11 @@ from typing import Union
 
 
 def taze_hava(kisi: Union[int, float], qp_m3h: float = 30.0) -> float:
-    """Taze hava debisi, m3/h. V = n*qp. TS EN 13779 / ASHRAE 62.1.
+    """Taze hava debisi, m3/h. V = n*qp.
 
-    qp varsayilani pratiktir [STANDART-TEYIT: TS EN 13779, ASHRAE 62.1]; mahale gore secilir.
+    qp varsayilani 30 m3/(h kisi) kaba on kabuludur; EN 16798-1:2019
+    ic ortam kategorileri ve proje tasarim kosullariyla secilmelidir.
+    Universal/standart zorunlu debi degildir [STANDART-TEYIT].
     """
     if float(kisi) <= 0 or float(qp_m3h) <= 0:
         raise ValueError("kisi ve birim debi pozitif olmali")
@@ -69,7 +74,12 @@ def duman_zonu(
 
 
 def otopark_debi(arac_sayisi: Union[int, float], q_arac_m3h: float = 300.0) -> float:
-    """Otopark havalandirma debisi, m3/h. Pratik birim debi [STANDART-TEYIT: TS EN 13779, ASHRAE 62.1]."""
+    """Otopark havalandirmasi icin kaba on debi, m3/h.
+
+    q_arac varsayilani standart degildir. CO/NO2 emisyonu, doluluk,
+    trafik profili, algilama-kontrol stratejisi, jet fan akisi ve yangin
+    senaryosu ayri tasarlanmalidir; proje/mevzuat kontrolu olmadan kullanilmaz.
+    """
     if float(arac_sayisi) <= 0 or float(q_arac_m3h) <= 0:
         raise ValueError("girisler pozitif olmali")
     return float(arac_sayisi) * float(q_arac_m3h)
@@ -83,7 +93,12 @@ def davlumbaz_debi(uzunluk_m: Union[int, float], q_birim: float = 1000.0) -> flo
 
 
 def siginak_debi(kisi: Union[int, float], qp_m3h: float = 10.0) -> float:
-    """Siginak havalandirma debisi, m3/h. Pratik birim debi [STANDART-TEYIT: TS EN 13779, ASHRAE 62.1]."""
+    """Siginak icin kaba kisi-basi debi tahmini, m3/h.
+
+    10 m3/(h kisi) varsayilani siginak standardi veya mevzuat onayi degildir.
+    Siginak yonetmeligi, korunma senaryosu, filtreleme, enerji/yedeklilik,
+    pozitif/negatif basinc ve otonomi sartlari proje bazinda kontrol edilir.
+    """
     if float(kisi) <= 0 or float(qp_m3h) <= 0:
         raise ValueError("girisler pozitif olmali")
     return float(kisi) * float(qp_m3h)
@@ -92,11 +107,13 @@ def siginak_debi(kisi: Union[int, float], qp_m3h: float = 10.0) -> float:
 def merdiven_basinc(
     kapi_adet: Union[int, float], kapi_alan_m2: float = 2.0, hiz_ms: float = 1.0
 ) -> float:
-    """Merdiven basinclandirma debisi, m3/h. V = n*A*v. EN 12101 ailesi.
+    """Acik kapi kesitinden gecen kaba debi, m3/h. V = n*A*v.
 
-    Hiz ve kapi kabulleri pratiktir [STANDART-TEYIT: TS EN 13779, ASHRAE 62.1].
-    Bu yalnizca net acikliktan gecen kaba debidir; basinclandirma sisteminin
-    sizinti, kapi kuvveti, basinc farki, fan ve kontrol tasarimini yapmaz.
+    EN 12101-13:2022 basinc farkli sistemlerin tasarim/hesap standardi icin
+    aday kaynaktir; EN 12101-6:2022 kit/bilesen sartlarini ele alir.
+    Bu baginti yalnizca acik kapi hizini kullanir; kapali kapi sizintisi,
+    hedef basinc, kapi acma kuvveti, basinc tahliye, fan secimi/yedekliligi
+    ve kontrol senaryolari dahil degildir [STANDART-TEYIT].
     """
     if float(kapi_adet) <= 0 or float(kapi_alan_m2) <= 0 or float(hiz_ms) <= 0:
         raise ValueError("girisler pozitif olmali")
