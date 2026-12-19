@@ -98,9 +98,7 @@ Dayanak: [STANDART-TEYIT].
 
 ## 7. Yangin Tesisati (10)
 
-Dayanak: TS EN 12845, TS EN 671, TS EN 14384,
-TS EN 15004, EN 15004 (gazli sondurme; FM200/CO2/Novec
-EN 15004-12001 serisi).
+Dayanak adaylari: TS EN 12845, TS EN 671, TS EN 14384 ve ilgili gazli sondurme standartlari. ISO katalog metaverisinde HFC-227ea/FM-200 icin ISO 14520-9:2019, FK-5-1-12/Novec icin ISO 14520-5:2024, CO2 icin ayri ISO 6183:2022 gorunur; ISO 14520-1:2023 CO2'yi kapsamaz. Turkiye'de uygulanacak TS EN/TSE baskisi ve maddeleri STANDART-TEYIT.md'de ayrica teyit edilmelidir.
 
 1. Sprinkler debi ve pompa basinci
 2. Islak ve kuru boru zon hesabi
@@ -211,31 +209,29 @@ ampirik katsayilar [STANDART-TEYIT].
 5. Lejyonella risk skoru ve onlemleri
 6. Yagmur suyu boru agi hesabi
 
-## Durum Tablosu (FAZ 2)
+## Kodlama ve mühendislik doğrulama durumu
 
-Durum tablosundaki TAMAM ifadesi hesap kodunun mevcut oldugunu belirtir; formulun,
-katsayilarin veya ilgili standardin dogrulandigi anlamina gelmez. Standart ve hesap
-parametresi dogrulama durumu icin STANDART-TEYIT.md esas alinmalidir.
+Bu tablodaki **kod mevcut** ifadesi yalnızca ilgili hesap/modül kodunun depoda bulunduğunu belirtir. Matematiksel doğrulama, standart baskısı/maddesi doğrulaması ve projede kullanılabilirlik ayrı kapılardır; kodun varlığı veya testlerden geçmesi bu kapıları karşılamaz.
 
-| Kategori | Hesap | Durum | Modul |
+`STANDART-TEYIT.md` içinde 17 dosyada 88 fonksiyon tek tek kayıtlıdır. Bu kayıtların 88'i de kodlanmış olmakla birlikte, bağımsız matematiksel doğrulaması 0, standart baskısı/maddesi teyidi 0 ve projeye özel kullanım onayı 0'dır. Aşağıdaki kategori durumları yalnızca kodlama durumunu gösterir.
+
+| Kategori | Hesap | Kod durumu | Matematiksel doğrulama | Standart doğrulama | Projede kullanım | Modul |
 |---|---|---|---|
-| Isitma | 14 | tamam | mekanik_hesap/hvac/isitma.py |
-| Iklimlendirme | 12 | tamam | mekanik_hesap/hvac/iklimlendirme.py |
-| Havalandirma | 12 | tamam | mekanik_hesap/hvac/havalandirma.py |
-| Sihhi Tesisat | 13 | tamam | mekanik_hesap/su/sihhi.py |
-| Gunes Enerjisi | 5 | tamam | mekanik_hesap/gunes/gunes.py |
-| Havuz Tesisati | 4 | tamam | mekanik_hesap/su/havuz.py |
-| Yangin Tesisati | 10 | tamam | mekanik_hesap/yangin/ |
-| Dogalgaz | 8 | tamam | mekanik_hesap/gaz/ |
-| Asansor | 2 | tamam | mekanik_hesap/asansor/asansor.py |
-| Basincli Hava | 4 | tamam | mekanik_hesap/basincli_hava/basincli_hava.py |
-| Medikal Gaz | 5 | tamam | mekanik_hesap/medikal/ |
-| Temiz Oda | 4 | tamam | mekanik_hesap/temiz_oda/ |
-| Yardimci Hesaplar | 7 | tamam | mekanik_hesap/yardimci/ |
-| Elektrik arayuzu | 20 | tamam | mekanik_hesap/elektrik/ |
-| Sehir iklim verisi | 3 sehir | tamam [SEHIR-TEYIT] | mekanik_hesap/iklim_verisi/ |
-| Ek Hesaplar | 6 | tamam | mekanik_hesap/ek/ |
+| Isitma |14 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/hvac/isitma.py |
+| Iklimlendirme |12 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/hvac/iklimlendirme.py |
+| Havalandirma |12 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/hvac/havalandirma.py |
+| Sihhi Tesisat |13 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/su/sihhi.py |
+| Gunes Enerjisi |5 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/gunes/gunes.py |
+| Havuz Tesisati |4 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/su/havuz.py |
+| Yangin Tesisati |10 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/yangin/ |
+| Dogalgaz |8 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/gaz/ |
+| Asansor |2 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/asansor/asansor.py |
+| Basincli Hava |4 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/basincli_hava/basincli_hava.py |
+| Medikal Gaz |5 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/medikal/ |
+| Temiz Oda |4 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/temiz_oda/ |
+| Yardimci Hesaplar |7 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/yardimci/ |
+| Elektrik arayuzu |20 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/elektrik/ |
+| Sehir iklim verisi |3 sehir | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/iklim_verisi/ |
+| Ek Hesaplar |6 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/ek/ |
 
-Not: 126 katalog hesabi sayisidir; kodda ~211 fonksiyon vardir
-(helper/re-export dahil degildir). Durum tablosundaki "3 sehir"
-satiri ayri hesap degildir, 126'ya dahildir.
+Not: 126 katalog hesabi sayisidir; kodda ~211 fonksiyon vardir (helper/re-export dahil degildir). Durum tablosundaki "3 sehir" satiri ayri hesap degildir, 126'ya dahildir. Bu tablo 126 hesabın tamamı için proje onayı vermez.
