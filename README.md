@@ -8,12 +8,12 @@ Mekanik tesisat hesap kütüphanesi: TTT/HBK/ML/keşif hesap motoru + test.
   yangın, doğalgaz, asansör, basınçlı hava, medikal gaz, temiz oda,
   yardımcı hesaplar, elektrik (tesisat ara yuz hesaplari).
 - Tam liste: `KATALOG.md` (126 hesap, 15 kategori).
-- Doğalgaz hesap modulu: `mekanik_hesap/gaz/`. Bu modüldeki her hesap icin de standart teyit durumu `STANDART-TEYIT.md` dosyasında izlenir.
+- Doğalgaz hesap modülü: `mekanik_hesap/gaz/`. Bu modüldeki her hesap icin de standart teyit durumu `STANDART-TEYIT.md` dosyasında izlenir.
 
 ## Mühendislik güvenliği ve kullanim sınırları
 
-Bu paket ön boyutlandırma ve mühendislik hesaplarini destekleme amaci tasir; tek basina
-mevzuata uygunluk, uygulama projesi veya imalat onayi saglamaz. Varsayilan katsayılar,
+Bu paket ön boyutlandırma ve mühendislik hesaplarini destekleme amaci tasir; tek başına
+mevzuata uygunluk, uygulama projesi veya imalat onayi saglamaz. Varsayılan katsayılar,
 ampirik tablolar ve sadeleştirilmiş modeller her proje icin gecerli degildir.
 
 STANDART-TEYIT.md dosyasında listelenen hesaplarin standart maddeleri ve katsayılari
@@ -35,7 +35,7 @@ Geliştirme ve kalite araçları:
 pip install -e ".[dev]"
 ```
 
-## Hizli ornek
+## Hizli örnek
 
 ```python
 from mekanik_hesap.gaz import sayac_secimi
@@ -61,11 +61,11 @@ MIT. `LICENSE` dosyasina bakin.
 
 ## Katkı kuralı
 
-1. Her modul, dayandığı standardi dosya basinda yazar
-   (ornek: `TS EN 12831`, `TS 7363`). Bilinmeyen standart
-   uydurulmaz; `[STANDART-TEYIT]` yazilir.
+1. Her modül, dayandığı standardi dosya basinda yazar
+   (örnek: `TS EN 12831`, `TS 7363`). Bilinmeyen standart
+   uydurulmaz; `[STANDART-TEYIT]` yazılır.
 2. Site içeriği ve site kodu dosyaya girmez: harici sitelerden
    metin, tablo, formül bloğu kopyalanmaz. Sadece hesap adı
-   listelenir; formul, bağımsız kaynaktan (standart/kaynak kitap)
-   yeniden yazilir.
+   listelenir; formül, bağımsız kaynaktan (standart/kaynak kitap)
+   yeniden yazılır.
 3. Her hesap fonksiyonu: docstring + birim + bir test + bağımsız referans ornegi.
