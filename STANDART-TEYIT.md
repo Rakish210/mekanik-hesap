@@ -47,6 +47,28 @@ Bu bölüm yalnızca yayımlanma/baskı durumunu kaydeder. Standartların tam me
 
 Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiği anlamına gelmez. Telifli standart nüshaları ve TSE ulusal benimseme kayıtları ilgili proje sürümü üzerinden kontrol edilmelidir.
 
+## Kapsam dışındaki iki temiz oda yardımcı hesabı — kaynakla karşılaştırılmış
+
+Aşağıdaki iki yardımcı fonksiyon katalogdaki 88 fonksiyonluk teyit listesinde değildir; ancak ISO sınıflandırma/kalifikasyon hesabına doğrudan etki ettikleri için ayrıca incelenip test edilmiştir.
+
+### `mekanik_hesap.temiz_oda.iso_ust_limit`
+
+- **Kaynak:** ISO 14644-1:2015, Tablo 1 (tam sayı sınıfları ve listelenen parçacık çapları), Ek E Tablo E.1 (0,5 artımlı ara sınıflar), Ek E.2 Formül E.1 (tabloda listelenmeyen ara parçacık çapları).
+- **Uygulama:** Tam sayı sınıfı + standart çap için Tablo 1; ara sınıf + standart çap için Tablo E.1; listelenmemiş çap için (C_n=10^N(0,1/D)^{2,08}) ve en çok üç anlamlı basamağa yuvarlama. Standartta uygulanamaz/uygunsuz olarak işaretlenen kombinasyonlar ValueError üretir.
+- **Bağımsız karşılaştırma örnekleri:** ISO 5 / 0,5 µm = 3 520 parçacık/m³; ISO 7,5 / 0,5 µm = 1 110 000 parçacık/m³ (Ek B, B.5.2); ISO 7,5 / 0,4 µm = 1 770 000 parçacık/m³ (Ek E.2 Formül E.1, sayısal hesap); ISO 2,5 / 0,5 µm Tablo E.1'de uygulanamaz olduğundan hata.
+- **Test:** `tests/test_temiz_oda.py::test_iso_limit`.
+- **Sınır:** Bu, ISO 14644-1:2015 parçacık konsantrasyonu sınır hesabının kontrolüdür; sahadaki partikül ölçüm prosedürü, cihaz kalibrasyonu, durum/operasyon sınıfı seçimi veya temiz oda uygunluk sertifikası değildir.
+
+### `mekanik_hesap.temiz_oda.ornek_nokta`
+
+- **Kaynak:** ISO 14644-1:2015, Ek A A.4.1 / Tablo A.1; 1 000 m² üzeri için Ek A A.4.3 / Formül A.1.
+- **Uygulama:** 1 000 m²'ye kadar Tablo A.1'in eşik tablosu ve arada kalan alanlarda üst eşiğe yuvarlama; 1 000 m² üzeri (N_L=\lceil27A/1000\rceil).
+- **Bağımsız karşılaştırma örnekleri:** 50 m² = 10 nokta; 100 m² = 16 nokta; 10,7 m² = 6 nokta; 1 000 m² = 27 nokta; 2 100 m² = 57 nokta (Ek A ve Ek B, B.6).
+- **Test:** `tests/test_temiz_oda.py::test_nokta`.
+- **Sınır:** Örnekleme noktası sayısı tek başına sınıflandırma/kalifikasyon değildir. Noktaların eşit alan bölümlerine yerleştirilmesi, kritik konumlar, numune hacmi ve kalibrasyon gibi Ek A hükümleri de gerekir.
+
+**Bu iki yardımcı hesabın kaynak karşılaştırması tamamlanmıştır. 88 fonksiyonluk ana listedeki sayıma dahil değildir ve ana listenin doğrulama yüzdesini artırmaz.** Ulusal TS EN benimsemesi ve proje uygulama uygunluğu ayrıca teyit edilmelidir.
+
 ## 88 fonksiyonun tekil doğrulama kayıtları
 
 ### mekanik_hesap/asansor/asansor.py
