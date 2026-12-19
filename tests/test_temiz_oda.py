@@ -28,8 +28,14 @@ class TestTemizOda(unittest.TestCase):
         self.assertEqual(iso_ust_limit(5, 0.5), 3520.0)
         # Annex B, Example B.5.2: intermediate Class 7.5 at 0.5 um.
         self.assertEqual(iso_ust_limit(7.5, 0.5), 1110000.0)
+        self.assertEqual(iso_ust_limit(7.5, 1.0), 263000.0)
+        # Table E.1 marks these decimal-class/size combinations inappropriate.
         with self.assertRaises(ValueError):
-            iso_ust_limit(1, 0.5)  # Table 1 marks this pair not applicable.
+            iso_ust_limit(1, 0.5)  # Table 1: not applicable.
+        with self.assertRaises(ValueError):
+            iso_ust_limit(2.5, 0.5)  # Table E.1: not applicable.
+        # Formula E.1 is used for a particle size not listed in Table 1/E.1.
+        self.assertEqual(iso_ust_limit(7.5, 0.4), 1820000.0)
 
     def test_nokta(self):
         # Table A.1: 100 m2 -> 16 locations; 50 m2 -> 10 locations.
