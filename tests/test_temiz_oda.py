@@ -35,7 +35,7 @@ class TestTemizOda(unittest.TestCase):
         with self.assertRaises(ValueError):
             iso_ust_limit(2.5, 0.5)  # Table E.1: not applicable.
         # Formula E.1 is used for a particle size not listed in Table 1/E.1.
-        self.assertEqual(iso_ust_limit(7.5, 0.4), 1820000.0)
+        self.assertEqual(iso_ust_limit(7.5, 0.4), 1770000.0)
 
     def test_nokta(self):
         # Table A.1: 100 m2 -> 16 locations; 50 m2 -> 10 locations.
