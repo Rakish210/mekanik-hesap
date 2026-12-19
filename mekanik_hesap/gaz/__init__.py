@@ -65,8 +65,15 @@ def konsol_pmax(
 
 
 def konsol_guvenli_mi(F: Union[int, float], Pmax: Union[int, float]) -> bool:
-    """Tasiyici yuk guvenlik kontrolu."""
-    return float(Pmax) > float(F)
+    """Tasiyici yuk guvenlik taramasi; F and Pmax must be non-negative loads.
+
+    The boolean comparison is not a structural design check: load combinations,
+    eccentricity, connection/anchor strength and material resistance are omitted.
+    """
+    load, capacity = float(F), float(Pmax)
+    if not math.isfinite(load) or not math.isfinite(capacity) or load < 0 or capacity <= 0:
+        raise ValueError("yuk sonlu/non-negatif ve tasima kapasitesi sonlu/pozitif olmali")
+    return capacity > load
 
 
 # FAZ 4 ekleri: basin kaybi/sayac/baca/menfez/alarm hesaplari tek
