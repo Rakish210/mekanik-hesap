@@ -3,10 +3,14 @@
 Dayanak: TS EN 12845 (sprinkler), TS EN 671 (yangin dolabi),
 TS EN 14384 (hidrant), TS EN 15004 (gazli sondurme),
 BYKHY m.95 (hidrant alani). Hidrolik kayip Hazen-Williams ile
-hesaplanir; su tesisatindaki mevcut yaklasimla (colebrook/water)
-tutarli olmasi icin C katsayisi ve pratik kabuller ayrica
-isaretlidir. Katsayisi bilinmeyen basliga [STANDART-TEYIT: TS EN 12845, TS EN 671]
-yazilir, standart uydurulmaz.
+hesaplanir; C katsayisi ve diger pratik kabuller ayrica isaretlidir.
+Bu modul on hesap/egitim amaclidir: sprinkler zon debisi ve adet tahmini
+hidrolik ag hesabinin; pompa ve depo fonksiyonlari da onayli yangin
+pompasi seciminin yerine gecmez. Gazli sondurme hesaplari nozul,
+irtifa/sicaklik, sizdirmazlik ve tahliye/personel guvenligi tasarimini
+kapsamaz. Yetkin yangin tesisati muhendisi ve guncel mevzuatla teyit
+edilmeden uygulama/imalat icin kullanilamaz. Katsayisi bilinmeyen basliga
+[STANDART-TEYIT: TS EN 12845, TS EN 671] yazilir, standart uydurulmaz.
 """
 
 import math
@@ -56,8 +60,9 @@ def sprinkler_zon(
     """Islak/kuru boru zon hesabi: (zon_debi_Ldk, sprinkler_sayisi).
 
     Debi = alan * tasarim yogunlugu; sprinkler sayisi debi / tekil
-    debiye yuvarlanir. Yogunluk ve tehlike sinifi secimi projeye
-    aittir [STANDART-TEYIT: TS EN 12845, TS EN 671]; TS EN 12845 tablo degerleri teyit edilir.
+    debiye yuvarlanir. Bu yalnizca toplam debi ve kaba adet gostergesidir;
+    hidrolik tasarim alani, tehlike sinifi, sprinkler yerlesimi ve en elverissiz
+    alan borulama hesabini yapmaz. [STANDART-TEYIT: TS EN 12845, TS EN 671].
     """
     alan = float(zon_alani_m2)
     yog = float(yogunluk_mm_dk)
@@ -111,9 +116,10 @@ def pompa_secimi(
 ) -> tuple[float, float, float]:
     """Yangin pompasi: (ana_debi_m3h, ana_basinc_mSS, jokey_debi_m3h).
 
-    Ana pompa debi+basinci aynen; jokey pompa ~%1 debi, ayni basinc
-    pratik kabul [STANDART-TEYIT: TS EN 12845, TS EN 671]. Elektrik/dizel/jokey secimi
-    projeye aittir.
+    Ana pompa debi+basinci verilen degerlerden aktarilir; jokey pompa debisi
+    yalnizca girilen orandan tahmin edilir. Pompa egrisi, test debileri, yedeklilik,
+    motor gucu ve kontrol ekipmani secimi yapilmaz. Pratik kabul
+    [STANDART-TEYIT: TS EN 12845, TS EN 671]; nihai secim projeye aittir.
     """
     debi, basinc = float(debi_m3h), float(basinc_mss)
     oran = float(jokey_oran)
@@ -140,9 +146,10 @@ def _gazli_miktar(
 ) -> float:
     """Genel toplam basma gazli sondurme bagintisi, kg.
 
-    W = V*C / (S*(100-C)). Konsantrasyon ve ozgul hacim
-    gaz tipine gore TS EN 15004 ilgili bolumunden secilir
-    [STANDART-TEYIT: TS EN 12845, TS EN 671].
+    W = V*C / (S*(100-C)). Konsantrasyon ve ozgul hacim gaz tipine gore kaynak
+    metninden secilmelidir. Bu baginti oda sizdirmazligi, yukseklik/sicaklik
+    duzeltmeleri, bosalma suresi, nozul hidroligi veya personel maruziyet
+    guvenligini hesaplamaz. [STANDART-TEYIT: TS EN 15004 ilgili bolum].
     """
     v = float(hacim_m3)
     c = float(konsantrasyon)

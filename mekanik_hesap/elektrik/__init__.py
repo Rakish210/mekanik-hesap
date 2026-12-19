@@ -6,8 +6,12 @@ TS EN 12464-1 (ic aydinlatma), EN 54-14 (yangin algilama tasarim),
 EN 1838 (acil aydinlatma), EN 50173 (data kablolama), IEC 60831
 (kompanzasyon kondansatoru), IEC 61537 (kablo tasiyi sistemi).
 Tasima akimi tablolari, eszamanlilik katsayilari, aydinlatma duzey
-secimi ve pratik kabuller projeye aittir; degeri bilinmeyen baslik
-[STANDART-TEYIT: TS HD 60364, IEC 60364] ile isaretlidir, standart uydurulmaz.
+secimi ve pratik kabuller projeye aittir. Bu fonksiyonlarin cogu yalnizca
+tekil on hesap yapar; kisa devre dayanimi, acma suresi, selektivite, kablo
+koruma koordinasyonu, doseme/ortam duzeltmeleri ve topraklama olcumleri
+tam koruma tasarimi olarak kapsanmaz. Yetkin elektrik muhendisi ve guncel
+mevzuatla teyit edilmeden uygulamaya esas alinmamali; degeri bilinmeyen
+baslik [STANDART-TEYIT: TS HD 60364, IEC 60364] ile isaretlidir.
 """
 
 import math
@@ -117,6 +121,8 @@ def kablo_kesit(akim_a: float) -> float:
 
     Tasima akimi dizisi IEC 60364-5-52 esasli pratik
     [STANDART-TEYIT: TS HD 60364, IEC 60364]; duzeltme katsayilari projede teyit edilir.
+    Bu sonuc tek basina kesin kablo secimi degildir; doseme yontemi, ortam sicakligi,
+    gruplanma, yalitim, gerilim dusumu ve kisa devre termik dayanimi ayrica kontrol edilir.
     """
     i = float(akim_a)
     if i <= 0:

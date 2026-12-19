@@ -4,6 +4,11 @@ Dayanak: TS EN 13779 (bina havalandirmasi), ASHRAE 62.1 (kabul
 edilebilir ic hava kalitesi), VDI 2052 (mutfak), EN 12101 (duman
 kontrolu). Kisi basi debi ve pratik katsayilar [STANDART-TEYIT: TS EN 13779, ASHRAE 62.1]
 ile isaretlidir; standart uydurulmaz.
+
+Duman tahliyesi ve merdiven basinc landirmasi fonksiyonlari yalnizca
+basit debi tahminleridir. Duman tabakasi, yangin senaryosu, kapi acilma
+kuvveti, sizinti alanlari, basinc kademesi, fan/enerji yedekliligi ve
+kontrol senaryolari hesaplanmaz; EN 12101 tasarimi yerine kullanilamaz.
 """
 
 from typing import Union
@@ -54,7 +59,10 @@ def fan_gucu(
 def duman_zonu(
     alan_m2: Union[int, float], yukseklik_m: Union[int, float], ach: float = 6.0
 ) -> float:
-    """Duman kontrol zon egzoz debisi, m3/h. Pratik ACH [STANDART-TEYIT: TS EN 13779, ASHRAE 62.1]."""
+    """Kaba egzoz debisi tahmini, m3/h; yangin/duman muhendisligi tasarimi degildir.
+
+    ACH kabulu duman tabakasi ve yangin senaryosu hesabini temsil etmez.
+    """
     if float(alan_m2) <= 0 or float(yukseklik_m) <= 0 or float(ach) <= 0:
         raise ValueError("girisler pozitif olmali")
     return float(alan_m2) * float(yukseklik_m) * float(ach)
@@ -87,6 +95,8 @@ def merdiven_basinc(
     """Merdiven basinclandirma debisi, m3/h. V = n*A*v. EN 12101 ailesi.
 
     Hiz ve kapi kabulleri pratiktir [STANDART-TEYIT: TS EN 13779, ASHRAE 62.1].
+    Bu yalnizca net acikliktan gecen kaba debidir; basinclandirma sisteminin
+    sizinti, kapi kuvveti, basinc farki, fan ve kontrol tasarimini yapmaz.
     """
     if float(kapi_adet) <= 0 or float(kapi_alan_m2) <= 0 or float(hiz_ms) <= 0:
         raise ValueError("girisler pozitif olmali")

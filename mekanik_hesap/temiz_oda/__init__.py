@@ -3,7 +3,9 @@
 Dayanak: ISO 14644-1 (siniflandirma), ISO 14644-2 (izleme),
 ISO 14644-4 (tasarim). ACH tablosu, basinc kademesi, HEPA birim
 debisi ve ic yuk kabulleri pratik olup [STANDART-TEYIT: ISO 14644-1/2/4] ile
-isaretlidir; GMP/urun sinifi gereksinimi projede teyit edilir.
+isaretlidir; GMP/urun sinifi gereksinimi projede teyit edilir. ACH tablosu
+ISO sinifini tek basina belirlemez; partikül olcumleri, filtre son direnci,
+hava dagilimi, geri kazanim suresi ve proses kaynaklari ayrica tasarlanmalidir.
 MACO (izin verilen azami tasima) temizlik validasyonu bagintisidir;
 guvenlik faktoru urune gore secilir [STANDART-TEYIT: ISO 14644-1/2/4].
 """
@@ -124,6 +126,8 @@ def maco(
     TDD: gunluk terapotik doz; MBS: sonraki parti buyuklugu (kg);
     SF: guvenlik faktoru (oral 1000 pratik). Doz ve SF urune gore
     secilir [STANDART-TEYIT: ISO 14644-1/2/4]; validasyon protokolunde teyit edilir.
+    paylasilan_alan_m2 parametresi eski API uyumlulugu icin tutulur ve MACO
+    kutle sonucuna dahil edilmez; alan basina yuzey limiti ayri hesaplanmalidir.
     """
     tdda = float(onceki_gunluk_doz_mg)
     tddb = float(sonraki_gunluk_doz_mg)
