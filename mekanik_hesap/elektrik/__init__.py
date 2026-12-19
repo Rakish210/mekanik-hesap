@@ -214,8 +214,14 @@ def topraklama_cubugu(
     rho = float(zemin_ohm_m)
     l_m = float(boy_m)
     d = float(cap_mm) / 1000.0
-    if rho <= 0 or l_m <= 0 or d <= 0:
-        raise ValueError("girisler pozitif olmali")
+    if (
+        not all(math.isfinite(x) for x in (rho, l_m, d))
+        or rho <= 0
+        or l_m <= 0
+        or d <= 0
+        or d >= 4.0 * l_m
+    ):
+        raise ValueError("ozdirenc/uzunluk pozitif olmali ve 0<cap<4*boy kosulu saglanmali")
     return rho / (2.0 * math.pi * l_m) * math.log(4.0 * l_m / d)
 
 
