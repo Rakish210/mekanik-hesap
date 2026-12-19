@@ -84,6 +84,8 @@ class TestElektrik(unittest.TestCase):
         self.assertEqual(topraklama_elektrot(40, 10), 4)
         with self.assertRaises(ValueError):
             topraklama_cubugu(-5)
+        with self.assertRaises(ValueError):
+            topraklama_cubugu(100, boy_m=1.0, cap_mm=5000.0)
 
     def test_paratoner(self):
         self.assertAlmostEqual(paratoner_yaricap(10, 45), math.sqrt(2 * 45 * 10 - 100))
