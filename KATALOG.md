@@ -1,81 +1,81 @@
 # Hesap Kataloğu (126 hesap, 15 kategori)
 
-Bu liste yalnizca hesap adlarindan olusan bir dizindir.
-Formül, tablo ve içerik buraya girmez; her hesap modulu
-formülunu bağımsız kaynaktan (asagidaki standart/kaynak kitap)
-yeniden yazar. Dayanagi bilinmeyen basliga `[STANDART-TEYIT]`
-yazilir, standart uydurulmaz.
+Bu liste yalnızca hesap adlarından oluşan bir dizindir.
+Formül, tablo ve içerik buraya girmez; her hesap modülü
+formülunu bağımsız kaynaktan (aşağıdaki standart/kaynak kitap)
+yeniden yazar. Dayanağı bilinmeyen başlığa `[STANDART-TEYIT]`
+yazılır, standart uydurulmaz.
 
 ## 1. Isıtma (14)
 
 Dayanak: TS EN 12831, TS 825, TS 2164.
 
-1. Isi kaybi hesabı (mahaller)
-2. Radyator secimi
-3. Yerden ısıtma boru araligi ve devre debisi
-4. Kolon semasi ve boru çapı tayini
-5. Sirkulasyon pompasi secimi (ısıtma)
-6. Genlesme tanki hacmi (kapali sistem)
+1. Isı kaybı hesabı (mahaller)
+2. Radyatör seçimi
+3. Yerden ısıtma boru aralığı ve devre debisi
+4. Kolon şeması ve boru çapı tayini
+5. Sirkülasyon pompası seçimi (ısıtma)
+6. Genleşme tankı hacmi (kapalı sistem)
 7. Kazan kapasitesi tayini
-8. Baca capi ve cekis hesabı
-9. Hidrolik denge ve balans vanasi ayari
-10. Uc yollu vana ve motor secimi
-11. Plakali esanjor kapasitesi
-12. Yakit tuketimi hesabi
-13. Isi yalitimi kalinligi
-14. Kollektor ve zon debi dagilimi
+8. Baca çapı ve çekiş hesabı
+9. Hidrolik denge ve balans vanası ayarı
+10. Üç yollu vana ve motor seçimi
+11. Plakalı eşanjör kapasitesi
+12. Yakıt tüketimi hesabi
+13. Isı yalıtımı kalınlığı
+14. Kollektör ve zon debi dağılımı
 
 ## 2. İklimlendirme (12)
 
 Dayanak: [STANDART-TEYIT].
 
-1. Sogutma yuku hesabi
-2. Fancoil secimi
+1. Soğutma yükü hesabi
+2. Fancoil seçimi
 3. Klima santrali debi ve batarya kapasitesi
-4. VRF/VRV borulama ve kapasite dagilimi
+4. VRF/VRV borulama ve kapasite dağılımı
 5. Chiller kapasitesi tayini
-6. Sogutma kulesi kapasitesi
+6. Soğutma kulesi kapasitesi
 7. Nemlendirme ve nem alma kapasitesi
-8. Soguk su boru çapı ve pompa hesabi
-9. Kondens drenaj capi tayini
-10. Klima hava kanali kesit ve hiz tayini
-11. Menfez ve difuzor secimi
-12. Taze hava orani hesabi
+8. Soğuk su boru çapı ve pompa hesabi
+9. Kondens drenaj çapı tayini
+10. Klima hava kanalı kesit ve hız tayini
+11. Menfez ve difüzör seçimi
+12. Taze hava oranı hesabi
 
 ## 3. Havalandırma (12)
 
 Dayanak: [STANDART-TEYIT].
 
-1. Taze hava debisi (kisi basina)
-2. Hava değişim sayisi tayini
+1. Taze hava debisi (kişi başına)
+2. Hava değişim sayısı tayini
 3. Kanal kesit ve basınç kaybı hesabi
-4. Fan secimi (aksiyal/radyal)
+4. Fan seçimi (aksiyal/radyal)
 5. Yangın damperi ve duman kontrol zonu
 6. Otopark havalandırma (jet fan) debisi
 7. Mutfak davlumbaz egzoz debisi
-8. Siginak havalandırma debisi
-9. Merdiven basinc landirma debisi
+8. Sığınak havalandırma debisi
+9. Merdiven basınç landırma debisi
 10. Tuvalet ve banyo egzoz debisi
-11. Endustriyel egzoz ve toz toplama debisi
-12. Susturucu basin kaybi
+11. Endüstriyel egzoz ve toz toplama debisi
+12. Susturucu basınç kaybı
 
 ## 4. Sıhhi Tesisat (13)
 
 Dayanak: TS EN 806, DIN 1988.
 
-1. Temiz su boru capi tayini
-2. Hidrofor debi ve basinc tayini
+1. Temiz su boru çapı tayini
+2. Hidrofor debi ve basınç tayini
 3. Su deposu hacmi
-4. Pis su boru capi ve egim tayini
+4. Pis su boru çapı ve eğim tayini
 5. Yağmur suyu boru ve oluk hesabi
 6. Yağ tutucu kapasitesi
 7. Fosseptik hacmi
-8. Pis su dalgic pompa secimi
-9. Sıcak su sirkulasyon debisi
+8. Pis su dalgıç pompa seçimi
+9. Sıcak su sirkülasyon debisi
 10. Boyler kapasitesi
-11. Su yumusatma kapasitesi
-12. Basinc dusurucu vana kademesi
-13. Bahce sulama debi ve zon hesabi
+11. Su yumuşatma kapasitesi
+12. Basınç düşürücü vana kademesi
+13. Bahçe sulama debi ve zon hesabi
 
 ## 5. Güneş Enerjisi (5)
 
@@ -83,44 +83,44 @@ Dayanak: [STANDART-TEYIT].
 
 1. Güneş kollektöru alan tayini
 2. Güneş destekli boyler hacmi
-3. Solar cevre sirkulasyon pompasi
-4. Solar sistem genlesme kabi
-5. Verim ve geri odeme hesabi
+3. Solar çevre sirkülasyon pompası
+4. Solar sistem genleşme kabi
+5. Verim ve geri ödeme hesabi
 
 ## 6. Havuz Tesisati (4)
 
 Dayanak: [STANDART-TEYIT].
 
-1. Havuz su hacmi ve devir suresi
+1. Havuz su hacmi ve devir süresi
 2. Filtre kapasitesi ve pompa debisi
-3. Havuz suyu ısıtma yuku
-4. Kapali havuz nem alma ve havalandırmasi
+3. Havuz suyu ısıtma yükü
+4. Kapalı havuz nem alma ve havalandırmasi
 
 ## 7. Yangın Tesisati (10)
 
-Dayanak adaylari: TS EN 12845, TS EN 671, TS EN 14384 ve ilgili gazli sondurme standartlari. ISO katalog metaverisinde HFC-227ea/FM-200 icin ISO 14520-9:2019, FK-5-1-12/Novec icin ISO 14520-5:2024, CO2 icin ayri ISO 6183:2022 gorunur; ISO 14520-1:2023 CO2'yi kapsamaz. Turkiye'de uygulanacak TS EN/TSE baskisi ve maddeleri STANDART-TEYIT.md'de ayrica teyit edilmelidir.
+Dayanak adaylari: TS EN 12845, TS EN 671, TS EN 14384 ve ilgili gazli söndürme standartlari. ISO katalog metaverisinde HFC-227ea/FM-200 icin ISO 14520-9:2019, FK-5-1-12/Novec icin ISO 14520-5:2024, CO2 icin ayri ISO 6183:2022 gorunur; ISO 14520-1:2023 CO2'yi kapsamaz. Turkiye'de uygulanacak TS EN/TSE baskisi ve maddeleri STANDART-TEYIT.md'de ayrica teyit edilmelidir.
 
-1. Sprinkler debi ve pompa basinci
+1. Sprinkler debi ve pompa basıncı
 2. Islak ve kuru boru zon hesabi
-3. Yangın dolabi debi ve hortum boyu
-4. Hidrant hatti debi ve basinci
-5. Yangın pompasi secimi (elektrik/dizel/jokey)
+3. Yangın dolabı debi ve hortum boyu
+4. Hidrant hattı debi ve basıncı
+5. Yangın pompası seçimi (elektrik/dizel/jokey)
 6. Yangın su deposu (rezerv) hacmi
-7. FM200 gaz miktari ve nozul dagilimi
-8. CO2 sondurme miktari
-9. Novec 1230 sondurme miktari
-10. Kopuk konsantresi miktari
+7. FM200 gaz miktarı ve nozul dağılımı
+8. CO2 söndürme miktarı
+9. Novec 1230 söndürme miktarı
+10. Köpük konsantresi miktarı
 
 ## 8. Doğalgaz (8)
 
 Dayanak: TS 7363, TS 13384.
 
 1. TTT (toplam tuketim) hesabi
-2. HBK ve boru capi tayini
-3. Gaz hizi kontrolü
-4. Isil genlesme (dL) hesabi
-5. Konsol tasiyici yuk (Pmax) hesabi
-6. Sayac secimi
+2. HBK ve boru çapı tayini
+3. Gaz hızı kontrolü
+4. Isıl genleşme (dL) hesabi
+5. Konsol tasiyici yük (Pmax) hesabi
+6. Sayaç seçimi
 7. Baca ve havalandırma menfezi
 8. Gaz alarm ve selenoid vana zonu
 
@@ -129,42 +129,42 @@ Dayanak: TS 7363, TS 13384.
 Dayanak: [STANDART-TEYIT].
 
 1. Kuyu ve kabin olcu tayini
-2. Trafik analizi ve sefer suresi
+2. Trafik analizi ve sefer süresi
 
 ## 10. Basınçlı Hava (4)
 
 Dayanak: [STANDART-TEYIT].
 
-1. Hava tuketimi ve kompresor kapasitesi
-2. Hava tanki hacmi
-3. Boru çapı ve basin kaybi
-4. Kurutucu ve filtre secimi
+1. Hava tüketimi ve kompresor kapasitesi
+2. Hava tankı hacmi
+3. Boru çapı ve basınç kaybı
+4. Kurutucu ve filtre seçimi
 
 ## 11. Medikal Gaz (5)
 
 Dayanak: [STANDART-TEYIT].
 
 1. Oksijen debi ve manifold kapasitesi
-2. Vakum pompasi kapasitesi
+2. Vakum pompası kapasitesi
 3. Medikal basınçlı hava debisi
-4. Medikal gaz boru capi
-5. Priz sayisi ve zon vana yerlesimi
+4. Medikal gaz boru çapı
+5. Priz sayısı ve zon vana yerleşimi
 
 ## 12. Temiz Oda (4)
 
 Dayanak: [STANDART-TEYIT].
 
-1. Hava değişim sayisi (sinifa gore)
-2. Basinc kademelendirme
+1. Hava değişim sayısı (sinifa gore)
+2. Basınç kademelendirme
 3. HEPA filtre kapasitesi
-4. Sicaklik ve nem kontrol yuku
+4. Sicaklik ve nem kontrol yükü
 
 ## 13. Yardımcı Hesaplar (7)
 
 Dayanak: [STANDART-TEYIT].
 
 1. Birim çevirici (units sarmalasi)
-2. Sürtünme faktoru (colebrook sarmalasi)
+2. Sürtünme faktörü (colebrook sarmalasi)
 3. Su özellikleri (water sarmalasi)
 4. Bilimsel hesap makinesi fonksiyonlari
 5. MMO proje bedeli ön hesabı
@@ -176,38 +176,38 @@ Dayanak: [STANDART-TEYIT].
 Dayanak: [STANDART-TEYIT].
 
 1. Kablo kesiti tayini
-2. Gerilim dusumu hesabi
-3. Sigorta ve salter secimi
-4. Kacak akim rolesi kademesi
-5. Topraklama direnci ve elektrot sayisi
-6. Paratoner koruma alani
-7. Aydinlatma ve armatur sayisi
+2. Gerilim düşümü hesabi
+3. Sigorta ve şalter seçimi
+4. Kaçak akim rölesi kademesi
+5. Topraklama direnci ve elektrot sayısı
+6. Paratoner koruma alanı
+7. Aydınlatma ve armatür sayısı
 8. Kompanzasyon (reaktif güç) hesabi
-9. Jenerator guc tayini
-10. UPS gucu ve aku suresi
-11. Trafo guc tayini
+9. Jeneratör güç tayini
+10. UPS gucu ve akü süresi
+11. Trafo güç tayini
 12. Busbar kesit tayini
-13. Kablo tavasi doluluk orani
-14. Yangın alarm zon ve dedektor sayisi
-15. Acil aydinlatma suresi ve yerlesimi
-16. Motor yol verme akimi ve surucu secimi
-17. Es potansiyel baglanti
-18. Data hatti uzunluk siniri
-19. Pano isi yuku ve fan secimi
-20. Talep guc ve eşzamanlılık katsayısi
+13. Kablo tavası doluluk oranı
+14. Yangın alarm zon ve dedektör sayısı
+15. Acil aydinlatma süresi ve yerleşimi
+16. Motor yol verme akımı ve sürücü seçimi
+17. Eş potansiyel baglanti
+18. Data hattı uzunluk sınırı
+19. Pano ısı yükü ve fan seçimi
+20. Talep güç ve eşzamanlılık katsayısi
 
 ## 15. Ek Hesaplar (6)
 
-Dayanak: TS 13384 (baca), TBDY (sismik aski),
+Dayanak: TS 13384 (baca), TBDY (sismik askı),
 TS EN 12056-3 (yağmur drenaji), HTM 04-01 (lejyonella);
 ampirik katsayılar [STANDART-TEYIT].
 
-1. Yakit tuketimi hesabi
-2. Baca capi ve cekis hesabi (yogusma kontrollu)
-3. Sismik aski yuku ve araligi
-4. Fan/kanal gurultu ve NC karsilastirmasi
+1. Yakıt tüketimi hesabi
+2. Baca çapı ve çekiş hesabi (yoğuşma kontrollü)
+3. Sismik askı yükü ve aralığı
+4. Fan/kanal gürültü ve NC karşılaştırması
 5. Lejyonella risk skoru ve onlemleri
-6. Yagmur suyu boru agi hesabi
+6. Yağmur suyu boru agi hesabi
 
 ## Kodlama ve mühendislik doğrulama durumu
 
