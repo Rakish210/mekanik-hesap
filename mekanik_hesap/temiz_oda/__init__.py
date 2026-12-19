@@ -3,11 +3,8 @@
 Dayanak: ISO 14644-1 (siniflandirma), ISO 14644-2 (izleme),
 ISO 14644-4 (tasarim). ACH tablosu, basinc kademesi, HEPA birim
 debisi ve ic yuk kabulleri pratik olup [STANDART-TEYIT: ISO 14644-1/2/4] ile
-isaretlidir; GMP/urun sinifi gereksinimi projede teyit edilir. ACH tablosu
-ISO sinifini tek basina belirlemez; partikül olcumleri, filtre son direnci,
-hava dagilimi, geri kazanim suresi ve proses kaynaklari ayrica tasarlanmalidir.
-MACO (izin verilen azami tasima) temizlik validasyonu bagintisidir;
-guvenlik faktoru urune gore secilir [STANDART-TEYIT: ISO 14644-1/2/4].
+isaretlidir; GMP/urun sinifi gereksinimi projede teyit edilir. ACH tablosu ISO sinifini tek basina belirlemez ve ISO 14644-1 evrensel bir ACH degeri tanimlamaz; partikül olcumleri, filtre son direnci, hava dagilimi, geri kazanim suresi ve proses kaynaklari ayrica tasarlanmalidir. Bu modul yalnizca on boyutlandirma/hesap destegidir; GMP/urun ve proses gereksinimleri, kontaminasyon kontrol stratejisi, HEPA secim ve sizdirmazlik testi, basinc kademeleri, HVAC kontrol senaryolari ve kalifikasyon/validasyon tamamlanmadan tasarim veya imalat onayi vermez. ISO katalog metaverisinde ISO 14644-1:2015 yayimlanmis baskidir; 03.12.2026 inceleme sonucu revizyona alinmasi gorunmekte, 19.12.2026 itibariyla yeni baski yayimlanmis degildir.
+MACO (izin verilen azami tasima) farmasotik temizlik validasyonu ve toksikolojik risk degerlendirmesi konusudur; ISO 14644 temiz oda siniflandirma standardi MACO kabulunu belirlemez. Guvenlik faktoru HBEL/PDE, onceki/sonraki urun, ekipman paylasimi ve validasyon protokolu uzerinden yetkin kalite/toksikoloji ekibince secilmelidir.
 """
 
 import math
@@ -124,8 +121,7 @@ def maco(
     """MACO, mg. MACO = TDDa*MBS / (SF*TDDb).
 
     TDD: gunluk terapotik doz; MBS: sonraki parti buyuklugu (kg);
-    SF: guvenlik faktoru (oral 1000 pratik). Doz ve SF urune gore
-    secilir [STANDART-TEYIT: ISO 14644-1/2/4]; validasyon protokolunde teyit edilir.
+    SF: guvenlik faktoru (oral 1000 pratik). Doz ve SF urune gore secilir; ISO 14644 serisi MACO toksikoloji/temizlik validasyonu dayanağı değildir. Ürün bazlı HBEL/PDE ve temizlik validasyonu kaynaklarıyla ayrıca teyit edilir [STANDART-TEYIT].
     paylasilan_alan_m2 parametresi eski API uyumlulugu icin tutulur ve MACO
     kutle sonucuna dahil edilmez; alan basina yuzey limiti ayri hesaplanmalidir.
     """
