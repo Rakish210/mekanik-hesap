@@ -216,7 +216,7 @@ Bu tablodaki **kod mevcut** ifadesi yalnızca ilgili hesap/modül kodunun depoda
 `STANDART-TEYIT.md` içinde 17 dosyada 88 fonksiyon tek tek kayıtlıdır. Bu kayıtların 88'i de kodlanmış olmakla birlikte, bağımsız matematiksel doğrulaması 0, standart baskısı/maddesi teyidi 0 ve projeye özel kullanım onayı 0'dır. Aşağıdaki kategori durumları yalnızca kodlama durumunu gösterir.
 
 | Kategori | Hesap | Kod durumu | Matematiksel doğrulama | Standart doğrulama | Projede kullanım | Modul |
-|---|---|---|---|
+|---|---:|---|---|---|---|---|
 | Isitma |14 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/hvac/isitma.py |
 | Iklimlendirme |12 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/hvac/iklimlendirme.py |
 | Havalandirma |12 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/hvac/havalandirma.py |
