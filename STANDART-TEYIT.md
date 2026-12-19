@@ -1,13 +1,20 @@
 # STANDART-TEYIT Takip Listesi
 
-Bu dosya, `[STANDART-TEYIT]` ile isaretlenmis, standarti henüz
-dogrulanmamis fonksiyonlari listeler. Her madde standart teyit
-edilip kaynak notu eklendiginde `[x]` ile isaretlenir.
+Bu dosya, formul, katsayi veya tasarim kabulleri birincil kaynakla
+henuz dogrulanmamis fonksiyonlari listeler. Bir modulde standart
+numarasinin anilmasi yalnizca aday dayanagi gosterir; ilgili
+standardin baskisinin, maddesinin ve hesabin o maddeye uygunlugunun
+teyit edildigi anlamina gelmez.
 
-Internet taramasi sonucu her modulun ilgili standarti belirlendi
-ve fonksiyon docstring'lerine `[STANDART-TEYIT: <standart>]`
-olarak isaretlendi. Katsayi/formul teyiti icin tam standart
-metnine erisim gereklidir.
+Bir madde ancak asagidaki bilgiler tamamlandiginda [x] yapilmalidir:
+- Standardin tam adi ve baski/yil bilgisi.
+- Ilgili madde, tablo veya ek numarasi.
+- Kullanilan denklem, birim sistemi ve katsayilarin kaynagi.
+- Gecerlilik araligi, tasarim kabulleri ve sinir kosullari.
+- Bagimsiz referans ornegiyle karsilastirma ve gozden geciren kisi/tarih.
+
+Asagidaki maddeler dogrulama beklemektedir. Kodun mevcut olmasi veya
+otomatik testlerin gecmesi, bu teyidin yerine gecmez.
 
 Toplam: 88 fonksiyon, 17 dosya.
 

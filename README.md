@@ -10,6 +10,19 @@ Mekanik tesisat hesap kutuphanesi: TTT/HBK/ML/kesif hesap motoru + test.
 - Tam liste: `KATALOG.md` (126 hesap, 15 kategori).
 - Ilk kanitli modul: `mekanik_hesap/gaz/` (TTT/HBK-hiz/isil-genlesme/konsol).
 
+## Muhendislik guvenligi ve kullanim sinirlari
+
+Bu paket on boyutlandirma ve muhendislik hesaplarini destekleme amaci tasir; tek basina
+mevzuata uygunluk, uygulama projesi veya imalat onayi saglamaz. Varsayilan katsayilar,
+ampirik tablolar ve sadelestirilmis modeller her proje icin gecerli degildir.
+
+STANDART-TEYIT.md dosyasinda listelenen hesaplarin standart maddeleri ve katsayilari
+henuz dogrudan kaynak metinleriyle dogrulanmamistir. Bir modulun kodlanmis veya testten
+gecmis olmasi, standartla dogrulandigi anlamina gelmez. Yangin, medikal gaz, elektrik
+korumasi, duman kontrolu, temiz oda ve sismik sabitleme gibi can guvenligiyle iliskili
+konularda sonuclar yetkin muhendis tarafindan guncel mevzuat, proje kosullari ve uretici
+verileriyle bagimsiz olarak dogrulanmadan uygulamada kullanilmamalidir.
+
 ## Kurulum
 
 ```bash

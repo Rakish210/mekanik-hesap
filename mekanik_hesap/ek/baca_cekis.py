@@ -24,8 +24,10 @@ def cekis(
     tb = float(t_baca_c) + 273.15
     td = float(t_dis_c) + 273.15
     p = float(p_pa)
-    if h <= 0 or p <= 0:
-        raise ValueError("yukseklik ve basinc pozitif olmali")
+    if not all(math.isfinite(x) for x in (h, tb, td, p)):
+        raise ValueError("girisler sonlu sayilar olmali")
+    if h <= 0 or p <= 0 or tb <= 0 or td <= 0:
+        raise ValueError("yukseklik, basinc ve mutlak sicakliklar pozitif olmali")
     if tb <= td:
         raise ValueError("baca gazi dis havadan sicak olmali")
     return p / _R_HAVA * (1.0 / td - 1.0 / tb) * _G * h
@@ -36,10 +38,13 @@ def yogusma_kontrol(
 ) -> tuple[bool, str]:
     """Yogusma riski -> (risk: bool, aciklama).
 
-    Asit cig noktasi esikleri pratik [STANDART-TEYIT: TS 13384, TS 7363]:
-    dogalgaz ~55 C, siviyakit ~130 C.
+    Esikler yalnizca yaklasik tarama degeridir; gercek su/asit ciy noktasi,
+    yakit bilesimi ve kazan/baca uretici verileriyle belirlenmelidir.
+    [STANDART-TEYIT: TS 13384, TS 7363]: dogalgaz ~55 C, siviyakit ~130 C.
     """
     t = float(t_baca_c)
+    if not math.isfinite(t) or t <= -273.15:
+        raise ValueError("baca sicakligi sonlu ve mutlak sifirin ustunde olmali")
     esik = {
         "dogalgaz": 55.0,
         "lpg": 55.0,
@@ -62,7 +67,7 @@ def baca_capi(debi_m3h: Union[int, float], hiz_ms: float = 4.0) -> float:
     sarti saglanmalidir.
     """
     debi, hiz = float(debi_m3h), float(hiz_ms)
-    if debi <= 0 or hiz <= 0:
+    if not all(math.isfinite(x) for x in (debi, hiz)) or debi <= 0 or hiz <= 0:
         raise ValueError("debi ve hiz pozitif olmali")
     d_mm = math.sqrt(4.0 * (debi / 3600.0) / math.pi / hiz) * 1000.0
     return float(math.ceil(d_mm / 10.0) * 10)

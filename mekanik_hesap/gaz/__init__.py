@@ -34,8 +34,10 @@ def hbk_hiz(
     Q = float(Q)
     P = float(P)
     Dmm = float(Dmm)
-    if P <= 0 or Dmm <= 0:
-        raise ValueError("P ve D pozitif olmali")
+    if not all(math.isfinite(x) for x in (Q, P, Dmm)):
+        raise ValueError("girisler sonlu sayilar olmali")
+    if Q < 0 or P <= 0 or Dmm <= 0:
+        raise ValueError("Q negatif olmayan; P ve D pozitif olmali")
     return 378.0 * Q / (P * Dmm * Dmm)
 
 
@@ -82,8 +84,8 @@ _G = 9.81
 def gaz_yogunlugu(basinc_mbar: Union[int, float]) -> float:
     """Isletme basincinda gaz yogunlugu, kg/m3 (izotermal ideal gaz)."""
     p = float(basinc_mbar)
-    if p <= 0:
-        raise ValueError("basinc pozitif olmali")
+    if not math.isfinite(p) or p <= 0:
+        raise ValueError("basinc sonlu ve pozitif olmali")
     return _RHO_HAVA * _GAZ_BAGIL * (1013.25 + p) / 1013.25
 
 
@@ -101,20 +103,26 @@ def basinc_kaybi(
     Puruzluluk ve yerel kayip katsayisi pratik [STANDART-TEYIT: TS 7363, TS 13384].
     """
     l_m = float(uzunluk_m)
+    debi = float(debi_m3h)
     cap = float(cap_mm)
-    if l_m < 0 or float(debi_m3h) < 0 or cap <= 0:
-        raise ValueError("girisler gecerli olmali")
-    rho = gaz_yogunlugu(basinc_mbar)
+    basinc = float(basinc_mbar)
+    puruz = float(puruzluluk_mm)
+    yerel = float(zeta)
+    if not all(math.isfinite(x) for x in (l_m, debi, cap, basinc, puruz, yerel)):
+        raise ValueError("girisler sonlu sayilar olmali")
+    if l_m < 0 or debi < 0 or cap <= 0 or basinc <= 0 or puruz < 0 or yerel < 0:
+        raise ValueError("uzunluk/debi/puruzluluk/zeta negatif olamaz; cap ve basinc pozitif olmali")
+    rho = gaz_yogunlugu(basinc)
     d = cap / 1000.0
     # Debi normal m3/h -> isletme sartlarinda hiz
-    q_isletme = float(debi_m3h) / 3600.0 * 1013.25 / (1013.25 + float(basinc_mbar))
+    q_isletme = debi / 3600.0 * 1013.25 / (1013.25 + basinc)
     v = q_isletme / (math.pi * d * d / 4.0)
     if v <= 0:
         return 0.0
     mu = 1.1e-5  # dogalgaz dinamik viskozite, Pa.s (pratik)
     re = colebrook.reynolds(rho, v, d, mu)
-    f = colebrook.colebrook(re, float(puruzluluk_mm) / 1000.0, d)
-    dp_pa = (f * l_m / d + float(zeta)) * rho * v * v / 2.0
+    f = colebrook.colebrook(re, puruz / 1000.0, d)
+    dp_pa = (f * l_m / d + yerel) * rho * v * v / 2.0
     return dp_pa / 100.0
 
 
@@ -129,9 +137,12 @@ def boru_capi(
     Hiz siniri TS 7363 esasli pratik [STANDART-TEYIT: TS 7363, TS 13384].
     """
     q = float(debi_m3h)
-    p_bar = (1013.25 + float(basinc_mbar)) / 1000.0
+    basinc = float(basinc_mbar)
+    p_bar = (1013.25 + basinc) / 1000.0
     v_lim = float(hiz_sinir_ms)
-    if q <= 0 or p_bar <= 0 or v_lim <= 0:
+    if not all(math.isfinite(x) for x in (q, basinc, p_bar, v_lim)):
+        raise ValueError("girisler sonlu sayilar olmali")
+    if q <= 0 or basinc < 0 or p_bar <= 0 or v_lim <= 0:
         raise ValueError("girisler pozitif olmali")
     d_mm = math.sqrt(378.0 * q / (p_bar * v_lim))
     for cap in (15, 20, 25, 32, 40, 50, 65, 80, 100, 150, 200):

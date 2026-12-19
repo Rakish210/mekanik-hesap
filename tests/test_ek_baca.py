@@ -26,7 +26,12 @@ class TestBaca(unittest.TestCase):
             baca_capi(-1)
 
     def test_hatalar(self):
-        for fn in (lambda: cekis(0, 180, 0), lambda: cekis(10, 10, 20)):
+        for fn in (
+            lambda: cekis(0, 180, 0),
+            lambda: cekis(10, 10, 20),
+            lambda: cekis(10, -300, 0),
+            lambda: cekis(10, 180, 0, float("nan")),
+        ):
             with self.assertRaises(ValueError):
                 fn()
 

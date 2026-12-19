@@ -57,6 +57,10 @@ class TestGaz(unittest.TestCase):
         for fn in (
             lambda: gaz_yogunlugu(0),
             lambda: basinc_kaybi(20.0, 10.0, 0, 21.0),
+            lambda: basinc_kaybi(20.0, 0.0, 50.0, -1.0),
+            lambda: basinc_kaybi(20.0, 10.0, 50.0, 21.0, puruzluluk_mm=-0.1),
+            lambda: basinc_kaybi(20.0, 10.0, 50.0, 21.0, zeta=-1.0),
+            lambda: hbk_hiz(-1.0, 21.0, 25.0),
             lambda: boru_capi(-1, 21.0),
             lambda: havalandirma_menfezi(0),
             lambda: alarm_zonu(0),

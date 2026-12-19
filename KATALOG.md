@@ -213,6 +213,10 @@ ampirik katsayilar [STANDART-TEYIT].
 
 ## Durum Tablosu (FAZ 2)
 
+Durum tablosundaki TAMAM ifadesi hesap kodunun mevcut oldugunu belirtir; formulun,
+katsayilarin veya ilgili standardin dogrulandigi anlamina gelmez. Standart ve hesap
+parametresi dogrulama durumu icin STANDART-TEYIT.md esas alinmalidir.
+
 | Kategori | Hesap | Durum | Modul |
 |---|---|---|---|
 | Isitma | 14 | tamam | mekanik_hesap/hvac/isitma.py |

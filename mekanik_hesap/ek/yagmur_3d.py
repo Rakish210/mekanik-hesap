@@ -5,6 +5,7 @@ Q = A*i/3600 (L/s). Yagis siddeti MGM/yerel idareden secilir
 [STANDART-TEYIT: TS EN 12056-3]. Cap tablosu pratik [STANDART-TEYIT: TS EN 12056-3].
 """
 
+import math
 from typing import Union
 
 # Debi araligi -> onerilen cap, mm [STANDART-TEYIT: TS EN 12056-3]
@@ -14,8 +15,8 @@ CAP_TABLOSU = ((2.0, 75.0), (5.0, 110.0), (9.0, 125.0), (14.0, 160.0), (25.0, 20
 def cati_debisi(alan_m2: Union[int, float], yagis_mm_h: float = 150.0) -> float:
     """Cati debisi, L/s. Q = A*i/3600."""
     alan, yagis = float(alan_m2), float(yagis_mm_h)
-    if alan <= 0 or yagis <= 0:
-        raise ValueError("alan ve yagis pozitif olmali")
+    if not math.isfinite(alan) or not math.isfinite(yagis) or alan <= 0 or yagis <= 0:
+        raise ValueError("alan ve yagis sonlu ve pozitif olmali")
     return alan * yagis / 3600.0
 
 
@@ -38,12 +39,15 @@ def suzgec_dagilimi(
 def yagmur_boru_capi(debi_ls: Union[int, float]) -> float:
     """Debiye gore yagmur boru capi, mm [STANDART-TEYIT: TS EN 12056-3]."""
     debi = float(debi_ls)
-    if debi <= 0:
-        raise ValueError("debi pozitif olmali")
+    if not math.isfinite(debi) or debi <= 0:
+        raise ValueError("debi sonlu ve pozitif olmali")
     for sinir, cap in CAP_TABLOSU:
         if debi <= sinir:
             return cap
-    return 250.0
+    raise ValueError(
+        f"debi {CAP_TABLOSU[-1][0]:g} L/s tablo sinirini asiyor; "
+        "daha kapsamli hidrolik boyutlandirma gereklidir"
+    )
 
 
 def ag_hesabi(alanlar_m2: list[Union[int, float]], yagis_mm_h: float = 150.0) -> dict:

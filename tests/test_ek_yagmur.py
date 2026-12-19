@@ -24,9 +24,10 @@ class TestYagmur(unittest.TestCase):
     def test_cap(self):
         self.assertEqual(yagmur_boru_capi(1.5), 75.0)
         self.assertEqual(yagmur_boru_capi(15.0), 200.0)
-        self.assertEqual(yagmur_boru_capi(100.0), 250.0)
-        with self.assertRaises(ValueError):
-            yagmur_boru_capi(0)
+        self.assertEqual(yagmur_boru_capi(25.0), 200.0)
+        for gecersiz in (0, 25.0001, 100.0, float("nan")):
+            with self.assertRaises(ValueError):
+                yagmur_boru_capi(gecersiz)
 
     def test_ag(self):
         ag = ag_hesabi([100, 200], 150)

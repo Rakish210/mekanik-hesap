@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+- Yagmur suyu boru capi tablosu ust siniri asildiginda varsayilan DN 250 sonucu
+  uretmek yerine acik hata verir; tablo siniri testlerle guvenceye alindi.
+- Colebrook/Reynolds fonksiyonlarinda gecersiz fiziksel girdiler ve sonlu olmayan
+  sayilar reddedilir; iterasyon siniri asildiginda yakinsamama hatasi bildirilir.
+- Dogalgaz hizi ve basin kaybi hesaplarinda basinc, puruzluluk ve yerel kayip
+  katsayilarinin dogrulamasi sikilastirildi.
+- Baca cekisi hesabina mutlak sicaklik ve sonlu giris kontrolleri eklendi.
+- README, katalog durumu ve standart teyit belgesi muhendislik kullanim sinirlarini
+  daha acik ifade edecek sekilde guncellendi.
+
 ## 1.0.0
 
 - gas/gaz modulleri birlestirildi: tek kaynak `mekanik_hesap/gaz/`.

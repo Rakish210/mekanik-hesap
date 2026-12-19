@@ -23,13 +23,25 @@ class TestColebrook(unittest.TestCase):
     def test_laminar(self):
         self.assertAlmostEqual(colebrook(1000.0, 0.000045, 0.1), 0.064)
 
-    def test_errors(self):
-        with self.assertRaises(ValueError):
-            haaland(1000.0, 0.000045, 0.1)
-        with self.assertRaises(ValueError):
-            colebrook(0, 0.000045, 0.1)
-        with self.assertRaises(ValueError):
-            reynolds(1000.0, 1.0, 0.0, 0.001)
+    def test_zero_velocity(self):
+        self.assertEqual(reynolds(1000.0, 0.0, 0.1, 0.001), 0.0)
+        with self.assertRaises(RuntimeError):
+            colebrook(100000.0, 0.000045, 0.1, max_iter=1)
+
+    def test_invalid_inputs(self):
+        for fn in (
+            lambda: haaland(1000.0, 0.000045, 0.1),
+            lambda: colebrook(0, 0.000045, 0.1),
+            lambda: colebrook(1000, -0.1, 0.1),
+            lambda: colebrook(1000, 0.000045, -0.1),
+            lambda: colebrook(100000, 0.000045, 0.1, tol=0),
+            lambda: colebrook(100000, 0.000045, 0.1, max_iter=0),
+            lambda: reynolds(1000.0, 1.0, 0.0, 0.001),
+            lambda: reynolds(1000.0, -1.0, 0.1, 0.001),
+            lambda: reynolds(1000.0, float("nan"), 0.1, 0.001),
+        ):
+            with self.assertRaises(ValueError):
+                fn()
 
 
 if __name__ == "__main__":
