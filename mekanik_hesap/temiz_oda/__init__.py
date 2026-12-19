@@ -75,16 +75,21 @@ def _round_three_significant(value: float) -> float:
     return float(round(value, 2 - math.floor(math.log10(abs(value)))))
 
 
-def iso_ust_limit(sinif_n: Union[int, float], partikul_um: float = 0.5) -> float:
+def iso_ust_limit(
+    sinif_n: Union[int, float], partikul_um: float = 0.5, durum: Optional[str] = None
+) -> float:
     """ISO 14644-1:2015 maximum concentration, particles/m3.
 
     Integer classes and listed sizes use Table 1; half-step classes and listed
     sizes use Annex E, Table E.1. Cells marked not applicable / inappropriate
     raise ValueError. For particle sizes not listed in Table 1, Annex E,
     Formula E.1 applies: Cn = 10^N * (0.1/D)^2.08, rounded to <=3 significant
-    figures. Only integer and listed half-step class numbers (1 to 9) are accepted.
+    figures. ISO Class 8.5 is only applicable in the in-operation state and
+    therefore requires durum="operasyon".
     """
     n = float(sinif_n)
+    if n == 8.5 and str(durum).lower() != "operasyon":
+        raise ValueError("ISO Class 8.5 yalnizca operasyon durumunda uygulanir; durum='operasyon' belirtin")
     d = float(partikul_um)
     if not math.isfinite(n) or not math.isfinite(d) or not (1 <= n <= 9) or not (0.1 <= d <= 5.0):
         raise ValueError("sinif 1-9, cap 0.1-5 um olmali")
@@ -141,13 +146,19 @@ def basinc_kacak_debi(
 ) -> float:
     """Fark basincta kacis debisi, m3/h. Q = Cd*A*kok(2 dp/rho).
 
-    Basinc kademesi (or. 10-15 Pa) ve Cd pratik kabul
-    [STANDART-TEYIT: ISO 14644-1/2/4]; kapi/derz sizdirmazligina gore teyit edilir.
+    Basinc kademesi ve Cd pratik kabullerdir; aciklik etkili sizinti alanidir.
+    Kapilar/derzler, birden cok sizinti yolu ve basinç kontrolu ayri modellenir.
     """
-    a, dp = float(aciklik_m2), float(dp_pa)
-    if a <= 0 or dp <= 0 or float(rho) <= 0:
-        raise ValueError("girisler pozitif olmali")
-    q = float(cd) * a * math.sqrt(2.0 * dp / float(rho))
+    a, dp, density, discharge = map(float, (aciklik_m2, dp_pa, rho, cd))
+    if (
+        not all(math.isfinite(x) for x in (a, dp, density, discharge))
+        or a <= 0
+        or dp <= 0
+        or density <= 0
+        or not (0 < discharge <= 1)
+    ):
+        raise ValueError("alan, basinc, yogunluk ve Cd sonlu/gecerli olmali (0<Cd<=1)")
+    q = discharge * a * math.sqrt(2.0 * dp / density)
     return q * 3600.0
 
 
