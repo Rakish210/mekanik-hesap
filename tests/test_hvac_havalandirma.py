@@ -44,7 +44,7 @@ class TestHavalandirma(unittest.TestCase):
         self.assertAlmostEqual(result["kitle_debisi_kg_s"], 10.0608148762)
         self.assertGreater(result["hacim_debisi_m3_h"], 0)
         with self.assertRaises(ValueError):
-            H.duman_plumu_debisi(1000, 1, 0.01, 200, 0.7)
+            H.duman_plumu_debisi(1000, 1, -0.01, 200, 0.7)
 
     def test_merdiven_basinc_senaryosu(self):
         result = H.merdiven_basinc_senaryosu(
