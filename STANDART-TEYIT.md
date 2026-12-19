@@ -56,6 +56,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `sefer_suresi`
 
 - **Kod:** Mevcut. İmza: `def sefer_suresi( kat: int, kat_arasi_m: float, hiz_ms: float, kapi_sure_s: float = 10.0, durak_sayisi: Optional[Union[int, float]] = None, ) -> float:`
+- **Regresyon testi:** `tests/test_asansor.py` içinde `sefer_suresi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Tek sefer suresi (RTT), s. RTT = 2*H/v + durak*kapi. H: toplam seyir yuksekligi; durak verilmezse 2*kat/3 pratik kabul [STANDART-TEYIT: TS EN 81-20/50, TS EN ISO 4190-1].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -67,6 +68,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `tasiyabilirlik`
 
 - **Kod:** Mevcut. İmza: `def tasiyabilirlik( kabin_kisi: float, sefer_sure_s: float, doluluk: float = 0.7 ) -> float:`
+- **Regresyon testi:** `tests/test_asansor.py` içinde `tasiyabilirlik` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** 5 dk tasiyabilirlik, kisi. P = kabin*doluluk*300/RTT. Pratik doluluk kabulu [STANDART-TEYIT: TS EN 81-20/50, TS EN ISO 4190-1].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -83,6 +85,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `tank_hacmi`
 
 - **Kod:** Mevcut. İmza: `def tank_hacmi( debi_m3min: float, dp_bar: float = 1.0, bos_sure_dk: float = 2.0, p_atm_bar: float = 1.0, ) -> float:`
+- **Regresyon testi:** `tests/test_basincli_hava.py` içinde `tank_hacmi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Hava tanki hacmi, L. V = Q*t*Patm/dp pratik bagintisi [STANDART-TEYIT: TS EN 13443, ISO 8573].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -94,6 +97,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `boru_capi`
 
 - **Kod:** Mevcut. İmza: `def boru_capi( debi_m3h: float, hiz_ms: float = 10.0, p_mutlak_bar: float = 8.0 ) -> float:`
+- **Regresyon testi:** `tests/test_basincli_hava.py` içinde `boru_capi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Basincli hava boru ic capi, mm. Gercek hacimsel debi Q_gercek = Q_normal/p_mutlak; d = kok(4Q/pi v). Hiz ve basinc kabulleri pratik [STANDART-TEYIT: TS EN 13443, ISO 8573].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -105,6 +109,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `basinc_kaybi`
 
 - **Kod:** Mevcut. İmza: `def basinc_kaybi( uzunluk_m: float, cap_mm: float, debi_m3h: float, p_mutlak_bar: float = 8.0, katsayi: float = 0.02, ) -> float:`
+- **Regresyon testi:** `tests/test_basincli_hava.py` içinde `basinc_kaybi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Duz boruda Darcy-Weisbach basinc kaybi, bar (izotermal yaklasim). debi_m3h, 1.01325 bar ve 20 C normal kosullarindaki serbest hava debisidir. p_mutlak_bar hat mutlak basincidir. katsayi Darcy surtunme faktorudur (boyutsuz); fittings/yerel kayiplar dahil degildir. Hava ideal gaz, T=20 C ve hat boyunca ortalama basinc sabit kabul edilir. Proje hesabinda gercek gaz/hat profili ve yerel kayiplar ayrica ele alinmalidir.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -116,6 +121,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `kurutucu_secimi`
 
 - **Kod:** Mevcut. İmza: `def kurutucu_secimi(debi_nm3h: float, artirim: float = 0.15) -> float:`
+- **Regresyon testi:** `tests/test_basincli_hava.py` içinde `kurutucu_secimi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Kurutucu/filtre kapasitesi, Nm3/h. Kapasite = debi*(1+artirim). Ciy noktasi sinifi projeye gore secilir [STANDART-TEYIT: TS EN 13443, ISO 8573].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -132,6 +138,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `yogusma_kontrol`
 
 - **Kod:** Mevcut. İmza: `def yogusma_kontrol( t_baca_c: Union[int, float], yakit: str = "dogalgaz" ) -> tuple[bool, str]:`
+- **Regresyon testi:** `tests/test_ek_baca.py` içinde `yogusma_kontrol` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Yogusma riski -> (risk: bool, aciklama). Esikler yalnizca yaklasik tarama degeridir; gercek su/asit ciy noktasi, yakit bilesimi ve kazan/baca uretici verileriyle belirlenmelidir. [STANDART-TEYIT: TS 13384, TS 7363]: dogalgaz ~55 C, siviyakit ~130 C.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -143,6 +150,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `baca_capi`
 
 - **Kod:** Mevcut. İmza: `def baca_capi(debi_m3h: Union[int, float], hiz_ms: float = 4.0) -> float:`
+- **Regresyon testi:** `tests/test_ek_baca.py` içinde `baca_capi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Baca ic capi, mm; bir ust 10 mm'ye yuvarlanir. Hiz kabulu pratik [STANDART-TEYIT: TS 13384, TS 7363]; TS 13384 basin kaybi sarti saglanmalidir.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -159,6 +167,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `fan_guc_duzeyi`
 
 - **Kod:** Mevcut. İmza: `def fan_guc_duzeyi(debi_m3h: Union[int, float], basinc_pa: Union[int, float]) -> float:`
+- **Regresyon testi:** `tests/test_ek_gurultu.py` içinde `fan_guc_duzeyi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Fan ses guc duzeyi kestirimi, dBA. LwA = 10*log10(Q) + 20*log10(P) - 8 (Q: m3/h, P: Pa). Ampirik [STANDART-TEYIT: TS ISO 3744, ASHRAE Handbook]; ayni sinif fanlar icin kiyaslama.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -170,6 +179,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `kanal_degerlendirme`
 
 - **Kod:** Mevcut. İmza: `def kanal_degerlendirme(hiz_ms: Union[int, float]) -> tuple[str, str]:`
+- **Regresyon testi:** `tests/test_ek_gurultu.py` içinde `kanal_degerlendirme` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Kanal hizina gore gurultu degerlendirmesi [STANDART-TEYIT: TS ISO 3744, ASHRAE Handbook]. -> (durum, aciklama). Sinir: 3 m/s sessiz, 5 m/s kabul.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -181,6 +191,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `nc_karsilastir`
 
 - **Kod:** Mevcut. İmza: `def nc_karsilastir( olculen_dba: Union[int, float], mahal: str = "ofis" ) -> tuple[int, bool, str]:`
+- **Regresyon testi:** `tests/test_ek_gurultu.py` içinde `nc_karsilastir` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Olculen dBA'yi mahal NC hedefine karsilastir. Yaklasik cevrim NC ~ dBA - 7 [STANDART-TEYIT: TS ISO 3744, ASHRAE Handbook]. -> (hedef_NC, uygun: bool, aciklama).
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -197,6 +208,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `max_aski_mesafe`
 
 - **Kod:** Mevcut. İmza: `def max_aski_mesafe(dn: int) -> float:`
+- **Regresyon testi:** `tests/test_ek_sismik.py` içinde `max_aski_mesafe` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** DN'ye gore max aski araligi, m [STANDART-TEYIT: TS 498, Eurocode 8].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -213,6 +225,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `yagmur_boru_capi`
 
 - **Kod:** Mevcut. İmza: `def yagmur_boru_capi(debi_ls: Union[int, float]) -> float:`
+- **Regresyon testi:** `tests/test_ek_yagmur.py` içinde `yagmur_boru_capi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Debiye gore yagmur boru capi, mm [STANDART-TEYIT: TS EN 12056-3].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -229,6 +242,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `kablo_kesit`
 
 - **Kod:** Mevcut. İmza: `def kablo_kesit(akim_a: float) -> float:`
+- **Regresyon testi:** `tests/test_elektrik.py` içinde `kablo_kesit` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Kablo kesit tayini, mm2. Akimi karsilayan ilk standart kesit. Tasima akimi dizisi IEC 60364-5-52 esasli pratik [STANDART-TEYIT: TS HD 60364, IEC 60364]; duzeltme katsayilari projede teyit edilir. Bu sonuc tek basina kesin kablo secimi degildir; doseme yontemi, ortam sicakligi, gruplanma, yalitim, gerilim dusumu ve kisa devre termik dayanimi ayrica kontrol edilir.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -240,6 +254,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `gerilim_dusumu`
 
 - **Kod:** Mevcut. İmza: `def gerilim_dusumu( akim_a: float, uzunluk_m: float, kesit_mm2: float, gerilim_v: float = 400.0, faz: int = 3, cosfi: float = 0.8, ) -> float:`
+- **Regresyon testi:** `tests/test_elektrik.py` içinde `gerilim_dusumu` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Gerilim dusumu, %. Tek faz: 2 rho L I cos/S; 3 faz: kok3 ... IEC 60364-5-52 ek G esasli pratik baginti [STANDART-TEYIT: TS HD 60364, IEC 60364]; reaktans dusumu ihmal edilmistir (aydinlatma/priz hatti pratigi). Sinir deger (%3 aydinlatma, %5 kuvvet) projede teyit edilir.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -251,6 +266,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `sigorta_secimi`
 
 - **Kod:** Mevcut. İmza: `def sigorta_secimi(yuk_akim_a: float, tasima_akim_a: Optional[float] = None) -> float:`
+- **Regresyon testi:** `tests/test_elektrik.py` içinde `sigorta_secimi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Sigorta/salter secimi, A. Ib <= In sarti + standart dizi. IEC 60364-4-43 (Ib <= In <= Iz) esaslidir; Iz verilirse In <= Iz de saglanir, saglanmazsa ValueError verir. Trafolu salter acma egrisi (B/C/D) pano notunda secilir [STANDART-TEYIT: TS HD 60364, IEC 60364].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -262,6 +278,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `kacak_akim`
 
 - **Kod:** Mevcut. İmza: `def kacak_akim(kullanim: str = "priz") -> float:`
+- **Regresyon testi:** `tests/test_elektrik.py` içinde `kacak_akim` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Kacak akim rolesi kademesi, mA. IEC 60364-4-41 esasli pratik. priz/isitici devresi: 30; ana dagitim/yangin koruma: 300. Tip (AC/A/F/B) yuk tipine gore secilir [STANDART-TEYIT: TS HD 60364, IEC 60364].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -273,6 +290,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `topraklama_cubugu`
 
 - **Kod:** Mevcut. İmza: `def topraklama_cubugu( zemin_ohm_m: float, boy_m: float = 3.0, cap_mm: float = 16.0 ) -> float:`
+- **Regresyon testi:** `tests/test_elektrik.py` içinde `topraklama_cubugu` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Tek topraklama cubugu direnci, ohm. R=rho/(2 pi L) ln(4L/d). IEC 60364-5-54 esasli klasik baginti; zemin ozdirenci olcumle teyit edilir [STANDART-TEYIT: TS HD 60364, IEC 60364].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -284,6 +302,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `topraklama_elektrot`
 
 - **Kod:** Mevcut. İmza: `def topraklama_elektrot(tek_direnc_ohm: float, hedef_ohm: float = 10.0) -> int:`
+- **Regresyon testi:** `tests/test_elektrik.py` içinde `topraklama_elektrot` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Topraklama elektrot sayisi, adet. n=tavan(Rtek/Rhedef). Paralel verim katsayisi ihmal edilmistir (pratik onsecim); olcumle teyit edilir [STANDART-TEYIT: TS HD 60364, IEC 60364].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -295,6 +314,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `paratoner_yaricap`
 
 - **Kod:** Mevcut. İmza: `def paratoner_yaricap(yukseklik_m: float, kure_m: float = 45.0) -> float:`
+- **Regresyon testi:** `tests/test_elektrik.py` içinde `paratoner_yaricap` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Paratoner (yuvarlanan kure) koruma yaricapi, m. Rp=kok(2Rh-h2). Kure yaricapi koruma sinifina gore secilir (or. 20/30/45/60 m); IEC 62305 esasli pratik [STANDART-TEYIT: TS HD 60364, IEC 60364].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -306,6 +326,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `aydinlatma_armatur`
 
 - **Kod:** Mevcut. İmza: `def aydinlatma_armatur( alan_m2: float, lux: float, lamba_lumen: float, kullanim: float = 0.6, bakim: float = 0.8, ) -> int:`
+- **Regresyon testi:** `tests/test_elektrik.py` içinde `aydinlatma_armatur` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Aydinlatma armatur sayisi, adet. N=E A/(F UF MF). Aydinlik duzeyi TS EN 12464-1 tablosundan secilir (or. ofis 500 lx); kullanim/bakim katsayisi pratik [STANDART-TEYIT: TS HD 60364, IEC 60364].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -317,6 +338,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `jenerator_gucu`
 
 - **Kod:** Mevcut. İmza: `def jenerator_gucu( kurulu_kw: float, eszaman: float = 0.7, cosfi: float = 0.8, kalkis_payi: float = 1.25, ) -> float:`
+- **Regresyon testi:** `tests/test_elektrik.py` içinde `jenerator_gucu` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Jenerator gucu, kVA. S=P esz k/cos. Eszamanlilik ve motor kalkis payi pratik kabul [STANDART-TEYIT: TS HD 60364, IEC 60364]; kritik yuk listesi projede teyit edilir.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -328,6 +350,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `ups_secimi`
 
 - **Kod:** Mevcut. İmza: `def ups_secimi( yuk_va: float, otonomi_dk: float = 15.0, verim: float = 0.9, aku_v: float = 12.0, hucre: float = 32.0, ) -> tuple[float, float]:`
+- **Regresyon testi:** `tests/test_elektrik.py` içinde `ups_secimi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** UPS ve aku: (ups_kVA, aku_Ah). UPS bir ust %25 payla secilir; aku Ah=VA*(t/60)/(V*seri_aku_adedi*verim) yaklasimidir. VA degerinin W yerine kullanilmasi guvenli tarafta basit onsecimdir; yuk guc faktoru, DC gerilim araligi, deşarj karakteristigi, sicaklik, yaslanma ve rezerv paylari akü üreticisi verileriyle ayrıca kontrol edilir.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -339,6 +362,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `trafo_gucu`
 
 - **Kod:** Mevcut. İmza: `def trafo_gucu(kurulu_kva: float, talep: float = 0.7) -> float:`
+- **Regresyon testi:** `tests/test_elektrik.py` içinde `trafo_gucu` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Trafo gucu, kVA. Ihtiyac=kurulu*talep; bir ust standart secilir. Talep katsayisi yuk etudune aittir [STANDART-TEYIT: TS HD 60364, IEC 60364].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -350,6 +374,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `salter_ayari`
 
 - **Kod:** Mevcut. İmza: `def salter_ayari(trafo_kva: float, gerilim_v: float = 400.0) -> float:`
+- **Regresyon testi:** `tests/test_elektrik.py` içinde `salter_ayari` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Trafo AG ana salter akimi, A. In=tavan(S/(kok3 U)) standart dizi. IEC 60364-4-43 esasli pratik onsecim; ayarlanabilir acma egrisi selektivite etudunde teyit edilir [STANDART-TEYIT: TS HD 60364, IEC 60364].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -361,6 +386,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `busbar_kesit`
 
 - **Kod:** Mevcut. İmza: `def busbar_kesit(akim_a: float, yogunluk_a_mm2: float = 1.5) -> float:`
+- **Regresyon testi:** `tests/test_elektrik.py` içinde `busbar_kesit` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Busbar kesiti, mm2. S=I/J. Bakir bara akim yogunlugu pratik kabul [STANDART-TEYIT: TS HD 60364, IEC 60364]; kisa devre dayanimi projede teyit edilir.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -372,6 +398,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `bakir_agirlik`
 
 - **Kod:** Mevcut. İmza: `def bakir_agirlik(kesit_mm2: float, uzunluk_m: float, damar: int = 3) -> float:`
+- **Regresyon testi:** `tests/test_elektrik.py` içinde `bakir_agirlik` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Kablo bakir agirligi, kg. m=kesit L damar 8.96/1000. Kesif/metraj pratigidir [STANDART-TEYIT: TS HD 60364, IEC 60364].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -383,6 +410,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `tava_doluluk`
 
 - **Kod:** Mevcut. İmza: `def tava_doluluk( kablo_caplar_mm: list[float], tava_mm: float = 300.0, yukseklik_mm: float = 60.0, sinir: float = 0.4, ) -> float:`
+- **Regresyon testi:** `tests/test_elektrik.py` içinde `tava_doluluk` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Kablo tavasi doluluk orani, %. Doluluk=kablo alani/tava alani. %40 sinir IEC 61537 esasli pratik kabul [STANDART-TEYIT: TS HD 60364, IEC 60364].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -394,6 +422,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `dedektor_sayisi`
 
 - **Kod:** Mevcut. İmza: `def dedektor_sayisi(alan_m2: float, tip: str = "duman") -> int:`
+- **Regresyon testi:** `tests/test_elektrik.py` içinde `dedektor_sayisi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Yangin dedektor sayisi, adet. Duman: 60 m2, isinim: 30 m2 kapsama pratik kabul [STANDART-TEYIT: TS HD 60364, IEC 60364]; EN 54-14 yerlesim kurallarina gore teyit edilir.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -405,6 +434,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `yangin_zon`
 
 - **Kod:** Mevcut. İmza: `def yangin_zon(alan_m2: float, zon_max_m2: float = 2000.0) -> int:`
+- **Regresyon testi:** `tests/test_elektrik.py` içinde `yangin_zon` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Yangin alarm zon sayisi, adet. Zon alani EN 54-14 esasli pratik (2000 m2) [STANDART-TEYIT: TS HD 60364, IEC 60364].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -416,6 +446,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `acil_aydinlatma`
 
 - **Kod:** Mevcut. İmza: `def acil_aydinlatma( alan_m2: float, lux: float = 1.0, armatur_lumen: float = 300.0, sure_h: float = 3.0 ) -> tuple[int, float]:`
+- **Regresyon testi:** `tests/test_elektrik.py` içinde `acil_aydinlatma` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Acil aydinlatma: (armatur_adet, aku_sure_h). Aydinlik EN 1838 esasli pratik (kacis hatti 1 lx) [STANDART-TEYIT: TS HD 60364, IEC 60364]; sure sinifi (1/3 h) projede secilir.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -427,6 +458,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `motor_yol_verme`
 
 - **Kod:** Mevcut. İmza: `def motor_yol_verme( guc_kw: float, gerilim_v: float = 400.0, cosfi: float = 0.85, verim: float = 0.9, tip: str = "dogrudan", ) -> tuple[float, float]:`
+- **Regresyon testi:** `tests/test_elektrik.py` içinde `motor_yol_verme` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Motor yol verme: (anma_A, kalkis_A). Kalkis katsayisi: dogrudan 7, yildiz-ucgen 2.5, soft-starter 3.5, surucu 1.5 pratik kabul [STANDART-TEYIT: TS HD 60364, IEC 60364]; IEC 60947-4-1 kontaktor secimi projede teyit edilir.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -438,6 +470,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `es_potansiyel`
 
 - **Kod:** Mevcut. İmza: `def es_potansiyel(ana_kesit_mm2: float) -> float:`
+- **Regresyon testi:** `tests/test_elektrik.py` içinde `es_potansiyel` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Es potansiyel baglanti kesiti, mm2. S/2, en az 6 mm2. IEC 60364-5-54 esasli pratik; ana topraklama barasi projede teyit edilir [STANDART-TEYIT: TS HD 60364, IEC 60364].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -449,6 +482,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `data_limit`
 
 - **Kod:** Mevcut. İmza: `def data_limit(protokol: str = "ethernet") -> float:`
+- **Regresyon testi:** `tests/test_elektrik.py` içinde `data_limit` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Data hatti uzunluk siniri, m. EN 50173 esasli pratik tablo [STANDART-TEYIT: TS HD 60364, IEC 60364]; kablo sinifi projede teyit edilir.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -460,6 +494,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `pano_isi`
 
 - **Kod:** Mevcut. İmza: `def pano_isi( kayip_w: float, debi_m3h: Optional[float] = None, dt_k: float = 10.0 ) -> tuple[float, float]:`
+- **Regresyon testi:** `tests/test_elektrik.py` içinde `pano_isi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Pano isi yuku ve fan: (kW, gerekli_debi_m3h). Q=P/(rho cp dT)*3600; rho=1.2, cp=1.005. dT pratik kabul [STANDART-TEYIT: TS HD 60364, IEC 60364]; filtre/klima secimi pano projesine aittir.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -471,6 +506,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `talep_guc`
 
 - **Kod:** Mevcut. İmza: `def talep_guc( kalemler_kw: Union[float, list[float]], eszaman: float = 0.7 ) -> tuple[float, float]:`
+- **Regresyon testi:** `tests/test_elektrik.py` içinde `talep_guc` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Talep guc, kW. Talep=kurulu*eszaman. Eszamanlilik katsayisi yuk tipine gore secilir, pratik kabul [STANDART-TEYIT: TS HD 60364, IEC 60364]; dagitim sirketi sarti projede teyit edilir.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -487,6 +523,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `konsol_guvenli_mi`
 
 - **Kod:** Mevcut. İmza: `def konsol_guvenli_mi(F: Union[int, float], Pmax: Union[int, float]) -> bool:`
+- **Regresyon testi:** `tests/test_gaz.py` içinde `konsol_guvenli_mi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Tasiyici yuk guvenlik kontrolu.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -498,6 +535,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `basinc_kaybi`
 
 - **Kod:** Mevcut. İmza: `def basinc_kaybi( uzunluk_m: Union[int, float], debi_m3h: Union[int, float], cap_mm: Union[int, float], basinc_mbar: Union[int, float], puruzluluk_mm: Union[int, float] = 0.05, zeta: Union[int, float] = 2.0, ) -> float:`
+- **Regresyon testi:** `tests/test_gaz.py` içinde `basinc_kaybi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Boru basin kaybi, mbar. Darcy-Weisbach + colebrook surtunmesi. Kademe (21/50/300 mbar) yogunluk uzerinden dikkate alinir. Puruzluluk ve yerel kayip katsayisi pratik [STANDART-TEYIT: TS 7363, TS 13384].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -509,6 +547,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `boru_capi`
 
 - **Kod:** Mevcut. İmza: `def boru_capi( debi_m3h: Union[int, float], basinc_mbar: Union[int, float], hiz_sinir_ms: float = 6.0, ) -> float:`
+- **Regresyon testi:** `tests/test_gaz.py` içinde `boru_capi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** HBK boru capi, mm; bir ust standart capa yuvarlanir. V = 378*Q/(P*D2) bagintisindan hiz sinirini saglayan cap. Hiz siniri TS 7363 esasli pratik [STANDART-TEYIT: TS 7363, TS 13384].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -520,6 +559,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `havalandirma_menfezi`
 
 - **Kod:** Mevcut. İmza: `def havalandirma_menfezi( guc_kw: Union[int, float], katsayi_cm2_kw: float = 3.0 ) -> float:`
+- **Regresyon testi:** `tests/test_gaz.py` içinde `havalandirma_menfezi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Havalandirma menfez alani, cm2. A = P*k. Katsayi TS 7363 esasli pratik kabul [STANDART-TEYIT: TS 7363, TS 13384]; alt/ust menfez dagilimi ve yerlesim sarti dagitim sirketi onayina tabidir.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -531,6 +571,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `baca_kesiti`
 
 - **Kod:** Mevcut. İmza: `def baca_kesiti(guc_kw: Union[int, float], katsayi_cm2_kw: float = 0.5) -> float:`
+- **Regresyon testi:** `tests/test_gaz.py` içinde `baca_kesiti` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Baca kesit alani, cm2. A = P*k (TS 13384 esasli pratik). Katsayi ve cekis sarti proje/baca raporuna gore teyit edilir [STANDART-TEYIT: TS 7363, TS 13384].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -542,6 +583,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `alarm_zonu`
 
 - **Kod:** Mevcut. İmza: `def alarm_zonu(cihaz_adet: int, zon_kapasite: int = 4) -> int:`
+- **Regresyon testi:** `tests/test_gaz.py` içinde `alarm_zonu` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Gaz alarm/selenoid vana zon sayisi. Pratik zon kapasitesi [STANDART-TEYIT: TS 7363, TS 13384]; yerlesim ve vana tipi projeye aittir.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -558,6 +600,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `gunes_boyler`
 
 - **Kod:** Mevcut. İmza: `def gunes_boyler(gunluk_l: float, gunes_karsilama: float = 0.6) -> float:`
+- **Regresyon testi:** `tests/test_gunes.py` içinde `gunes_boyler` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Gunes destekli boyler hacmi, L. Gunluk tuketimin karsilama oranina gore pratik secim [STANDART-TEYIT: TS EN 12975, TS EN 15316-4-3].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -569,6 +612,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `solar_pompa`
 
 - **Kod:** Mevcut. İmza: `def solar_pompa(alan_m2: float, ozgul_debi_l_h_m2: float = 30.0) -> float:`
+- **Regresyon testi:** `tests/test_gunes.py` içinde `solar_pompa` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Solar cevre pompa debisi, L/h. V_dot = A*q_ozgul. Katalog araligi pratik [STANDART-TEYIT: TS EN 12975, TS EN 15316-4-3].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -580,6 +624,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `solar_genlesme`
 
 - **Kod:** Mevcut. İmza: `def solar_genlesme( sistem_hacmi_l: float, t_soguk: float = 10.0, t_sicak: float = 90.0, p_min_bar: float = 1.5, p_maks_bar: float = 3.0, antifriz_katsayi: float = 1.3, ) -> float:`
+- **Regresyon testi:** `tests/test_gunes.py` içinde `solar_genlesme` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Solar genlesme kabi nominal hacmi, L. Su genlesmesi ve antifriz katsayisiyla pratik [STANDART-TEYIT: TS EN 12975, TS EN 15316-4-3].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -596,6 +641,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `taze_hava`
 
 - **Kod:** Mevcut. İmza: `def taze_hava(kisi: Union[int, float], qp_m3h: float = 30.0) -> float:`
+- **Regresyon testi:** `tests/test_hvac_havalandirma.py` içinde `taze_hava` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Taze hava debisi, m3/h. V = n*qp. TS EN 13779 / ASHRAE 62.1. qp varsayilani pratiktir [STANDART-TEYIT: TS EN 13779, ASHRAE 62.1]; mahale gore secilir.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -607,6 +653,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `duman_zonu`
 
 - **Kod:** Mevcut. İmza: `def duman_zonu( alan_m2: Union[int, float], yukseklik_m: Union[int, float], ach: float = 6.0 ) -> float:`
+- **Regresyon testi:** `tests/test_hvac_havalandirma.py` içinde `duman_zonu` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Kaba egzoz debisi tahmini, m3/h; yangin/duman muhendisligi tasarimi degildir. ACH kabulu duman tabakasi ve yangin senaryosu hesabini temsil etmez.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -618,6 +665,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `otopark_debi`
 
 - **Kod:** Mevcut. İmza: `def otopark_debi(arac_sayisi: Union[int, float], q_arac_m3h: float = 300.0) -> float:`
+- **Regresyon testi:** `tests/test_hvac_havalandirma.py` içinde `otopark_debi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Otopark havalandirma debisi, m3/h. Pratik birim debi [STANDART-TEYIT: TS EN 13779, ASHRAE 62.1].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -629,6 +677,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `siginak_debi`
 
 - **Kod:** Mevcut. İmza: `def siginak_debi(kisi: Union[int, float], qp_m3h: float = 10.0) -> float:`
+- **Regresyon testi:** `tests/test_hvac_havalandirma.py` içinde `siginak_debi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Siginak havalandirma debisi, m3/h. Pratik birim debi [STANDART-TEYIT: TS EN 13779, ASHRAE 62.1].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -640,6 +689,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `merdiven_basinc`
 
 - **Kod:** Mevcut. İmza: `def merdiven_basinc( kapi_adet: Union[int, float], kapi_alan_m2: float = 2.0, hiz_ms: float = 1.0 ) -> float:`
+- **Regresyon testi:** `tests/test_hvac_havalandirma.py` içinde `merdiven_basinc` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Merdiven basinclandirma debisi, m3/h. V = n*A*v. EN 12101 ailesi. Hiz ve kapi kabulleri pratiktir [STANDART-TEYIT: TS EN 13779, ASHRAE 62.1]. Bu yalnizca net acikliktan gecen kaba debidir; basinclandirma sisteminin sizinti, kapi kuvveti, basinc farki, fan ve kontrol tasarimini yapmaz.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -651,6 +701,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `tuvalet_egzoz`
 
 - **Kod:** Mevcut. İmza: `def tuvalet_egzoz( klozet: int = 1, pisuvar: int = 0, q_klozet: float = 90.0, q_pisuvar: float = 50.0 ) -> float:`
+- **Regresyon testi:** `tests/test_hvac_havalandirma.py` içinde `tuvalet_egzoz` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Tuvalet/banyo egzoz debisi, m3/h. Pratik birim debi [STANDART-TEYIT: TS EN 13779, ASHRAE 62.1].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -667,6 +718,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `fancoil_secimi`
 
 - **Kod:** Mevcut. İmza: `def fancoil_secimi( q_oda_w: Union[int, float], katalog_w: list[Union[int, float]], emniyet: float = 1.1 ) -> float:`
+- **Regresyon testi:** `tests/test_hvac_iklimlendirme.py` içinde `fancoil_secimi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Fancoil secimi: yuku karsilayan ilk katalog cihazi, W. [STANDART-TEYIT: TS EN 13779, ASHRAE Handbook]: uretici katalog eslestirmesi pratiktir.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -678,6 +730,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `kondens_drenaj`
 
 - **Kod:** Mevcut. İmza: `def kondens_drenaj(q_kw: Union[int, float]) -> int:`
+- **Regresyon testi:** `tests/test_hvac_iklimlendirme.py` içinde `kondens_drenaj` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Kondens drenaj capi, mm. Pratik tablo [STANDART-TEYIT: TS EN 13779, ASHRAE Handbook].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -689,6 +742,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `menfez_adet`
 
 - **Kod:** Mevcut. İmza: `def menfez_adet(debi_m3h: Union[int, float], menfez_m3h: Union[int, float]) -> int:`
+- **Regresyon testi:** `tests/test_hvac_iklimlendirme.py` içinde `menfez_adet` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Menfez/difuzor adedi. Pratik katalog eslestirme [STANDART-TEYIT: TS EN 13779, ASHRAE Handbook].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -705,6 +759,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `baca_cekisi`
 
 - **Kod:** Mevcut. İmza: `def baca_cekisi( yukseklik_m: Union[int, float], t_dis_c: Union[int, float], t_baca_c: Union[int, float], ) -> float:`
+- **Regresyon testi:** `tests/test_hvac_isitma.py` içinde `baca_cekisi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Baca cekisi (tabii cekis), Pa. Fizik: dP = H*g*(rho_dis-rho_baca). [STANDART-TEYIT: TS EN 12831, TS 2164]: baca kesit tayini pratik katsayilari icin.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -716,6 +771,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `uc_yollu_kvs`
 
 - **Kod:** Mevcut. İmza: `def uc_yollu_kvs( debi_m3h: Union[int, float], dp_vana_bar: Union[int, float], dp_diger_bar: Union[int, float] | None = None, otorite_min: float = 0.25, ) -> tuple[float, bool]:`
+- **Regresyon testi:** `tests/test_hvac_isitma.py` içinde `uc_yollu_kvs` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Uc yollu vana Kvs ve otorite kontrolu. dp_vana_bar vana uzerindeki basinc kaybi, dp_diger_bar devrenin kalanindaki basinc kaybidir. Otorite = dp_vana/(dp_vana+dp_diger). Devre kaybi verilmezse gercek otorite hesaplanamayacagindan ValueError. Donus: (Kvs, otorite_esigi_saglandi).
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -732,6 +788,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `oksijen_debi`
 
 - **Kod:** Mevcut. İmza: `def oksijen_debi( kalemler: list[tuple[Union[int, float], Union[int, float]]], eszamanlilik: float = 0.3, ) -> float:`
+- **Regresyon testi:** `tests/test_medikal.py` içinde `oksijen_debi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Oksijen toplami, L/dk. kalemler: [(birim_debi_Ldk, adet), ...]; sonuc = toplam*eszamanlilik. Birim debi (or. servis 10 L/dk, yogun bakim 20 L/dk) ve eszamanlilik pratik kabul [STANDART-TEYIT: HTM 02-01, ISO 7396-1]; HTM 02-01 bolumune gore teyit edilir.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -743,6 +800,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `manifold_ihtiyaci`
 
 - **Kod:** Mevcut. İmza: `def manifold_ihtiyaci( gunluk_m3: Union[int, float], otonomi_gun: float = 7.0, tup_su_hacmi_l: float = 50.0, dolum_bar: float = 200.0, ) -> tuple[float, int]:`
+- **Regresyon testi:** `tests/test_medikal.py` içinde `manifold_ihtiyaci` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Manifold: (toplam_m3, tup_adet). toplam = gunluk*otonomi; tek tup gaz m3 = su_hacmi_L/1000*bar. Otonomi suresi ve tup verisi projedir [STANDART-TEYIT: HTM 02-01, ISO 7396-1]; HTM 02-01 manifold yedekliligine gore teyit edilir.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -754,6 +812,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `vakum_kapasitesi`
 
 - **Kod:** Mevcut. İmza: `def vakum_kapasitesi( priz_adet: int, birim_l_dk: float = 40.0, eszaman: float = 0.3 ) -> float:`
+- **Regresyon testi:** `tests/test_medikal.py` içinde `vakum_kapasitesi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Vakum pompasi kapasitesi, L/dk (m3/h icin *0.06). Birim cekis ve eszaman pratik kabul [STANDART-TEYIT: HTM 02-01, ISO 7396-1]; HTM 02-01 / ISO 7396-1 vakum zon degerlerine gore teyit edilir.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -765,6 +824,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `medikal_hava_debisi`
 
 - **Kod:** Mevcut. İmza: `def medikal_hava_debisi( priz_adet: int, birim_l_dk: float = 50.0, eszaman: float = 0.3 ) -> float:`
+- **Regresyon testi:** `tests/test_medikal.py` içinde `medikal_hava_debisi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Medikal basincli hava debisi, L/dk. Birim debi ve eszaman pratik kabul [STANDART-TEYIT: HTM 02-01, ISO 7396-1]; HTM 02-01 / ISO 7396-1 hava zon degerlerine gore teyit edilir. Kompresor seciminde %10-20 yedek pay ayrica eklenir.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -776,6 +836,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `medikal_boru_capi`
 
 - **Kod:** Mevcut. İmza: `def medikal_boru_capi(debi_l_dk: Union[int, float], hiz_ms: float = 8.0) -> float:`
+- **Regresyon testi:** `tests/test_medikal.py` içinde `medikal_boru_capi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Medikal gaz boru ic capi, mm. d = kok(4Q/pi v). Gaz hizi siniri HTM 02-01 esasli pratik kabul [STANDART-TEYIT: HTM 02-01, ISO 7396-1]; hat basinci ve gaz tipine gore teyit edilir.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -787,6 +848,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `zon_vana`
 
 - **Kod:** Mevcut. İmza: `def zon_vana(priz_adet: int, zon_max_priz: int = 20) -> tuple[int, int]:`
+- **Regresyon testi:** `tests/test_medikal.py` içinde `zon_vana` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Priz ve zon vana yerlesimi: (priz_adet, zon_vana_adet). Zon basina azami priz pratik kabul [STANDART-TEYIT: HTM 02-01, ISO 7396-1]; HTM 02-01 zon vana/alan alarm yerlesimine gore teyit edilir.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -803,6 +865,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `devir_debisi`
 
 - **Kod:** Mevcut. İmza: `def devir_debisi(hacim_m3: float, devir_saat: float = 6.0) -> float:`
+- **Regresyon testi:** `tests/test_su_havuz.py` içinde `devir_debisi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Havuz devir debisi, m3/h. Q = V/T. Devir suresi tip secimidir [STANDART-TEYIT: DIN 19643, TS 11899] (ozel/kamu havuzu farkli).
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -814,6 +877,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `filtre_pompa`
 
 - **Kod:** Mevcut. İmza: `def filtre_pompa( debir_m3h: float, filtrasyon_hizi: float = 30.0 ) -> tuple[float, float]:`
+- **Regresyon testi:** `tests/test_su_havuz.py` içinde `filtre_pompa` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Filtre alani (m2) ve pompa debisi (m3/h) onerisi. A = Q/v_f. Filtrasyon hizi kum filtre pratigi [STANDART-TEYIT: DIN 19643, TS 11899]; katalog ile dogrulanir.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -825,6 +889,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `kapali_havuz_havalandirma`
 
 - **Kod:** Mevcut. İmza: `def kapali_havuz_havalandirma( havuz_alani_m2: float, q_birim_m3h_m2: float = 10.0 ) -> float:`
+- **Regresyon testi:** `tests/test_su_havuz.py` içinde `kapali_havuz_havalandirma` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Kapali havuz havalandirma/nem alma debisi, m3/h. Pratik birim debi ile on secim [STANDART-TEYIT: DIN 19643, TS 11899]; nem yuku buharlasma hesabiyla netlestirilir.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -841,6 +906,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `temiz_su_boru_capi`
 
 - **Kod:** Mevcut. İmza: `def temiz_su_boru_capi(debi_ls: Union[int, float], hiz_ms: float = 1.5) -> float:`
+- **Regresyon testi:** `tests/test_su_sihhi.py` içinde `temiz_su_boru_capi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Temiz su boru capi, mm; bir ust standart capa yuvarlanir. Q = A*v bagintisi. Hiz siniri DIN 1988 esasli pratik (dagitimda ~1.0-2.0 m/s); secim projeye aittir [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -852,6 +918,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `pis_su_boru_cap`
 
 - **Kod:** Mevcut. İmza: `def pis_su_boru_cap(debi_ls: Union[int, float], egim_oran: float = 0.02) -> float:`
+- **Regresyon testi:** `tests/test_su_sihhi.py` içinde `pis_su_boru_cap` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Pis su boru capi, mm. TS EN 12056 esasli pratik secim. [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056]: parsel ici minimum cap ve egim tablosu icin; burada debi araligina gore cap onerilir.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -863,6 +930,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `yagmur_suyu`
 
 - **Kod:** Mevcut. İmza: `def yagmur_suyu(alan_m2: Union[int, float], yagis_mm_h: float = 150.0) -> float:`
+- **Regresyon testi:** `tests/test_su_sihhi.py` içinde `yagmur_suyu` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Yagmur suyu debisi, L/s. Q = A*i/3600. TS EN 12056. Yagis siddeti yerel idare/MGM verisinden secilir [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056]; varsayilan pratiktir.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -874,6 +942,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `fosseptik`
 
 - **Kod:** Mevcut. İmza: `def fosseptik( kisi: Union[int, float], gun: float = 1.0, kisi_basi_l: float = 120.0 ) -> float:`
+- **Regresyon testi:** `tests/test_su_sihhi.py` içinde `fosseptik` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Fosseptik hacmi, L. V = n*q*t. [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056]: sizdirmazlik ve bolme sartlari yerel idare onayina tabidir.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -885,6 +954,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `boyler`
 
 - **Kod:** Mevcut. İmza: `def boyler( kisi: Union[int, float], kisi_basi_l: float = 50.0, t_soguk: float = 10.0, t_sicak: float = 60.0, isitma_saati: float = 2.0, ) -> tuple[float, float]:`
+- **Regresyon testi:** `tests/test_su_sihhi.py` içinde `boyler` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Boyler: (hacim_L, isitici_kW). Hacim kisi basina pratik; guc Q = m*c*dT/t. [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056]: kisi basi tuketim icin.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -896,6 +966,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `yumusatma`
 
 - **Kod:** Mevcut. İmza: `def yumusatma( debi_m3h: Union[int, float], sertlik_giris_fr: float = 30.0, sertlik_cikis_fr: float = 5.0, calisma_saat: float = 8.0, recine_kapasite_m3fr: float = 50.0, ) -> float:`
+- **Regresyon testi:** `tests/test_su_sihhi.py` içinde `yumusatma` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Su yumusatma: gunluk tuz yukune gore recine hacmi, L. Yuzeyel hesap: tutulan sertlik = Q*t*(gin-gout); recine_L = tutulan / kapasite * 1000. Katalog degerleri pratik [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -907,6 +978,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `basinc_dusurucu_kademe`
 
 - **Kod:** Mevcut. İmza: `def basinc_dusurucu_kademe( p_giris_bar: Union[int, float], p_cikis_bar: Union[int, float], kademe_oran: float = 2.5, ) -> int:`
+- **Regresyon testi:** `tests/test_su_sihhi.py` içinde `basinc_dusurucu_kademe` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Basinc dusurucu kademe sayisi. Tek kademe orani sinirli pratik kabul [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056]; donus int kademe.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -918,6 +990,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `bahce_sulama`
 
 - **Kod:** Mevcut. İmza: `def bahce_sulama( alan_m2: Union[int, float], sulama_mm_gun: float = 5.0, sulama_saat: float = 2.0, zon_sayisi: int = 1, ) -> tuple[float, float, float]:`
+- **Regresyon testi:** `tests/test_su_sihhi.py` içinde `bahce_sulama` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Bahce sulama: (gunluk_m3, debi_m3h, zon_debi_m3h). Gunluk su = alan * sulama yuksekligi; debi sulama suresine bolunur. Sulama normu iklimsel pratik [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -934,6 +1007,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `sinif_debisi`
 
 - **Kod:** Mevcut. İmza: `def sinif_debisi(hacim_m3: Union[int, float], iso_sinif: str = "ISO7") -> float:`
+- **Regresyon testi:** `tests/test_temiz_oda.py` içinde `sinif_debisi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Sinifa gore besleme debisi, m3/h. ACH tablosu pratik [STANDART-TEYIT: ISO 14644-1/2/4].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -945,6 +1019,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `basinc_kacak_debi`
 
 - **Kod:** Mevcut. İmza: `def basinc_kacak_debi( aciklik_m2: Union[int, float], dp_pa: float = 12.5, rho: float = RHO_HAVA, cd: float = 0.65, ) -> float:`
+- **Regresyon testi:** `tests/test_temiz_oda.py` içinde `basinc_kacak_debi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Fark basincta kacis debisi, m3/h. Q = Cd*A*kok(2 dp/rho). Basinc kademesi (or. 10-15 Pa) ve Cd pratik kabul [STANDART-TEYIT: ISO 14644-1/2/4]; kapi/derz sizdirmazligina gore teyit edilir.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -956,6 +1031,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `hepa_sayisi`
 
 - **Kod:** Mevcut. İmza: `def hepa_sayisi(debi_m3h: Union[int, float], birim_m3h: float = 1000.0) -> int:`
+- **Regresyon testi:** `tests/test_temiz_oda.py` içinde `hepa_sayisi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** HEPA filtre adedi. Adet = tavan(debi/birim). Birim kapasite katalog degeridir [STANDART-TEYIT: ISO 14644-1/2/4].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -967,6 +1043,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `isi_nem_yuku`
 
 - **Kod:** Mevcut. İmza: `def isi_nem_yuku( debi_m3h: Union[int, float], dt_k: float = 5.0, dn_g_kg: float = 2.0 ) -> tuple[float, float]:`
+- **Regresyon testi:** `tests/test_temiz_oda.py` içinde `isi_nem_yuku` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Sicaklik ve nem kontrol yuku: (duyulur_kW, gizli_kW). Duyulur = rho*cp*Q*dT/3600; gizli = rho*Q*dn*h_fg/3600, h_fg = 2500 kJ/kg. dT ve nem farki proje kabuludur [STANDART-TEYIT: ISO 14644-1/2/4].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -978,6 +1055,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `maco`
 
 - **Kod:** Mevcut. İmza: `def maco( onceki_gunluk_doz_mg: Union[int, float], sonraki_gunluk_doz_mg: Union[int, float], parti_buyuklugu_kg: Union[int, float], paylasilan_alan_m2: Optional[Union[int, float]] = None, guvenlik: float = 1000.0, sonraki_parti_kg: Optional[Union[int, float]] = None, ) -> float:`
+- **Regresyon testi:** `tests/test_temiz_oda.py` içinde `maco` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** MACO, mg. MACO = TDDa*MBS / (SF*TDDb). TDD: gunluk terapotik doz; MBS: sonraki parti buyuklugu (kg); SF: guvenlik faktoru (oral 1000 pratik). Doz ve SF urune gore secilir [STANDART-TEYIT: ISO 14644-1/2/4]; validasyon protokolunde teyit edilir. paylasilan_alan_m2 parametresi eski API uyumlulugu icin tutulur ve MACO kutle sonucuna dahil edilmez; alan basina yuzey limiti ayri hesaplanmalidir.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -994,6 +1072,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `sprinkler_zon`
 
 - **Kod:** Mevcut. İmza: `def sprinkler_zon( zon_alani_m2: Union[int, float], yogunluk_mm_dk: Union[int, float], k_faktor: Union[int, float] = 80.0, basinc_bar: Union[int, float] = 1.0, ) -> tuple[float, int]:`
+- **Regresyon testi:** `tests/test_yangin.py` içinde `sprinkler_zon` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Islak/kuru boru zon hesabi: (zon_debi_Ldk, sprinkler_sayisi). Debi = alan * tasarim yogunlugu; sprinkler sayisi debi / tekil debiye yuvarlanir. Bu yalnizca toplam debi ve kaba adet gostergesidir; hidrolik tasarim alani, tehlike sinifi, sprinkler yerlesimi ve en elverissiz alan borulama hesabini yapmaz. [STANDART-TEYIT: TS EN 12845, TS EN 671].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -1005,6 +1084,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `dolap_debi`
 
 - **Kod:** Mevcut. İmza: `def dolap_debi( dolap_adet: int, birim_debi_ldk: float = 100.0, es_zaman: int = 2 ) -> float:`
+- **Regresyon testi:** `tests/test_yangin.py` içinde `dolap_debi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Yangin dolabi debisi, L/dk. TS EN 671 esasli pratik. Birim debi ve es zamanli dolap sayisi pratik kabul [STANDART-TEYIT: TS EN 12845, TS EN 671]; hortum boyu TS EN 671-1 (20/25/30 m) projede secilir.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -1016,6 +1096,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `hidrant_hatti`
 
 - **Kod:** Mevcut. İmza: `def hidrant_hatti( hidrant_adet: int, birim_debi_ldk: float = 1900.0 / 12, uzunluk_m: Union[int, float] = 100.0, cap_mm: Union[int, float] = 100.0, statik_mss: float = 10.0, artik_mss: float = 70.0, ) -> tuple[float, float]:`
+- **Regresyon testi:** `tests/test_yangin.py` içinde `hidrant_hatti` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Hidrant hatti: (toplam_debi_Ldk, pompa_basinci_mSS). Birim debi ve artik basinc BYKHY m.95 esasli pratik kabul [STANDART-TEYIT: TS EN 12845, TS EN 671]; kayip Hazen-Williams ile bulunur.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -1027,6 +1108,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `pompa_secimi`
 
 - **Kod:** Mevcut. İmza: `def pompa_secimi( debi_m3h: Union[int, float], basinc_mss: Union[int, float], jokey_oran: float = 0.01 ) -> tuple[float, float, float]:`
+- **Regresyon testi:** `tests/test_yangin.py` içinde `pompa_secimi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Yangin pompasi: (ana_debi_m3h, ana_basinc_mSS, jokey_debi_m3h). Ana pompa debi+basinci verilen degerlerden aktarilir; jokey pompa debisi yalnizca girilen orandan tahmin edilir. Pompa egrisi, test debileri, yedeklilik, motor gucu ve kontrol ekipmani secimi yapilmaz. Pratik kabul [STANDART-TEYIT: TS EN 12845, TS EN 671]; nihai secim projeye aittir.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -1038,6 +1120,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `su_deposu`
 
 - **Kod:** Mevcut. İmza: `def su_deposu(debi_m3h: Union[int, float], sure_dk: float = 60.0) -> float:`
+- **Regresyon testi:** `tests/test_yangin.py` içinde `su_deposu` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Yangin su deposu (rezerv) hacmi, m3. V = Q*t. Sure kabulu projeye/BYKHY'a gore secilir [STANDART-TEYIT: TS EN 12845, TS EN 671].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -1049,6 +1132,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `_gazli_miktar`
 
 - **Kod:** Mevcut. İmza: `def _gazli_miktar( hacim_m3: Union[int, float], konsantrasyon: Union[int, float], ozgul_hacim: Union[int, float], ) -> float:`
+- **Regresyon testi:** `tests/test_yangin.py` içinde `_gazli_miktar` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Genel toplam basma gazli sondurme bagintisi, kg. W = V*C / (S*(100-C)). Konsantrasyon ve ozgul hacim gaz tipine gore kaynak metninden secilmelidir. Bu baginti oda sizdirmazligi, yukseklik/sicaklik duzeltmeleri, bosalma suresi, nozul hidroligi veya personel maruziyet guvenligini hesaplamaz. [STANDART-TEYIT: TS EN 15004 ilgili bolum].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -1060,6 +1144,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `fm200`
 
 - **Kod:** Mevcut. İmza: `def fm200( hacim_m3: Union[int, float], konsantrasyon: float = 8.7, ozgul_hacim: float = 0.1373, nozul_kapsama_m2: float = 30.0, alan_m2: float = 0.0, ) -> tuple[float, int]:`
+- **Regresyon testi:** `tests/test_yangin.py` içinde `fm200` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** FM200 (HFC-227ea) miktari: (kg, nozul_adet). TS EN 15004-5. Konsantrasyon ve nozul kapsama alani proje/CPD degeridir [STANDART-TEYIT: TS EN 12845, TS EN 671]; alan verilmezse nozul 1 doner.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -1071,6 +1156,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `co2_miktar`
 
 - **Kod:** Mevcut. İmza: `def co2_miktar(hacim_m3: Union[int, float], faktor_kg_m3: float = 1.2) -> float:`
+- **Regresyon testi:** `tests/test_yangin.py` içinde `co2_miktar` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** CO2 sondurme miktari, kg. Toplam basma pratik faktor [STANDART-TEYIT: TS EN 12845, TS EN 671]; yuksek/alcak basinc secimi projeye aittir.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -1082,6 +1168,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `novec1230`
 
 - **Kod:** Mevcut. İmza: `def novec1230( hacim_m3: Union[int, float], konsantrasyon: float = 5.6, ozgul_hacim: float = 0.0733 ) -> float:`
+- **Regresyon testi:** `tests/test_yangin.py` içinde `novec1230` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Novec 1230 (FK-5-1-12) miktari, kg. TS EN 15004-2. Konsantrasyon proje/CPD degeridir [STANDART-TEYIT: TS EN 12845, TS EN 671].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
@@ -1093,6 +1180,7 @@ Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiğ
 #### `kopuk_konsantresi`
 
 - **Kod:** Mevcut. İmza: `def kopuk_konsantresi( alan_m2: Union[int, float], uygulama_ldk_m2: float = 6.5, sure_dk: float = 15.0, oran: float = 0.03, ) -> float:`
+- **Regresyon testi:** `tests/test_yangin.py` içinde `kopuk_konsantresi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Kopuk konsantresi miktari, L. V = A*q*t*oran. Uygulama yogunlugu, sure ve karisim orani tehlike sinifina gore secilir [STANDART-TEYIT: TS EN 12845, TS EN 671].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
