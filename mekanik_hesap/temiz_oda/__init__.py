@@ -40,27 +40,77 @@ def sinif_debisi(hacim_m3: Union[int, float], iso_sinif: str = "ISO7") -> float:
     return ach_debi(hacim_m3, ACH_TABLOSU[iso_sinif])
 
 
-def iso_ust_limit(sinif_n: Union[int, float], partikul_um: float = 0.5) -> float:
-    """ISO 14644-1 ust limit konsantrasyonu, parcacik/m3.
+# ISO 14644-1:2015 Table 1, for integer classes and listed particle sizes.
+# Keys are particle-size tenths of a micrometre. None/not-listed combinations
+# are intentionally absent because the standard marks them not applicable.
+_ISO_CLASS_LIMITS = {
+    1: {1: 10.0},
+    2: {1: 100.0, 2: 24.0, 3: 10.0},
+    3: {1: 1000.0, 2: 237.0, 3: 102.0, 5: 35.0},
+    4: {1: 10000.0, 2: 2370.0, 3: 1020.0, 5: 352.0, 10: 83.0},
+    5: {1: 100000.0, 2: 23700.0, 3: 10200.0, 5: 3520.0, 10: 832.0},
+    6: {1: 1000000.0, 2: 237000.0, 3: 102000.0, 5: 35200.0, 10: 8320.0, 50: 293.0},
+    7: {5: 352000.0, 10: 83200.0, 50: 2930.0},
+    8: {5: 3520000.0, 10: 832000.0, 50: 29300.0},
+    9: {5: 35200000.0, 10: 8320000.0, 50: 293000.0},
+}
 
-    Cn = 10^N * (0.1/D)^2.08; D mikrometre, 0.1<=D<=5.
+
+def _round_three_significant(value: float) -> float:
+    """Round a positive concentration to the standard's three significant figures."""
+    if value == 0:
+        return 0.0
+    return float(round(value, 2 - math.floor(math.log10(abs(value)))))
+
+
+def iso_ust_limit(sinif_n: Union[int, float], partikul_um: float = 0.5) -> float:
+    """ISO 14644-1:2015 maximum concentration, particles/m3.
+
+    Integer classes + sizes in Table 1 use Table 1 values. Intermediate decimal
+    classes or particle sizes not listed in Table 1 use Annex E, Formula E.1:
+    Cn = 10^N * (0.1/D)^2.08, rounded to three significant figures.
+    The standard marks some integer-class/size pairs not applicable; these
+    pairs raise ValueError instead of manufacturing a limit.
     """
     n = float(sinif_n)
     d = float(partikul_um)
-    if not (1 <= n <= 9) or not (0.1 <= d <= 5.0):
+    if not math.isfinite(n) or not math.isfinite(d) or not (1 <= n <= 9) or not (0.1 <= d <= 5.0):
         raise ValueError("sinif 1-9, cap 0.1-5 um olmali")
-    return (10.0**n) * ((0.1 / d) ** 2.08)
+    size_key = round(d * 10)
+    if abs(d - size_key / 10.0) < 1e-9 and n.is_integer() and size_key in {1, 2, 3, 5, 10, 50}:
+        limit = _ISO_CLASS_LIMITS.get(int(n), {}).get(size_key)
+        if limit is None:
+            raise ValueError("ISO 14644-1 Tablo 1 bu sinif/parcacik boyutu icin limit tanimlamiyor")
+        return limit
+    concentration = (10.0**n) * ((0.1 / d) ** 2.08)
+    return _round_three_significant(concentration)
+
+
+# ISO 14644-1:2015 Annex A, A.4.1/Table A.1.
+# For areas > 1,000 m2, A.4.3/Formula A.1 applies.
+_SAMPLE_LOCATIONS = (
+    (2.0, 1), (4.0, 2), (6.0, 3), (8.0, 4), (10.0, 5),
+    (24.0, 6), (28.0, 7), (32.0, 8), (36.0, 9), (52.0, 10),
+    (56.0, 11), (64.0, 12), (68.0, 13), (72.0, 14), (76.0, 15),
+    (104.0, 16), (108.0, 17), (116.0, 18), (148.0, 19),
+    (156.0, 20), (192.0, 21), (232.0, 22), (276.0, 23),
+    (352.0, 24), (436.0, 25), (636.0, 26), (1000.0, 27),
+)
 
 
 def ornek_nokta(alan_m2: Union[int, float]) -> int:
-    """Kalifikasyon en az ornekleme nokta sayisi, adet.
+    """ISO 14644-1:2015 minimum sample locations, count.
 
-    ISO 14644-1: NL = kok(A), yukari yuvarlanir (A m2).
+    Use Annex A, A.4.1/Table A.1 up to 1,000 m2; for larger areas
+    use A.4.3/Formula A.1: NL = ceil(27 * A / 1,000).
     """
-    a = float(alan_m2)
-    if a <= 0:
-        raise ValueError("alan pozitif olmali")
-    return int(math.ceil(math.sqrt(a)))
+    area = float(alan_m2)
+    if not math.isfinite(area) or area <= 0:
+        raise ValueError("alan sonlu ve pozitif olmali")
+    for area_limit, locations in _SAMPLE_LOCATIONS:
+        if area <= area_limit:
+            return locations
+    return int(math.ceil(27.0 * area / 1000.0))
 
 
 def basinc_kacak_debi(
