@@ -1,60 +1,56 @@
 # Hesap Kataloğu (126 hesap, 15 kategori)
 
-Bu liste yalnızca hesap adlarından oluşan bir dizindir.
-Formül, tablo ve içerik buraya girmez; her hesap modülü
-formülunu bağımsız kaynaktan (aşağıdaki standart/kaynak kitap)
-yeniden yazar. Dayanağı bilinmeyen başlığa `[STANDART-TEYIT]`
-yazılır, standart uydurulmaz.
+Bu liste yalnızca hesap adlarından oluşan bir dizindir. Formül, tablo ve teknik içerik burada verilmez; her hesap modülü formülünü bağımsız kaynaktan (ilgili standart veya kaynak kitap) yeniden yazar. Dayanağı bilinmeyen başlıklar `[STANDART-TEYIT]` olarak işaretlenir; standart uydurulmaz.
 
 ## 1. Isıtma (14)
 
 Dayanak: TS EN 12831, TS 825, TS 2164.
 
-1. Isı kaybı hesabı (mahaller)
+1. Mahallerin ısı kaybı hesabı
 2. Radyatör seçimi
 3. Yerden ısıtma boru aralığı ve devre debisi
 4. Kolon şeması ve boru çapı tayini
-5. Sirkülasyon pompası seçimi (ısıtma)
-6. Genleşme tankı hacmi (kapalı sistem)
+5. Isıtma sirkülasyon pompası seçimi
+6. Kapalı sistem genleşme tankı hacmi
 7. Kazan kapasitesi tayini
 8. Baca çapı ve çekiş hesabı
 9. Hidrolik denge ve balans vanası ayarı
 10. Üç yollu vana ve motor seçimi
 11. Plakalı eşanjör kapasitesi
-12. Yakıt tüketimi hesabi
+12. Yakıt tüketimi hesabı
 13. Isı yalıtımı kalınlığı
 14. Kollektör ve zon debi dağılımı
 
 ## 2. İklimlendirme (12)
 
-Dayanak: [STANDART-TEYIT].
+Dayanak: `[STANDART-TEYIT]`.
 
-1. Soğutma yükü hesabi
+1. Soğutma yükü hesabı
 2. Fancoil seçimi
-3. Klima santrali debi ve batarya kapasitesi
+3. Klima santrali debisi ve batarya kapasitesi
 4. VRF/VRV borulama ve kapasite dağılımı
 5. Chiller kapasitesi tayini
 6. Soğutma kulesi kapasitesi
 7. Nemlendirme ve nem alma kapasitesi
-8. Soğuk su boru çapı ve pompa hesabi
+8. Soğuk su boru çapı ve pompa hesabı
 9. Kondens drenaj çapı tayini
-10. Klima hava kanalı kesit ve hız tayini
+10. Klima hava kanalı kesiti ve hız tayini
 11. Menfez ve difüzör seçimi
-12. Taze hava oranı hesabi
+12. Taze hava oranı hesabı
 
 ## 3. Havalandırma (12)
 
-Dayanak: [STANDART-TEYIT].
+Dayanak: `[STANDART-TEYIT]`.
 
-1. Taze hava debisi (kişi başına)
+1. Kişi başına taze hava debisi
 2. Hava değişim sayısı tayini
-3. Kanal kesit ve basınç kaybı hesabi
+3. Kanal kesiti ve basınç kaybı hesabı
 4. Fan seçimi (aksiyal/radyal)
 5. Yangın damperi ve duman kontrol zonu
-6. Otopark havalandırma (jet fan) debisi
-7. Mutfak davlumbaz egzoz debisi
+6. Otopark havalandırması (jet fan) debisi
+7. Mutfak davlumbazı egzoz debisi
 8. Sığınak havalandırma debisi
-9. Merdiven basınç landırma debisi
+9. Merdiven basınçlandırma debisi
 10. Tuvalet ve banyo egzoz debisi
 11. Endüstriyel egzoz ve toz toplama debisi
 12. Susturucu basınç kaybı
@@ -64,10 +60,10 @@ Dayanak: [STANDART-TEYIT].
 Dayanak: TS EN 806, DIN 1988.
 
 1. Temiz su boru çapı tayini
-2. Hidrofor debi ve basınç tayini
+2. Hidrofor debisi ve basınç tayini
 3. Su deposu hacmi
 4. Pis su boru çapı ve eğim tayini
-5. Yağmur suyu boru ve oluk hesabi
+5. Yağmur suyu boru ve oluk hesabı
 6. Yağ tutucu kapasitesi
 7. Fosseptik hacmi
 8. Pis su dalgıç pompa seçimi
@@ -75,39 +71,39 @@ Dayanak: TS EN 806, DIN 1988.
 10. Boyler kapasitesi
 11. Su yumuşatma kapasitesi
 12. Basınç düşürücü vana kademesi
-13. Bahçe sulama debi ve zon hesabi
+13. Bahçe sulama debisi ve zon hesabı
 
 ## 5. Güneş Enerjisi (5)
 
-Dayanak: [STANDART-TEYIT].
+Dayanak: `[STANDART-TEYIT]`.
 
-1. Güneş kollektöru alan tayini
+1. Güneş kollektörü alan tayini
 2. Güneş destekli boyler hacmi
 3. Solar çevre sirkülasyon pompası
-4. Solar sistem genleşme kabi
-5. Verim ve geri ödeme hesabi
+4. Solar sistem genleşme kabı
+5. Verim ve geri ödeme hesabı
 
-## 6. Havuz Tesisati (4)
+## 6. Havuz Tesisatı (4)
 
-Dayanak: [STANDART-TEYIT].
+Dayanak: `[STANDART-TEYIT]`.
 
 1. Havuz su hacmi ve devir süresi
 2. Filtre kapasitesi ve pompa debisi
 3. Havuz suyu ısıtma yükü
-4. Kapalı havuz nem alma ve havalandırmasi
+4. Kapalı havuz nem alma ve havalandırması
 
-## 7. Yangın Tesisati (10)
+## 7. Yangın Tesisatı (10)
 
-Dayanak adaylari: TS EN 12845, TS EN 671, TS EN 14384 ve ilgili gazli söndürme standartlari. ISO katalog metaverisinde HFC-227ea/FM-200 icin ISO 14520-9:2019, FK-5-1-12/Novec icin ISO 14520-5:2024, CO2 icin ayri ISO 6183:2022 gorunur; ISO 14520-1:2023 CO2'yi kapsamaz. Turkiye'de uygulanacak TS EN/TSE baskisi ve maddeleri STANDART-TEYIT.md'de ayrica teyit edilmelidir.
+Dayanak adayları: TS EN 12845, TS EN 671, TS EN 14384 ve ilgili gazlı söndürme standartları. ISO katalog metaverisinde HFC-227ea/FM-200 için ISO 14520-9:2019, FK-5-1-12/Novec için ISO 14520-5:2024, CO₂ için ayrı ISO 6183:2022 listelenir; ISO 14520-1:2023 CO₂'yi kapsamaz. Türkiye'de uygulanacak TS EN/TSE baskısı ve maddeleri ayrıca `STANDART-TEYIT.md` dosyasında doğrulanmalıdır.
 
-1. Sprinkler debi ve pompa basıncı
-2. Islak ve kuru boru zon hesabi
-3. Yangın dolabı debi ve hortum boyu
-4. Hidrant hattı debi ve basıncı
+1. Sprinkler debisi ve pompa basıncı
+2. Islak ve kuru boru zon hesabı
+3. Yangın dolabı debisi ve hortum boyu
+4. Hidrant hattı debisi ve basıncı
 5. Yangın pompası seçimi (elektrik/dizel/jokey)
 6. Yangın su deposu (rezerv) hacmi
-7. FM200 gaz miktarı ve nozul dağılımı
-8. CO2 söndürme miktarı
+7. FM-200 gaz miktarı ve nozul dağılımı
+8. CO₂ söndürme miktarı
 9. Novec 1230 söndürme miktarı
 10. Köpük konsantresi miktarı
 
@@ -115,36 +111,36 @@ Dayanak adaylari: TS EN 12845, TS EN 671, TS EN 14384 ve ilgili gazli söndürme
 
 Dayanak: TS 7363, TS 13384.
 
-1. TTT (toplam tuketim) hesabi
+1. TTT (toplam tüketim) hesabı
 2. HBK ve boru çapı tayini
 3. Gaz hızı kontrolü
-4. Isıl genleşme (dL) hesabi
-5. Konsol tasiyici yük (Pmax) hesabi
+4. Isıl genleşme (dL) hesabı
+5. Konsol taşıyıcı yükü (Pmax) hesabı
 6. Sayaç seçimi
-7. Baca ve havalandırma menfezi
-8. Gaz alarm ve selenoid vana zonu
+7. Baca ve havalandırma menfezi hesabı
+8. Gaz alarmı ve selenoid vana zonu
 
 ## 9. Asansör (2)
 
-Dayanak: [STANDART-TEYIT].
+Dayanak: `[STANDART-TEYIT]`.
 
-1. Kuyu ve kabin olcu tayini
+1. Kuyu ve kabin ölçüsü tayini
 2. Trafik analizi ve sefer süresi
 
 ## 10. Basınçlı Hava (4)
 
-Dayanak: [STANDART-TEYIT].
+Dayanak: `[STANDART-TEYIT]`.
 
-1. Hava tüketimi ve kompresor kapasitesi
+1. Hava tüketimi ve kompresör kapasitesi
 2. Hava tankı hacmi
 3. Boru çapı ve basınç kaybı
 4. Kurutucu ve filtre seçimi
 
 ## 11. Medikal Gaz (5)
 
-Dayanak: [STANDART-TEYIT].
+Dayanak: `[STANDART-TEYIT]`.
 
-1. Oksijen debi ve manifold kapasitesi
+1. Oksijen debisi ve manifold kapasitesi
 2. Vakum pompası kapasitesi
 3. Medikal basınçlı hava debisi
 4. Medikal gaz boru çapı
@@ -152,86 +148,84 @@ Dayanak: [STANDART-TEYIT].
 
 ## 12. Temiz Oda (4)
 
-Dayanak: [STANDART-TEYIT].
+Dayanak: `[STANDART-TEYIT]`.
 
-1. Hava değişim sayısı (sinifa gore)
+1. Sınıfa göre hava değişim sayısı
 2. Basınç kademelendirme
 3. HEPA filtre kapasitesi
-4. Sicaklik ve nem kontrol yükü
+4. Sıcaklık ve nem kontrol yükü
 
 ## 13. Yardımcı Hesaplar (7)
 
-Dayanak: [STANDART-TEYIT].
+Dayanak: `[STANDART-TEYIT]`.
 
-1. Birim çevirici (units sarmalasi)
-2. Sürtünme faktörü (colebrook sarmalasi)
-3. Su özellikleri (water sarmalasi)
-4. Bilimsel hesap makinesi fonksiyonlari
+1. Birim dönüştürücü (units sarmalaması)
+2. Sürtünme faktörü (Colebrook sarmalaması)
+3. Su özellikleri (water sarmalaması)
+4. Bilimsel hesap makinesi fonksiyonları
 5. MMO proje bedeli ön hesabı
-6. Şehirlerarası mesafe ön hesabı
+6. Şehirler arası mesafe ön hesabı
 7. BEP birincil enerji ve karbon ön hesabı
 
-## 14. Elektrik, tesisat arayuzu (20)
+## 14. Elektrik, Tesisat Arayüzü (20)
 
-Dayanak: [STANDART-TEYIT].
+Dayanak: `[STANDART-TEYIT]`.
 
 1. Kablo kesiti tayini
-2. Gerilim düşümü hesabi
+2. Gerilim düşümü hesabı
 3. Sigorta ve şalter seçimi
-4. Kaçak akim rölesi kademesi
+4. Kaçak akım rölesi kademesi
 5. Topraklama direnci ve elektrot sayısı
 6. Paratoner koruma alanı
 7. Aydınlatma ve armatür sayısı
-8. Kompanzasyon (reaktif güç) hesabi
+8. Kompanzasyon (reaktif güç) hesabı
 9. Jeneratör güç tayini
-10. UPS gucu ve akü süresi
+10. UPS gücü ve akü süresi
 11. Trafo güç tayini
-12. Busbar kesit tayini
+12. Busbar kesiti tayini
 13. Kablo tavası doluluk oranı
-14. Yangın alarm zon ve dedektör sayısı
-15. Acil aydinlatma süresi ve yerleşimi
+14. Yangın alarm zonu ve dedektör sayısı
+15. Acil aydınlatma süresi ve yerleşimi
 16. Motor yol verme akımı ve sürücü seçimi
-17. Eş potansiyel baglanti
-18. Data hattı uzunluk sınırı
+17. Eş potansiyel bağlantı
+18. Veri hattı uzunluk sınırı
 19. Pano ısı yükü ve fan seçimi
-20. Talep güç ve eşzamanlılık katsayısi
+20. Talep gücü ve eşzamanlılık katsayısı
 
 ## 15. Ek Hesaplar (6)
 
-Dayanak: TS 13384 (baca), TBDY (sismik askı),
-TS EN 12056-3 (yağmur drenaji), HTM 04-01 (lejyonella);
-ampirik katsayılar [STANDART-TEYIT].
+Dayanak: TS 13384 (baca), TBDY (sismik askı), TS EN 12056-3 (yağmur drenajı), HTM 04-01 (lejyonella); ampirik katsayılar `[STANDART-TEYIT]`.
 
-1. Yakıt tüketimi hesabi
-2. Baca çapı ve çekiş hesabi (yoğuşma kontrollü)
+1. Yakıt tüketimi hesabı
+2. Baca çapı ve çekiş hesabı (yoğuşma kontrollü)
 3. Sismik askı yükü ve aralığı
-4. Fan/kanal gürültü ve NC karşılaştırması
-5. Lejyonella risk skoru ve onlemleri
-6. Yağmur suyu boru agi hesabi
+4. Fan/kanal gürültüsü ve NC karşılaştırması
+5. Lejyonella risk skoru ve önlemleri
+6. Yağmur suyu boru ağı hesabı
 
 ## Kodlama ve mühendislik doğrulama durumu
 
-Bu tablodaki **kod mevcut** ifadesi yalnızca ilgili hesap/modül kodunun depoda bulunduğunu belirtir. Matematiksel doğrulama, standart baskısı/maddesi doğrulaması ve projede kullanılabilirlik ayrı kapılardır; kodun varlığı veya testlerden geçmesi bu kapıları karşılamaz.
+Bu tablodaki **kod mevcut** ifadesi yalnızca ilgili hesap/modül kodunun depoda bulunduğunu belirtir. Matematiksel doğrulama, standart baskısı ve madde doğrulaması ile projede kullanılabilirlik ayrı aşamalardır; kodun varlığı veya testlerden geçmesi bu aşamaları karşılamaz.
 
-`STANDART-TEYIT.md` içinde 17 dosyada 88 fonksiyon tek tek kayıtlıdır. Bu kayıtların 88'i de kodlanmış olmakla birlikte, bağımsız matematiksel doğrulaması 0, standart baskısı/maddesi teyidi 0 ve projeye özel kullanım onayı 0'dır. Aşağıdaki kategori durumları yalnızca kodlama durumunu gösterir.
+`STANDART-TEYIT.md` içinde 17 dosyada 88 fonksiyon tek tek kayıtlıdır. Bu 88 fonksiyonun tamamı kodlanmıştır; ancak bağımsız matematiksel doğrulaması 0, standart baskısı/maddesi teyidi 0 ve projeye özel kullanım onayı 0'dır. Aşağıdaki kategori durumları yalnızca kodlama durumunu gösterir.
 
 | Kategori | Hesap | Kod durumu | Matematiksel doğrulama | Standart doğrulama | Projede kullanım | Modül |
 |---|---:|---|---|---|---|---|
-| Isıtma |14 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/hvac/ısıtma.py |
+| Isıtma |14 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/hvac/isitma.py |
 | İklimlendirme |12 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/hvac/iklimlendirme.py |
-| Havalandırma |12 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/hvac/havalandırma.py |
-| Sıhhi Tesisat |13 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/su/sıhhi.py |
-| Güneş Enerjisi |5 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/güneş/güneş.py |
-| Havuz Tesisati |4 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/su/havuz.py |
-| Yangın Tesisati |10 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/yangın/ |
+| Havalandırma |12 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/hvac/havalandirma.py |
+| Sıhhi Tesisat |13 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/su/sihhi.py |
+| Güneş Enerjisi |5 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/gunes/gunes.py |
+| Havuz Tesisatı |4 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/su/havuz.py |
+| Yangın Tesisatı |10 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/yangin/ |
 | Doğalgaz |8 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/gaz/ |
-| Asansör |2 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/asansör/asansör.py |
-| Basınçlı Hava |4 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/basınçlı_hava/basınçlı_hava.py |
+| Asansör |2 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/asansor/asansor.py |
+| Basınçlı Hava |4 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/basincli_hava/basincli_hava.py |
 | Medikal Gaz |5 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/medikal/ |
 | Temiz Oda |4 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/temiz_oda/ |
-| Yardımcı Hesaplar |7 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/yardımcı/ |
-| Elektrik arayuzu |20 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/elektrik/ |
-| Sehir iklim verisi |3 şehir | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/iklim_verisi/ |
+| Yardımcı Hesaplar |7 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/yardimci/ |
+| Elektrik arayüzü |20 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/elektrik/ |
+| Şehir iklim verisi |3 şehir | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/iklim_verisi/ |
 | Ek Hesaplar |6 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/ek/ |
 
-Not: 126 katalog hesabi sayisidir; kodda ~211 fonksiyon vardir (helper/re-export dahil degildir). Durum tablosundaki "3 sehir" satiri ayri hesap degildir, 126'ya dahildir. Bu tablo 126 hesabın tamamı için proje onayı vermez.
+Not: 126 katalog hesabı sayısıdır; kodda yaklaşık 211 fonksiyon vardır (yardımcı/re-export işlevleri hariç). Durum tablosundaki "3 şehir" satırı ayrı hesap değildir, 126'ya dahildir. Bu tablo 126 hesabın tamamı için proje onayı vermez.
