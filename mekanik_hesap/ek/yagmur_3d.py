@@ -8,7 +8,9 @@ Q = A*i/3600 (L/s). Yagis siddeti MGM/yerel idareden secilir
 import math
 from typing import Union
 
-# Debi araligi -> onerilen cap, mm [STANDART-TEYIT: TS EN 12056-3]
+# Debi aralığı -> ön seçim çapı, mm. Bu ampirik tablo yalnızca
+# 25 L/s değerine kadar kullanılabilir; üstü için DIN/TS EN 12056-3
+# proje geometrisi, yağış şiddeti ve hidrolik hat hesabı gerekir.
 CAP_TABLOSU = ((2.0, 75.0), (5.0, 110.0), (9.0, 125.0), (14.0, 160.0), (25.0, 200.0))
 
 
@@ -37,7 +39,12 @@ def suzgec_dagilimi(
 
 
 def yagmur_boru_capi(debi_ls: Union[int, float]) -> float:
-    """Debiye gore yagmur boru capi, mm [STANDART-TEYIT: TS EN 12056-3]."""
+    """Tabloya göre ön seçim yağmur borusu çapı, mm.
+
+    Yalnızca 0 < Q <= 25 L/s aralığı kapsanır. Tablo dışı debilerde
+    makul görünen sabit bir çap döndürülmez; ayrıntılı hidrolik tasarım
+    gerekir. Tablo değerleri TS EN 12056-3 uygunluğu olarak yorumlanmamalıdır.
+    """
     debi = float(debi_ls)
     if not math.isfinite(debi) or debi <= 0:
         raise ValueError("debi sonlu ve pozitif olmali")
@@ -51,9 +58,11 @@ def yagmur_boru_capi(debi_ls: Union[int, float]) -> float:
 
 
 def ag_hesabi(alanlar_m2: list[Union[int, float]], yagis_mm_h: float = 150.0) -> dict:
-    """Boru agi -> {'branslar': [...], 'toplam_Ls': x, 'ana_cap': DN}.
+    """Boru ağı ön seçimi -> dallar, toplam debi ve ana kol çapı.
 
-    Branslar suzgec debileridir; ana kol toplam debiyi tasir.
+    Her dalın ve ana kolun debisi ayrı ayrı tablo sınırına tabi tutulur.
+    Toplam debi 25 L/s değerini aşarsa ana kol için ValueError yükselir;
+    dallar uygun olsa bile tablo dışı ana kol çapı uydurulmaz.
     """
     dag = suzgec_dagilimi(alanlar_m2, yagis_mm_h)
     toplam = sum(debi for _, debi in dag)
