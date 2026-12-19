@@ -12,10 +12,16 @@ from mekanik_hesap.gaz import (
     havalandirma_menfezi,
     baca_kesiti,
     alarm_zonu,
+    konsol_guvenli_mi,
 )
 
 
 class TestGaz(unittest.TestCase):
+    def test_konsol_guvenli_mi(self):
+        self.assertTrue(konsol_guvenli_mi(90.0, 100.0))
+        self.assertFalse(konsol_guvenli_mi(100.0, 100.0))
+        self.assertFalse(konsol_guvenli_mi(110.0, 100.0))
+
     def test_yogunluk(self):
         r21 = gaz_yogunlugu(21.0)
         r300 = gaz_yogunlugu(300.0)
