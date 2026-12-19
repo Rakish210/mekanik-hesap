@@ -116,7 +116,8 @@ class TestElektrik(unittest.TestCase):
     def test_ups(self):
         ups, ah = ups_secimi(10000, 15, 0.9, 12.0, 32.0)
         self.assertAlmostEqual(ups, 12.5)
-        self.assertAlmostEqual(ah, 10000 * 0.25 / (12 * 32 * 0.9) * 1000)
+        self.assertAlmostEqual(ah, 10000 * 0.25 / (12 * 32 * 0.9))
+        self.assertAlmostEqual(ah, 7.2337962963, places=8)
         with self.assertRaises(ValueError):
             ups_secimi(0, 15)
 
