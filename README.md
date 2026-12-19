@@ -1,27 +1,18 @@
 # mekanik-hesap
 
-Mekanik tesisat hesap kütüphanesi: TTT/HBK/ML/keşif hesap motoru + test.
+Mekanik tesisat hesap kütüphanesi: TTT/HBK/ML/keşif hesap motoru ve testler.
 
 ## Kapsam
 
-- Isıtma, iklimlendirme, havalandırma, sıhhi tesisat, güneş, havuz,
-  yangın, doğalgaz, asansör, basınçlı hava, medikal gaz, temiz oda,
-  yardımcı hesaplar, elektrik (tesisat ara yuz hesaplari).
-- Tam liste: `KATALOG.md` (126 hesap, 15 kategori).
-- Doğalgaz hesap modülü: `mekanik_hesap/gaz/`. Bu modüldeki her hesap icin de standart teyit durumu `STANDART-TEYIT.md` dosyasında izlenir.
+- Isıtma, iklimlendirme, havalandırma, sıhhi tesisat, güneş enerjisi, havuz tesisatı, yangın tesisatı, doğalgaz, asansör, basınçlı hava, medikal gaz, temiz oda, yardımcı hesaplar ve elektrik tesisatı arayüz hesapları.
+- Tam hesap listesi: `KATALOG.md` (126 hesap, 15 kategori).
+- Doğalgaz hesap modülü: `mekanik_hesap/gaz/`. Bu modüldeki hesapların standart teyit durumu `STANDART-TEYIT.md` dosyasında izlenir.
 
-## Mühendislik güvenliği ve kullanim sınırları
+## Mühendislik güvenliği ve kullanım sınırları
 
-Bu paket ön boyutlandırma ve mühendislik hesaplarini destekleme amaci tasir; tek başına
-mevzuata uygunluk, uygulama projesi veya imalat onayi saglamaz. Varsayılan katsayılar,
-ampirik tablolar ve sadeleştirilmiş modeller her proje icin gecerli degildir.
+Bu paket ön boyutlandırma ve mühendislik hesaplarını desteklemek amacıyla hazırlanmıştır. Tek başına mevzuata uygunluk, uygulama projesi veya imalat onayı sağlamaz. Varsayılan katsayılar, ampirik tablolar ve sadeleştirilmiş modeller her proje için geçerli değildir.
 
-STANDART-TEYIT.md dosyasında listelenen hesaplarin standart maddeleri ve katsayılari
-henüz doğrudan kaynak metinleriyle dogrulanmamistir. Bir modulun kodlanmis veya testten
-geçmiş olmasi, standartla dogrulandigi anlamına gelmez. Yangın, medikal gaz, elektrik
-koruması, duman kontrolü, temiz oda ve sismik sabitleme gibi can güvenliğiyle iliskili
-konularda sonuclar yetkin mühendis tarafindan güncel mevzuat, proje koşulları ve üreticii
-verileriyle bağımsız olarak dogrulanmadan uygulamada kullanılmamalıdır.
+`STANDART-TEYIT.md` dosyasında listelenen hesapların standart maddeleri ve katsayıları henüz doğrudan kaynak metinleriyle bütünüyle doğrulanmamıştır. Bir modülün kodlanmış veya testlerden geçmiş olması, standartla doğrulandığı anlamına gelmez. Yangın, medikal gaz, elektrik koruması, duman kontrolü, temiz oda ve sismik sabitleme gibi can güvenliğiyle ilişkili konularda sonuçlar; yetkin mühendis tarafından güncel mevzuat, proje koşulları ve üretici verileriyle bağımsız olarak doğrulanmadan uygulamada kullanılmamalıdır.
 
 ## Kurulum
 
@@ -35,7 +26,7 @@ Geliştirme ve kalite araçları:
 pip install -e ".[dev]"
 ```
 
-## Hizli örnek
+## Hızlı örnek
 
 ```python
 from mekanik_hesap.gaz import sayac_secimi
@@ -52,20 +43,14 @@ coverage report -m
 python -m build
 ```
 
-Coverage raporundaki toplam kapsam %85'in altına düştüğünde CI başarısız olur.
-GitHub Actions bu kontrolleri Python 3.11 ve 3.12 uzerinde çalıştırır.
+Coverage raporundaki toplam kapsam %85'in altına düştüğünde CI başarısız olur. GitHub Actions bu kontrolleri Python 3.11 ve 3.12 üzerinde çalıştırır.
 
 ## Lisans
 
-MIT. `LICENSE` dosyasina bakin.
+MIT. Ayrıntılar için `LICENSE` dosyasına bakın.
 
-## Katkı kuralı
+## Katkı kuralları
 
-1. Her modül, dayandığı standardi dosya basinda yazar
-   (örnek: `TS EN 12831`, `TS 7363`). Bilinmeyen standart
-   uydurulmaz; `[STANDART-TEYIT]` yazılır.
-2. Site içeriği ve site kodu dosyaya girmez: harici sitelerden
-   metin, tablo, formül bloğu kopyalanmaz. Sadece hesap adı
-   listelenir; formül, bağımsız kaynaktan (standart/kaynak kitap)
-   yeniden yazılır.
-3. Her hesap fonksiyonu: docstring + birim + bir test + bağımsız referans ornegi.
+1. Her modül, dayandığı standardı dosya başında belirtir (örnek: `TS EN 12831`, `TS 7363`). Bilinmeyen standart uydurulmaz; `[STANDART-TEYIT]` ifadesi kullanılır.
+2. Site içeriği veya site kodu depoya kopyalanmaz. Harici sitelerden metin, tablo ya da formül bloğu alınmaz. Yalnızca hesap adı listelenir; formül bağımsız bir kaynaktan (standart veya kaynak kitap) yeniden yazılır.
+3. Her hesap fonksiyonunda açıklama metni (docstring), birim bilgisi, en az bir test ve bağımsız referans örneği bulunmalıdır.
