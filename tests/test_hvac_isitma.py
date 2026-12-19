@@ -54,9 +54,13 @@ class TestIsitma(unittest.TestCase):
         self.assertAlmostEqual(I.balans_kv(2.0, 0.1), 2.0 / 0.1**0.5)
 
     def test_uc_yollu(self):
-        kvs, ok = I.uc_yollu_kvs(2.0, 0.1)
+        kvs, ok = I.uc_yollu_kvs(2.0, 0.1, 0.2)
         self.assertAlmostEqual(kvs, 2.0 / 0.1**0.5)
         self.assertTrue(ok)
+        _, ok = I.uc_yollu_kvs(2.0, 0.1, 0.4)
+        self.assertFalse(ok)
+        with self.assertRaises(ValueError):
+            I.uc_yollu_kvs(2.0, 0.1)
 
     def test_esanjor(self):
         self.assertAlmostEqual(
@@ -77,10 +81,14 @@ class TestIsitma(unittest.TestCase):
         self.assertAlmostEqual(I.yalitim_kalinligi(0.4, 0.04), 0.04 * (2.5 - 0.17))
 
     def test_zon_dagilim(self):
-        top, oran, debi_oran = I.zon_debi_dagilimi([30.0, 70.0])
+        top, oran, debiler = I.zon_debi_dagilimi([30.0, 70.0], 10.0)
         self.assertAlmostEqual(top, 100.0)
         self.assertAlmostEqual(sum(oran), 1.0)
         self.assertAlmostEqual(oran[1], 0.7)
+        self.assertAlmostEqual(debiler[0], 30.0 * 1000.0 / (1161.0 * 10.0))
+        self.assertAlmostEqual(debiler[1], 70.0 * 1000.0 / (1161.0 * 10.0))
+        with self.assertRaises(ValueError):
+            I.zon_debi_dagilimi([30.0, 70.0], 0)
 
 
 if __name__ == "__main__":
