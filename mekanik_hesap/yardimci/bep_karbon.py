@@ -127,8 +127,8 @@ def karbon_emisyon(
 ) -> float:
     """Karbon emisyonu, kgCO2. tuketim_kWh * faktor."""
     t = float(tuketim_kwh)
-    if t < 0:
-        raise ValueError("tuketim negatif olamaz")
+    if not math.isfinite(t) or t < 0:
+        raise ValueError("Tüketim sonlu ve negatif olmayan bir değer olmalıdır")
     key = str(yakit).strip().lower()
     if faktor is None:
         if key not in YAKIT_KATSAYI:
