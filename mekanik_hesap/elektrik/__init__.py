@@ -236,7 +236,9 @@ def paratoner_yaricap(yukseklik_m: float, kure_m: float = 45.0) -> float:
     """Paratoner (yuvarlanan kure) koruma yaricapi, m.
 
     Rp=kok(2Rh-h2). Kure yaricapi koruma sinifina gore secilir
-    (or. 20/30/45/60 m); IEC 62305 esasli pratik [STANDART-TEYIT: TS HD 60364, IEC 60364].
+    (or. 20/30/45/60 m); IEC 62305-3:2024 aday kaynaktir. LPS sinifi,
+    geometri ve ulusal benimseme/madde uygunlugu ayrica teyit edilmelidir
+    [STANDART-TEYIT].
     """
     h = float(yukseklik_m)
     r = float(kure_m)
@@ -400,9 +402,12 @@ def tava_doluluk(
     yukseklik_mm: float = 60.0,
     sinir: float = 0.4,
 ) -> float:
-    """Kablo tavasi doluluk orani, %. Doluluk=kablo alani/tava alani.
+    """Kablo tavasi doluluk orani, %.
 
-    %40 sinir IEC 61537 esasli pratik kabul [STANDART-TEYIT: TS HD 60364, IEC 60364].
+    sinir: izin verilen doluluk kesri (varsayilan %40). Bu sinir kod tarafinda
+    uygulanir; asil kablo gruplama, isi dagilimi, montaj ve IEC 61537 uygunlugu
+    proje/imalatci verileriyle ayrica kontrol edilmelidir.
+    [STANDART-TEYIT: IEC 61537; baski/madde teyidi bekliyor]
     """
     caps = [float(c) for c in kablo_caplar_mm]
     if not caps or any(c <= 0 for c in caps):
@@ -410,10 +415,21 @@ def tava_doluluk(
     w = float(tava_mm)
     h = float(yukseklik_mm)
     lim = float(sinir)
-    if w <= 0 or h <= 0 or not (0 < lim <= 1.0):
-        raise ValueError("tava olculeri gecerli olmali")
+    if (
+        not all(math.isfinite(x) for x in (w, h, lim, *caps))
+        or w <= 0
+        or h <= 0
+        or not (0 < lim <= 1.0)
+    ):
+        raise ValueError("tava olculeri ve sinir sonlu/gecerli olmali")
     kablo_alan = sum(math.pi * (c / 2.0) ** 2 for c in caps)
-    return kablo_alan / (w * h) * 100.0
+    doluluk = kablo_alan / (w * h)
+    if doluluk > lim + 1e-12:
+        raise ValueError(
+            f"kablo tavasi dolulugu siniri asiyor: %{doluluk * 100.0:.2f} "
+            f"> %{lim * 100.0:.2f}"
+        )
+    return doluluk * 100.0
 
 
 def dedektor_sayisi(alan_m2: float, tip: str = "duman") -> int:
@@ -514,19 +530,29 @@ def data_limit(protokol: str = "ethernet") -> float:
 def pano_isi(
     kayip_w: float, debi_m3h: Optional[float] = None, dt_k: float = 10.0
 ) -> tuple[float, float]:
-    """Pano isi yuku ve fan: (kW, gerekli_debi_m3h).
+    """Pano isi yuku ve fan: (kayip_kW, gerekli_debi_m3h).
 
-    Q=P/(rho cp dT)*3600; rho=1.2, cp=1.005. dT pratik kabul
-    [STANDART-TEYIT: TS HD 60364, IEC 60364]; filtre/klima secimi pano projesine aittir.
+    Q=P/(rho cp dT)*3600; rho=1.2 kg/m3, cp=1.005 kJ/(kg K).
+    debi_m3h verilirse mevcut fan debisi kabul edilir ve yetersizse hata
+    verilir; bu parametre artık sessizce yok sayılmaz. Hava yogunlugu ve
+    sicaklik artisi tasarim kabulleridir; pano kayip dagilimi, IP derecesi,
+    filtre kirlenmesi, rakim ve uretici isinma limitleri ayrica kontrol edilir.
     """
     p = float(kayip_w)
     dt = float(dt_k)
-    if p < 0 or dt <= 0:
-        raise ValueError("girisler gecerli olmali")
-    debi = p / (1.2 * 1.005 * 1000.0 * dt) * 3600.0
-    if debi_m3h is not None and float(debi_m3h) < 0:
-        raise ValueError("debi negatif olamaz")
-    return p / 1000.0, debi
+    if not math.isfinite(p) or not math.isfinite(dt) or p < 0 or dt <= 0:
+        raise ValueError("kayip sonlu/non-negatif, dt sonlu/pozitif olmali")
+    gerekli_debi = p / (1.2 * 1.005 * 1000.0 * dt) * 3600.0
+    if debi_m3h is not None:
+        mevcut_debi = float(debi_m3h)
+        if not math.isfinite(mevcut_debi) or mevcut_debi < 0:
+            raise ValueError("mevcut fan debisi sonlu ve negatif olmayan olmali")
+        if mevcut_debi + 1e-9 < gerekli_debi:
+            raise ValueError(
+                f"mevcut fan debisi yetersiz: {mevcut_debi:.3f} < "
+                f"{gerekli_debi:.3f} m3/h"
+            )
+    return p / 1000.0, gerekli_debi
 
 
 def talep_guc(
