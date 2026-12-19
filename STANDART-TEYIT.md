@@ -58,7 +58,7 @@ Aşağıdaki iki yardımcı fonksiyon katalogdaki 88 fonksiyonluk teyit listesin
 - **Uygulama:** Tam sayı sınıfı + standart çap için Tablo 1; ara sınıf + standart çap için Tablo E.1; listelenmemiş çap için (C_n=10^N(0,1/D)^{2,08}) ve en çok üç anlamlı basamağa yuvarlama. Standartta uygulanamaz/uygunsuz olarak işaretlenen kombinasyonlar ValueError üretir.
 - **Bağımsız karşılaştırma örnekleri:** ISO 5 / 0,5 µm = 3 520 parçacık/m³; ISO 7,5 / 0,5 µm = 1 110 000 parçacık/m³ (Ek B, B.5.2); ISO 7,5 / 0,4 µm = 1 770 000 parçacık/m³ (Ek E.2 Formül E.1, sayısal hesap); ISO 2,5 / 0,5 µm Tablo E.1'de uygulanamaz olduğundan hata.
 - **Test:** `tests/test_temiz_oda.py::test_iso_limit`.
-- **Sınır:** Bu, ISO 14644-1:2015 parçacık konsantrasyonu sınır hesabının kontrolüdür; sahadaki partikül ölçüm prosedürü, cihaz kalibrasyonu, durum/operasyon sınıfı seçimi veya temiz oda uygunluk sertifikası değildir.
+- **Sınır:** ISO Class 8.5 yalnızca in-operation durumunda uygulanabilir; fonksiyon bunu `durum="operasyon"` parametresiyle zorunlu kılar. Bu, sahadaki partikül ölçüm prosedürü, cihaz kalibrasyonu veya temiz oda uygunluk sertifikası değildir.
 
 ### `mekanik_hesap.temiz_oda.ornek_nokta`
 
