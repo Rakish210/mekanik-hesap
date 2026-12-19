@@ -1,9 +1,11 @@
 """Temiz oda hesaplari (KATALOG.md 12. baslik, 4 hesap).
 
 Dayanak: ISO 14644-1 (siniflandirma), ISO 14644-2 (izleme),
-ISO 14644-4 (tasarim). ACH tablosu, basinc kademesi, HEPA birim
-debisi ve ic yuk kabulleri pratik olup [STANDART-TEYIT: ISO 14644-1/2/4] ile
-isaretlidir; GMP/urun sinifi gereksinimi projede teyit edilir. ACH tablosu ISO sinifini tek basina belirlemez ve ISO 14644-1 evrensel bir ACH degeri tanimlamaz; partikül olcumleri, filtre son direnci, hava dagilimi, geri kazanim suresi ve proses kaynaklari ayrica tasarlanmalidir. Bu modul yalnizca on boyutlandirma/hesap destegidir; GMP/urun ve proses gereksinimleri, kontaminasyon kontrol stratejisi, HEPA secim ve sizdirmazlik testi, basinc kademeleri, HVAC kontrol senaryolari ve kalifikasyon/validasyon tamamlanmadan tasarim veya imalat onayi vermez. ISO katalog metaverisinde ISO 14644-1:2015 yayimlanmis baskidir; 03.12.2026 inceleme sonucu revizyona alinmasi gorunmekte, 19.12.2026 itibariyla yeni baski yayimlanmis degildir.
+ISO 14644-4 (tasarim). ISO parçacık konsantrasyon limitleri ve örnekleme
+noktası sayısı yardımcı hesapları ISO 14644-1:2015 Tablo 1, Tablo A.1,
+Ek A Formül A.1 ve Ek E Tablo E.1/Formül E.1 ile karşılaştırılmıştır.
+ACH tablosu, basınç kademesi, HEPA birim debisi ve iç yük kabulleri pratik olup
+[STANDART-TEYIT: ISO 14644-1/2/4] ile işaretlidir; GMP/urun sinifi gereksinimi projede teyit edilir. ACH tablosu ISO sinifini tek basina belirlemez ve ISO 14644-1 evrensel bir ACH degeri tanimlamaz; partikül olcumleri, filtre son direnci, hava dagilimi, geri kazanim suresi ve proses kaynaklari ayrica tasarlanmalidir. Bu modul yalnizca on boyutlandirma/hesap destegidir; GMP/urun ve proses gereksinimleri, kontaminasyon kontrol stratejisi, HEPA secim ve sizdirmazlik testi, basinc kademeleri, HVAC kontrol senaryolari ve kalifikasyon/validasyon tamamlanmadan tasarim veya imalat onayi vermez. ISO katalog metaverisinde ISO 14644-1:2015 yayimlanmis baskidir; 03.12.2026 inceleme sonucu revizyona alinmasi gorunmekte, 19.12.2026 itibariyla yeni baski yayimlanmis degildir.
 MACO (izin verilen azami tasima) farmasotik temizlik validasyonu ve toksikolojik risk degerlendirmesi konusudur; ISO 14644 temiz oda siniflandirma standardi MACO kabulunu belirlemez. Guvenlik faktoru HBEL/PDE, onceki/sonraki urun, ekipman paylasimi ve validasyon protokolu uzerinden yetkin kalite/toksikoloji ekibince secilmelidir.
 """
 
