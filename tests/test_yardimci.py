@@ -148,13 +148,21 @@ class TestMesafe(unittest.TestCase):
 
 class TestBepKarbon(unittest.TestCase):
     def test_emisyon(self):
-        self.assertAlmostEqual(bep_karbon.karbon_emisyon(1000, "dogalgaz"), 202.0)
-        self.assertAlmostEqual(bep_karbon.birincil_enerji(1000, "elektrik"), 2360.0)
+        self.assertAlmostEqual(bep_karbon.karbon_emisyon(1000, "dogalgaz"), 234.0)
+        self.assertAlmostEqual(bep_karbon.karbon_emisyon(1000, "elektrik"), 462.0)
+        self.assertAlmostEqual(bep_karbon.birincil_enerji(1000, "elektrik"), 1788.0)
         self.assertAlmostEqual(
             bep_karbon.toplam_emisyon([("dogalgaz", 1000), ("elektrik", 1000)]),
-            202.0 + 440.0,
+            234.0 + 462.0,
         )
-        self.assertAlmostEqual(bep_karbon.birim_alan_gosterge(202.0, 100), 2.02)
+        self.assertAlmostEqual(bep_karbon.karbon_emisyon(1000, "motorin"), 266.76)
+        self.assertAlmostEqual(bep_karbon.birim_alan_gosterge(234.0, 100), 2.34)
+        meta = bep_karbon.faktor_metaverisi("elektrik")
+        self.assertEqual(meta["ulke"], "Türkiye")
+        self.assertEqual(meta["emisyon"]["veri_yili"], 2024)
+        self.assertEqual(meta["birincil_enerji"]["veri_yili"], 2020)
+        with self.assertRaises(ValueError):
+            bep_karbon.karbon_emisyon(1000, "pelet")
 
     def test_hatalar(self):
         for fn in (
@@ -163,6 +171,9 @@ class TestBepKarbon(unittest.TestCase):
             lambda: bep_karbon.birincil_enerji(10, yakit="bilinmez"),
             lambda: bep_karbon.birincil_enerji(10, cevrim=0),
             lambda: bep_karbon.karbon_emisyon(10, faktor=-1),
+            lambda: bep_karbon.karbon_emisyon(10, faktor=float("nan")),
+            lambda: bep_karbon.faktor_metaverisi("bilinmez"),
+            lambda: bep_karbon.karbon_emisyon(10, tuketim_kwh=float("inf")),
             lambda: bep_karbon.birim_alan_gosterge(10, 0),
         ):
             with self.assertRaises(ValueError):
