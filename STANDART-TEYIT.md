@@ -1,159 +1,1097 @@
-# STANDART-TEYIT Takip Listesi
+# STANDART-TEYIT — Fonksiyon bazlı mühendislik doğrulama kaydı
 
-Bu dosya, formul, katsayi veya tasarim kabulleri birincil kaynakla
-henuz dogrulanmamis fonksiyonlari listeler. Bir modulde standart
-numarasinin anilmasi yalnizca aday dayanagi gosterir; ilgili
-standardin baskisinin, maddesinin ve hesabin o maddeye uygunlugunun
-teyit edildigi anlamina gelmez.
+> **Durum: AÇIK / TAMAMLANMADI.** Kapsamdaki 88 fonksiyon kodda mevcuttur; bu, matematiksel veya standart doğrulaması değildir.
 
-Bir madde ancak asagidaki bilgiler tamamlandiginda [x] yapilmalidir:
-- Standardin tam adi ve baski/yil bilgisi.
-- Ilgili madde, tablo veya ek numarasi.
-- Kullanilan denklem, birim sistemi ve katsayilarin kaynagi.
-- Gecerlilik araligi, tasarim kabulleri ve sinir kosullari.
-- Bagimsiz referans ornegiyle karsilastirma ve gozden geciren kisi/tarih.
+## Durum sınıfları
 
-Asagidaki maddeler dogrulama beklemektedir. Kodun mevcut olmasi veya
-otomatik testlerin gecmesi, bu teyidin yerine gecmez.
+- **Kodlanmış:** Fonksiyon kaynak kodunda mevcut.
+- **Matematiksel olarak doğrulanmış:** Denklem, boyut/birim analizi ve bağımsız referans hesabı karşılaştırılmış; tolerans ve inceleme kaydı eklenmiş.
+- **Standartla doğrulanmış:** Projede uygulanacak ülke/baskı/yıl, madde/tablo/ek ve zorunlu hükümler birincil nüshadan kontrol edilmiş.
+- **Projede kullanılabilir:** Proje girdileri, sınır durumları, ekipman verileri, mevzuat, koordinasyon ve yetkin mühendis onayı tamamlanmış.
 
-Toplam: 88 fonksiyon, 17 dosya.
+## Genel sonuç
 
-## mekanik_hesap/asansor/asansor.py — ?
+| Ölçüt | Durum |
+|---|---:|
+| Tekil hedef kayıt | 88 / 88 |
+| Kodda mevcut | 88 / 88 |
+| Bağımsız matematiksel doğrulama | 0 / 88 |
+| Madde/baskı bazında standart doğrulaması | 0 / 88 |
+| Projeye özel kullanım onayı | 0 / 88 |
 
-- [ ] `sefer_suresi`
-- [ ] `tasiyabilirlik`
+**P0 mühendislik doğrulaması tamamlanmış değildir.** Aşağıdaki kayıtların tümü tekil olarak oluşturulmuştur; hiçbiri doğrulanmış gibi işaretlenmemiştir.
 
-## mekanik_hesap/basincli_hava/basincli_hava.py — ?
+## Kapatma şartı
 
-- [ ] `tank_hacmi`
-- [ ] `boru_capi`
-- [ ] `basinc_kaybi`
-- [ ] `kurutucu_secimi`
+Her fonksiyonda kod formülü ve tüm giriş/çıkış birimleri, boyut analizi, özgün kaynak, standardın tam baskı/yıl bilgisi, madde/tablo/ek, tasarım kabulleri, geçerlilik aralığı, en az bir bağımsız referans hesabı ve toleransı, sınır durum testleri, inceleyen mühendis ve tarih bulunmalıdır. Kaynağa erişim yoksa kayıt açık kalır.
 
-## mekanik_hesap/ek/baca_cekis.py — ?
+## Resmi kaynak kataloglarından doğrulanabilen baskı metaverisi (19.12.2026)
 
-- [ ] `yogusma_kontrol`
-- [ ] `baca_capi`
+Bu bölüm yalnızca yayımlanma/baskı durumunu kaydeder. Standartların tam metni, madde hükümleri ve Türkiye'deki TS EN benimsemesi kontrol edilmeden fonksiyonlar standartla doğrulanmış sayılmaz.
 
-## mekanik_hesap/ek/gurultu.py — ?
+- **Medikal gaz:** ISO 7396-1:2016 (3. baskı) ve Amd 1:2017 yayımlanmıştır. ISO kataloğu 4. baskıyı 2027-01 için yayım aşamasında göstermektedir; 19.12.2026 itibarıyla yayımlanmış sürüm değildir. [ISO 7396-1:2016](https://www.iso.org/standard/60061.html) · [Amd 1:2017](https://www.iso.org/standard/72456.html) · [4. baskı süreci](https://www.iso.org/standard/87169.html)
+- **Temiz oda:** ISO 14644-1:2015 (2. baskı) yayımlanmıştır. ISO kataloğunda 03.12.2026 inceleme sonucu 'to be revised' görünür; 19.12.2026 itibarıyla yeni baskı yayımlanmamıştır. Standart parçacık konsantrasyonuna göre sınıflandırmayı ele alır; evrensel ACH tablosu vermez. [ISO 14644-1:2015](https://www.iso.org/standard/53394.html)
+- **Gazlı söndürme:** ISO 14520-1:2023 (4. baskı) genel hükümler; HFC-227ea/FM-200 için ISO 14520-9:2019; FK-5-1-12/Novec için ISO 14520-5:2024 yayımlanmıştır. ISO 14520-1 CO₂'yi kapsamaz. [14520-1:2023](https://www.iso.org/standard/79444.html) · [14520-9:2019](https://www.iso.org/standard/74524.html) · [14520-5:2024](https://www.iso.org/standard/85067.html)
+- **CO₂ söndürme:** ayrı standart ISO 6183:2022 (3. baskı) yayımlanmıştır. [ISO 6183:2022](https://www.iso.org/standard/74513.html)
+- **Deprem mevzuatı:** TBDY 18.03.2018 tarihli Resmî Gazete'de yayımlanmış ve 01.01.2019'da yürürlüğe girmiştir. Bu, mekanik tesisat askı/ankraj formülünü doğrulamaz. [AFAD – TBDY](https://afad.gov.tr/turkiye-bina-deprem-yonetmeligi) · [Resmî Gazete](https://www.resmigazete.gov.tr/eskiler/2018/03/20180318M1-2.htm)
+- **Yangın mevzuatı:** yürürlükteki konsolide metin ve proje tarihindeki değişiklikler Mevzuat Bilgi Sistemi'nden kontrol edilmelidir. [Binaların Yangından Korunması Hakkında Yönetmelik](https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatNo=200712937&MevzuatTertip=5)
 
-- [ ] `fan_guc_duzeyi`
-- [ ] `kanal_degerlendirme`
-- [ ] `nc_karsilastir`
+Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiği anlamına gelmez. Telifli standart nüshaları ve TSE ulusal benimseme kayıtları ilgili proje sürümü üzerinden kontrol edilmelidir.
 
-## mekanik_hesap/ek/sismik_aski.py — ?
+## 88 fonksiyonun tekil doğrulama kayıtları
 
-- [ ] `max_aski_mesafe`
+### mekanik_hesap/asansor/asansor.py
 
-## mekanik_hesap/ek/yagmur_3d.py — ?
+**Modülün beyan ettiği kaynak/dayanak (aday kaynak; henüz doğrulanmadı):** Asansor hesaplari (KATALOG.md 9. baslik, 2 hesap). Dayanak: TS EN 81-20/50 (asansor yapim guvenligi), TS EN ISO 4190 (kabin/kuyu olculeri dizisi). Trafik hesabinda sefer suresi klasik RTT bagintisidir; doluluk ve kapi suresi kabulleri pratik [STANDART-TEYIT: TS EN 81-20/50, TS EN ISO 4190-1].
 
-- [ ] `yagmur_boru_capi`
+#### `sefer_suresi`
 
-## mekanik_hesap/elektrik/__init__.py — ?
+- **Kod:** Mevcut. İmza: `def sefer_suresi( kat: int, kat_arasi_m: float, hiz_ms: float, kapi_sure_s: float = 10.0, durak_sayisi: Optional[Union[int, float]] = None, ) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Tek sefer suresi (RTT), s. RTT = 2*H/v + durak*kapi. H: toplam seyir yuksekligi; durak verilmezse 2*kat/3 pratik kabul [STANDART-TEYIT: TS EN 81-20/50, TS EN ISO 4190-1].
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
 
-- [ ] `kablo_kesit`
-- [ ] `gerilim_dusumu`
-- [ ] `sigorta_secimi`
-- [ ] `kacak_akim`
-- [ ] `topraklama_cubugu`
-- [ ] `topraklama_elektrot`
-- [ ] `paratoner_yaricap`
-- [ ] `aydinlatma_armatur`
-- [ ] `jenerator_gucu`
-- [ ] `ups_secimi`
-- [ ] `trafo_gucu`
-- [ ] `salter_ayari`
-- [ ] `busbar_kesit`
-- [ ] `bakir_agirlik`
-- [ ] `tava_doluluk`
-- [ ] `dedektor_sayisi`
-- [ ] `yangin_zon`
-- [ ] `acil_aydinlatma`
-- [ ] `motor_yol_verme`
-- [ ] `es_potansiyel`
-- [ ] `data_limit`
-- [ ] `pano_isi`
-- [ ] `talep_guc`
+#### `tasiyabilirlik`
 
-## mekanik_hesap/gaz/__init__.py — ?
+- **Kod:** Mevcut. İmza: `def tasiyabilirlik( kabin_kisi: float, sefer_sure_s: float, doluluk: float = 0.7 ) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** 5 dk tasiyabilirlik, kisi. P = kabin*doluluk*300/RTT. Pratik doluluk kabulu [STANDART-TEYIT: TS EN 81-20/50, TS EN ISO 4190-1].
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
 
-- [ ] `konsol_guvenli_mi`
-- [ ] `basinc_kaybi`
-- [ ] `boru_capi`
-- [ ] `havalandirma_menfezi`
-- [ ] `baca_kesiti`
-- [ ] `alarm_zonu`
 
-## mekanik_hesap/gunes/gunes.py — ?
+### mekanik_hesap/basincli_hava/basincli_hava.py
 
-- [ ] `gunes_boyler`
-- [ ] `solar_pompa`
-- [ ] `solar_genlesme`
+**Modülün beyan ettiği kaynak/dayanak (aday kaynak; henüz doğrulanmadı):** Basincli hava hesaplari (KATALOG.md 10. baslik, 4 hesap). Dayanak: ISO 1217 (kompresor hacimsel debi deneyi), TS EN 1012 (kompresor guvenligi). Tuketim toplama, tank ve boru bagintilari genel muhendislik esaslidir; eszamanlilik ve kayip kabulleri pratik [STANDART-TEYIT: TS EN 13443, ISO 8573].
 
-## mekanik_hesap/hvac/havalandirma.py — ?
+#### `tank_hacmi`
 
-- [ ] `taze_hava`
-- [ ] `duman_zonu`
-- [ ] `otopark_debi`
-- [ ] `siginak_debi`
-- [ ] `merdiven_basinc`
-- [ ] `tuvalet_egzoz`
+- **Kod:** Mevcut. İmza: `def tank_hacmi( debi_m3min: float, dp_bar: float = 1.0, bos_sure_dk: float = 2.0, p_atm_bar: float = 1.0, ) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Hava tanki hacmi, L. V = Q*t*Patm/dp pratik bagintisi [STANDART-TEYIT: TS EN 13443, ISO 8573].
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
 
-## mekanik_hesap/hvac/iklimlendirme.py — ?
+#### `boru_capi`
 
-- [ ] `fancoil_secimi`
-- [ ] `kondens_drenaj`
-- [ ] `menfez_adet`
+- **Kod:** Mevcut. İmza: `def boru_capi( debi_m3h: float, hiz_ms: float = 10.0, p_mutlak_bar: float = 8.0 ) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Basincli hava boru ic capi, mm. Gercek hacimsel debi Q_gercek = Q_normal/p_mutlak; d = kok(4Q/pi v). Hiz ve basinc kabulleri pratik [STANDART-TEYIT: TS EN 13443, ISO 8573].
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
 
-## mekanik_hesap/hvac/isitma.py — ?
+#### `basinc_kaybi`
 
-- [ ] `baca_cekisi`
-- [ ] `uc_yollu_kvs`
+- **Kod:** Mevcut. İmza: `def basinc_kaybi( uzunluk_m: float, cap_mm: float, debi_m3h: float, p_mutlak_bar: float = 8.0, katsayi: float = 0.02, ) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Duz boruda Darcy-Weisbach basinc kaybi, bar (izotermal yaklasim). debi_m3h, 1.01325 bar ve 20 C normal kosullarindaki serbest hava debisidir. p_mutlak_bar hat mutlak basincidir. katsayi Darcy surtunme faktorudur (boyutsuz); fittings/yerel kayiplar dahil degildir. Hava ideal gaz, T=20 C ve hat boyunca ortalama basinc sabit kabul edilir. Proje hesabinda gercek gaz/hat profili ve yerel kayiplar ayrica ele alinmalidir.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
 
-## mekanik_hesap/medikal/__init__.py — ?
+#### `kurutucu_secimi`
 
-- [ ] `oksijen_debi`
-- [ ] `manifold_ihtiyaci`
-- [ ] `vakum_kapasitesi`
-- [ ] `medikal_hava_debisi`
-- [ ] `medikal_boru_capi`
-- [ ] `zon_vana`
+- **Kod:** Mevcut. İmza: `def kurutucu_secimi(debi_nm3h: float, artirim: float = 0.15) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Kurutucu/filtre kapasitesi, Nm3/h. Kapasite = debi*(1+artirim). Ciy noktasi sinifi projeye gore secilir [STANDART-TEYIT: TS EN 13443, ISO 8573].
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
 
-## mekanik_hesap/su/havuz.py — ?
 
-- [ ] `devir_debisi`
-- [ ] `filtre_pompa`
-- [ ] `kapali_havuz_havalandirma`
+### mekanik_hesap/ek/baca_cekis.py
 
-## mekanik_hesap/su/sihhi.py — ?
+**Modülün beyan ettiği kaynak/dayanak (aday kaynak; henüz doğrulanmadı):** Baca cekisi ve yogusma kontrolu (KATALOG.md Ek, 2. hesap). Dayanak: TS 13384 (baca tasarimi; cekis ve kesit hesabi). Cekis: dp = p/R * (1/Tdis - 1/Tbaca) * g * H. Yogusma esikleri pratik kabul [STANDART-TEYIT: TS 13384, TS 7363]; uretici ve TS 13384 sartlari esastir.
 
-- [ ] `temiz_su_boru_capi`
-- [ ] `pis_su_boru_cap`
-- [ ] `yagmur_suyu`
-- [ ] `fosseptik`
-- [ ] `boyler`
-- [ ] `yumusatma`
-- [ ] `basinc_dusurucu_kademe`
-- [ ] `bahce_sulama`
+#### `yogusma_kontrol`
 
-## mekanik_hesap/temiz_oda/__init__.py — ?
+- **Kod:** Mevcut. İmza: `def yogusma_kontrol( t_baca_c: Union[int, float], yakit: str = "dogalgaz" ) -> tuple[bool, str]:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Yogusma riski -> (risk: bool, aciklama). Esikler yalnizca yaklasik tarama degeridir; gercek su/asit ciy noktasi, yakit bilesimi ve kazan/baca uretici verileriyle belirlenmelidir. [STANDART-TEYIT: TS 13384, TS 7363]: dogalgaz ~55 C, siviyakit ~130 C.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
 
-- [ ] `sinif_debisi`
-- [ ] `basinc_kacak_debi`
-- [ ] `hepa_sayisi`
-- [ ] `isi_nem_yuku`
-- [ ] `maco`
+#### `baca_capi`
 
-## mekanik_hesap/yangin/__init__.py — ?
+- **Kod:** Mevcut. İmza: `def baca_capi(debi_m3h: Union[int, float], hiz_ms: float = 4.0) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Baca ic capi, mm; bir ust 10 mm'ye yuvarlanir. Hiz kabulu pratik [STANDART-TEYIT: TS 13384, TS 7363]; TS 13384 basin kaybi sarti saglanmalidir.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
 
-- [ ] `sprinkler_zon`
-- [ ] `dolap_debi`
-- [ ] `hidrant_hatti`
-- [ ] `pompa_secimi`
-- [ ] `su_deposu`
-- [ ] `_gazli_miktar`
-- [ ] `fm200`
-- [ ] `co2_miktar`
-- [ ] `novec1230`
-- [ ] `kopuk_konsantresi`
 
+### mekanik_hesap/ek/gurultu.py
+
+**Modülün beyan ettiği kaynak/dayanak (aday kaynak; henüz doğrulanmadı):** Gurultu ve NC karsilastirmasi (KATALOG.md Ek, 4. hesap). Fan ses gucu ampirik kestirimdir [STANDART-TEYIT: TS ISO 3744, ASHRAE Handbook]; uretici oktaiv bant verisi esastir. NC hedefleri pratik [STANDART-TEYIT: TS ISO 3744, ASHRAE Handbook].
+
+#### `fan_guc_duzeyi`
+
+- **Kod:** Mevcut. İmza: `def fan_guc_duzeyi(debi_m3h: Union[int, float], basinc_pa: Union[int, float]) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Fan ses guc duzeyi kestirimi, dBA. LwA = 10*log10(Q) + 20*log10(P) - 8 (Q: m3/h, P: Pa). Ampirik [STANDART-TEYIT: TS ISO 3744, ASHRAE Handbook]; ayni sinif fanlar icin kiyaslama.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `kanal_degerlendirme`
+
+- **Kod:** Mevcut. İmza: `def kanal_degerlendirme(hiz_ms: Union[int, float]) -> tuple[str, str]:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Kanal hizina gore gurultu degerlendirmesi [STANDART-TEYIT: TS ISO 3744, ASHRAE Handbook]. -> (durum, aciklama). Sinir: 3 m/s sessiz, 5 m/s kabul.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `nc_karsilastir`
+
+- **Kod:** Mevcut. İmza: `def nc_karsilastir( olculen_dba: Union[int, float], mahal: str = "ofis" ) -> tuple[int, bool, str]:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Olculen dBA'yi mahal NC hedefine karsilastir. Yaklasik cevrim NC ~ dBA - 7 [STANDART-TEYIT: TS ISO 3744, ASHRAE Handbook]. -> (hedef_NC, uygun: bool, aciklama).
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+
+### mekanik_hesap/ek/sismik_aski.py
+
+**Modülün beyan ettiği kaynak/dayanak (aday kaynak; henüz doğrulanmadı):** Sismik aski hesabi (KATALOG.md Ek, 3. hesap). Dayanak: TBDY (bina disi/mekanik donanim esdeger sismik yuk). Formul sadelestirilmis pratik: F_yatay = W * SDS * I / Rp. Katsayi kabulleri proje ve TBDY Bolum 6'ya gore secilir [STANDART-TEYIT: TS 498, Eurocode 8]; nihai tahkik statik projeye aittir.
+
+#### `max_aski_mesafe`
+
+- **Kod:** Mevcut. İmza: `def max_aski_mesafe(dn: int) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** DN'ye gore max aski araligi, m [STANDART-TEYIT: TS 498, Eurocode 8].
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+
+### mekanik_hesap/ek/yagmur_3d.py
+
+**Modülün beyan ettiği kaynak/dayanak (aday kaynak; henüz doğrulanmadı):** Yagmur suyu boru agi hesabi (KATALOG.md Ek, 6. hesap). Dayanak: TS EN 12056-3 (yagmur suyu drenaji). Q = A*i/3600 (L/s). Yagis siddeti MGM/yerel idareden secilir [STANDART-TEYIT: TS EN 12056-3]. Cap tablosu pratik [STANDART-TEYIT: TS EN 12056-3].
+
+#### `yagmur_boru_capi`
+
+- **Kod:** Mevcut. İmza: `def yagmur_boru_capi(debi_ls: Union[int, float]) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Debiye gore yagmur boru capi, mm [STANDART-TEYIT: TS EN 12056-3].
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+
+### mekanik_hesap/elektrik/__init__.py
+
+**Modülün beyan ettiği kaynak/dayanak (aday kaynak; henüz doğrulanmadı):** Elektrik tesisat arayuz hesaplari (KATALOG.md 14. baslik, 20 hesap). Dayanak: IEC 60364 (alcak gerilim tesisleri: 4-41 koruma, 4-43 asiri akim, 5-52 kablo, 5-54 topraklama), IEC 62305 (paratoner/YKS), TS EN 12464-1 (ic aydinlatma), EN 54-14 (yangin algilama tasarim), EN 1838 (acil aydinlatma), EN 50173 (data kablolama), IEC 60831 (kompanzasyon kondansatoru), IEC 61537 (kablo tasiyi sistemi). Tasima akimi tablolari, eszamanlilik katsayilari, aydinlatma duzey secimi ve pratik kabuller projeye aittir. Bu fonksiyonlarin cogu yalnizca tekil on hesap yapar; kisa devre dayanimi, acma suresi, selektivite, kablo koruma koordinasyonu, doseme/ortam duzeltmeleri ve topraklama olcumleri tam koruma tasarimi olarak kapsanmaz. Yetkin elektrik muhendisi ve guncel mevzuatla teyit edilmeden uygulamaya esas alinmamali; degeri bilinmeyen baslik [STANDART-TEYIT: TS HD 60364, IEC 60364] ile isaretlidir.
+
+#### `kablo_kesit`
+
+- **Kod:** Mevcut. İmza: `def kablo_kesit(akim_a: float) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Kablo kesit tayini, mm2. Akimi karsilayan ilk standart kesit. Tasima akimi dizisi IEC 60364-5-52 esasli pratik [STANDART-TEYIT: TS HD 60364, IEC 60364]; duzeltme katsayilari projede teyit edilir. Bu sonuc tek basina kesin kablo secimi degildir; doseme yontemi, ortam sicakligi, gruplanma, yalitim, gerilim dusumu ve kisa devre termik dayanimi ayrica kontrol edilir.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `gerilim_dusumu`
+
+- **Kod:** Mevcut. İmza: `def gerilim_dusumu( akim_a: float, uzunluk_m: float, kesit_mm2: float, gerilim_v: float = 400.0, faz: int = 3, cosfi: float = 0.8, ) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Gerilim dusumu, %. Tek faz: 2 rho L I cos/S; 3 faz: kok3 ... IEC 60364-5-52 ek G esasli pratik baginti [STANDART-TEYIT: TS HD 60364, IEC 60364]; reaktans dusumu ihmal edilmistir (aydinlatma/priz hatti pratigi). Sinir deger (%3 aydinlatma, %5 kuvvet) projede teyit edilir.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `sigorta_secimi`
+
+- **Kod:** Mevcut. İmza: `def sigorta_secimi(yuk_akim_a: float, tasima_akim_a: Optional[float] = None) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Sigorta/salter secimi, A. Ib <= In sarti + standart dizi. IEC 60364-4-43 (Ib <= In <= Iz) esaslidir; Iz verilirse In <= Iz de saglanir, saglanmazsa ValueError verir. Trafolu salter acma egrisi (B/C/D) pano notunda secilir [STANDART-TEYIT: TS HD 60364, IEC 60364].
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `kacak_akim`
+
+- **Kod:** Mevcut. İmza: `def kacak_akim(kullanim: str = "priz") -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Kacak akim rolesi kademesi, mA. IEC 60364-4-41 esasli pratik. priz/isitici devresi: 30; ana dagitim/yangin koruma: 300. Tip (AC/A/F/B) yuk tipine gore secilir [STANDART-TEYIT: TS HD 60364, IEC 60364].
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `topraklama_cubugu`
+
+- **Kod:** Mevcut. İmza: `def topraklama_cubugu( zemin_ohm_m: float, boy_m: float = 3.0, cap_mm: float = 16.0 ) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Tek topraklama cubugu direnci, ohm. R=rho/(2 pi L) ln(4L/d). IEC 60364-5-54 esasli klasik baginti; zemin ozdirenci olcumle teyit edilir [STANDART-TEYIT: TS HD 60364, IEC 60364].
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `topraklama_elektrot`
+
+- **Kod:** Mevcut. İmza: `def topraklama_elektrot(tek_direnc_ohm: float, hedef_ohm: float = 10.0) -> int:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Topraklama elektrot sayisi, adet. n=tavan(Rtek/Rhedef). Paralel verim katsayisi ihmal edilmistir (pratik onsecim); olcumle teyit edilir [STANDART-TEYIT: TS HD 60364, IEC 60364].
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `paratoner_yaricap`
+
+- **Kod:** Mevcut. İmza: `def paratoner_yaricap(yukseklik_m: float, kure_m: float = 45.0) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Paratoner (yuvarlanan kure) koruma yaricapi, m. Rp=kok(2Rh-h2). Kure yaricapi koruma sinifina gore secilir (or. 20/30/45/60 m); IEC 62305 esasli pratik [STANDART-TEYIT: TS HD 60364, IEC 60364].
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `aydinlatma_armatur`
+
+- **Kod:** Mevcut. İmza: `def aydinlatma_armatur( alan_m2: float, lux: float, lamba_lumen: float, kullanim: float = 0.6, bakim: float = 0.8, ) -> int:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Aydinlatma armatur sayisi, adet. N=E A/(F UF MF). Aydinlik duzeyi TS EN 12464-1 tablosundan secilir (or. ofis 500 lx); kullanim/bakim katsayisi pratik [STANDART-TEYIT: TS HD 60364, IEC 60364].
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `jenerator_gucu`
+
+- **Kod:** Mevcut. İmza: `def jenerator_gucu( kurulu_kw: float, eszaman: float = 0.7, cosfi: float = 0.8, kalkis_payi: float = 1.25, ) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Jenerator gucu, kVA. S=P esz k/cos. Eszamanlilik ve motor kalkis payi pratik kabul [STANDART-TEYIT: TS HD 60364, IEC 60364]; kritik yuk listesi projede teyit edilir.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `ups_secimi`
+
+- **Kod:** Mevcut. İmza: `def ups_secimi( yuk_va: float, otonomi_dk: float = 15.0, verim: float = 0.9, aku_v: float = 12.0, hucre: float = 32.0, ) -> tuple[float, float]:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** UPS ve aku: (ups_kVA, aku_Ah). UPS bir ust %25 payla secilir; aku Ah=VA*(t/60)/(V*seri_aku_adedi*verim) yaklasimidir. VA degerinin W yerine kullanilmasi guvenli tarafta basit onsecimdir; yuk guc faktoru, DC gerilim araligi, deşarj karakteristigi, sicaklik, yaslanma ve rezerv paylari akü üreticisi verileriyle ayrıca kontrol edilir.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `trafo_gucu`
+
+- **Kod:** Mevcut. İmza: `def trafo_gucu(kurulu_kva: float, talep: float = 0.7) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Trafo gucu, kVA. Ihtiyac=kurulu*talep; bir ust standart secilir. Talep katsayisi yuk etudune aittir [STANDART-TEYIT: TS HD 60364, IEC 60364].
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `salter_ayari`
+
+- **Kod:** Mevcut. İmza: `def salter_ayari(trafo_kva: float, gerilim_v: float = 400.0) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Trafo AG ana salter akimi, A. In=tavan(S/(kok3 U)) standart dizi. IEC 60364-4-43 esasli pratik onsecim; ayarlanabilir acma egrisi selektivite etudunde teyit edilir [STANDART-TEYIT: TS HD 60364, IEC 60364].
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `busbar_kesit`
+
+- **Kod:** Mevcut. İmza: `def busbar_kesit(akim_a: float, yogunluk_a_mm2: float = 1.5) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Busbar kesiti, mm2. S=I/J. Bakir bara akim yogunlugu pratik kabul [STANDART-TEYIT: TS HD 60364, IEC 60364]; kisa devre dayanimi projede teyit edilir.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `bakir_agirlik`
+
+- **Kod:** Mevcut. İmza: `def bakir_agirlik(kesit_mm2: float, uzunluk_m: float, damar: int = 3) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Kablo bakir agirligi, kg. m=kesit L damar 8.96/1000. Kesif/metraj pratigidir [STANDART-TEYIT: TS HD 60364, IEC 60364].
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `tava_doluluk`
+
+- **Kod:** Mevcut. İmza: `def tava_doluluk( kablo_caplar_mm: list[float], tava_mm: float = 300.0, yukseklik_mm: float = 60.0, sinir: float = 0.4, ) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Kablo tavasi doluluk orani, %. Doluluk=kablo alani/tava alani. %40 sinir IEC 61537 esasli pratik kabul [STANDART-TEYIT: TS HD 60364, IEC 60364].
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `dedektor_sayisi`
+
+- **Kod:** Mevcut. İmza: `def dedektor_sayisi(alan_m2: float, tip: str = "duman") -> int:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Yangin dedektor sayisi, adet. Duman: 60 m2, isinim: 30 m2 kapsama pratik kabul [STANDART-TEYIT: TS HD 60364, IEC 60364]; EN 54-14 yerlesim kurallarina gore teyit edilir.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `yangin_zon`
+
+- **Kod:** Mevcut. İmza: `def yangin_zon(alan_m2: float, zon_max_m2: float = 2000.0) -> int:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Yangin alarm zon sayisi, adet. Zon alani EN 54-14 esasli pratik (2000 m2) [STANDART-TEYIT: TS HD 60364, IEC 60364].
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `acil_aydinlatma`
+
+- **Kod:** Mevcut. İmza: `def acil_aydinlatma( alan_m2: float, lux: float = 1.0, armatur_lumen: float = 300.0, sure_h: float = 3.0 ) -> tuple[int, float]:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Acil aydinlatma: (armatur_adet, aku_sure_h). Aydinlik EN 1838 esasli pratik (kacis hatti 1 lx) [STANDART-TEYIT: TS HD 60364, IEC 60364]; sure sinifi (1/3 h) projede secilir.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `motor_yol_verme`
+
+- **Kod:** Mevcut. İmza: `def motor_yol_verme( guc_kw: float, gerilim_v: float = 400.0, cosfi: float = 0.85, verim: float = 0.9, tip: str = "dogrudan", ) -> tuple[float, float]:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Motor yol verme: (anma_A, kalkis_A). Kalkis katsayisi: dogrudan 7, yildiz-ucgen 2.5, soft-starter 3.5, surucu 1.5 pratik kabul [STANDART-TEYIT: TS HD 60364, IEC 60364]; IEC 60947-4-1 kontaktor secimi projede teyit edilir.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `es_potansiyel`
+
+- **Kod:** Mevcut. İmza: `def es_potansiyel(ana_kesit_mm2: float) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Es potansiyel baglanti kesiti, mm2. S/2, en az 6 mm2. IEC 60364-5-54 esasli pratik; ana topraklama barasi projede teyit edilir [STANDART-TEYIT: TS HD 60364, IEC 60364].
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `data_limit`
+
+- **Kod:** Mevcut. İmza: `def data_limit(protokol: str = "ethernet") -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Data hatti uzunluk siniri, m. EN 50173 esasli pratik tablo [STANDART-TEYIT: TS HD 60364, IEC 60364]; kablo sinifi projede teyit edilir.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `pano_isi`
+
+- **Kod:** Mevcut. İmza: `def pano_isi( kayip_w: float, debi_m3h: Optional[float] = None, dt_k: float = 10.0 ) -> tuple[float, float]:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Pano isi yuku ve fan: (kW, gerekli_debi_m3h). Q=P/(rho cp dT)*3600; rho=1.2, cp=1.005. dT pratik kabul [STANDART-TEYIT: TS HD 60364, IEC 60364]; filtre/klima secimi pano projesine aittir.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `talep_guc`
+
+- **Kod:** Mevcut. İmza: `def talep_guc( kalemler_kw: Union[float, list[float]], eszaman: float = 0.7 ) -> tuple[float, float]:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Talep guc, kW. Talep=kurulu*eszaman. Eszamanlilik katsayisi yuk tipine gore secilir, pratik kabul [STANDART-TEYIT: TS HD 60364, IEC 60364]; dagitim sirketi sarti projede teyit edilir.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+
+### mekanik_hesap/gaz/__init__.py
+
+**Modülün beyan ettiği kaynak/dayanak (aday kaynak; henüz doğrulanmadı):** Dogalgaz hesap motoru: TTT, HBK-hiz, isil genlesme, konsol, basin kaybi, boru capi, sayac, baca ve havalandirma menfezi, alarm/selenoid zonu (KATALOG.md 8. baslik). Dayanak: TS 7363 (ic tesisat), TS 13384 (baca). Basin kaybi Darcy-Weisbach ile gaz yogunlugu uzerinden bulunur (fizik tabanli; colebrook modulu kullanilir). TTT/HBK-hiz/isil-genlesme/konsol formulleri kaynak modulden alinmistir.
+
+#### `konsol_guvenli_mi`
+
+- **Kod:** Mevcut. İmza: `def konsol_guvenli_mi(F: Union[int, float], Pmax: Union[int, float]) -> bool:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Tasiyici yuk guvenlik kontrolu.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `basinc_kaybi`
+
+- **Kod:** Mevcut. İmza: `def basinc_kaybi( uzunluk_m: Union[int, float], debi_m3h: Union[int, float], cap_mm: Union[int, float], basinc_mbar: Union[int, float], puruzluluk_mm: Union[int, float] = 0.05, zeta: Union[int, float] = 2.0, ) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Boru basin kaybi, mbar. Darcy-Weisbach + colebrook surtunmesi. Kademe (21/50/300 mbar) yogunluk uzerinden dikkate alinir. Puruzluluk ve yerel kayip katsayisi pratik [STANDART-TEYIT: TS 7363, TS 13384].
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `boru_capi`
+
+- **Kod:** Mevcut. İmza: `def boru_capi( debi_m3h: Union[int, float], basinc_mbar: Union[int, float], hiz_sinir_ms: float = 6.0, ) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** HBK boru capi, mm; bir ust standart capa yuvarlanir. V = 378*Q/(P*D2) bagintisindan hiz sinirini saglayan cap. Hiz siniri TS 7363 esasli pratik [STANDART-TEYIT: TS 7363, TS 13384].
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `havalandirma_menfezi`
+
+- **Kod:** Mevcut. İmza: `def havalandirma_menfezi( guc_kw: Union[int, float], katsayi_cm2_kw: float = 3.0 ) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Havalandirma menfez alani, cm2. A = P*k. Katsayi TS 7363 esasli pratik kabul [STANDART-TEYIT: TS 7363, TS 13384]; alt/ust menfez dagilimi ve yerlesim sarti dagitim sirketi onayina tabidir.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `baca_kesiti`
+
+- **Kod:** Mevcut. İmza: `def baca_kesiti(guc_kw: Union[int, float], katsayi_cm2_kw: float = 0.5) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Baca kesit alani, cm2. A = P*k (TS 13384 esasli pratik). Katsayi ve cekis sarti proje/baca raporuna gore teyit edilir [STANDART-TEYIT: TS 7363, TS 13384].
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `alarm_zonu`
+
+- **Kod:** Mevcut. İmza: `def alarm_zonu(cihaz_adet: int, zon_kapasite: int = 4) -> int:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Gaz alarm/selenoid vana zon sayisi. Pratik zon kapasitesi [STANDART-TEYIT: TS 7363, TS 13384]; yerlesim ve vana tipi projeye aittir.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+
+### mekanik_hesap/gunes/gunes.py
+
+**Modülün beyan ettiği kaynak/dayanak (aday kaynak; henüz doğrulanmadı):** Gunes enerjisi hesaplari (KATALOG.md 5. baslik, 5 hesap). Dayanak: TS EN 12975 (gunes kolektorleri), TS EN 12976 (fabrika yapimi sistemler), TS EN 12977 (ozel sistemler). Isinim ve verim kabulleri yoresel katalog/olcum ile netlestirilir [STANDART-TEYIT: TS EN 12975, TS EN 15316-4-3].
+
+#### `gunes_boyler`
+
+- **Kod:** Mevcut. İmza: `def gunes_boyler(gunluk_l: float, gunes_karsilama: float = 0.6) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Gunes destekli boyler hacmi, L. Gunluk tuketimin karsilama oranina gore pratik secim [STANDART-TEYIT: TS EN 12975, TS EN 15316-4-3].
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `solar_pompa`
+
+- **Kod:** Mevcut. İmza: `def solar_pompa(alan_m2: float, ozgul_debi_l_h_m2: float = 30.0) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Solar cevre pompa debisi, L/h. V_dot = A*q_ozgul. Katalog araligi pratik [STANDART-TEYIT: TS EN 12975, TS EN 15316-4-3].
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `solar_genlesme`
+
+- **Kod:** Mevcut. İmza: `def solar_genlesme( sistem_hacmi_l: float, t_soguk: float = 10.0, t_sicak: float = 90.0, p_min_bar: float = 1.5, p_maks_bar: float = 3.0, antifriz_katsayi: float = 1.3, ) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Solar genlesme kabi nominal hacmi, L. Su genlesmesi ve antifriz katsayisiyla pratik [STANDART-TEYIT: TS EN 12975, TS EN 15316-4-3].
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+
+### mekanik_hesap/hvac/havalandirma.py
+
+**Modülün beyan ettiği kaynak/dayanak (aday kaynak; henüz doğrulanmadı):** Havalandirma hesaplari (KATALOG.md 3. baslik, 12 hesap). Dayanak: TS EN 13779 (bina havalandirmasi), ASHRAE 62.1 (kabul edilebilir ic hava kalitesi), VDI 2052 (mutfak), EN 12101 (duman kontrolu). Kisi basi debi ve pratik katsayilar [STANDART-TEYIT: TS EN 13779, ASHRAE 62.1] ile isaretlidir; standart uydurulmaz. Duman tahliyesi ve merdiven basinc landirmasi fonksiyonlari yalnizca basit debi tahminleridir. Duman tabakasi, yangin senaryosu, kapi acilma kuvveti, sizinti alanlari, basinc kademesi, fan/enerji yedekliligi ve kontrol senaryolari hesaplanmaz; EN 12101 tasarimi yerine kullanilamaz.
+
+#### `taze_hava`
+
+- **Kod:** Mevcut. İmza: `def taze_hava(kisi: Union[int, float], qp_m3h: float = 30.0) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Taze hava debisi, m3/h. V = n*qp. TS EN 13779 / ASHRAE 62.1. qp varsayilani pratiktir [STANDART-TEYIT: TS EN 13779, ASHRAE 62.1]; mahale gore secilir.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `duman_zonu`
+
+- **Kod:** Mevcut. İmza: `def duman_zonu( alan_m2: Union[int, float], yukseklik_m: Union[int, float], ach: float = 6.0 ) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Kaba egzoz debisi tahmini, m3/h; yangin/duman muhendisligi tasarimi degildir. ACH kabulu duman tabakasi ve yangin senaryosu hesabini temsil etmez.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `otopark_debi`
+
+- **Kod:** Mevcut. İmza: `def otopark_debi(arac_sayisi: Union[int, float], q_arac_m3h: float = 300.0) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Otopark havalandirma debisi, m3/h. Pratik birim debi [STANDART-TEYIT: TS EN 13779, ASHRAE 62.1].
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `siginak_debi`
+
+- **Kod:** Mevcut. İmza: `def siginak_debi(kisi: Union[int, float], qp_m3h: float = 10.0) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Siginak havalandirma debisi, m3/h. Pratik birim debi [STANDART-TEYIT: TS EN 13779, ASHRAE 62.1].
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `merdiven_basinc`
+
+- **Kod:** Mevcut. İmza: `def merdiven_basinc( kapi_adet: Union[int, float], kapi_alan_m2: float = 2.0, hiz_ms: float = 1.0 ) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Merdiven basinclandirma debisi, m3/h. V = n*A*v. EN 12101 ailesi. Hiz ve kapi kabulleri pratiktir [STANDART-TEYIT: TS EN 13779, ASHRAE 62.1]. Bu yalnizca net acikliktan gecen kaba debidir; basinclandirma sisteminin sizinti, kapi kuvveti, basinc farki, fan ve kontrol tasarimini yapmaz.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `tuvalet_egzoz`
+
+- **Kod:** Mevcut. İmza: `def tuvalet_egzoz( klozet: int = 1, pisuvar: int = 0, q_klozet: float = 90.0, q_pisuvar: float = 50.0 ) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Tuvalet/banyo egzoz debisi, m3/h. Pratik birim debi [STANDART-TEYIT: TS EN 13779, ASHRAE 62.1].
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+
+### mekanik_hesap/hvac/iklimlendirme.py
+
+**Modülün beyan ettiği kaynak/dayanak (aday kaynak; henüz doğrulanmadı):** Iklimlendirme hesaplari (KATALOG.md 2. baslik, 12 hesap). Dayanak: ASHRAE Handbook Fundamentals (sogutma yuku bilesen toplami), TS EN 13779 (hava debileri). Katalog karsilastirmalari ve dagitim katsayilari pratik/ampiriktir, [STANDART-TEYIT: TS EN 13779, ASHRAE Handbook] ile isaretlidir.
+
+#### `fancoil_secimi`
+
+- **Kod:** Mevcut. İmza: `def fancoil_secimi( q_oda_w: Union[int, float], katalog_w: list[Union[int, float]], emniyet: float = 1.1 ) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Fancoil secimi: yuku karsilayan ilk katalog cihazi, W. [STANDART-TEYIT: TS EN 13779, ASHRAE Handbook]: uretici katalog eslestirmesi pratiktir.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `kondens_drenaj`
+
+- **Kod:** Mevcut. İmza: `def kondens_drenaj(q_kw: Union[int, float]) -> int:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Kondens drenaj capi, mm. Pratik tablo [STANDART-TEYIT: TS EN 13779, ASHRAE Handbook].
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `menfez_adet`
+
+- **Kod:** Mevcut. İmza: `def menfez_adet(debi_m3h: Union[int, float], menfez_m3h: Union[int, float]) -> int:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Menfez/difuzor adedi. Pratik katalog eslestirme [STANDART-TEYIT: TS EN 13779, ASHRAE Handbook].
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+
+### mekanik_hesap/hvac/isitma.py
+
+**Modülün beyan ettiği kaynak/dayanak (aday kaynak; henüz doğrulanmadı):** Isitma hesaplari (KATALOG.md 1. baslik, 14 hesap). Dayanak: TS EN 12831 (isitma yuku), TS 825 (yalitim), TS 2164 (kalorifer tesisati esaslari), TS EN 1264 (yerden isitma), TS EN 12828 (kapali isitma sistemleri). Pratik/ampirik bagintilar ayrica isaretlidir; katsayisi bilinmeyen basliga [STANDART-TEYIT: TS EN 12831, TS 2164] yazilir, standart uydurulmaz.
+
+#### `baca_cekisi`
+
+- **Kod:** Mevcut. İmza: `def baca_cekisi( yukseklik_m: Union[int, float], t_dis_c: Union[int, float], t_baca_c: Union[int, float], ) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Baca cekisi (tabii cekis), Pa. Fizik: dP = H*g*(rho_dis-rho_baca). [STANDART-TEYIT: TS EN 12831, TS 2164]: baca kesit tayini pratik katsayilari icin.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `uc_yollu_kvs`
+
+- **Kod:** Mevcut. İmza: `def uc_yollu_kvs( debi_m3h: Union[int, float], dp_vana_bar: Union[int, float], dp_diger_bar: Union[int, float] | None = None, otorite_min: float = 0.25, ) -> tuple[float, bool]:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Uc yollu vana Kvs ve otorite kontrolu. dp_vana_bar vana uzerindeki basinc kaybi, dp_diger_bar devrenin kalanindaki basinc kaybidir. Otorite = dp_vana/(dp_vana+dp_diger). Devre kaybi verilmezse gercek otorite hesaplanamayacagindan ValueError. Donus: (Kvs, otorite_esigi_saglandi).
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+
+### mekanik_hesap/medikal/__init__.py
+
+**Modülün beyan ettiği kaynak/dayanak (aday kaynak; henüz doğrulanmadı):** Medikal gaz hesaplari (KATALOG.md 11. baslik, 5 hesap). Dayanak: HTM 02-01 (medikal gaz boru sistemleri tasarim ve isletme), ISO 7396-1 (Tibbi gaz boru sistemleri). Priz birim debileri, eszamanlilik katsayilari, boru hiz sinirlari ve manifold otonomi sureleri hastane tipine gore degisir; deger secimi projeye aittir, pratik kabuller [STANDART-TEYIT: HTM 02-01, ISO 7396-1] ile isaretlidir. Teyit edilmeden imalata esas alinmaz.
+
+#### `oksijen_debi`
+
+- **Kod:** Mevcut. İmza: `def oksijen_debi( kalemler: list[tuple[Union[int, float], Union[int, float]]], eszamanlilik: float = 0.3, ) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Oksijen toplami, L/dk. kalemler: [(birim_debi_Ldk, adet), ...]; sonuc = toplam*eszamanlilik. Birim debi (or. servis 10 L/dk, yogun bakim 20 L/dk) ve eszamanlilik pratik kabul [STANDART-TEYIT: HTM 02-01, ISO 7396-1]; HTM 02-01 bolumune gore teyit edilir.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `manifold_ihtiyaci`
+
+- **Kod:** Mevcut. İmza: `def manifold_ihtiyaci( gunluk_m3: Union[int, float], otonomi_gun: float = 7.0, tup_su_hacmi_l: float = 50.0, dolum_bar: float = 200.0, ) -> tuple[float, int]:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Manifold: (toplam_m3, tup_adet). toplam = gunluk*otonomi; tek tup gaz m3 = su_hacmi_L/1000*bar. Otonomi suresi ve tup verisi projedir [STANDART-TEYIT: HTM 02-01, ISO 7396-1]; HTM 02-01 manifold yedekliligine gore teyit edilir.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `vakum_kapasitesi`
+
+- **Kod:** Mevcut. İmza: `def vakum_kapasitesi( priz_adet: int, birim_l_dk: float = 40.0, eszaman: float = 0.3 ) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Vakum pompasi kapasitesi, L/dk (m3/h icin *0.06). Birim cekis ve eszaman pratik kabul [STANDART-TEYIT: HTM 02-01, ISO 7396-1]; HTM 02-01 / ISO 7396-1 vakum zon degerlerine gore teyit edilir.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `medikal_hava_debisi`
+
+- **Kod:** Mevcut. İmza: `def medikal_hava_debisi( priz_adet: int, birim_l_dk: float = 50.0, eszaman: float = 0.3 ) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Medikal basincli hava debisi, L/dk. Birim debi ve eszaman pratik kabul [STANDART-TEYIT: HTM 02-01, ISO 7396-1]; HTM 02-01 / ISO 7396-1 hava zon degerlerine gore teyit edilir. Kompresor seciminde %10-20 yedek pay ayrica eklenir.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `medikal_boru_capi`
+
+- **Kod:** Mevcut. İmza: `def medikal_boru_capi(debi_l_dk: Union[int, float], hiz_ms: float = 8.0) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Medikal gaz boru ic capi, mm. d = kok(4Q/pi v). Gaz hizi siniri HTM 02-01 esasli pratik kabul [STANDART-TEYIT: HTM 02-01, ISO 7396-1]; hat basinci ve gaz tipine gore teyit edilir.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `zon_vana`
+
+- **Kod:** Mevcut. İmza: `def zon_vana(priz_adet: int, zon_max_priz: int = 20) -> tuple[int, int]:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Priz ve zon vana yerlesimi: (priz_adet, zon_vana_adet). Zon basina azami priz pratik kabul [STANDART-TEYIT: HTM 02-01, ISO 7396-1]; HTM 02-01 zon vana/alan alarm yerlesimine gore teyit edilir.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+
+### mekanik_hesap/su/havuz.py
+
+**Modülün beyan ettiği kaynak/dayanak (aday kaynak; henüz doğrulanmadı):** Havuz tesisati hesaplari (KATALOG.md 6. baslik, 4 hesap). Dayanak: TS EN 15288 (yuzme havuzlari guvenlik), TS EN 13451 (havuz donanimi). Devir suresi, filtrasyon hizi ve isitma kabulleri tip secimidir [STANDART-TEYIT: DIN 19643, TS 11899]; isletme sartnamesi ile netlestirilir.
+
+#### `devir_debisi`
+
+- **Kod:** Mevcut. İmza: `def devir_debisi(hacim_m3: float, devir_saat: float = 6.0) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Havuz devir debisi, m3/h. Q = V/T. Devir suresi tip secimidir [STANDART-TEYIT: DIN 19643, TS 11899] (ozel/kamu havuzu farkli).
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `filtre_pompa`
+
+- **Kod:** Mevcut. İmza: `def filtre_pompa( debir_m3h: float, filtrasyon_hizi: float = 30.0 ) -> tuple[float, float]:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Filtre alani (m2) ve pompa debisi (m3/h) onerisi. A = Q/v_f. Filtrasyon hizi kum filtre pratigi [STANDART-TEYIT: DIN 19643, TS 11899]; katalog ile dogrulanir.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `kapali_havuz_havalandirma`
+
+- **Kod:** Mevcut. İmza: `def kapali_havuz_havalandirma( havuz_alani_m2: float, q_birim_m3h_m2: float = 10.0 ) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Kapali havuz havalandirma/nem alma debisi, m3/h. Pratik birim debi ile on secim [STANDART-TEYIT: DIN 19643, TS 11899]; nem yuku buharlasma hesabiyla netlestirilir.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+
+### mekanik_hesap/su/sihhi.py
+
+**Modülün beyan ettiği kaynak/dayanak (aday kaynak; henüz doğrulanmadı):** Sihhi tesisat hesaplari (KATALOG.md 4. baslik, 13 hesap). Dayanak: TS EN 806 (bina ici temiz su tesisati), DIN 1988 (boru capi tayini ve hiz sinirlari), TS EN 12056 (pis su ve yagmur suyu drenaji). Mahal tuketim ve cihaz birim debi katalog degerleri projeye gore secilir [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056]; standart uydurulmaz.
+
+#### `temiz_su_boru_capi`
+
+- **Kod:** Mevcut. İmza: `def temiz_su_boru_capi(debi_ls: Union[int, float], hiz_ms: float = 1.5) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Temiz su boru capi, mm; bir ust standart capa yuvarlanir. Q = A*v bagintisi. Hiz siniri DIN 1988 esasli pratik (dagitimda ~1.0-2.0 m/s); secim projeye aittir [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056].
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `pis_su_boru_cap`
+
+- **Kod:** Mevcut. İmza: `def pis_su_boru_cap(debi_ls: Union[int, float], egim_oran: float = 0.02) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Pis su boru capi, mm. TS EN 12056 esasli pratik secim. [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056]: parsel ici minimum cap ve egim tablosu icin; burada debi araligina gore cap onerilir.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `yagmur_suyu`
+
+- **Kod:** Mevcut. İmza: `def yagmur_suyu(alan_m2: Union[int, float], yagis_mm_h: float = 150.0) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Yagmur suyu debisi, L/s. Q = A*i/3600. TS EN 12056. Yagis siddeti yerel idare/MGM verisinden secilir [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056]; varsayilan pratiktir.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `fosseptik`
+
+- **Kod:** Mevcut. İmza: `def fosseptik( kisi: Union[int, float], gun: float = 1.0, kisi_basi_l: float = 120.0 ) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Fosseptik hacmi, L. V = n*q*t. [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056]: sizdirmazlik ve bolme sartlari yerel idare onayina tabidir.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `boyler`
+
+- **Kod:** Mevcut. İmza: `def boyler( kisi: Union[int, float], kisi_basi_l: float = 50.0, t_soguk: float = 10.0, t_sicak: float = 60.0, isitma_saati: float = 2.0, ) -> tuple[float, float]:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Boyler: (hacim_L, isitici_kW). Hacim kisi basina pratik; guc Q = m*c*dT/t. [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056]: kisi basi tuketim icin.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `yumusatma`
+
+- **Kod:** Mevcut. İmza: `def yumusatma( debi_m3h: Union[int, float], sertlik_giris_fr: float = 30.0, sertlik_cikis_fr: float = 5.0, calisma_saat: float = 8.0, recine_kapasite_m3fr: float = 50.0, ) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Su yumusatma: gunluk tuz yukune gore recine hacmi, L. Yuzeyel hesap: tutulan sertlik = Q*t*(gin-gout); recine_L = tutulan / kapasite * 1000. Katalog degerleri pratik [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056].
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `basinc_dusurucu_kademe`
+
+- **Kod:** Mevcut. İmza: `def basinc_dusurucu_kademe( p_giris_bar: Union[int, float], p_cikis_bar: Union[int, float], kademe_oran: float = 2.5, ) -> int:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Basinc dusurucu kademe sayisi. Tek kademe orani sinirli pratik kabul [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056]; donus int kademe.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `bahce_sulama`
+
+- **Kod:** Mevcut. İmza: `def bahce_sulama( alan_m2: Union[int, float], sulama_mm_gun: float = 5.0, sulama_saat: float = 2.0, zon_sayisi: int = 1, ) -> tuple[float, float, float]:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Bahce sulama: (gunluk_m3, debi_m3h, zon_debi_m3h). Gunluk su = alan * sulama yuksekligi; debi sulama suresine bolunur. Sulama normu iklimsel pratik [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056].
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+
+### mekanik_hesap/temiz_oda/__init__.py
+
+**Modülün beyan ettiği kaynak/dayanak (aday kaynak; henüz doğrulanmadı):** Temiz oda hesaplari (KATALOG.md 12. baslik, 4 hesap). Dayanak: ISO 14644-1 (siniflandirma), ISO 14644-2 (izleme), ISO 14644-4 (tasarim). ACH tablosu, basinc kademesi, HEPA birim debisi ve ic yuk kabulleri pratik olup [STANDART-TEYIT: ISO 14644-1/2/4] ile isaretlidir; GMP/urun sinifi gereksinimi projede teyit edilir. ACH tablosu ISO sinifini tek basina belirlemez; partikül olcumleri, filtre son direnci, hava dagilimi, geri kazanim suresi ve proses kaynaklari ayrica tasarlanmalidir. MACO (izin verilen azami tasima) temizlik validasyonu bagintisidir; guvenlik faktoru urune gore secilir [STANDART-TEYIT: ISO 14644-1/2/4].
+
+#### `sinif_debisi`
+
+- **Kod:** Mevcut. İmza: `def sinif_debisi(hacim_m3: Union[int, float], iso_sinif: str = "ISO7") -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Sinifa gore besleme debisi, m3/h. ACH tablosu pratik [STANDART-TEYIT: ISO 14644-1/2/4].
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `basinc_kacak_debi`
+
+- **Kod:** Mevcut. İmza: `def basinc_kacak_debi( aciklik_m2: Union[int, float], dp_pa: float = 12.5, rho: float = RHO_HAVA, cd: float = 0.65, ) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Fark basincta kacis debisi, m3/h. Q = Cd*A*kok(2 dp/rho). Basinc kademesi (or. 10-15 Pa) ve Cd pratik kabul [STANDART-TEYIT: ISO 14644-1/2/4]; kapi/derz sizdirmazligina gore teyit edilir.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `hepa_sayisi`
+
+- **Kod:** Mevcut. İmza: `def hepa_sayisi(debi_m3h: Union[int, float], birim_m3h: float = 1000.0) -> int:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** HEPA filtre adedi. Adet = tavan(debi/birim). Birim kapasite katalog degeridir [STANDART-TEYIT: ISO 14644-1/2/4].
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `isi_nem_yuku`
+
+- **Kod:** Mevcut. İmza: `def isi_nem_yuku( debi_m3h: Union[int, float], dt_k: float = 5.0, dn_g_kg: float = 2.0 ) -> tuple[float, float]:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Sicaklik ve nem kontrol yuku: (duyulur_kW, gizli_kW). Duyulur = rho*cp*Q*dT/3600; gizli = rho*Q*dn*h_fg/3600, h_fg = 2500 kJ/kg. dT ve nem farki proje kabuludur [STANDART-TEYIT: ISO 14644-1/2/4].
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `maco`
+
+- **Kod:** Mevcut. İmza: `def maco( onceki_gunluk_doz_mg: Union[int, float], sonraki_gunluk_doz_mg: Union[int, float], parti_buyuklugu_kg: Union[int, float], paylasilan_alan_m2: Optional[Union[int, float]] = None, guvenlik: float = 1000.0, sonraki_parti_kg: Optional[Union[int, float]] = None, ) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** MACO, mg. MACO = TDDa*MBS / (SF*TDDb). TDD: gunluk terapotik doz; MBS: sonraki parti buyuklugu (kg); SF: guvenlik faktoru (oral 1000 pratik). Doz ve SF urune gore secilir [STANDART-TEYIT: ISO 14644-1/2/4]; validasyon protokolunde teyit edilir. paylasilan_alan_m2 parametresi eski API uyumlulugu icin tutulur ve MACO kutle sonucuna dahil edilmez; alan basina yuzey limiti ayri hesaplanmalidir.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+
+### mekanik_hesap/yangin/__init__.py
+
+**Modülün beyan ettiği kaynak/dayanak (aday kaynak; henüz doğrulanmadı):** Yangin tesisati hesaplari (KATALOG.md 7. baslik, 10 hesap). Dayanak: TS EN 12845 (sprinkler), TS EN 671 (yangin dolabi), TS EN 14384 (hidrant), TS EN 15004 (gazli sondurme), BYKHY m.95 (hidrant alani). Hidrolik kayip Hazen-Williams ile hesaplanir; C katsayisi ve diger pratik kabuller ayrica isaretlidir. Bu modul on hesap/egitim amaclidir: sprinkler zon debisi ve adet tahmini hidrolik ag hesabinin; pompa ve depo fonksiyonlari da onayli yangin pompasi seciminin yerine gecmez. Gazli sondurme hesaplari nozul, irtifa/sicaklik, sizdirmazlik ve tahliye/personel guvenligi tasarimini kapsamaz. Yetkin yangin tesisati muhendisi ve guncel mevzuatla teyit edilmeden uygulama/imalat icin kullanilamaz. Katsayisi bilinmeyen basliga [STANDART-TEYIT: TS EN 12845, TS EN 671] yazilir, standart uydurulmaz.
+
+#### `sprinkler_zon`
+
+- **Kod:** Mevcut. İmza: `def sprinkler_zon( zon_alani_m2: Union[int, float], yogunluk_mm_dk: Union[int, float], k_faktor: Union[int, float] = 80.0, basinc_bar: Union[int, float] = 1.0, ) -> tuple[float, int]:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Islak/kuru boru zon hesabi: (zon_debi_Ldk, sprinkler_sayisi). Debi = alan * tasarim yogunlugu; sprinkler sayisi debi / tekil debiye yuvarlanir. Bu yalnizca toplam debi ve kaba adet gostergesidir; hidrolik tasarim alani, tehlike sinifi, sprinkler yerlesimi ve en elverissiz alan borulama hesabini yapmaz. [STANDART-TEYIT: TS EN 12845, TS EN 671].
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `dolap_debi`
+
+- **Kod:** Mevcut. İmza: `def dolap_debi( dolap_adet: int, birim_debi_ldk: float = 100.0, es_zaman: int = 2 ) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Yangin dolabi debisi, L/dk. TS EN 671 esasli pratik. Birim debi ve es zamanli dolap sayisi pratik kabul [STANDART-TEYIT: TS EN 12845, TS EN 671]; hortum boyu TS EN 671-1 (20/25/30 m) projede secilir.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `hidrant_hatti`
+
+- **Kod:** Mevcut. İmza: `def hidrant_hatti( hidrant_adet: int, birim_debi_ldk: float = 1900.0 / 12, uzunluk_m: Union[int, float] = 100.0, cap_mm: Union[int, float] = 100.0, statik_mss: float = 10.0, artik_mss: float = 70.0, ) -> tuple[float, float]:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Hidrant hatti: (toplam_debi_Ldk, pompa_basinci_mSS). Birim debi ve artik basinc BYKHY m.95 esasli pratik kabul [STANDART-TEYIT: TS EN 12845, TS EN 671]; kayip Hazen-Williams ile bulunur.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `pompa_secimi`
+
+- **Kod:** Mevcut. İmza: `def pompa_secimi( debi_m3h: Union[int, float], basinc_mss: Union[int, float], jokey_oran: float = 0.01 ) -> tuple[float, float, float]:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Yangin pompasi: (ana_debi_m3h, ana_basinc_mSS, jokey_debi_m3h). Ana pompa debi+basinci verilen degerlerden aktarilir; jokey pompa debisi yalnizca girilen orandan tahmin edilir. Pompa egrisi, test debileri, yedeklilik, motor gucu ve kontrol ekipmani secimi yapilmaz. Pratik kabul [STANDART-TEYIT: TS EN 12845, TS EN 671]; nihai secim projeye aittir.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `su_deposu`
+
+- **Kod:** Mevcut. İmza: `def su_deposu(debi_m3h: Union[int, float], sure_dk: float = 60.0) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Yangin su deposu (rezerv) hacmi, m3. V = Q*t. Sure kabulu projeye/BYKHY'a gore secilir [STANDART-TEYIT: TS EN 12845, TS EN 671].
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `_gazli_miktar`
+
+- **Kod:** Mevcut. İmza: `def _gazli_miktar( hacim_m3: Union[int, float], konsantrasyon: Union[int, float], ozgul_hacim: Union[int, float], ) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Genel toplam basma gazli sondurme bagintisi, kg. W = V*C / (S*(100-C)). Konsantrasyon ve ozgul hacim gaz tipine gore kaynak metninden secilmelidir. Bu baginti oda sizdirmazligi, yukseklik/sicaklik duzeltmeleri, bosalma suresi, nozul hidroligi veya personel maruziyet guvenligini hesaplamaz. [STANDART-TEYIT: TS EN 15004 ilgili bolum].
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `fm200`
+
+- **Kod:** Mevcut. İmza: `def fm200( hacim_m3: Union[int, float], konsantrasyon: float = 8.7, ozgul_hacim: float = 0.1373, nozul_kapsama_m2: float = 30.0, alan_m2: float = 0.0, ) -> tuple[float, int]:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** FM200 (HFC-227ea) miktari: (kg, nozul_adet). TS EN 15004-5. Konsantrasyon ve nozul kapsama alani proje/CPD degeridir [STANDART-TEYIT: TS EN 12845, TS EN 671]; alan verilmezse nozul 1 doner.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `co2_miktar`
+
+- **Kod:** Mevcut. İmza: `def co2_miktar(hacim_m3: Union[int, float], faktor_kg_m3: float = 1.2) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** CO2 sondurme miktari, kg. Toplam basma pratik faktor [STANDART-TEYIT: TS EN 12845, TS EN 671]; yuksek/alcak basinc secimi projeye aittir.
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `novec1230`
+
+- **Kod:** Mevcut. İmza: `def novec1230( hacim_m3: Union[int, float], konsantrasyon: float = 5.6, ozgul_hacim: float = 0.0733 ) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Novec 1230 (FK-5-1-12) miktari, kg. TS EN 15004-2. Konsantrasyon proje/CPD degeridir [STANDART-TEYIT: TS EN 12845, TS EN 671].
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+#### `kopuk_konsantresi`
+
+- **Kod:** Mevcut. İmza: `def kopuk_konsantresi( alan_m2: Union[int, float], uygulama_ldk_m2: float = 6.5, sure_dk: float = 15.0, oran: float = 0.03, ) -> float:`
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Kopuk konsantresi miktari, L. V = A*q*t*oran. Uygulama yogunlugu, sure ve karisim orani tehlike sinifina gore secilir [STANDART-TEYIT: TS EN 12845, TS EN 671].
+- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
+- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
+- **Madde/tablo/ek:** Doğrulanmadı.
+- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
+- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+
+---
+
+88 fonksiyonun envanteri ve kayıt şablonu bu sürümde tamamdır. Bununla birlikte 88 fonksiyonun hiçbiri matematiksel/standart doğrulaması tamamlandığı için kapatılmamıştır; bu ayrım güvenlik gerekçesiyle korunur.
