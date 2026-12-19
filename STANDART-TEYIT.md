@@ -15,11 +15,12 @@
 |---|---:|
 | Tekil hedef kayıt | 88 / 88 |
 | Kodda mevcut | 88 / 88 |
-| Bağımsız matematiksel doğrulama | 0 / 88 |
+| Testlerde doğrudan fonksiyon çağrısı bulunan | 88 / 88 |
+| Bağımsız matematiksel doğrulama (test örneklerinden ayrı üçüncü taraf/elle referans incelemesi) | 0 / 88 |
 | Madde/baskı bazında standart doğrulaması | 0 / 88 |
 | Projeye özel kullanım onayı | 0 / 88 |
 
-**P0 mühendislik doğrulaması tamamlanmış değildir.** Aşağıdaki kayıtların tümü tekil olarak oluşturulmuştur; hiçbiri doğrulanmış gibi işaretlenmemiştir.
+**P0 mühendislik doğrulaması tamamlanmış değildir.** Test takımında 88 fonksiyonun tamamı doğrudan çağrılmaktadır; mevcut regresyon testleri temel kod davranışını denetler fakat bunların tümü ayrı kaynaktan türetilmiş bağımsız referans hesabı değildir. Bu nedenle matematiksel doğrulama 0/88 olarak kalır. Aşağıdaki kayıtların hiçbiri doğrulanmış gibi işaretlenmemiştir.
 
 ## Kapatma şartı
 
@@ -30,11 +31,19 @@ Her fonksiyonda kod formülü ve tüm giriş/çıkış birimleri, boyut analizi,
 Bu bölüm yalnızca yayımlanma/baskı durumunu kaydeder. Standartların tam metni, madde hükümleri ve Türkiye'deki TS EN benimsemesi kontrol edilmeden fonksiyonlar standartla doğrulanmış sayılmaz.
 
 - **Medikal gaz:** ISO 7396-1:2016 (3. baskı) ve Amd 1:2017 yayımlanmıştır. ISO kataloğu 4. baskıyı 2027-01 için yayım aşamasında göstermektedir; 19.12.2026 itibarıyla yayımlanmış sürüm değildir. [ISO 7396-1:2016](https://www.iso.org/standard/60061.html) · [Amd 1:2017](https://www.iso.org/standard/72456.html) · [4. baskı süreci](https://www.iso.org/standard/87169.html)
-- **Temiz oda:** ISO 14644-1:2015 (2. baskı) yayımlanmıştır. ISO kataloğunda 03.12.2026 inceleme sonucu 'to be revised' görünür; 19.12.2026 itibarıyla yeni baskı yayımlanmamıştır. Standart parçacık konsantrasyonuna göre sınıflandırmayı ele alır; evrensel ACH tablosu vermez. [ISO 14644-1:2015](https://www.iso.org/standard/53394.html)
+- **Temiz oda:** ISO 14644-1:2015 (2. baskı) yayımlanmış ve ISO kataloğunda 2021'de gözden geçirilip teyit edildiği için güncel görünmektedir. Standart parçacık konsantrasyonuna göre sınıflandırmayı ele alır; evrensel ACH tablosu vermez. [ISO 14644-1:2015](https://www.iso.org/standard/53394.html)
 - **Gazlı söndürme:** ISO 14520-1:2023 (4. baskı) genel hükümler; HFC-227ea/FM-200 için ISO 14520-9:2019; FK-5-1-12/Novec için ISO 14520-5:2024 yayımlanmıştır. ISO 14520-1 CO₂'yi kapsamaz. [14520-1:2023](https://www.iso.org/standard/79444.html) · [14520-9:2019](https://www.iso.org/standard/74524.html) · [14520-5:2024](https://www.iso.org/standard/85067.html)
 - **CO₂ söndürme:** ayrı standart ISO 6183:2022 (3. baskı) yayımlanmıştır. [ISO 6183:2022](https://www.iso.org/standard/74513.html)
 - **Deprem mevzuatı:** TBDY 18.03.2018 tarihli Resmî Gazete'de yayımlanmış ve 01.01.2019'da yürürlüğe girmiştir. Bu, mekanik tesisat askı/ankraj formülünü doğrulamaz. [AFAD – TBDY](https://afad.gov.tr/turkiye-bina-deprem-yonetmeligi) · [Resmî Gazete](https://www.resmigazete.gov.tr/eskiler/2018/03/20180318M1-2.htm)
 - **Yangın mevzuatı:** yürürlükteki konsolide metin ve proje tarihindeki değişiklikler Mevzuat Bilgi Sistemi'nden kontrol edilmelidir. [Binaların Yangından Korunması Hakkında Yönetmelik](https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatNo=200712937&MevzuatTertip=5)
+- **Alçak gerilim tesisleri – aşırı akım:** IEC 60364-4-43:2023, 4. baskı (2023-07), IEC katalog kaydında geçerli durumdadır. Eski baskı atfı tek başına güncel madde numarası sayılmamalıdır. [IEC 60364-4-43:2023](https://webstore.iec.ch/en/publication/28432)
+- **Kablo sistemleri:** IEC 60364-5-52:2009 + AMD1:2024 konsolide baskı 3.1, 2024-11-22 tarihinde yayımlanmış ve katalogda geçerli görünmektedir; 4. baskı geliştirme aşamasındadır. [IEC 60364-5-52:2009+AMD1:2024](https://webstore.iec.ch/en/publication/103734)
+- **Topraklama ve koruma iletkenleri:** IEC 60364-5-54:2011 + AMD1:2021 konsolide metni, 3. baskı ve değişiklik 1'i içerir. [IEC 60364-5-54:2011+AMD1:2021](https://webstore.iec.ch/en/publication/68865)
+- **Yıldırımdan korunma:** IEC 62305 serisinin 1, 2 ve 3. bölümlerinin 2024 baskıları yayımlanmış; IEC 62305-2:2024 için 2026-10 düzeltmesi (COR2:2026) da katalogda listelenmiştir. Rolling-sphere yaklaşımı ve risk/koruma sınıfı seçimi ilgili güncel bölümün tam nüshasından incelenmelidir. [Part 1:2024](https://webstore.iec.ch/en/publication/27136) · [Part 2:2024](https://webstore.iec.ch/en/publication/28137) · [Part 3:2024](https://webstore.iec.ch/en/publication/33680)
+- **Sprinkler:** BSI kayıtlarında BS EN 12845:2015+A2:2026, 30.09.2026 tarihinde yayımlanmış güncel Birleşik Krallık baskısı olarak görünmektedir. Bu kayıt Türkiye'deki TS EN baskısının aynı değişiklikleri içerdiğini kanıtlamaz; TSE ulusal benimseme ayrıca kontrol edilmelidir. [BS EN 12845:2015+A2:2026](https://knowledge.bsigroup.com/products/fixed-firefighting-systems-automatic-sprinkler-systems-design-installation-and-maintenance-4)
+- **Havalandırma:** ANSI/ASHRAE 62.1-2025 güncel yayımlanmış baskıdır; minimum havalandırma ve kabul edilebilir iç hava kalitesi kapsamındadır. Duman kontrolü/merdiven basınçlandırma yerine kullanılamaz. [ASHRAE 62.1-2025](https://ashrae.org/technical-resources/bookstore/standards-62-1-62-2)
+- **Basınç farkı ile duman kontrolü:** BS EN 12101-6:2022, basınç diferansiyel sistemleri için güncel BSI yayınıdır. Türkiye'deki ulusal benimseme ve proje kriterleri ayrıdır. [BS EN 12101-6:2022](https://landingpage.bsigroup.com/LandingPage/Undated?UPI=000000000030159191)
+- **Havuz suyu arıtımı:** DIN 19643-1…-4 için 2023-06 sürümleri; DIN 19643-2/A1 ve -3/A1 için 2026-07 değişiklikleri DIN kataloğunda güncel olarak listelenmektedir. Bu, basit devir süresi/filtre debisi kabullerini tek başına doğrulamaz. [DIN 19643 arama/katalog durumu](https://www.din.de/en/meta/search/61764%21search?query=DIN+19643)
 
 Resmi katalog metaverisi, standardın tam metni/madde hükümlerinin incelendiği anlamına gelmez. Telifli standart nüshaları ve TSE ulusal benimseme kayıtları ilgili proje sürümü üzerinden kontrol edilmelidir.
 
