@@ -6,6 +6,7 @@ hesabinda sefer suresi klasik RTT bagintisidir; doluluk ve
 kapi suresi kabulleri pratik [STANDART-TEYIT: TS EN 81-20/50, TS EN ISO 4190-1].
 """
 
+import math
 from typing import Optional, Union
 
 # EN ISO 4190 esasli yaygin tip dizisi [STANDART-TEYIT: TS EN 81-20/50, TS EN ISO 4190-1]: (kisi, yuk_kg)
@@ -18,11 +19,21 @@ def tip_secimi(
     """Kabin tipi: (kisi, yuk_kg). Kisi veya yukten bir ust tipe
     yuvarlanir. Olcu detaylari katalogdan secilir."""
     if kisi is None and yuk_kg is None:
-        raise ValueError("kisi veya yuk verilmelidir")
+        raise ValueError("Kişi sayısı veya yük verilmelidir")
+    if kisi is not None and yuk_kg is not None:
+        raise ValueError("Kişi sayısı ve yük aynı anda verilemez")
+    if kisi is not None:
+        people = float(kisi)
+        if not math.isfinite(people) or people <= 0 or not people.is_integer():
+            raise ValueError("Kişi sayısı sonlu, pozitif ve tam sayı olmalıdır")
+    else:
+        load = float(yuk_kg)
+        if not math.isfinite(load) or load <= 0:
+            raise ValueError("Yük sonlu ve pozitif olmalıdır")
     for kisi_t, yuk_t in _TIP:
-        if kisi is not None and float(kisi) <= kisi_t:
+        if kisi is not None and people <= kisi_t:
             return float(kisi_t), float(yuk_t)
-        if kisi is None and yuk_kg is not None and float(yuk_kg) <= yuk_t:
+        if kisi is None and yuk_kg is not None and load <= yuk_t:
             return float(kisi_t), float(yuk_t)
     raise ValueError("kapasite tip dizisini asiyor")
 
@@ -39,14 +50,34 @@ def sefer_suresi(
     H: toplam seyir yuksekligi; durak verilmezse 2*kat/3 pratik
     kabul [STANDART-TEYIT: TS EN 81-20/50, TS EN ISO 4190-1].
     """
-    kat_n = int(kat)
-    h_m = kat_n * float(kat_arasi_m)
-    v_ms = float(hiz_ms)
-    tkapi = float(kapi_sure_s)
-    if kat_n < 2 or h_m <= 0 or v_ms <= 0 or tkapi < 0:
-        raise ValueError("girisler gecerli olmali")
-    durak = float(durak_sayisi) if durak_sayisi else (2.0 * kat_n / 3.0)
-    return 2.0 * h_m / v_ms + durak * tkapi
+    floors = float(kat)
+    spacing = float(kat_arasi_m)
+    speed = float(hiz_ms)
+    door_time = float(kapi_sure_s)
+    if (
+        not all(math.isfinite(x) for x in (floors, spacing, speed, door_time))
+        or not floors.is_integer()
+        or floors < 2
+        or spacing <= 0
+        or speed <= 0
+        or door_time < 0
+    ):
+        raise ValueError("Kat sayısı tam sayı ve >=2; kat aralığı/hız pozitif; kapı süresi negatif olmayan ve tümü sonlu olmalıdır")
+    kat_n = int(floors)
+    h_m = kat_n * spacing
+    if durak_sayisi is None:
+        stops = 2.0 * kat_n / 3.0
+    else:
+        stops_value = float(durak_sayisi)
+        if (
+            not math.isfinite(stops_value)
+            or not stops_value.is_integer()
+            or stops_value < 1
+            or stops_value > kat_n
+        ):
+            raise ValueError("Durak sayısı 1 ile kat sayısı arasında tam sayı olmalıdır")
+        stops = stops_value
+    return 2.0 * h_m / speed + stops * door_time
 
 
 def tasiyabilirlik(
@@ -57,6 +88,12 @@ def tasiyabilirlik(
     kab = float(kabin_kisi)
     rtt = float(sefer_sure_s)
     dol = float(doluluk)
-    if kab <= 0 or rtt <= 0 or not (0 < dol <= 1.0):
-        raise ValueError("girisler gecerli olmali")
+    if (
+        not all(math.isfinite(x) for x in (kab, rtt, dol))
+        or kab <= 0
+        or not kab.is_integer()
+        or rtt <= 0
+        or not (0 < dol <= 1.0)
+    ):
+        raise ValueError("Kabin kişi sayısı pozitif tam sayı; RTT pozitif; doluluk (0,1] ve tümü sonlu olmalıdır")
     return kab * dol * 300.0 / rtt
