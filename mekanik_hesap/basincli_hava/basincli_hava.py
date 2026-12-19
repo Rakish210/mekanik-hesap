@@ -78,29 +78,48 @@ def basinc_kaybi(
     p_mutlak_bar: float = 8.0,
     katsayi: float = 0.02,
 ) -> float:
-    """Duz boruda Darcy-Weisbach basinc kaybi, bar (izotermal yaklasim).
+    """İzotermal sıkıştırılabilir akışla düz boru basınç kaybı, bar.
 
-    debi_m3h, 1.01325 bar ve 20 C normal kosullarindaki serbest hava
-    debisidir. p_mutlak_bar hat mutlak basincidir. katsayi Darcy surtunme
-    faktorudur (boyutsuz); fittings/yerel kayiplar dahil degildir.
-    Hava ideal gaz, T=20 C ve hat boyunca ortalama basinc sabit kabul edilir.
-    Proje hesabinda gercek gaz/hat profili ve yerel kayiplar ayrica ele alinmalidir.
+    debi_m3h, 20 °C ve 1,01325 bar referans koşullarındaki serbest hava
+    debisidir. p_mutlak_bar giriş mutlak basıncı, katsayi sabit Darcy
+    sürtünme faktörüdür. İdeal gaz ve sabit sıcaklık için:
+
+        p1² - p2² = f*(L/D)*(m_dot/A)²*R*T
+
+    Düz boru ve sabit sürtünme faktörü kabul edilir. Yerel kayıplar,
+    hat boyunca değişen sürtünme faktörü, ısı geçişi ve gerçek gaz
+    özellikleri dahil değildir; bunlar uzun/karmaşık hat projelerinde
+    ayrıca modellenmelidir.
     """
-    l_m, d_m = float(uzunluk_m), float(cap_mm) / 1000.0
-    qn, pm, f = float(debi_m3h), float(p_mutlak_bar), float(katsayi)
-    if l_m < 0 or d_m <= 0 or qn <= 0 or pm <= 0 or not (0 < f < 1):
-        raise ValueError("girisler gecerli olmali")
+    l_m = float(uzunluk_m)
+    d_m = float(cap_mm) / 1000.0
+    qn_m3h = float(debi_m3h)
+    p1_pa = float(p_mutlak_bar) * 100000.0
+    f = float(katsayi)
+    t_k = 293.15
     p_ref_pa = 101325.0
-    p_pa = pm * 100000.0
-    sicaklik_k = 293.15
-    gaz_sabiti = 287.05
-    q_gercek = (qn / 3600.0) * (p_ref_pa / p_pa)
-    rho = p_pa / (gaz_sabiti * sicaklik_k)
-    alan = math.pi * d_m**2 / 4.0
-    hiz = q_gercek / alan
-    dp_pa = f * (l_m / d_m) * rho * hiz**2 / 2.0
-    return dp_pa / 100000.0
+    gas_constant = 287.05
 
+    if not all(math.isfinite(x) for x in (l_m, d_m, qn_m3h, p1_pa, f)):
+        raise ValueError("Girişler sonlu sayılar olmalıdır")
+    if l_m < 0 or d_m <= 0 or qn_m3h <= 0 or p1_pa <= 0 or not (0 < f < 1):
+        raise ValueError("Uzunluk negatif olamaz; çap, debi ve mutlak basınç pozitif olmalı; f (0,1) aralığında olmalı")
+
+    # Serbest hava debisinden kütlesel debi (kg/s) hesaplanır.
+    rho_ref = p_ref_pa / (gas_constant * t_k)
+    mass_flow = rho_ref * qn_m3h / 3600.0
+    area = math.pi * d_m**2 / 4.0
+    mass_flux = mass_flow / area
+
+    pressure_square_loss = f * (l_m / d_m) * mass_flux**2 * gas_constant * t_k
+    p2_square = p1_pa**2 - pressure_square_loss
+    if p2_square <= 0:
+        raise ValueError(
+            "Hesaplanan hat sonu mutlak basıncı fiziksel aralık dışında; "
+            "hat çapı/basıncı/debisi yeniden boyutlandırılmalı"
+        )
+    p2_pa = math.sqrt(p2_square)
+    return (p1_pa - p2_pa) / 100000.0
 
 def kurutucu_secimi(debi_nm3h: float, artirim: float = 0.15) -> float:
     """Kurutucu/filtre kapasitesi, Nm3/h. Kapasite =
