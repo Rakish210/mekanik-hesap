@@ -3,7 +3,7 @@
 Dayanak: TBDY (bina disi/mekanik donanim esdeger sismik yuk).
 Formul sadelestirilmis pratik: F_yatay = W * SDS * I / Rp.
 Katsayi kabulleri proje ve TBDY Bolum 6'ya gore secilir
-[STANDART-TEYIT: TS 498, Eurocode 8]; nihai tahkik statik projeye aittir.
+[STANDART-TEYIT: TS 498, Eurocode 8]; nihai tahkik statik projeye aittir. Bu modul yalnizca kaba on inceleme/egitim aracidir; yatay kuvvet bagintisi ve DN'ye gore aski mesafesi TBDY uygunlugunun kaniti degildir. Yerel deprem parametreleri, bina/eleman davranisi, ekipman onem ve performans kategorisi, baglanti/ankraj kapasitesi, tasiyici altlik, bracing geometrisi, boru doluluk ve agirliklari, katlar arasi goreli yerdegistirme, yuk birlesimleri ve uretici/ankraj onaylari projeye ozel hesaplanmalidir. Bagimsiz yetkin muhendis incelemesi olmadan imalat icin kullanilamaz.
 """
 
 from typing import Union
