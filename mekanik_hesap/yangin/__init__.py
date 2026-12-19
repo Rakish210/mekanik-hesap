@@ -9,7 +9,7 @@ hidrolik ag hesabinin; pompa ve depo fonksiyonlari da onayli yangin
 pompasi seciminin yerine gecmez. Gazli sondurme hesaplari nozul,
 irtifa/sicaklik, sizdirmazlik ve tahliye/personel guvenligi tasarimini
 kapsamaz. Yetkin yangin tesisati muhendisi ve guncel mevzuatla teyit
-edilmeden uygulama/imalat icin kullanilamaz. Katsayisi bilinmeyen basliga
+edilmeden uygulama/imalat icin kullanilamaz. ISO katalog metaverisinde genel gazli sistem kurallari ISO 14520-1:2023, HFC-227ea/FM-200 icin ISO 14520-9:2019, FK-5-1-12/Novec 1230 icin ISO 14520-5:2024 ve CO2 icin ayri ISO 6183:2022 olarak listelenir; ISO 14520-1 CO2'yi kapsamaz. Bu surum bilgileri TS EN/TSE ulusal baskisinin veya madde/formul uygunlugunun dogrulandigi anlamina gelmez. Genel W=V*C/[S*(100-C)] bagintisi tek basina gaz miktari, nozul, boru tasarimi ya da can guvenligi onayi degildir. Katsayisi bilinmeyen basliga
 [STANDART-TEYIT: TS EN 12845, TS EN 671] yazilir, standart uydurulmaz.
 """
 
@@ -170,7 +170,9 @@ def fm200(
 
     Konsantrasyon ve nozul kapsama alani proje/CPD degeridir
     [STANDART-TEYIT: TS EN 12845, TS EN 671]; alan verilmezse nozul 1 doner.
-    """
+    
+
+    FM-200 HFC-227ea icin ISO kaynak adayi ISO 14520-9:2019'dur. Bu yalnizca baski metaverisidir; ulusal TS EN benimsemesi, konsantrasyon, sicaklik/irtifa duzeltmesi, bosalma suresi, nozul hidroligi ve personel guvenligi ayrica teyit edilmelidir."""
     miktar = _gazli_miktar(hacim_m3, konsantrasyon, ozgul_hacim)
     alan = float(alan_m2)
     if alan <= 0:
@@ -182,7 +184,9 @@ def fm200(
 
 def co2_miktar(hacim_m3: Union[int, float], faktor_kg_m3: float = 1.2) -> float:
     """CO2 sondurme miktari, kg. Toplam basma pratik faktor
-    [STANDART-TEYIT: TS EN 12845, TS EN 671]; yuksek/alcak basinc secimi projeye aittir."""
+    [STANDART-TEYIT: TS EN 12845, TS EN 671]; yuksek/alcak basinc secimi projeye aittir.
+
+    CO2 icin ayri kaynak adayi ISO 6183:2022'dir; ISO 14520-1 CO2'yi kapsamaz. Konsantrasyon/ozgul katsayi ve personel maruziyet/kaçış koşullari kaynak metniyle dogrulanmadan tasarim amacli kullanilamaz."""
     v, f = float(hacim_m3), float(faktor_kg_m3)
     if v <= 0 or f <= 0:
         raise ValueError("hacim ve faktor pozitif olmali")
@@ -195,7 +199,9 @@ def novec1230(
     """Novec 1230 (FK-5-1-12) miktari, kg. TS EN 15004-2.
 
     Konsantrasyon proje/CPD degeridir [STANDART-TEYIT: TS EN 12845, TS EN 671].
-    """
+    
+
+    FK-5-1-12 icin ISO kaynak adayi ISO 14520-5:2024'tur. Bu yalnizca baski metaverisidir; ulusal TS EN benimsemesi, tasarim konsantrasyonu, sicaklik/irtifa duzeltmesi, nozul hidroligi ve personel guvenligi ayrica teyit edilmelidir."""
     return _gazli_miktar(hacim_m3, konsantrasyon, ozgul_hacim)
 
 
