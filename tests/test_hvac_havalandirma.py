@@ -33,7 +33,9 @@ class TestHavalandirma(unittest.TestCase):
         self.assertAlmostEqual(H.davlumbaz_debi(3.0), 3000.0)
 
     def test_siginak(self):
-        self.assertAlmostEqual(getattr(H, SHELTER_FN)(50), 500.0)
+        self.assertAlmostEqual(H.siginak_debi(50, 10.0), 500.0)
+        with self.assertRaises(ValueError):
+            H.siginak_debi(0, 10.0)
 
     def test_merdiven(self):
         self.assertAlmostEqual(H.merdiven_basinc(2), 14400.0)
