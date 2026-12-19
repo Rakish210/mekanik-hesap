@@ -28,7 +28,21 @@ class TestBasincliHava(unittest.TestCase):
             boru_capi(0)
 
     def test_kayip(self):
-        self.assertGreater(basinc_kaybi(50, 40, 200), 0)
+        import math
+
+        uzunluk, cap_mm, debi, basinc_bar, surtunme = 50.0, 40.0, 200.0, 8.0, 0.02
+        cap_m = cap_mm / 1000.0
+        p_pa = basinc_bar * 100000.0
+        q_gercek = debi / 3600.0 * 101325.0 / p_pa
+        rho = p_pa / (287.05 * 293.15)
+        hiz = q_gercek / (math.pi * cap_m**2 / 4.0)
+        beklenen = surtunme * uzunluk / cap_m * rho * hiz**2 / 2.0 / 100000.0
+        self.assertAlmostEqual(
+            basinc_kaybi(uzunluk, cap_mm, debi, basinc_bar, surtunme), beklenen
+        )
+        self.assertGreater(basinc_kaybi(100, 40, 200), basinc_kaybi(50, 40, 200))
+        with self.assertRaises(ValueError):
+            basinc_kaybi(50, 40, 200, katsayi=1.2)
 
     def test_kurutucu(self):
         self.assertAlmostEqual(kurutucu_secimi(100), 115.0)
