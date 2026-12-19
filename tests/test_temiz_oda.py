@@ -24,12 +24,21 @@ class TestTemizOda(unittest.TestCase):
             sinif_debisi(100.0, "ISO9X")
 
     def test_iso_limit(self):
-        # ISO5, 0.5 um: formul ~3517, tablo 3520 (yuvarlanmis)
-        self.assertAlmostEqual(iso_ust_limit(5, 0.5), 3520.0, delta=5.0)
+        # ISO 14644-1:2015 Table 1, ISO Class 5 at 0.5 um.
+        self.assertEqual(iso_ust_limit(5, 0.5), 3520.0)
+        # Annex B, Example B.5.2: intermediate Class 7.5 at 0.5 um.
+        self.assertEqual(iso_ust_limit(7.5, 0.5), 1110000.0)
+        with self.assertRaises(ValueError):
+            iso_ust_limit(1, 0.5)  # Table 1 marks this pair not applicable.
 
     def test_nokta(self):
-        self.assertEqual(ornek_nokta(100.0), 10)
-        self.assertEqual(ornek_nokta(50.0), 8)
+        # Table A.1: 100 m2 -> 16 locations; 50 m2 -> 10 locations.
+        self.assertEqual(ornek_nokta(100.0), 16)
+        self.assertEqual(ornek_nokta(50.0), 10)
+        self.assertEqual(ornek_nokta(10.7), 6)
+        self.assertEqual(ornek_nokta(1000.0), 27)
+        # Annex A, A.4.3 / Formula A.1: 2,100 m2 -> ceil(56.7) = 57.
+        self.assertEqual(ornek_nokta(2100.0), 57)
 
     def test_kacak(self):
         self.assertGreater(basinc_kacak_debi(0.02, 12.5), 0)
