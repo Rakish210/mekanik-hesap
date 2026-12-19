@@ -11,6 +11,7 @@ from mekanik_hesap.temiz_oda import (
     hepa_sayisi,
     isi_nem_yuku,
     maco,
+    maco_yuzey_limiti,
 )
 
 
@@ -68,6 +69,12 @@ class TestTemizOda(unittest.TestCase):
     def test_maco(self):
         # TDDa=10mg, MBS=100kg, SF=1000, TDDb=20mg -> 50 000 mg
         self.assertAlmostEqual(maco(10.0, 20.0, 100.0), 50000.0)
+        self.assertAlmostEqual(maco_yuzey_limiti(10.0, 20.0, 100.0, 50.0), 1000.0)
+        # Eski parametre açıkça kullanımdan kaldırılır ve MACO kütlesini değiştirmez.
+        with self.assertWarns(DeprecationWarning):
+            self.assertAlmostEqual(maco(10.0, 20.0, 100.0, paylasilan_alan_m2=50.0), 50000.0)
+        with self.assertRaises(ValueError):
+            maco_yuzey_limiti(10.0, 20.0, 100.0, 0.0)
 
     def test_hatalar(self):
         for fn in (
