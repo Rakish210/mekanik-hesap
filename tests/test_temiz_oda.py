@@ -29,6 +29,9 @@ class TestTemizOda(unittest.TestCase):
         # Annex B, Example B.5.2: intermediate Class 7.5 at 0.5 um.
         self.assertEqual(iso_ust_limit(7.5, 0.5), 1110000.0)
         self.assertEqual(iso_ust_limit(7.5, 1.0), 263000.0)
+        self.assertEqual(iso_ust_limit(8.5, 0.5, durum="operasyon"), 11100000.0)
+        with self.assertRaises(ValueError):
+            iso_ust_limit(8.5, 0.5)  # Class 8.5 is in-operation only.
         # Table E.1 marks these decimal-class/size combinations inappropriate.
         with self.assertRaises(ValueError):
             iso_ust_limit(1, 0.5)  # Table 1: not applicable.
@@ -48,6 +51,10 @@ class TestTemizOda(unittest.TestCase):
 
     def test_kacak(self):
         self.assertGreater(basinc_kacak_debi(0.02, 12.5), 0)
+        with self.assertRaises(ValueError):
+            basinc_kacak_debi(0.02, 12.5, cd=-0.65)
+        with self.assertRaises(ValueError):
+            basinc_kacak_debi(0.02, 12.5, cd=1.2)
 
     def test_hepa(self):
         self.assertEqual(hepa_sayisi(6000.0, 1000.0), 6)
