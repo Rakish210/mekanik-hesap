@@ -21,7 +21,7 @@ YAKIT_KATSAYI = {
     "motorin": (1.0, 0.26676),
     "fueloil": (1.0, 0.330),
     "komur": (1.0, 0.34056),
-    "pelet": (1.0, None),
+    "pelet": (None, None),
 }
 
 # Kaynak ülkesi, veri yılı, katsayı tanımı ve yayımlanma kaydı ayrı tutulur.
@@ -125,7 +125,11 @@ def karbon_emisyon(
     yakit: str = "dogalgaz",
     faktor: Optional[Union[int, float]] = None,
 ) -> float:
-    """Karbon emisyonu, kgCO2. tuketim_kWh * faktor."""
+    """Faktörün raporlama biriminde emisyon kütlesi.
+
+    Dönüş değeri seçilen faktörün birimini taşır: kg CO2 veya kg CO2-eşd.
+    Farklı gaz/raporlama sınırı kullanan faktörler tek toplamda birleştirilmemelidir.
+    """
     t = float(tuketim_kwh)
     if not math.isfinite(t) or t < 0:
         raise ValueError("Tüketim sonlu ve negatif olmayan bir değer olmalıdır")
@@ -147,7 +151,11 @@ def karbon_emisyon(
 
 
 def toplam_emisyon(kalemler_kwh: list[tuple[str, Union[int, float]]]) -> float:
-    """Yakit kalemleri [(yakit, kwh)] -> toplam kgCO2."""
+    """Aynı emisyon birimi ve raporlama sınırındaki yakıt kalemlerinin toplamı.
+
+    Farklı faktörlerin CO2/CO2-eşd. tanımları veya kapsamları uyuşmuyorsa
+    bu fonksiyon kullanılmamalı; her kalem ayrı raporlanmalıdır.
+    """
     toplam = 0.0
     for yakit, kwh in kalemler_kwh:
         toplam += karbon_emisyon(kwh, yakit)
