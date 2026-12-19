@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- CI'a Ruff lint, %85 branch coverage esigi ve source/wheel paket derleme kontrolleri eklendi.
+- Geliştirme bagimliliklari ve test komutlari README/pyproject.toml ile eslestirildi.
+- README'deki dogalgaz modulu tanimi, standart teyit durumunu abartmayacak sekilde duzeltildi.
+
 - Yagmur suyu boru capi tablosu ust siniri asildiginda varsayilan DN 250 sonucu
   uretmek yerine acik hata verir; tablo siniri testlerle guvenceye alindi.
 - Colebrook/Reynolds fonksiyonlarinda gecersiz fiziksel girdiler ve sonlu olmayan

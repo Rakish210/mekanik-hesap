@@ -8,7 +8,7 @@ Mekanik tesisat hesap kutuphanesi: TTT/HBK/ML/kesif hesap motoru + test.
   yangin, dogalgaz, asansor, basincli hava, medikal gaz, temiz oda,
   yardimci hesaplar, elektrik (tesisat ara yuz hesaplari).
 - Tam liste: `KATALOG.md` (126 hesap, 15 kategori).
-- Ilk kanitli modul: `mekanik_hesap/gaz/` (TTT/HBK-hiz/isil-genlesme/konsol).
+- Dogalgaz hesap modulu: `mekanik_hesap/gaz/`. Bu moduldaki her hesap icin de standart teyit durumu `STANDART-TEYIT.md` dosyasinda izlenir.
 
 ## Muhendislik guvenligi ve kullanim sinirlari
 
@@ -52,7 +52,7 @@ coverage report -m
 python -m build
 ```
 
-Coverage raporu en az %85 satir/dal kapsamina ulasmadiginda CI basarisiz olur.
+Coverage raporundaki toplam kapsam %85'in altina dustugunde CI basarisiz olur.
 GitHub Actions bu kontrolleri Python 3.11 ve 3.12 uzerinde calistirir.
 
 ## Lisans
