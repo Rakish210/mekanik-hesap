@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,11 +7,31 @@ name = "mekanik-hesap"
 version = "1.0.0"
 description = "Mekanik tesisat hesap kutuphanesi: TTT/HBK/ML/kesif hesap motoru"
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 
 [project.optional-dependencies]
-dev = ["pytest>=8"]
+dev = [
+    "pytest>=8",
+    "coverage>=7.6",
+    "ruff>=0.6.9",
+]
 
 [tool.setuptools.packages.find]
 include = ["mekanik_hesap*"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+
+[tool.coverage.run]
+branch = true
+source = ["mekanik_hesap"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
