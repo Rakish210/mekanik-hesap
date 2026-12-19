@@ -21,6 +21,10 @@ class TestGaz(unittest.TestCase):
         self.assertTrue(konsol_guvenli_mi(90.0, 100.0))
         self.assertFalse(konsol_guvenli_mi(100.0, 100.0))
         self.assertFalse(konsol_guvenli_mi(110.0, 100.0))
+        with self.assertRaises(ValueError):
+            konsol_guvenli_mi(-1.0, 100.0)
+        with self.assertRaises(ValueError):
+            konsol_guvenli_mi(10.0, float("nan"))
 
     def test_yogunluk(self):
         r21 = gaz_yogunlugu(21.0)
