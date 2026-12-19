@@ -139,6 +139,9 @@ class TestElektrik(unittest.TestCase):
         self.assertAlmostEqual(oran, bek)
         with self.assertRaises(ValueError):
             tava_doluluk([])
+        # sinir parametresi artık gerçek doluluk sınırı olarak uygulanır.
+        with self.assertRaises(ValueError):
+            tava_doluluk([100.0], tava_mm=100.0, yukseklik_mm=100.0, sinir=0.4)
 
     def test_dedektor_zon(self):
         self.assertEqual(dedektor_sayisi(120, "duman"), 2)
@@ -174,6 +177,12 @@ class TestElektrik(unittest.TestCase):
         self.assertAlmostEqual(debi, 1000 / (1.2 * 1005 * 10) * 3600)
         with self.assertRaises(ValueError):
             pano_isi(1000, None, 0)
+        # Mevcut fan debisi hesaplanan gereksinimin altında kalmamalı.
+        with self.assertRaises(ValueError):
+            pano_isi(1000, 200.0, 10.0)
+        kw2, debi2 = pano_isi(1000, 400.0, 10.0)
+        self.assertAlmostEqual(kw2, 1.0)
+        self.assertAlmostEqual(debi2, debi)
 
     def test_talep_enerji(self):
         kurulu, talep = talep_guc([100, 50], 0.7)
