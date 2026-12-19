@@ -30,5 +30,7 @@ jobs:
         run: ruff check mekanik_hesap tests
       - name: Run tests with branch coverage
         run: coverage run -m pytest -q
-      - name: Report coverage
+      - name: Enforce coverage threshold
         run: coverage report -m
+      - name: Build source and wheel distributions
+        run: python -m build

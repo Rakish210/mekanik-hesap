@@ -27,7 +27,12 @@ verileriyle bagimsiz olarak dogrulanmadan uygulamada kullanilmamalidir.
 
 ```bash
 pip install -e .
-pip install -e ".[dev]"   # pytest ile calismak icin
+```
+
+Gelistirme ve kalite araclari:
+
+```bash
+pip install -e ".[dev]"
 ```
 
 ## Hizli ornek
@@ -38,12 +43,17 @@ from mekanik_hesap.gaz import sayac_secimi
 print(sayac_secimi(6.1))  # G6
 ```
 
-## Test
+## Test ve kalite kontrolleri
 
 ```bash
-py -m unittest discover -s tests -v
-pytest -q   # dev bagimliliklari kurulduysa
+ruff check mekanik_hesap tests
+coverage run -m pytest -q
+coverage report -m
+python -m build
 ```
+
+Coverage raporu en az %85 satir/dal kapsamina ulasmadiginda CI basarisiz olur.
+GitHub Actions bu kontrolleri Python 3.11 ve 3.12 uzerinde calistirir.
 
 ## Lisans
 
@@ -58,4 +68,4 @@ MIT. `LICENSE` dosyasina bakin.
    metin, tablo, formul blogu kopyalanmaz. Sadece hesap adi
    listelenir; formul, bagimsiz kaynaktan (standart/kaynak kitap)
    yeniden yazilir.
-3. Her hesap fonksiyonu: docstring + birim + bir test.
+3. Her hesap fonksiyonu: docstring + birim + bir test + bagimsiz referans ornegi.
