@@ -418,8 +418,8 @@ def tava_doluluk(
 
 def dedektor_sayisi(alan_m2: float, tip: str = "duman") -> int:
     """Yangin dedektor sayisi, adet. Duman: 60 m2, isinim: 30 m2
-    kapsama pratik kabul [STANDART-TEYIT: TS HD 60364, IEC 60364]; EN 54-14 yerlesim
-    kurallarina gore teyit edilir."""
+    kapsama pratik kabul [STANDART-TEYIT: EN 54-14]; EN 54-14 yerlesim
+    kurallarina gore teyit edilir; alan/adet bolmesi tek basina dedektor yerlesim tasarimi degildir. Tavan yuksekligi/geometrisi, kirisler, hava akisi, ortam sinifi, kapsama ve kablo/loop limitleri ayrica incelenmelidir."""
     a = float(alan_m2)
     if a <= 0:
         raise ValueError("alan pozitif olmali")
@@ -432,7 +432,7 @@ def dedektor_sayisi(alan_m2: float, tip: str = "duman") -> int:
 
 def yangin_zon(alan_m2: float, zon_max_m2: float = 2000.0) -> int:
     """Yangin alarm zon sayisi, adet. Zon alani EN 54-14 esasli
-    pratik (2000 m2) [STANDART-TEYIT: TS HD 60364, IEC 60364]."""
+    pratik (2000 m2) [STANDART-TEYIT: EN 54-14]. Alan bolmesi tek basina zone tasarimi degildir; cihaz adres kapasitesi, kablo uzunlugu, bolme/kat ayirimi ve alarm stratejisi ayrica kontrol edilmelidir."""
     a = float(alan_m2)
     z = float(zon_max_m2)
     if a <= 0 or z <= 0:
@@ -446,7 +446,7 @@ def acil_aydinlatma(
     """Acil aydinlatma: (armatur_adet, aku_sure_h).
 
     Aydinlik EN 1838 esasli pratik (kacis hatti 1 lx)
-    [STANDART-TEYIT: TS HD 60364, IEC 60364]; sure sinifi (1/3 h) projede secilir.
+    [STANDART-TEYIT: EN 1838, EN 50172]; sure sinifi (1/3 h) projede secilir. Yalnizca alan/lumen oranindan armatür yeri, kacis yolu fotometrisi, uniformluk, engeller ve isaretleme tasarimi cikartilamaz.
     """
     a = float(alan_m2)
     e = float(lux)
@@ -466,7 +466,7 @@ def motor_yol_verme(
 ) -> tuple[float, float]:
     """Motor yol verme: (anma_A, kalkis_A). Kalkis katsayisi: dogrudan
     7, yildiz-ucgen 2.5, soft-starter 3.5, surucu 1.5 pratik kabul
-    [STANDART-TEYIT: TS HD 60364, IEC 60364]; IEC 60947-4-1 kontaktor secimi projede teyit edilir.
+    [STANDART-TEYIT: IEC 60947-4-1]; kalkis akimi ve kontaktor/koruma koordinasyonu motor ve yol verici katalog verileriyle projede teyit edilir.
     """
     p = float(guc_kw)
     u = float(gerilim_v)
@@ -496,7 +496,7 @@ def es_potansiyel(ana_kesit_mm2: float) -> float:
 
 def data_limit(protokol: str = "ethernet") -> float:
     """Data hatti uzunluk siniri, m. EN 50173 esasli pratik tablo
-    [STANDART-TEYIT: TS HD 60364, IEC 60364]; kablo sinifi projede teyit edilir."""
+    [STANDART-TEYIT: EN 50173 ve ilgili protokol/kablo sinifi]; gercek kanal uzunlugu, kategori ve topoloji projede teyit edilir."""
     tablo = {
         "ethernet": 100.0,
         "rs485": 1200.0,
