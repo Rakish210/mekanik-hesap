@@ -174,6 +174,8 @@ class TestBepKarbon(unittest.TestCase):
             lambda: bep_karbon.karbon_emisyon(10, faktor=float("nan")),
             lambda: bep_karbon.faktor_metaverisi("bilinmez"),
             lambda: bep_karbon.karbon_emisyon(float("inf")),
+            lambda: bep_karbon.birincil_enerji(float("inf")),
+            lambda: bep_karbon.birincil_enerji(10, yakit="pelet"),
             lambda: bep_karbon.birim_alan_gosterge(10, 0),
         ):
             with self.assertRaises(ValueError):
