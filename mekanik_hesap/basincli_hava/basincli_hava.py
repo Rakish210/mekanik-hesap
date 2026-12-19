@@ -78,15 +78,28 @@ def basinc_kaybi(
     p_mutlak_bar: float = 8.0,
     katsayi: float = 0.02,
 ) -> float:
-    """Boru basinc kaybi gostergesi, bar. Olcek bagintisi:
-    dp ~ k*L*Qn^2/(p*D^5) [STANDART-TEYIT: TS EN 13443, ISO 8573]; karsi lastirmali
-    on secim icindir, katalog ile dogrulanir."""
-    l_m, d_mm = float(uzunluk_m), float(cap_mm)
-    qn, pm = float(debi_m3h), float(p_mutlak_bar)
-    k = float(katsayi)
-    if l_m < 0 or d_mm <= 0 or qn <= 0 or pm <= 0 or k <= 0:
+    """Duz boruda Darcy-Weisbach basinc kaybi, bar (izotermal yaklasim).
+
+    debi_m3h, 1.01325 bar ve 20 C normal kosullarindaki serbest hava
+    debisidir. p_mutlak_bar hat mutlak basincidir. katsayi Darcy surtunme
+    faktorudur (boyutsuz); fittings/yerel kayiplar dahil degildir.
+    Hava ideal gaz, T=20 C ve hat boyunca ortalama basinc sabit kabul edilir.
+    Proje hesabinda gercek gaz/hat profili ve yerel kayiplar ayrica ele alinmalidir.
+    """
+    l_m, d_m = float(uzunluk_m), float(cap_mm) / 1000.0
+    qn, pm, f = float(debi_m3h), float(p_mutlak_bar), float(katsayi)
+    if l_m < 0 or d_m <= 0 or qn <= 0 or pm <= 0 or not (0 < f < 1):
         raise ValueError("girisler gecerli olmali")
-    return k * l_m * qn**2 / (pm * d_mm**5)
+    p_ref_pa = 101325.0
+    p_pa = pm * 100000.0
+    sicaklik_k = 293.15
+    gaz_sabiti = 287.05
+    q_gercek = (qn / 3600.0) * (p_ref_pa / p_pa)
+    rho = p_pa / (gaz_sabiti * sicaklik_k)
+    alan = math.pi * d_m**2 / 4.0
+    hiz = q_gercek / alan
+    dp_pa = f * (l_m / d_m) * rho * hiz**2 / 2.0
+    return dp_pa / 100000.0
 
 
 def kurutucu_secimi(debi_nm3h: float, artirim: float = 0.15) -> float:
