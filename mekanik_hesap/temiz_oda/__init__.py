@@ -10,6 +10,7 @@ MACO (izin verilen azami tasima) farmasotik temizlik validasyonu ve toksikolojik
 """
 
 import math
+import warnings
 from typing import Optional, Union
 
 # Sinifa gore tipik hava degisim sayisi, 1/h.
@@ -199,18 +200,60 @@ def maco(
     guvenlik: float = 1000.0,
     sonraki_parti_kg: Optional[Union[int, float]] = None,
 ) -> float:
-    """MACO, mg. MACO = TDDa*MBS / (SF*TDDb).
+    """MACO kütlesi, mg: TDDa*MBS / (SF*TDDb).
 
-    TDD: gunluk terapotik doz; MBS: sonraki parti buyuklugu (kg);
-    SF: guvenlik faktoru (oral 1000 pratik). Doz ve SF urune gore secilir; ISO 14644 serisi MACO toksikoloji/temizlik validasyonu dayanağı değildir. Ürün bazlı HBEL/PDE ve temizlik validasyonu kaynaklarıyla ayrıca teyit edilir [STANDART-TEYIT].
-    paylasilan_alan_m2 parametresi eski API uyumlulugu icin tutulur ve MACO
-    kutle sonucuna dahil edilmez; alan basina yuzey limiti ayri hesaplanmalidir.
+    TDD günlük terapötik doz, MBS sonraki ürün partisinin kütlesi (kg),
+    SF toksikolojik/validasyon güvenlik faktörüdür. ISO 14644 MACO kaynağı
+    değildir; HBEL/PDE, ürün toksikolojisi ve onaylı temizlik validasyonu
+    esas alınmalıdır.
+
+    paylasilan_alan_m2 geriye dönük API uyumluluğu için korunmuştur ve
+    2.0 sürümüne kadar kullanımdan kaldırılacaktır. MACO kütlesinin parçası
+    değildir. Alan başına yüzey limiti için maco_yuzey_limiti() kullanın.
     """
     tdda = float(onceki_gunluk_doz_mg)
     tddb = float(sonraki_gunluk_doz_mg)
     mbs = float(parti_buyuklugu_kg if sonraki_parti_kg is None else sonraki_parti_kg)
     sf = float(guvenlik)
+    if not all(math.isfinite(x) for x in (tdda, tddb, mbs, sf)):
+        raise ValueError("Doz, parti kütlesi ve güvenlik faktörü sonlu olmalı")
     if tdda <= 0 or tddb <= 0 or mbs <= 0 or sf <= 0:
-        raise ValueError("girisler pozitif olmali")
-    _ = paylasilan_alan_m2
+        raise ValueError("Doz, parti kütlesi ve güvenlik faktörü pozitif olmalı")
+    if paylasilan_alan_m2 is not None:
+        area = float(paylasilan_alan_m2)
+        if not math.isfinite(area) or area <= 0:
+            raise ValueError("Paylaşılan alan sonlu ve pozitif olmalı")
+        warnings.warn(
+            "paylasilan_alan_m2 maco() içinde kullanılmaz; "
+            "yüzey limiti için maco_yuzey_limiti() kullanın.",
+            DeprecationWarning,
+            stacklevel=2,
+        )
     return tdda * (mbs * 1000000.0) / (sf * tddb)
+
+
+def maco_yuzey_limiti(
+    onceki_gunluk_doz_mg: Union[int, float],
+    sonraki_gunluk_doz_mg: Union[int, float],
+    parti_buyuklugu_kg: Union[int, float],
+    paylasilan_alan_m2: Union[int, float],
+    guvenlik: float = 1000.0,
+    sonraki_parti_kg: Optional[Union[int, float]] = None,
+) -> float:
+    """Paylaşılan yüzey için ortalama MACO sınırı, mg/m².
+
+    MACO kütlesini paylaşılan ekipman yüzey alanına böler. Yüzey dağılımının
+    homojen olduğu varsayımıyla verilen bu değer temizlik validasyon sonucu
+    değildir; swab/rinse planı, HBEL/PDE ve yüzey alanı envanteri ayrıca onaylanır.
+    """
+    area = float(paylasilan_alan_m2)
+    if not math.isfinite(area) or area <= 0:
+        raise ValueError("Paylaşılan alan sonlu ve pozitif olmalı")
+    mass_mg = maco(
+        onceki_gunluk_doz_mg,
+        sonraki_gunluk_doz_mg,
+        parti_buyuklugu_kg,
+        guvenlik=guvenlik,
+        sonraki_parti_kg=sonraki_parti_kg,
+    )
+    return mass_mg / area
