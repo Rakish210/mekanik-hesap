@@ -5,7 +5,7 @@ isletme), ISO 7396-1 (Tibbi gaz boru sistemleri).
 Priz birim debileri, eszamanlilik katsayilari, boru hiz sinirlari
 ve manifold otonomi sureleri hastane tipine gore degisir; deger
 secimi projeye aittir, pratik kabuller [STANDART-TEYIT: HTM 02-01, ISO 7396-1] ile
-isaretlidir. Teyit edilmeden imalata esas alinmaz.
+isaretlidir. Teyit edilmeden imalata esas alinmaz. Bu fonksiyonlar yalnizca ihtiyac/kapasite on tahminidir; hastane gaz sistemi tasarimi degildir. Birim tuketim ve eszamanlilik katsayilari, pik talep senaryolari, kaynak kapasitesi ve N+1 yedeklilik, depo/manifold otonomisi, gaz safligi, basinc kaybi ve terminal priz basinci, alarm/izleme, kaynak degistirme, zon vana konumu, cap/hiz, test ve devreye alma kosullari proje ve guncel ulusal standart metniyle ayri ayri dogrulanmalidir. Yetkin medikal gaz tasarim incelemesi olmadan uygulama veya imalat karari verilemez. ISO katalog metaverisine gore 19.12.2026 itibariyla yayimlanmis metin ISO 7396-1:2016 ve Amd 1:2017'dir; 4. baski 2027-01 icin yayin asamasindadir, henuz yayimlanmis degildir. TSE ulusal benimsemesi ayrica kontrol edilmelidir.
 """
 
 import math
