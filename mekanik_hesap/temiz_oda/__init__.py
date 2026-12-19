@@ -40,9 +40,9 @@ def sinif_debisi(hacim_m3: Union[int, float], iso_sinif: str = "ISO7") -> float:
     return ach_debi(hacim_m3, ACH_TABLOSU[iso_sinif])
 
 
-# ISO 14644-1:2015 Table 1, for integer classes and listed particle sizes.
-# Keys are particle-size tenths of a micrometre. None/not-listed combinations
-# are intentionally absent because the standard marks them not applicable.
+# ISO 14644-1:2015 Table 1 (integer classes) and Annex E, Table E.1
+# (intermediate half-step classes). Keys are particle-size tenths of a micrometre.
+# Missing entries denote the standard's not-applicable / inappropriate cells.
 _ISO_CLASS_LIMITS = {
     1: {1: 10.0},
     2: {1: 100.0, 2: 24.0, 3: 10.0},
@@ -54,10 +54,20 @@ _ISO_CLASS_LIMITS = {
     8: {5: 3520000.0, 10: 832000.0, 50: 29300.0},
     9: {5: 35200000.0, 10: 8320000.0, 50: 293000.0},
 }
+_ISO_HALF_CLASS_LIMITS = {
+    1.5: {1: 32.0},
+    2.5: {1: 316.0, 2: 75.0, 3: 32.0},
+    3.5: {1: 3160.0, 2: 748.0, 3: 322.0, 5: 111.0},
+    4.5: {1: 31600.0, 2: 7480.0, 3: 3220.0, 5: 1110.0, 10: 263.0},
+    5.5: {1: 316000.0, 2: 74800.0, 3: 32200.0, 5: 11100.0, 10: 2630.0},
+    6.5: {1: 3160000.0, 2: 748000.0, 3: 322000.0, 5: 111000.0, 10: 26300.0, 50: 925.0},
+    7.5: {5: 1110000.0, 10: 263000.0, 50: 9250.0},
+    8.5: {5: 11100000.0, 10: 2630000.0, 50: 92500.0},
+}
 
 
 def _round_three_significant(value: float) -> float:
-    """Round a positive concentration to the standard's three significant figures."""
+    """Round a positive concentration to no more than three significant figures."""
     if value == 0:
         return 0.0
     return float(round(value, 2 - math.floor(math.log10(abs(value)))))
@@ -66,24 +76,32 @@ def _round_three_significant(value: float) -> float:
 def iso_ust_limit(sinif_n: Union[int, float], partikul_um: float = 0.5) -> float:
     """ISO 14644-1:2015 maximum concentration, particles/m3.
 
-    Integer classes + sizes in Table 1 use Table 1 values. Intermediate decimal
-    classes or particle sizes not listed in Table 1 use Annex E, Formula E.1:
-    Cn = 10^N * (0.1/D)^2.08, rounded to three significant figures.
-    The standard marks some integer-class/size pairs not applicable; these
-    pairs raise ValueError instead of manufacturing a limit.
+    Integer classes and listed sizes use Table 1; half-step classes and listed
+    sizes use Annex E, Table E.1. Cells marked not applicable / inappropriate
+    raise ValueError. For particle sizes not listed in Table 1, Annex E,
+    Formula E.1 applies: Cn = 10^N * (0.1/D)^2.08, rounded to <=3 significant
+    figures. Only integer and listed half-step class numbers (1 to 9) are accepted.
     """
     n = float(sinif_n)
     d = float(partikul_um)
     if not math.isfinite(n) or not math.isfinite(d) or not (1 <= n <= 9) or not (0.1 <= d <= 5.0):
         raise ValueError("sinif 1-9, cap 0.1-5 um olmali")
     size_key = round(d * 10)
-    if abs(d - size_key / 10.0) < 1e-9 and n.is_integer() and size_key in {1, 2, 3, 5, 10, 50}:
-        limit = _ISO_CLASS_LIMITS.get(int(n), {}).get(size_key)
+    listed_size = abs(d - size_key / 10.0) < 1e-9 and size_key in {1, 2, 3, 5, 10, 50}
+    if listed_size:
+        if n.is_integer():
+            limit = _ISO_CLASS_LIMITS.get(int(n), {}).get(size_key)
+        elif n in _ISO_HALF_CLASS_LIMITS:
+            limit = _ISO_HALF_CLASS_LIMITS[n].get(size_key)
+        else:
+            raise ValueError("ISO sinifi tam sayi veya 0.5 artisli Table E.1 sinifi olmali")
         if limit is None:
-            raise ValueError("ISO 14644-1 Tablo 1 bu sinif/parcacik boyutu icin limit tanimlamiyor")
+            raise ValueError("ISO 14644-1 bu sinif/parcacik boyutu icin limit tanimlamiyor")
         return limit
-    concentration = (10.0**n) * ((0.1 / d) ** 2.08)
-    return _round_three_significant(concentration)
+    if n.is_integer() or n in _ISO_HALF_CLASS_LIMITS:
+        concentration = (10.0**n) * ((0.1 / d) ** 2.08)
+        return _round_three_significant(concentration)
+    raise ValueError("ISO sinifi tam sayi veya 0.5 artisli olmali")
 
 
 # ISO 14644-1:2015 Annex A, A.4.1/Table A.1.
