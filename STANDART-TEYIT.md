@@ -1226,4 +1226,4 @@ Aşağıdaki iki yardımcı fonksiyon katalogdaki 88 fonksiyonluk teyit listesin
 
 ---
 
-88 fonksiyonun envanteri ve kayıt şablonu tamamdır. `tasiyabilirlik` fonksiyonunun tekil kapasite bağıntısı için bir bağımsız sayısal kaynak karşılaştırması yapılmıştır; bu nedenle matematiksel doğrulama sayısı 1/88'dir. Kalan 87 fonksiyonun matematiksel doğrulaması, 88 fonksiyonun Türkiye'deki uygulanacak baskı/madde bazında standart teyidi ve tüm proje onayları açık durumdadır. Bu ayrım güvenlik gerekçesiyle korunur.
+88 hedef fonksiyonun envanteri ve kayıt şablonu tamamdır. Yedi hedef fonksiyon için yalnızca tanımlanmış denklem/örnek girdileri düzeyinde kısmi bağımsız matematiksel karşılaştırma yapılmıştır (7/88); bunlar tüm fonksiyon davranışının, tasarım kabullerinin veya standart uygunluğunun doğrulandığı anlamına gelmez. Kalan 81 hedef için bağımsız matematiksel karşılaştırma yapılmamıştır. 88 hedefin tamamında Türkiye'de uygulanacak standart baskısı/maddesi teyidi 0/88 ve projeye özel kullanım onayı 0/88 olarak açık durumdadır. Bu ayrım güvenlik gerekçesiyle korunur.
