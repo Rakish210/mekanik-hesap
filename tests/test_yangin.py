@@ -38,6 +38,8 @@ class TestYangin(unittest.TestCase):
     def test_sprinkler(self):
         self.assertAlmostEqual(sprinkler_debi(80.0, 1.0), 80.0)
         self.assertAlmostEqual(sprinkler_debi(80.0, 4.0), 160.0)
+        with self.assertRaises(ValueError):
+            sprinkler_debi(1e308, 1e308)
         for args in ((float("nan"), 1.0), (80.0, float("inf")), (True, 1.0)):
             with self.subTest(args=args), self.assertRaises(ValueError):
                 sprinkler_debi(*args)
@@ -45,7 +47,9 @@ class TestYangin(unittest.TestCase):
     def test_zon(self):
         debi, adet = sprinkler_zon(100.0, 5.0, 12.0)
         self.assertAlmostEqual(debi, 500.0)
-        self.assertEqual(adet, 9)  # ceil(100/12); geometric estimate only
+        self.assertEqual(adet, 9)
+        with self.assertRaises(ValueError):
+            sprinkler_zon(1e308, 1e308, 1.0)  # ceil(100/12); geometric estimate only
         for args in (
             (True, 5.0, 12.0),
             (0.0, 5.0, 12.0),
@@ -103,6 +107,8 @@ class TestYangin(unittest.TestCase):
         debi, basinc, jokey = pompa_secimi(60.0, 80.0)
         self.assertAlmostEqual(jokey, 0.6)
         self.assertAlmostEqual(su_deposu(60.0, 60.0), 60.0)
+        with self.assertRaises(ValueError):
+            su_deposu(1e308, 1e308)
         for fn in (
             lambda: pompa_secimi(float("nan"), 80.0),
             lambda: pompa_secimi(60.0, float("inf")),
@@ -165,6 +171,8 @@ class TestYangin(unittest.TestCase):
         v = kopuk_konsantresi(100.0)
         self.assertAlmostEqual(v, 100.0 * 6.5 * 15.0 * 0.03)
         self.assertAlmostEqual(kopuk_konsantresi(100.0, 4.0, 10.0, 0.06), 240.0)
+        with self.assertRaises(ValueError):
+            kopuk_konsantresi(1e308, 1e308, 1e308, 0.5)
         for kwargs in (
             {"alan_m2": float("nan")},
             {"alan_m2": 100.0, "uygulama_ldk_m2": float("inf")},

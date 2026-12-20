@@ -168,3 +168,13 @@ Kullanicinin tasarim girdilerini bilmemesi halinde fonksiyonun hic calismamasi y
 **Onemli:** Bu sayilar evrensel standart degerleri veya tasarim onayi degildir. Referans/on hesap kabulleridir. Gercek sistem miktari; ajan, tehlike/yakit sinifi, net korunan hacim, tasarim sicakligi, irtifa ve uygulanabilir standart/uretici tasarim verileriyle belirlenmelidir. Sicaklik/irtifa duzeltmesi, bosalma suresi, nozul-boru hidroligi ve personel guvenligi fonksiyon kapsaminda degildir.
 
 Bu degisiklik, bolum 7'deki zorunlu parametre API kararini gunceller: parametreler artik atlanabilir, ancak atlanan her parametre icin ilgili referans kabul ve calisma zamani uyarisi devreye girer. Standart uygunlugu veya uygulama onayi anlamina gelmez.
+
+## 10. Ortak sayisal girdi ve sonuc guvenligi — 20.12.2026
+
+Yangin modulu fonksiyonlarinda sayisal girdiler ortak bir dogrulama katmanina alindi. Sonlu olmayan degerler (NaN/sonsuz), bool degerleri, pozitif olmasi gereken alanlarda sifir/negatif degerler ve tam sayi olmasi gereken adetlerde kesirli degerler reddedilir. Sifira izin verilen Hazen-Williams uzunluk/debi ve hidrant statik/artik basinc girdileri ayri olarak ele alinir.
+
+Ayrica aritmetik tasma sonucu olusabilecek sonsuz/temsil edilemeyen hesap sonuclari sessizce dondurulmez; acik ValueError ile bildirilir. Bu koruma, fiziksel uygulanabilirlik veya standart uygunlugu kontrolu degildir; yalnizca sayisal API guvenligidir.
+
+Guncellenen testler Hazen-Williams icin bagimsiz SI sayisal referansi (100 m, 60 m3/h, 100 mm, C=120 -> 5.693569627 mSS), NaN/sonsuz/bool ve tasma durumlarini; diger fonksiyonlarda da girdi sinirlari ve tasma durumlarini kapsar. Bu testlerin CI'da basarili oldugu, ilgili GitHub Actions calismasi tamamlanmadan iddia edilmez.
+
+Modulde 11 public hesap fonksiyonu ve bir private ortak gaz bagintisi bulunur. Bu sayisal dogrulamalar, yangin tesisati standartlarina veya projeye ozel tasarim onayi vermez. Uygulanabilir TS EN/TSE baskilari, mevzuat maddeleri, uretici verileri, hidrolik ag/nozul tasarimi ve yetkin muhendis incelemesi ayri gerekliliklerdir.

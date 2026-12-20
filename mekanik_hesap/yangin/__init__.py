@@ -1,4 +1,4 @@
-"""Yangin tesisati hesaplari (KATALOG.md 7. baslik, 10 hesap).
+"""Yangin tesisati hesaplari (KATALOG.md 7. baslik, 11 public hesap).
 
 Dayanak: TS EN 12845 (sprinkler), TS EN 671 (yangin dolabi),
 TS EN 14384 (hidrant), TS EN 15004 (gazli sondurme),
@@ -44,6 +44,17 @@ def _tam_sayi(deger, ad: str) -> int:
     return int(sayi)
 
 
+def _sonuc_sonlu(deger, ad: str) -> float:
+    """Hesap sonucunun tasinabilir, sonlu bir sayi oldugunu dogrula."""
+    try:
+        sonuc = float(deger)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError(f"{ad} sonlu olarak hesaplanamadi") from exc
+    if not math.isfinite(sonuc):
+        raise ValueError(f"{ad} sonlu degil; girdileri ve birimleri kontrol edin")
+    return sonuc
+
+
 def hazen_williams_kayip(
     uzunluk_m: Union[int, float],
     debi_m3h: Union[int, float],
@@ -60,7 +71,11 @@ def hazen_williams_kayip(
     c = _sonlu_sayi(c, "c")
     q = debi / 3600.0
     d = cap / 1000.0
-    return 10.67 * l_m * q**1.852 / (c**1.852 * d**4.871)
+    try:
+        kayip = 10.67 * l_m * q**1.852 / (c**1.852 * d**4.871)
+    except OverflowError as exc:
+        raise ValueError("Hazen-Williams sonucu sayisal araligi asti") from exc
+    return _sonuc_sonlu(kayip, "Hazen-Williams kaybi")
 
 
 def sprinkler_debi(k_faktor: Union[int, float], basinc_bar: Union[int, float]) -> float:
@@ -70,7 +85,7 @@ def sprinkler_debi(k_faktor: Union[int, float], basinc_bar: Union[int, float]) -
     """
     k = _sonlu_sayi(k_faktor, "k_faktor")
     p = _sonlu_sayi(basinc_bar, "basinc_bar")
-    return k * math.sqrt(p)
+    return _sonuc_sonlu(k * math.sqrt(p), "sprinkler debisi")
 
 
 def sprinkler_zon(
@@ -91,8 +106,11 @@ def sprinkler_zon(
     alan = _sonlu_sayi(tasarim_alani_m2, "tasarim_alani_m2")
     yog = _sonlu_sayi(yogunluk_mm_dk, "yogunluk_mm_dk")
     kapsama = _sonlu_sayi(baslik_kapsama_alani_m2, "baslik_kapsama_alani_m2")
-    tasarim_debisi = alan * yog
-    baslik_adedi = int(math.ceil(alan / kapsama))
+    tasarim_debisi = _sonuc_sonlu(alan * yog, "sprinkler zon debisi")
+    try:
+        baslik_adedi = int(math.ceil(alan / kapsama))
+    except (OverflowError, ValueError) as exc:
+        raise ValueError("geometrik baslik adedi sayisal araligi asti") from exc
     return tasarim_debisi, baslik_adedi
 
 
@@ -109,7 +127,7 @@ def dolap_debi(
     es_zamanli = _tam_sayi(es_zaman, "es_zaman")
     birim_debi = _sonlu_sayi(birim_debi_ldk, "birim_debi_ldk")
     aktif = min(adet, es_zamanli)
-    return aktif * birim_debi
+    return _sonuc_sonlu(aktif * birim_debi, "yangin dolabi debisi")
 
 
 def hidrant_hatti(
@@ -138,7 +156,7 @@ def hidrant_hatti(
     if adet <= 0:
         raise ValueError("hidrant_adet pozitif tam sayi olmali")
     kayip = hazen_williams_kayip(uzunluk_m, toplam * 0.06, cap_mm)
-    basinc = statik + kayip + artik
+    basinc = _sonuc_sonlu(statik + kayip + artik, "hidrant hatti basinci")
     return toplam, basinc
 
 
@@ -157,7 +175,7 @@ def pompa_secimi(
     oran = _sonlu_sayi(jokey_oran, "jokey_oran")
     if oran >= 1.0:
         raise ValueError("jokey_oran 0 ile 1 arasinda olmali")
-    return debi, basinc, debi * oran
+    return debi, basinc, _sonuc_sonlu(debi * oran, "jokey pompa debisi")
 
 
 def su_deposu(debi_m3h: Union[int, float], sure_dk: float = 60.0) -> float:
@@ -167,7 +185,7 @@ def su_deposu(debi_m3h: Union[int, float], sure_dk: float = 60.0) -> float:
     """
     debi = _sonlu_sayi(debi_m3h, "debi_m3h")
     sure = _sonlu_sayi(sure_dk, "sure_dk")
-    return debi * sure / 60.0
+    return _sonuc_sonlu(debi * sure / 60.0, "yangin suyu rezerv hacmi")
 
 
 def _gazli_miktar(
@@ -187,7 +205,7 @@ def _gazli_miktar(
     s = _sonlu_sayi(ozgul_hacim, "ozgul_hacim")
     if c >= 100:
         raise ValueError("konsantrasyon yuzde olarak 100'den kucuk olmali")
-    return v * c / (s * (100.0 - c))
+    return _sonuc_sonlu(v * c / (s * (100.0 - c)), "gazli sondurme ajan miktari")
 
 
 def fm200(
@@ -255,7 +273,7 @@ def co2_miktar(
             "tasarim girdileriyle acikca belirtin"
         )
     f = _sonlu_sayi(faktor_kg_m3, "faktor_kg_m3")
-    return v * f
+    return _sonuc_sonlu(v * f, "CO2 kutle carpimi")
 
 
 def novec1230(
@@ -314,4 +332,4 @@ def kopuk_konsantresi(
     oran = _sonlu_sayi(oran, "oran")
     if oran >= 1.0:
         raise ValueError("oran 0 ile 1 arasinda olmali")
-    return alan * q * sure * oran
+    return _sonuc_sonlu(alan * q * sure * oran, "kopuk konsantresi miktari")
