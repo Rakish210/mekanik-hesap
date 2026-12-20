@@ -1227,3 +1227,23 @@ Aşağıdaki iki yardımcı fonksiyon katalogdaki 88 fonksiyonluk teyit listesin
 ---
 
 88 hedef fonksiyonun envanteri ve kayıt şablonu tamamdır. Yedi hedef fonksiyon için yalnızca tanımlanmış denklem/örnek girdileri düzeyinde kısmi bağımsız matematiksel karşılaştırma yapılmıştır (7/88); bunlar tüm fonksiyon davranışının, tasarım kabullerinin veya standart uygunluğunun doğrulandığı anlamına gelmez. Kalan 81 hedef için bağımsız matematiksel karşılaştırma yapılmamıştır. 88 hedefin tamamında Türkiye'de uygulanacak standart baskısı/maddesi teyidi 0/88 ve projeye özel kullanım onayı 0/88 olarak açık durumdadır. Bu ayrım güvenlik gerekçesiyle korunur.
+
+
+## Standart baskısı kontrolü — ek teyit kaydı (20.12.2026)
+
+Bu ek kayıt, 19.12.2026 tarihli metaveri özetini yeni bulunan birincil katalog kayıtlarıyla tamamlar. **Uluslararası yayın durumu ile Türkiye'deki TS/TS EN kabulü birbirinden ayrıdır.** TSE'nin çevrimiçi standart kataloğu bu incelemede sorgulanabilir sonuç vermedi; bu nedenle aşağıdaki ulusal kabul durumları teyitsiz bırakılmıştır.
+
+| Alan | Uluslararası kaynakta teyit edilen durum | Türkiye'de TS/TS EN kabulü | Uygulama sınırı / açık iş |
+|---|---|---|---|
+| Medikal gaz boru sistemleri | ISO 7396-1:2016 (3. baskı) ve Amd 1:2017 yayımlanmış. ISO kataloğu 4. baskıyı 2027-01 için yayım aşamasında gösteriyor; 20.12.2026 itibarıyla yayımlanmış standart değil. | TSE kayıt numarası, yürürlük ve değişikliklerin kabulü teyitsiz. | Proje tarihindeki yürürlükteki ulusal baskı belirlenmeden ISO 7396-1:2016/Amd 1:2017 tek başına yerel mevzuat kabulü sayılmamalı. Yeni baskı yayımlandığında tekrar kontrol edilmeli. [ISO 7396-1 katalog/lifecycle](https://www.iso.org/standard/87169.html) · [2016 baskısı](https://www.iso.org/standard/60061.html) · [Amd 1:2017](https://www.iso.org/standard/72456.html) |
+| Alçak gerilim tesislerinin genel esasları | IEC 60364-1:2025, 6. baskı, 05.09.2025 tarihinde yayımlanmış ve IEC kataloğunda geçerli. Eski IEC 60364-1:2005 baskısı 2025-09-05 tarihinde geri çekilmiş. | TS HD/TS IEC karşılığı, ulusal farklılıklar ve yürürlük tarihi teyitsiz. | Bu bilgi serinin diğer bölümlerinin 2025 baskısına geçtiğini göstermez. Her hesap için ilgili bölüm (ör. kablo, koruma, topraklama) kendi baskı ve değişiklikleriyle ayrı incelenmeli. [IEC 60364-1:2025](https://webstore.iec.ch/en/publication/63699) · [Eski IEC 60364-1:2005 lifecycle](https://webstore.iec.ch/en/publication/1865) |
+| Temiz oda sınıflandırması | ISO 14644-1:2015, 2. baskı; ISO tarafından 2021'de gözden geçirilip teyit edilmiş ve katalogda güncel sürüm olarak listeleniyor. | TS EN ISO benimseme numarası, yürürlük ve ulusal ek durumu teyitsiz. | Kapsam parçacık konsantrasyonuna göre hava temizliği sınıflandırmasıdır. ACH, HEPA seçimi, basınç kademesi, mikrobiyolojik kalite veya proses validasyonunun tümünü tek başına tanımlamaz. [ISO 14644-1:2015](https://www.iso.org/standard/14644-1) |
+| Pozitif deplasmanlı kompresör kabul testleri | ISO 1217:2009 (4. baskı) ve Amd 1:2016 yayımlanmış. ISO kataloğu 5. baskı için yeni çalışma kalemi (ISO/AWI 1217) gösteriyor; yeni baskı henüz yayımlanmış değil. | TS EN ISO kabulü, değişiklik ve yürürlük teyitsiz. | ISO 1217 performans/kabul test yöntemidir; kompresör kapasite seçiminin tüm sistem tasarım koşullarını tek başına belirlemez. [ISO 1217:2009](https://www.iso.org/standard/44769.html) · [ISO/AWI 1217 çalışma kaydı](https://www.iso.org/standard/93261.html) |
+| Sprinkler sistemleri | BSI kataloğunda BS EN 12845:2015+A2:2026, 30.09.2026 tarihinde yayımlanmış Birleşik Krallık baskısı olarak listeleniyor. | Bu BSI kaydı TS EN 12845'in aynı A2 değişikliğini içerdiğini kanıtlamaz. TSE ulusal kayıt teyitsiz. | Projede uygulanacak TS EN baskısı TSE'den ve ilgili yangın mevzuatından ayrıca doğrulanmalı; BS baskısı otomatik olarak Türkiye'de yürürlükte kabul edilmemeli. [BSI BS EN 12845:2015+A2:2026](https://knowledge.bsigroup.com/products/fixed-firefighting-systems-automatic-sprinkler-systems-design-installation-and-maintenance-4) |
+
+### Bu adımın sonuç sınırı
+
+- Yukarıdaki kayıtlar **yayıncı kataloglarında baskı ve yaşam döngüsü metaverisi** teyididir; standartların tam metin hükümleri, tablo değerleri veya formülleri incelenmiş değildir.
+- TSE ulusal benimseme/yürürlük kaydı teyit edilemediğinden, Türkiye için TS/TS EN baskı ve madde bazlı doğrulama sayısı değişmemiştir: **0/88**.
+- Belirli madde/tablo numaraları yalnızca standardın lisanslı/tam nüshası ve uygulanacak ulusal baskı karşılaştırılarak yazılmalıdır. Bu aşamada madde numarası tahmin edilmemiştir.
+- Bir sonraki incelemede yangın, elektrik ve medikal gaz için TSE kayıt numarası, tadil/ düzeltme listesi, yürürlük/iptal tarihi ve mevzuat atfı resmi kayıt üzerinden belgeye bağlanmalıdır.
