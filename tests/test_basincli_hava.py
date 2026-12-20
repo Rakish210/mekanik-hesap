@@ -38,8 +38,6 @@ class TestBasincliHava(unittest.TestCase):
         )
 
     def test_boru(self):
-        import math
-
         # Ideal-gas conversion from 20 °C / 1.01325 bar(a) free air
         # to the same-temperature line volume at 8 bar(a).
         # Independently evaluated from Q_line=Q_free*P_ref/P_line
