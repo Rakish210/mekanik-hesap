@@ -60,6 +60,10 @@ class TestTemizOda(unittest.TestCase):
     def test_hepa(self):
         self.assertEqual(hepa_sayisi(6000.0, 1000.0), 6)
         self.assertEqual(hepa_sayisi(6100.0, 1000.0), 7)
+        with self.assertRaises(ValueError):
+            hepa_sayisi(float("inf"), 1000.0)
+        with self.assertRaises(ValueError):
+            hepa_sayisi(6000.0, float("nan"))
 
     def test_yuk(self):
         duy, giz = isi_nem_yuku(3600.0, 5.0, 2.0)
@@ -79,11 +83,15 @@ class TestTemizOda(unittest.TestCase):
     def test_hatalar(self):
         for fn in (
             lambda: ach_debi(0, 20),
+            lambda: ach_debi(float("nan"), 20),
+            lambda: ach_debi(100, float("inf")),
             lambda: iso_ust_limit(10),
             lambda: ornek_nokta(0),
             lambda: basinc_kacak_debi(0, 12.5),
             lambda: hepa_sayisi(0),
             lambda: isi_nem_yuku(0),
+            lambda: isi_nem_yuku(100, float("nan"), 2),
+            lambda: isi_nem_yuku(100, 5, float("inf")),
             lambda: maco(0, 1, 1),
         ):
             with self.assertRaises(ValueError):
