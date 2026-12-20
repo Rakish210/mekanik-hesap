@@ -17,6 +17,11 @@ import math
 import warnings
 from typing import Union
 
+
+DOGRULAMA_DURUMU = "dogrulanmamis"
+# Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
+# uygulama kararlarinda kullanilmamalidir (bkz. STANDART-TEYIT.md).
+
 # Hazen-Williams puruzluluk katsayisi icin celik boru on kabulu.
 # Gercek C degeri boru malzemesi, yasi ve durumuna gore proje verisidir.
 C_CELIK = 120.0

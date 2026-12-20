@@ -11,6 +11,11 @@ detayini veya goreli yerdegistirme tahkikini yapmaz. Bu modul yalnizca kaba on i
 import math
 from typing import Union
 
+
+DOGRULAMA_DURUMU = "dogrulanmamis"
+# Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
+# uygulama kararlarinda kullanilmamalidir (bkz. STANDART-TEYIT.md).
+
 # DN'ye gore pratik max aski araligi, m [STANDART-TEYIT: TS 498, Eurocode 8]
 ASKI_MESAFE = {
     15: 2.0,

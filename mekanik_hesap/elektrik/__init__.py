@@ -18,6 +18,11 @@ import math
 from typing import Optional, Union
 
 
+DOGRULAMA_DURUMU = "dogrulanmamis"
+# Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
+# uygulama kararlarinda kullanilmamalidir (bkz. STANDART-TEYIT.md).
+
+
 def _finite_float(value: float, name: str = "girdi") -> float:
     """Bool, donusturulemeyen, NaN ve sonsuz girdileri reddeder."""
     if isinstance(value, bool):

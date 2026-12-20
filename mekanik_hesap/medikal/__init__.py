@@ -12,6 +12,11 @@ import math
 from typing import Union
 
 
+DOGRULAMA_DURUMU = "dogrulanmamis"
+# Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
+# uygulama kararlarinda kullanilmamalidir (bkz. STANDART-TEYIT.md).
+
+
 def oksijen_debi(
     kalemler: list[tuple[Union[int, float], Union[int, float]]],
     eszamanlilik: float = 0.3,

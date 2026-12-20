@@ -10,7 +10,7 @@ yazilir, standart uydurulmaz.
 import math
 from typing import Union
 
-_SU_OMZGUL_ISI = 1.161  # Wh/m3K esdegeri: 1000 kg/m3 * 4.18 kJ/kgK / 3.6
+_SU_OMZGUL_ISI = 1.161  # kWh/m3K esdegeri: 1000 kg/m3 * 4.18 kJ/kgK / 3600 kJ/kWh
 _HAVA_OMZGUL = 0.34  # Wh/m3K: havalandirma isisi icin (TS EN 12831)
 
 _STANDART_CAP = (15, 20, 25, 32, 40, 50, 65, 80, 100, 125, 150, 200)

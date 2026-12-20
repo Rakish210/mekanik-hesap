@@ -14,6 +14,11 @@ from typing import Union
 from mekanik_hesap import colebrook
 
 
+DOGRULAMA_DURUMU = "dogrulanmamis"
+# Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
+# uygulama kararlarinda kullanilmamalidir (bkz. STANDART-TEYIT.md).
+
+
 def ttt_toplam(
     kalemler: list[tuple[Union[int, float], Union[int, float]]],
 ) -> tuple[float, list[float]]:

@@ -13,6 +13,11 @@ import math
 import warnings
 from typing import Optional, Union
 
+
+DOGRULAMA_DURUMU = "dogrulanmamis"
+# Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
+# uygulama kararlarinda kullanilmamalidir (bkz. STANDART-TEYIT.md).
+
 # Sinifa gore tipik hava degisim sayisi, 1/h.
 # Pratik aralik [STANDART-TEYIT: ISO 14644-1/2/4]; ISO 14644 sinif + geri kazanim
 # suresine gore teyit edilir.
