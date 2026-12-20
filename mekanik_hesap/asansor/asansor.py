@@ -1,23 +1,36 @@
-"""Asansor hesaplari (KATALOG.md 9. baslik, 2 hesap).
+"""Asansör ön boyutlandırma ve trafik tahminleri (KATALOG.md 9. başlık).
 
-Dayanak: TS EN 81-20/50 (asansor yapim guvenligi),
-TS EN ISO 4190 (kabin/kuyu olculeri dizisi). Trafik
-hesabinda sefer suresi klasik RTT bagintisidir; doluluk ve
-kapi suresi kabulleri pratik [STANDART-TEYIT: TS EN 81-20/50, TS EN ISO 4190-1].
+Kaynak kapsamı ve baskı durumu:
+- Trafik planlaması: ISO 8100-32:2020 (özellikle saf yukarı yönlü trafik
+  için hesap yöntemi). Bu modüldeki basitleştirilmiş RTT hesabı standardın
+  tam yöntemi değildir.
+- Kabin/kuyu boyut serisi: ISO 8100-30:2019; bu baskı, geri çekilmiş
+  ISO 4190-1:2010'un yerini almıştır.
+- Güvenlik: ISO 8100-1:2026 uluslararası yeni baskıdır. Türkiye'de uygulanacak
+  TS/EN ulusal kabulü, yürürlük tarihi ve proje mevzuatı ayrıca teyit edilmelidir.
+
+Bu modül ön tahmin içindir; üretici seçimi, trafik simülasyonu, mevzuat
+uygunluğu veya nihai asansör tasarımının yerine geçmez.
 """
 
 import math
 from typing import Optional, Union
 
-# EN ISO 4190 esasli yaygin tip dizisi [STANDART-TEYIT: TS EN 81-20/50, TS EN ISO 4190-1]: (kisi, yuk_kg)
+# Yaygın nominal eşleştirmelerden oluşan sınırlı ön seçim listesi; standartta zorunlu/tam liste değildir.
+# (kişi, nominal yük_kg). Nihai kabin ölçüsü ve kullanılabilir alan üretici kataloğundan doğrulanır.
 _TIP: list[tuple[int, int]] = [(4, 320), (6, 450), (8, 630), (10, 800), (13, 1000)]
 
 
 def tip_secimi(
     kisi: Optional[Union[int, float]] = None, yuk_kg: Optional[Union[int, float]] = None
 ) -> tuple[float, float]:
-    """Kabin tipi: (kisi, yuk_kg). Kisi veya yukten bir ust tipe
-    yuvarlanir. Olcu detaylari katalogdan secilir."""
+    """Ön kabin kapasitesi seçimi: (kişi, nominal yük_kg).
+
+    Yalnızca _TIP içindeki yaygın seçeneklerden üst kapasiteyi döndürür.
+    Liste, ISO 8100-30:2019'un eksiksiz veya zorunlu tip tablosu değildir;
+    kabin kullanılabilir alanı, erişilebilirlik, gerçek ölçüler ve üretici
+    ürün gamı ayrıca kontrol edilmelidir.
+    """
     if kisi is None and yuk_kg is None:
         raise ValueError("Kişi sayısı veya yük verilmelidir")
     if kisi is not None and yuk_kg is not None:
@@ -45,10 +58,19 @@ def sefer_suresi(
     kapi_sure_s: float = 10.0,
     durak_sayisi: Optional[Union[int, float]] = None,
 ) -> float:
-    """Tek sefer suresi (RTT), s. RTT = 2*H/v + durak*kapi.
+    """Basitleştirilmiş tek sefer süresi ön tahmini (s).
 
-    H: toplam seyir yuksekligi; durak verilmezse 2*kat/3 pratik
-    kabul [STANDART-TEYIT: TS EN 81-20/50, TS EN ISO 4190-1].
+    Bu fonksiyonun yaklaşık bağıntısı RTT ≈ 2*R/v + S*t_kapi biçimindedir:
+    R = kat*kat_arasi_m toplam modellenen yükselme, S = durak sayısıdır.
+    Durak sayısı verilmezse S = 2*kat/3 kabul edilir.
+
+    Bu, ISO 8100-32:2020 Madde 7 / Formül (12)'deki RTT yöntemi değildir.
+    Standart yöntem ortalama en yüksek dönüş katını, olası durak sayısını,
+    kat uçuş süresini, duruş kayıplarını ve yolcu aktarım süresini içerir.
+    Buradaki yaklaşım ivmelenme/yavaşlama, kapı açma-kapama çevrimi,
+    başlangıç/gecikme, yolcu aktarımı ve trafik dağılımını ayrıştırmaz.
+    Yalnızca kaba ön tahmin olarak kullanılmalı; trafik tasarımı veya
+    standart uygunluğu iddiası için kullanılmamalıdır.
     """
     floors = float(kat)
     spacing = float(kat_arasi_m)
@@ -83,8 +105,16 @@ def sefer_suresi(
 def tasiyabilirlik(
     kabin_kisi: float, sefer_sure_s: float, doluluk: float = 0.7
 ) -> float:
-    """5 dk tasiyabilirlik, kisi. P = kabin*doluluk*300/RTT.
-    Pratik doluluk kabulu [STANDART-TEYIT: TS EN 81-20/50, TS EN ISO 4190-1]."""
+    """Beş dakikalık yukarı yönlü taşıma kapasitesi ön tahmini (kişi/5 dk).
+
+    C_h = 300*P_calc/RTT bağıntısı ISO 8100-32:2020 Madde 7, Formül (8)
+    ile uyumludur. Bu fonksiyon P_calc değerini kabin_kisi*doluluk olarak
+    tahmin eder. Varsayılan 0,70 doluluk evrensel bir standart değeri değil,
+    değiştirilebilir bir tasarım kabulüdür. RTT'nin doğru trafik modeliyle
+    hesaplanması gerekir; bu modüldeki sefer_suresi() çıktısı yalnızca kaba
+    ön tahmindir. Karma trafik ve karmaşık sistemler için uygun trafik
+    analizi/simülasyonu gerekir.
+    """
     kab = float(kabin_kisi)
     rtt = float(sefer_sure_s)
     dol = float(doluluk)
