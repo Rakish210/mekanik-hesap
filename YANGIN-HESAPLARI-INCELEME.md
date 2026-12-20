@@ -154,3 +154,17 @@ API şu şekilde değiştirildi:
 Testlerde 100 m² alan ve 12 m²/başlık açık kapsama girdisiyle 9 başlık geometrik tahmini ve geçersiz/sonlu olmayan girdiler kontrol edilir. Önceki gazlı söndürme değişikliğinden sonra eski imzayla kalmış `novec1230(100.0)` test çağrısı da zorunlu parametreleri açıkça verecek şekilde düzeltildi.
 
 Bu değişiklik standart uygunluğu veya sprinkler sistem tasarım onayı değildir. Uygulanabilir TS EN baskısı, tehlike sınıfı, tasarım alanı, başlık aralıkları/yerleşimi ve hidrolik ağ hesabı ayrıca doğrulanmalıdır.
+
+
+## 9. Gazli sondurme varsayilan girdileri — uyariyla geri yukleme — 20.12.2026
+
+Kullanicinin tasarim girdilerini bilmemesi halinde fonksiyonun hic calismamasi yerine, onceki referans kabuller on hesap amaciyla geri yuklendi. Varsayilan degerler sessiz kullanilmaz; ilgili parametrelerden biri veya ikisi atlandiginda Python `RuntimeWarning` uretilir.
+
+- `fm200`: konsantrasyon girilmezse %8.7; ozgul hacim girilmezse 0.1373 m3/kg.
+- `novec1230`: konsantrasyon girilmezse %5.6; ozgul hacim girilmezse 0.0733 m3/kg.
+- Kullanici her iki degeri veya yalnizca degistirmek istedigi degeri acikca verebilir. Acikca verilen degerler icin varsayim uyarisi uretilmez.
+- Varsayim kullanildiginda uyarida degerler ve tasarim sicakligi, tehlike/yakit sinifi, uygulanabilir standart ve ajan ureticisi verileriyle dogrulama geregi bildirilir.
+
+**Onemli:** Bu sayilar evrensel standart degerleri veya tasarim onayi degildir. Referans/on hesap kabulleridir. Gercek sistem miktari; ajan, tehlike/yakit sinifi, net korunan hacim, tasarim sicakligi, irtifa ve uygulanabilir standart/uretici tasarim verileriyle belirlenmelidir. Sicaklik/irtifa duzeltmesi, bosalma suresi, nozul-boru hidroligi ve personel guvenligi fonksiyon kapsaminda degildir.
+
+Bu degisiklik, bolum 7'deki zorunlu parametre API kararini gunceller: parametreler artik atlanabilir, ancak atlanan her parametre icin ilgili referans kabul ve calisma zamani uyarisi devreye girer. Standart uygunlugu veya uygulama onayi anlamina gelmez.
