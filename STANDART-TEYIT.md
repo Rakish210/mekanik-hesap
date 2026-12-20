@@ -16,11 +16,11 @@
 | Tekil hedef kayıt | 88 / 88 |
 | Kodda mevcut | 88 / 88 |
 | Testlerde doğrudan fonksiyon çağrısı bulunan | 88 / 88 |
-| Bağımsız matematiksel doğrulama (test örneklerinden ayrı kaynak/elle referans karşılaştırması) | 1 / 88 |
+| Bağımsız matematiksel doğrulama (test örneklerinden ayrı kaynak/elle referans karşılaştırması) | 2 / 88 |
 | Madde/baskı bazında standart doğrulaması | 0 / 88 |
 | Projeye özel kullanım onayı | 0 / 88 |
 
-**P0 mühendislik doğrulaması tamamlanmış değildir.** Test takımında 88 fonksiyonun tamamı doğrudan çağrılmaktadır. Yalnızca asansör modülündeki `tasiyabilirlik` fonksiyonunun beş dakikalık kapasite bağıntısı ISO 8100-32:2020 Ek D'deki sayısal örnekle bağımsız olarak karşılaştırılmıştır; bu nedenle matematiksel doğrulama 1/88'dir. Bu kayıt, doluluk varsayımının veya asansör trafik modelinin bütünüyle doğrulandığı anlamına gelmez. Diğer 87 fonksiyon için bağımsız matematiksel doğrulama yapılmamıştır. Madde/baskı bazında Türkiye'deki ulusal kabul ve proje uygunluğu tamamlanmadığından standart doğrulaması ve proje onayı 0/88 olarak kalır.
+**P0 mühendislik doğrulaması tamamlanmış değildir.** Test takımında 88 fonksiyonun tamamı doğrudan çağrılmaktadır. Asansör modülündeki `tasiyabilirlik` fonksiyonunun beş dakikalık kapasite bağıntısı ISO 8100-32:2020 Ek D örneğiyle; basınçlı hava modülündeki `tank_hacmi` fonksiyonunun bağıntısı CAGI Compressed Air & Gas Handbook 7. baskı, Bölüm 4, Şekil 4.28 örneğiyle bağımsız olarak karşılaştırılmıştır. Bu nedenle matematiksel doğrulama sayısı 2/88'dir. Bu kayıtlar yalnızca belirtilen formül ve örnek girdilerinin matematiksel karşılaştırmasını ifade eder; fonksiyonların tüm tasarım kabullerinin/standart uygunluğunun doğrulandığı anlamına gelmez. Diğer 86 fonksiyon için bağımsız matematiksel doğrulama yapılmamıştır. Madde/baskı bazında Türkiye'deki ulusal kabul ve proje uygunluğu tamamlanmadığından standart doğrulaması ve proje onayı 0/88 olarak kalır.
 
 ## Kapatma şartı
 
@@ -82,8 +82,6 @@ Aşağıdaki iki yardımcı fonksiyon katalogdaki 88 fonksiyonluk teyit listesin
 
 #### `sefer_suresi`
 
-#### `sefer_suresi`
-
 - **Kod:** Mevcut. İmza: `def sefer_suresi( kat: int, kat_arasi_m: float, hiz_ms: float, kapi_sure_s: float = 10.0, durak_sayisi: Optional[Union[int, float]] = None, ) -> float:`
 - **Regresyon testi:** `tests/test_asansor.py` içinde `sefer_suresi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kodun gerçek hesabı):** `RTT ≈ 2*R/v + S*t_kapi` [s]; `R = kat*kat_arasi_m` toplam modellenen yükselme [m], `S` durak sayısı, `v` [m/s], `t_kapi` [s]. Durak verilmezse `S=2*kat/3` kabul edilir.
@@ -104,19 +102,18 @@ Aşağıdaki iki yardımcı fonksiyon katalogdaki 88 fonksiyonluk teyit listesin
 
 ### mekanik_hesap/basincli_hava/basincli_hava.py
 
-**Modülün beyan ettiği kaynak/dayanak (aday kaynak; henüz doğrulanmadı):** Basincli hava hesaplari (KATALOG.md 10. baslik, 4 hesap). Dayanak: ISO 1217 (kompresor hacimsel debi deneyi), TS EN 1012 (kompresor guvenligi). Tuketim toplama, tank ve boru bagintilari genel muhendislik esaslidir; eszamanlilik ve kayip kabulleri pratik [STANDART-TEYIT: TS EN 13443, ISO 8573].
+**Kaynak ve kapsam (20.12.2026):** ISO 1217 kompresör hacimsel debi performans deneyini, ISO 8573 basınçlı hava saflık sınıflarını kapsar; bu standartlar tank hacmi bağıntısının doğrudan kaynağı değildir. `tank_hacmi` genel mühendislik bağıntısı CAGI Compressed Air & Gas Handbook, 7. baskı (2021), Bölüm 4, Şekil 4.27–4.28 ile karşılaştırılmıştır. Basınçlı kap tasarım standardı veya Türkiye'de geçerli ulusal mevzuat uygunluğu bu kayıt kapsamında teyit edilmemiştir. [CAGI Handbook, Chapter 4](https://www.cagi.org/assets/documents/pdfs/handbook/Chapter_4_handbook_Final2021.pdf#page=54).
 
 #### `tank_hacmi`
 
 - **Kod:** Mevcut. İmza: `def tank_hacmi( debi_m3min: float, dp_bar: float = 1.0, bos_sure_dk: float = 2.0, p_atm_bar: float = 1.0, ) -> float:`
-- **Regresyon testi:** `tests/test_basincli_hava.py` içinde `tank_hacmi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
-- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Hava tanki hacmi, L. V = Q*t*Patm/dp pratik bagintisi [STANDART-TEYIT: TS EN 13443, ISO 8573].
-- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
-- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
-- **Madde/tablo/ek:** Doğrulanmadı.
-- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
-- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
-- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+- **Regresyon ve bağımsız referans testi:** `tests/test_basincli_hava.py::TestBasincliHava.test_tank_cagi_reference` CAGI el kitabındaki SI'ye çevrilmiş örneği karşılaştırır.
+- **Formül ve birim:** `V = Q_free*t*P_atm/ΔP` [m³]; litre için ×1000. `Q_free` serbest hava tüketimi [m³/min], `t` [min], `P_atm` mutlak atmosfer basıncı [bar(a)], `ΔP=P1−P2` tankın izin verilen basınç farkı [bar].
+- **Bağımsız referans:** CAGI örneği: 62 cfm, 15 s, 100→85 psig, `P_atm=14.5 psia`; sonuç yaklaşık 14.98 ft³ = 424.28 L. Test, girdileri SI'ye dönüştürerek aynı sonucu denetler.
+- **Kabuller/geçerlilik:** İdeal gaz ve yaklaşık sabit sıcaklık; hesap aralığında kompresörün tanka hava beslemediği varsayılır. Kompresör eşzamanlı besliyorsa net serbest hava debisi (talep−besleme) kullanılmalıdır. `p_atm_bar=1.0` varsayılanı yaklaşık kabuldür; rakım/yerel atmosfer basıncı farklıysa gerçek mutlak değer girilmelidir. Basınçlı kap mekanik tasarımı, emniyet donanımı, çevrim sıklığı ve mevzuat uygunluğu kapsam dışıdır.
+- **Bağımsız matematiksel sonuç:** Formülün bu örnek için kodla hesaplanan SI sonucu 424.28 L; matematiksel karşılaştırma = tamamlandı.
+- **Standart/proje sonucu:** Doğrudan tank boyutlandırma standardı veya TSE ulusal baskı teyidi yapılmadı; standart doğrulama = hayır; proje onayı = hayır.
+- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama (bağıntı örnek karşılaştırması) = evet; standart doğrulama = hayır; proje onayı = hayır.
 
 #### `boru_capi`
 
