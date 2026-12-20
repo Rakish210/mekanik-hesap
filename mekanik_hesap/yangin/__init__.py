@@ -91,21 +91,27 @@ def dolap_debi(
 
 def hidrant_hatti(
     hidrant_adet: int,
-    birim_debi_ldk: float = 1900.0 / 12,
+    toplam_debi_ldk: float = 1900.0,
     uzunluk_m: Union[int, float] = 100.0,
     cap_mm: Union[int, float] = 100.0,
     statik_mss: float = 10.0,
-    artik_mss: float = 70.0,
+    artik_mss: float = 700000.0 / (1000.0 * 9.80665),
 ) -> tuple[float, float]:
-    """Hidrant hatti: (toplam_debi_Ldk, pompa_basinci_mSS).
+    """Hidrant hatti: (toplam_debi_Ldk, yaklasik pompa basinci_mSS).
 
-    Birim debi ve artik basinc BYKHY m.95 esasli pratik kabul
-    [STANDART-TEYIT: TS EN 12845, TS EN 671]; kayip Hazen-Williams ile bulunur.
+    BYKHY Madde 95(2) minimum toplam sistem tasarim debisini 1900 L/dk
+    ve hidrant cikis basincini 700 kPa olarak tanimlar. Debi hidrant
+    adediyle carpilmaz: hidrant_adet yalnizca pozitiflik kontroludur.
+    toplam_debi_ldk daha yuksek tehlike sinifi/proje talebi icin acikca
+    artirilabilir. Basinc; statik kot + tek hat Hazen-Williams kaybi +
+    700 kPa cikis basincinin mSS karsiligidir. Bu basit tek-hat tahminidir;
+    ring/ag hidroligi, eszamanli hidrant dagilimi, fittings ve gercek
+    boru ic capi hesaplanmaz. Nihai tasarim degildir.
     """
     adet = int(hidrant_adet)
-    if adet <= 0 or float(birim_debi_ldk) <= 0:
-        raise ValueError("hidrant adedi ve birim debi pozitif olmali")
-    toplam = adet * float(birim_debi_ldk)
+    toplam = float(toplam_debi_ldk)
+    if adet <= 0 or not math.isfinite(toplam) or toplam <= 0:
+        raise ValueError("hidrant adedi ve toplam sistem debisi pozitif ve sonlu olmali")
     kayip = hazen_williams_kayip(uzunluk_m, toplam * 0.06, cap_mm)
     basinc = float(statik_mss) + kayip + float(artik_mss)
     return toplam, basinc
@@ -182,14 +188,27 @@ def fm200(
     return miktar, int(math.ceil(alan / float(nozul_kapsama_m2)))
 
 
-def co2_miktar(hacim_m3: Union[int, float], faktor_kg_m3: float = 1.2) -> float:
-    """CO2 sondurme miktari, kg. Toplam basma pratik faktor
-    [STANDART-TEYIT: TS EN 12845, TS EN 671]; yuksek/alcak basinc secimi projeye aittir.
+def co2_miktar(
+    hacim_m3: Union[int, float], faktor_kg_m3: Union[int, float, None] = None
+) -> float:
+    """Yalnizca acikca verilen faktorle CO2 kütle carpimi, kg.
 
-    CO2 icin ayri kaynak adayi ISO 6183:2022'dir; ISO 14520-1 CO2'yi kapsamaz. Konsantrasyon/ozgul katsayi ve personel maruziyet/kaçış koşullari kaynak metniyle dogrulanmadan tasarim amacli kullanilamaz."""
-    v, f = float(hacim_m3), float(faktor_kg_m3)
-    if v <= 0 or f <= 0:
-        raise ValueError("hacim ve faktor pozitif olmali")
+    Evrensel bir kg/m3 katsayisi yoktur; faktor varsayilani bilerek
+    kaldirilmistir. Faktor, uygulanabilir tasarim standardi (ISO 6183),
+    tehlike/yakit turu, korunan hacim ve yetkili tasarim girdileriyle
+    belirlenmeden bu fonksiyon sistem miktari vermez. Bu fonksiyon
+    CO2 sistem tasarimi, konsantrasyon/hold-time, aciklik telafisi,
+    nozul-boru hidroligi veya personel guvenligi hesabini yapmaz.
+    """
+    v = float(hacim_m3)
+    if faktor_kg_m3 is None:
+        raise ValueError(
+            "CO2 faktorunu varsaymayin; uygulanabilir standart ve proje "
+            "tasarim girdileriyle acikca belirtin"
+        )
+    f = float(faktor_kg_m3)
+    if not math.isfinite(v) or not math.isfinite(f) or v <= 0 or f <= 0:
+        raise ValueError("hacim ve faktor pozitif ve sonlu olmali")
     return v * f
 
 
