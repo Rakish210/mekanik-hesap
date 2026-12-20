@@ -55,22 +55,19 @@ class TestBasincliHava(unittest.TestCase):
                 boru_capi(*args)
 
     def test_kayip(self):
-        import math
-
-        uzunluk, cap_mm, debi, basinc_bar, surtunme = 50.0, 40.0, 200.0, 8.0, 0.02
-        cap_m = cap_mm / 1000.0
-        p1_pa = basinc_bar * 100000.0
-        rho_ref = 101325.0 / (287.05 * 293.15)
-        mass_flow = rho_ref * debi / 3600.0
-        area = math.pi * cap_m**2 / 4.0
-        mass_flux = mass_flow / area
-        p2_square = p1_pa**2 - surtunme * uzunluk / cap_m * mass_flux**2 * 287.05 * 293.15
-        beklenen = (p1_pa - math.sqrt(p2_square)) / 100000.0
+        # Independent benchmark generated from the complete isothermal
+        # ideal-gas pipe-flow relation (including the acceleration term):
+        # p1=8 bar(a), p2=7.9 bar(a), L=100 m, D=50 mm, f_D=0.02.
+        # The corresponding free-air flow at 20 °C / 1.01325 bar(a) is
+        # 403.3402287718 m3/h.
         self.assertAlmostEqual(
-            basinc_kaybi(uzunluk, cap_mm, debi, basinc_bar, surtunme), beklenen
+            basinc_kaybi(100.0, 50.0, 403.3402287718, 8.0, 0.02),
+            0.1,
+            places=8,
         )
         self.assertGreater(basinc_kaybi(100, 40, 200), basinc_kaybi(50, 40, 200))
-        # Aynı serbest debide giriş mutlak basıncı düştükçe hız ve kayıp artar.
+        # At equal free-air flow, lowering absolute inlet pressure increases
+        # line velocity and pressure loss.
         self.assertGreater(
             basinc_kaybi(50, 40, 200, 6.0),
             basinc_kaybi(50, 40, 200, 8.0),
