@@ -110,10 +110,21 @@ def hidrant_hatti(
     """
     adet = int(hidrant_adet)
     toplam = float(toplam_debi_ldk)
-    if adet <= 0 or not math.isfinite(toplam) or toplam <= 0:
-        raise ValueError("hidrant adedi ve toplam sistem debisi pozitif ve sonlu olmali")
+    statik, artik = float(statik_mss), float(artik_mss)
+    if (
+        adet <= 0
+        or not math.isfinite(toplam)
+        or toplam <= 0
+        or not math.isfinite(statik)
+        or statik < 0
+        or not math.isfinite(artik)
+        or artik < 0
+    ):
+        raise ValueError(
+            "hidrant adedi/debisi pozitif; statik ve artik basinc sonlu ve negatif olmayan olmali"
+        )
     kayip = hazen_williams_kayip(uzunluk_m, toplam * 0.06, cap_mm)
-    basinc = float(statik_mss) + kayip + float(artik_mss)
+    basinc = statik + kayip + artik
     return toplam, basinc
 
 
