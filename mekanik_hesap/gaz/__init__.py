@@ -30,7 +30,16 @@ def ttt_toplam(
 def hbk_hiz(
     Q: Union[int, float], P: Union[int, float], Dmm: Union[int, float]
 ) -> float:
-    """Hat ici gaz hizi, m/s."""
+    """Hat içi gaz hızı, m/s; V=378*Q/(D²*P_abs).
+
+    Q'nun debi referans sıcaklığı ve boru içindeki gerçek gaz sıcaklığı
+    bağıntının 378 katsayısıyla tutarlı olmalıdır. Bulunan Çinigaz şartname
+    metni Q'yu 1,013 bar ve 15 °C olarak tanımlarken, farklı dağıtım
+    şartnamelerinde 353,677 katsayısı da kullanılmaktadır. Bu katsayılar
+    evrensel değildir; proje dağıtım şirketinin güncel şartnamesindeki
+    referans koşulları doğrulanmadan farklı gaz hacim bazlarına uygulanmaz.
+    P mutlak basınçtır, D gerçek iç çaptır.
+    """
     Q = float(Q)
     P = float(P)
     Dmm = float(Dmm)
@@ -138,11 +147,16 @@ def boru_capi(
     basinc_mbar: Union[int, float],
     hiz_sinir_ms: float = 6.0,
 ) -> float:
-    """HBK boru capi, mm; bir ust standart capa yuvarlanir.
+    """Ön gaz boru çapı seçimi, mm; bir üst dizin çapına yuvarlanır.
 
-    V = 378*Q/(P*D2) bagintisindan hiz sinirini saglayan cap.
-    Hiz siniri TS 7363 esasli pratik [STANDART-TEYIT: TS 7363, TS 13384].
+    V = 378*Q/(P_abs*D²) bağıntısına göre hız sınırını sağlayan çapı seçer.
+    378 katsayısının debi referans koşulu ve gaz çalışma sıcaklığı yerel
+    dağıtım şirketi şartnamesiyle teyit edilmelidir; farklı referans sıcaklık
+    ve katsayılar için sonuç geçerli olmayabilir. P mutlak basınçtır.
+    Bu işlem sürtünme basınç kaybı, gerçek boru iç çapı/et kalınlığı veya
+    regülatör ve sayaç kayıplarının nihai kontrolünün yerine geçmez.
     """
+
     q = float(debi_m3h)
     basinc = float(basinc_mbar)
     p_bar = (1013.25 + basinc) / 1000.0
