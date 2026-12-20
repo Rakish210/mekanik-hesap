@@ -10,6 +10,11 @@ standart uydurulmaz.
 import math
 from typing import Union
 
+
+DOGRULAMA_DURUMU = "dogrulanmamis"
+# Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
+# uygulama kararlarinda kullanilmamalidir (bkz. docs/STANDART-TEYIT.md).
+
 _STANDART_CAP = (15, 20, 25, 32, 40, 50, 65, 80, 100, 125, 150, 200)
 
 # Pratik cihaz birim debileri, L/s [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056]

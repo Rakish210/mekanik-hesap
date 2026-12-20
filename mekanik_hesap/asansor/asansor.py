@@ -17,6 +17,11 @@ from typing import Optional, Union
 
 from mekanik_hesap._dogrulama import sonlu_hepsi
 
+
+DOGRULAMA_DURUMU = "dogrulanmamis"
+# Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
+# uygulama kararlarinda kullanilmamalidir (bkz. docs/STANDART-TEYIT.md).
+
 # Yaygın nominal eşleştirmelerden oluşan sınırlı ön seçim listesi; standartta zorunlu/tam liste değildir.
 # (kişi, nominal yük_kg). Nihai kabin ölçüsü ve kullanılabilir alan üretici kataloğundan doğrulanır.
 _TIP: list[tuple[int, int]] = [(4, 320), (6, 450), (8, 630), (10, 800), (13, 1000)]

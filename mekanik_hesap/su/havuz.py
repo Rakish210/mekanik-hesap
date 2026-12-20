@@ -6,6 +6,10 @@ ve isitma kabulleri tip secimidir [STANDART-TEYIT: DIN 19643, TS 11899]; isletme
 sartnamesi ile netlestirilir.
 """
 
+DOGRULAMA_DURUMU = "dogrulanmamis"
+# Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
+# uygulama kararlarinda kullanilmamalidir (bkz. docs/STANDART-TEYIT.md).
+
 
 def havuz_hacim(uzunluk_m: float, genislik_m: float, derinlik_m: float) -> float:
     """Havuz su hacmi, m3. V = L*B*h_ort."""

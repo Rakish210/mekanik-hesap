@@ -29,11 +29,18 @@
 ## Kod
 
 - Genel (alt cizgisiz) fonksiyon sayisi: 213
-- Dogrulanmamis olarak isaretli modul sayisi: 6
+- Dogrulanmamis olarak isaretli modul sayisi: 13
+  - `mekanik_hesap/asansor/asansor.py`
+  - `mekanik_hesap/basincli_hava/basincli_hava.py`
+  - `mekanik_hesap/ek/baca_cekis.py`
+  - `mekanik_hesap/ek/lejyonella.py`
   - `mekanik_hesap/ek/sismik_aski.py`
   - `mekanik_hesap/elektrik/__init__.py`
   - `mekanik_hesap/gaz/__init__.py`
+  - `mekanik_hesap/hvac/havalandirma.py`
   - `mekanik_hesap/medikal/__init__.py`
+  - `mekanik_hesap/su/havuz.py`
+  - `mekanik_hesap/su/sihhi.py`
   - `mekanik_hesap/temiz_oda/__init__.py`
   - `mekanik_hesap/yangin/__init__.py`
 

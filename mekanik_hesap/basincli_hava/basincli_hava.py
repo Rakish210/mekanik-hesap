@@ -14,6 +14,11 @@ from typing import Union
 from mekanik_hesap._dogrulama import sonlu_hepsi
 
 
+DOGRULAMA_DURUMU = "dogrulanmamis"
+# Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
+# uygulama kararlarinda kullanilmamalidir (bkz. docs/STANDART-TEYIT.md).
+
+
 def tuketim_toplam(
     kalemler: list[tuple[Union[int, float], Union[int, float]]],
     eszamanlilik: float = 0.7,

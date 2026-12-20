@@ -11,6 +11,11 @@ from typing import Union
 
 from mekanik_hesap._dogrulama import sonlu_hepsi
 
+
+DOGRULAMA_DURUMU = "dogrulanmamis"
+# Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
+# uygulama kararlarinda kullanilmamalidir (bkz. docs/STANDART-TEYIT.md).
+
 _R_HAVA = 287.0  # J/(kg.K)
 _G = 9.81
 

@@ -23,6 +23,11 @@ from typing import Union
 from mekanik_hesap._dogrulama import sonlu_hepsi
 
 
+DOGRULAMA_DURUMU = "dogrulanmamis"
+# Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
+# uygulama kararlarinda kullanilmamalidir (bkz. docs/STANDART-TEYIT.md).
+
+
 def taze_hava(kisi: Union[int, float], qp_m3h: float = 30.0) -> float:
     """Taze hava debisi, m3/h. V = n*qp.
 

@@ -7,6 +7,11 @@ plani esastir.
 
 from typing import Union
 
+
+DOGRULAMA_DURUMU = "dogrulanmamis"
+# Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
+# uygulama kararlarinda kullanilmamalidir (bkz. docs/STANDART-TEYIT.md).
+
 # Skor -> seviye esikleri [STANDART-TEYIT]
 SEVIYE = ((34, "dusuk"), (66, "orta"), (100, "yuksek"))
 
