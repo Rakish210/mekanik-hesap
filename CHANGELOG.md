@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0
+
+- Surum numarasi 1.0.0'dan 0.2.0'a cekildi: `1.0.0` kararli API ve dogrulanmis hesap garantisi ima ederdi; 88 fonksiyonun 0'i standart maddesiyle teyitli degil (bkz. docs/DURUM.md). Onceki 1.0.0 etiketi yayimlanmamis bir paket surumuydu ve geriye donuk olarak degistirilmedi.
+- `py.typed` isaretcisi eklendi; tip bilgisi kullanicilara iletilir.
+- Dokumantasyon: `mkdocs.yml` ile API referansi (mkdocstrings); CI'da `mkdocs build --strict`.
+- `CONTRIBUTING.md` ve `SECURITY.md` eklendi.
+- `.github/workflows/release.yml`: `vX.Y.Z` etiketiyle surum dogrulamasi, kontroller, dagitim denetimi (`twine check`) ve GitHub release olusturma. PyPI yayimi bilincli olarak kapsam disinda birakildi.
+- `.gitignore` uretilen artefaktlari (coverage, dist, cache, site) kapsar.
+- Adim 1-5 (yol haritasi) ve yapilmayan P2 maddeleri tamamlandi.
+
 ## Unreleased
 
 - Yol haritasi adim 5: birim sistemi karari `docs/BIRIM-SISTEMI.md` ile kaydedildi (sonek konvansiyonu; pint reddedildi). `scripts/birim_denetimi.py` yeni birim soneksiz public parametreleri CI'da reddeder; eski ~230 kayit `docs/birim-taban.txt` ile dondurulmustur.

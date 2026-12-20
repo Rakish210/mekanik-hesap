@@ -46,3 +46,7 @@ jobs:
           python scripts/check_module_coverage.py
       - name: Build source and wheel distributions
         run: python -m build
+      - name: Check distributions metadata
+        run: twine check dist/*
+      - name: Build API documentation (strict)
+        run: mkdocs build --strict -d site

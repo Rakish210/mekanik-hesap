@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mekanik-hesap"
-version = "1.0.0"
+version = "0.2.0"
 description = "Mekanik tesisat hesap kutuphanesi: TTT/HBK/ML/kesif hesap motoru"
 readme = "README.md"
 license = "MIT"
@@ -18,10 +18,16 @@ dev = [
     "ruff==0.6.9",
     "mypy==1.11.2",
     "build>=1.2",
+    "twine>=5",
+    "mkdocs>=1.6,<2",
+    "mkdocstrings[python]>=0.25",
 ]
 
 [tool.setuptools.packages.find]
 include = ["mekanik_hesap*"]
+
+[tool.setuptools.package-data]
+mekanik_hesap = ["py.typed"]
 
 [tool.ruff]
 target-version = "py311"

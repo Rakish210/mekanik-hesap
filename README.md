@@ -59,6 +59,12 @@ Coverage raporundaki toplam kapsam %85'in altına veya herhangi bir kaynak modü
 
 MIT. Ayrıntılar için `LICENSE` dosyasına bakın.
 
+## Katkı ve güvenlik
+
+- Katkı kuralları: `CONTRIBUTING.md`
+- Güvenlik ve hatalı sonuç bildirimi: `SECURITY.md`
+- API referansı: `mkdocs build --strict -d site` ile üretilir (`mkdocs.yml`).
+
 ## Katkı kuralları
 
 1. Her modül, dayandığı standardı dosya başında belirtir (örnek: `TS EN 12831`, `TS 7363`). Bilinmeyen standart uydurulmaz; `[STANDART-TEYIT]` ifadesi kullanılır.
