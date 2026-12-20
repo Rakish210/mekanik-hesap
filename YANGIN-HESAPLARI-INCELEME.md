@@ -118,3 +118,20 @@ Testler hidrant toplam debisinin hidrant adedinden bağımsız kaldığını, a�
 **Önemli API değişikliği:** `hidrant_hatti(..., birim_debi_ldk=...)` kullanan çağrılar `toplam_debi_ldk=...` biçimine geçirilmelidir. `co2_miktar(hacim)` çağrıları artık açıkça belirlenmiş `faktor_kg_m3` vermelidir; rastgele katsayıyla üretim hesabı yapılmamalıdır.
 
 Bu düzeltmeler mevzuata/standarda tam uygunluk veya proje tasarım onayı anlamına gelmez. Tam hidrolik ağ hesabı, ulusal standart baskısı ve yetkin mühendis kontrolü hâlâ gereklidir.
+
+
+## 7. Gazlı söndürme girdilerinin güvenli API sınırı — 20.12.2026
+
+FM-200 (HFC-227ea) ve FK-5-1-12 fonksiyonlarında daha önce varsayılan olarak kullanılan konsantrasyon ve özgül hacim değerleri, bütün tehlike/yakıt sınıfları ve tasarım sıcaklıkları için geçerli oldukları kanıtlanmış değerler değildir. ISO 14520-9:2019 ve ISO 14520-5:2024 baskı metaverisi tek başına seçilen tasarım konsantrasyonunu, sıcaklığı, ulusal TS EN benimsemesini veya proje uygunluğunu doğrulamaz.
+
+Bu nedenle API'de şu değişiklikler yapıldı:
+
+- `fm200` artık `konsantrasyon` ve `ozgul_hacim` girdilerini açıkça ister; sessiz %8.7 / 0.1373 varsayılanları kaldırıldı.
+- `novec1230` artık `konsantrasyon` ve `ozgul_hacim` girdilerini açıkça ister; sessiz %5.6 / 0.0733 varsayılanları kaldırıldı.
+- Ortak `_gazli_miktar` fonksiyonu hacim, konsantrasyon ve özgül hacim için NaN/sonsuz değerleri reddeder.
+- Fonksiyon dokümantasyonları sıcaklık/irtifa düzeltmesi, boşalma süresi, nozul/boru hidrolikleri ve personel güvenliğinin hesaplanmadığını açıkça belirtir.
+- FM-200 fonksiyonundaki alan verilmediğinde dönen tek nozul değeri yalnızca yer tutucudur; seçilmiş gerçek nozul adedi olarak yorumlanmamalıdır.
+
+**API değişikliği:** `fm200(hacim)` ve `novec1230(hacim)` çağrıları artık eksik argüman nedeniyle hata verir. Çağıran kod, uygulanabilir standart/üretici dokümanı ve proje tasarım koşullarıyla belirlenmiş `konsantrasyon` ve `ozgul_hacim` değerlerini açıkça sağlamalıdır. Eski sayısal değerlerin testlerde açıkça geçirilmesi, bu değerlerin tasarım için onaylandığı anlamına gelmez.
+
+Bu değişiklikler gazlı söndürme sistem tasarımını tamamlamaz; yalnızca doğrulanmamış varsayılanları kaldırır ve sayısal giriş doğrulamasını güçlendirir. Yetkin tasarımcı incelemesi ve lisanslı standart/üretici verileri gereklidir.
