@@ -14,6 +14,7 @@ edilmeden uygulama/imalat icin kullanilamaz. ISO katalog metaverisinde genel gaz
 """
 
 import math
+import warnings
 from typing import Union
 
 # Hazen-Williams puruzluluk katsayisi, celik boru pratik kabul
@@ -198,18 +199,42 @@ def _gazli_miktar(
 
 def fm200(
     hacim_m3: Union[int, float],
-    konsantrasyon: float,
-    ozgul_hacim: float,
+    konsantrasyon: Union[int, float, None] = None,
+    ozgul_hacim: Union[int, float, None] = None,
     nozul_kapsama_m2: float = 30.0,
     alan_m2: float = 0.0,
 ) -> tuple[float, int]:
-    """FM200 (HFC-227ea) miktari: (kg, nozul_adet). TS EN 15004-5.
+    """FM200 (HFC-227ea) miktari: (kg, nozul_adet), yalnizca on hesap.
 
-    Konsantrasyon ve nozul kapsama alani proje/CPD degeridir
-    [STANDART-TEYIT: TS EN 12845, TS EN 671]; alan verilmezse nozul 1 doner.
-    
+    Konsantrasyon verilmezse %8.7, ozgul_hacim verilmezse 0.1373 m3/kg
+    referans kabulu kullanilir ve RuntimeWarning uretilir. Bunlar evrensel
+    tasarim degerleri degildir; tehlike/yakit sinifi, tasarim sicakligi,
+    uygulanabilir standart ve ajan ureticisi verileriyle dogrulanmalidir.
+    Degistirmek icin kendi belirlediginiz konsantrasyon ve ozgul_hacmi
+    acikca girin. Nozul kapsama alani ve alan da proje girdisidir.
 
-    FM-200 HFC-227ea icin ISO kaynak adayi ISO 14520-9:2019'dur. Bu yalnizca baski metaverisidir; ulusal TS EN benimsemesi, konsantrasyon, sicaklik/irtifa duzeltmesi, bosalma suresi, nozul hidroligi ve personel guvenligi ayrica teyit edilmelidir."""
+    ISO 14520-9:2019 baski metaverisi tek basina ulusal TS EN benimsemesini,
+    tasarim konsantrasyonunu veya sistem uygunlugunu kanitlamaz. Sicaklik/
+    irtifa duzeltmesi, bosalma suresi, nozul/boru hidroligi ve personel
+    guvenligi bu fonksiyonda hesaplanmaz.
+    """
+    varsayilanlar = []
+    if konsantrasyon is None:
+        konsantrasyon = 8.7
+        varsayilanlar.append("%8.7 konsantrasyon")
+    if ozgul_hacim is None:
+        ozgul_hacim = 0.1373
+        varsayilanlar.append("0.1373 m3/kg ozgul hacim")
+    if varsayilanlar:
+        warnings.warn(
+            "FM-200 on hesap varsayimi kullaniliyor: "
+            + " ve ".join(varsayilanlar)
+            + ". Tasarim sicakligi, tehlike/yakit sinifi, uygulanabilir "
+              "standart ve uretici verileriyle dogrulayin; gerekirse "
+              "konsantrasyon ve ozgul_hacmi acikca girin.",
+            RuntimeWarning,
+            stacklevel=2,
+        )
     miktar = _gazli_miktar(hacim_m3, konsantrasyon, ozgul_hacim)
     alan = float(alan_m2)
     if alan <= 0:
@@ -244,14 +269,41 @@ def co2_miktar(
 
 
 def novec1230(
-    hacim_m3: Union[int, float], konsantrasyon: float, ozgul_hacim: float
+    hacim_m3: Union[int, float],
+    konsantrasyon: Union[int, float, None] = None,
+    ozgul_hacim: Union[int, float, None] = None,
 ) -> float:
-    """Novec 1230 (FK-5-1-12) miktari, kg. TS EN 15004-2.
+    """Novec 1230 (FK-5-1-12) miktari, kg; yalnizca on hesap.
 
-    Konsantrasyon proje/CPD degeridir [STANDART-TEYIT: TS EN 12845, TS EN 671].
-    
+    Konsantrasyon verilmezse %5.6, ozgul_hacim verilmezse 0.0733 m3/kg
+    referans kabulu kullanilir ve RuntimeWarning uretilir. Bunlar evrensel
+    tasarim degerleri degildir; tehlike/yakit sinifi, tasarim sicakligi,
+    uygulanabilir standart ve ajan ureticisi verileriyle dogrulanmalidir.
+    Degistirmek icin kendi belirlediginiz konsantrasyon ve ozgul_hacmi
+    acikca girin.
 
-    FK-5-1-12 icin ISO kaynak adayi ISO 14520-5:2024'tur. Bu yalnizca baski metaverisidir; ulusal TS EN benimsemesi, tasarim konsantrasyonu, sicaklik/irtifa duzeltmesi, nozul hidroligi ve personel guvenligi ayrica teyit edilmelidir."""
+    ISO 14520-5:2024 baski metaverisi tek basina ulusal TS EN benimsemesini,
+    tasarim konsantrasyonunu veya sistem uygunlugunu kanitlamaz. Sicaklik/
+    irtifa duzeltmesi, nozul/boru hidroligi ve personel guvenligi burada
+    hesaplanmaz.
+    """
+    varsayilanlar = []
+    if konsantrasyon is None:
+        konsantrasyon = 5.6
+        varsayilanlar.append("%5.6 konsantrasyon")
+    if ozgul_hacim is None:
+        ozgul_hacim = 0.0733
+        varsayilanlar.append("0.0733 m3/kg ozgul hacim")
+    if varsayilanlar:
+        warnings.warn(
+            "FK-5-1-12 on hesap varsayimi kullaniliyor: "
+            + " ve ".join(varsayilanlar)
+            + ". Tasarim sicakligi, tehlike/yakit sinifi, uygulanabilir "
+              "standart ve uretici verileriyle dogrulayin; gerekirse "
+              "konsantrasyon ve ozgul_hacmi acikca girin.",
+            RuntimeWarning,
+            stacklevel=2,
+        )
     return _gazli_miktar(hacim_m3, konsantrasyon, ozgul_hacim)
 
 
