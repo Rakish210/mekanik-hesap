@@ -137,10 +137,16 @@ def baca_cekisi(
 
 
 def balans_kv(debi_m3h: Union[int, float], dp_bar: Union[int, float]) -> float:
-    """Balans vanasi Kv, m3/h. Kv = V / kok(dp). Genel vana bagintisi."""
+    """Su için vana Kv değeri, m³/h.
+
+    IEC 60534-1:2023 Kv tanımından, su (SG≈1) için:
+        Kv = Q / sqrt(Δp_bar)
+    Standart referans koşulu 1 bar vana basınç kaybı ve 5–40 °C sudur.
+    Glikol/başka akışkanlar için yoğunluk düzeltmesi gerekir.
+    """
     debi, dp = float(debi_m3h), float(dp_bar)
-    if debi <= 0 or dp <= 0:
-        raise ValueError("debi ve basinc farki pozitif olmali")
+    if not all(math.isfinite(x) for x in (debi, dp)) or debi <= 0 or dp <= 0:
+        raise ValueError("Su debisi ve vana basınç farkı sonlu ve pozitif olmalıdır")
     return debi / math.sqrt(dp)
 
 
@@ -150,21 +156,25 @@ def uc_yollu_kvs(
     dp_diger_bar: Union[int, float] | None = None,
     otorite_min: float = 0.25,
 ) -> tuple[float, bool]:
-    """Uc yollu vana Kvs ve otorite kontrolu.
+    """Üç yollu vana Kv ve vana otoritesi ön kontrolü.
 
-    dp_vana_bar vana uzerindeki basinc kaybi, dp_diger_bar devrenin
-    kalanindaki basinc kaybidir. Otorite = dp_vana/(dp_vana+dp_diger).
-    Devre kaybi verilmezse gercek otorite hesaplanamayacagindan ValueError.
-    Donus: (Kvs, otorite_esigi_saglandi).
+    dp_vana_bar vana üzerindeki tam açık tasarım basınç kaybı,
+    dp_diger_bar kontrol edilen aynı akış yolunun kalanındaki kayıptır.
+    Otorite = Δp_vana/(Δp_vana+Δp_diger). Gerçek otorite için kalan devre
+    basınç kaybı zorunludur. Dönen bool yalnızca verilen eşik karşılaştırmasıdır;
+    üç yollu karışım/yönlendirme portlarının üretici karakteristiğini modellemez.
     """
     dp_vana = float(dp_vana_bar)
     if dp_diger_bar is None:
-        raise ValueError("otorite icin devrenin diger basinc kaybi gereklidir")
+        raise ValueError("Otorite için devrenin diğer basınç kaybı gereklidir")
     dp_diger = float(dp_diger_bar)
     esik = float(otorite_min)
-    if dp_vana <= 0 or dp_diger < 0 or not (0 < esik <= 1):
-        raise ValueError("basinc kayiplari ve otorite esigi gecerli olmali")
-    kvs = balans_kv(debi_m3h, dp_vana)
+    debi = float(debi_m3h)
+    if not all(math.isfinite(x) for x in (debi, dp_vana, dp_diger, esik)):
+        raise ValueError("Debi, basınç kayıpları ve otorite eşiği sonlu olmalıdır")
+    if debi <= 0 or dp_vana <= 0 or dp_diger < 0 or not (0 < esik <= 1):
+        raise ValueError("Debi/valf kaybı pozitif; diğer kayıp >=0 ve otorite eşiği (0,1] olmalıdır")
+    kvs = balans_kv(debi, dp_vana)
     otorite = dp_vana / (dp_vana + dp_diger)
     return kvs, otorite >= esik
 
