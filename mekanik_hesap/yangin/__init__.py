@@ -108,7 +108,10 @@ def hidrant_hatti(
     ring/ag hidroligi, eszamanli hidrant dagilimi, fittings ve gercek
     boru ic capi hesaplanmaz. Nihai tasarim degildir.
     """
-    adet = int(hidrant_adet)
+    adet_degeri = float(hidrant_adet)
+    if not math.isfinite(adet_degeri) or not adet_degeri.is_integer():
+        raise ValueError("hidrant adedi tam sayi olmali")
+    adet = int(adet_degeri)
     toplam = float(toplam_debi_ldk)
     statik, artik = float(statik_mss), float(artik_mss)
     if (
