@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Yol haritasi adim 1 (P0):
+  - Guvenlik-kritik modullere (yangin, medikal, elektrik, temiz_oda, ek/sismik_aski, gaz) `DOGRULAMA_DURUMU = "dogrulanmamis"` isareti eklendi.
+  - Dogalgaz hiz katsayisi (`gaz.hbk_hiz`, `boru_capi`) fiziksel turetmeyle hesaplanir hale getirildi: V = K0*(p_ref/P)*(T_gaz/T_ref)*Q/D^2. Varsayilan (p_ref=1,01325 bar, T_ref=0 C, T_gaz=15 C) muhafazakar 378,04 katsayisini verir; onceki davranis korunur. Q 15 C referansliysa `t_ref_c=15` (katsayi 358,36) kullanilir. Karar: hiz sinir kontrolunde muhafazakar taraf secildi.
+  - Varsayilan tasarim degerleri (ornek: yangin C_CELIK=120, jokey orani %1) API'yi bozmamak icin korundu; kullanimda RuntimeWarning uyarisi zaten verilir.
+  - `hvac/isitma.py` icindeki `_SU_OMZGUL_ISI` birim yorumu duzeltildi (kWh/m3K).
+
 - CI'a Ruff lint, %85 branch coverage esigi ve source/wheel paket derleme kontrolleri eklendi.
 - Geliştirme bagimliliklari ve test komutlari README/pyproject.toml ile eslestirildi.
 - README'deki dogalgaz modulu tanimi, standart teyit durumunu abartmayacak sekilde duzeltildi.

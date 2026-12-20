@@ -43,3 +43,29 @@ class TestGas(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestHizReferansKosullari(unittest.TestCase):
+    def test_varsayilan_muhafazakar_katsayi(self):
+        from mekanik_hesap.gaz import _hiz_katsayisi
+
+        self.assertAlmostEqual(_hiz_katsayisi(), 378.0, delta=0.1)
+
+    def test_15c_referans_katsayisi(self):
+        from mekanik_hesap.gaz import _hiz_katsayisi
+
+        self.assertAlmostEqual(_hiz_katsayisi(t_ref_c=15.0), 358.36, delta=0.05)
+
+    def test_referans_secimi_hizi_degistirir(self):
+        muhafazakar = hbk_hiz(10.0, 1.0, 25.0)
+        nominal = hbk_hiz(10.0, 1.0, 25.0, t_ref_c=15.0)
+        self.assertGreater(muhafazakar, nominal)
+        self.assertAlmostEqual(nominal / muhafazakar, 358.36 / 378.04, places=3)
+
+    def test_gecersiz_referans(self):
+        from mekanik_hesap.gaz import _hiz_katsayisi
+
+        with self.assertRaises(ValueError):
+            _hiz_katsayisi(p_ref=0.0)
+        with self.assertRaises(ValueError):
+            _hiz_katsayisi(t_ref_c=-273.15)

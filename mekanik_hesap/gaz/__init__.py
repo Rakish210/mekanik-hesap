@@ -38,18 +38,51 @@ def ttt_toplam(
     return toplam, detay
 
 
-def hbk_hiz(
-    Q: Union[int, float], P: Union[int, float], Dmm: Union[int, float]
-) -> float:
-    """Hat içi gaz hızı, m/s; V=378*Q/(D²*P_abs).
+# V = Q_act/A: Q m3/h -> m3/s (/3600), A = pi*D^2/4 with D in mm -> m2 (/1e6).
+# Sabit K0 = 4e6/(3600*pi) = 353.677 (P=1 bar abs, Q_act = Q).
+_K0_HIZ = 4e6 / (3600.0 * math.pi)
 
-    Q'nun debi referans sıcaklığı ve boru içindeki gerçek gaz sıcaklığı
-    bağıntının 378 katsayısıyla tutarlı olmalıdır. Bulunan Çinigaz şartname
-    metni Q'yu 1,013 bar ve 15 °C olarak tanımlarken, farklı dağıtım
-    şartnamelerinde 353,677 katsayısı da kullanılmaktadır. Bu katsayılar
-    evrensel değildir; proje dağıtım şirketinin güncel şartnamesindeki
-    referans koşulları doğrulanmadan farklı gaz hacim bazlarına uygulanmaz.
-    P mutlak basınçtır, D gerçek iç çaptır.
+
+def _hiz_katsayisi(
+    p_ref: float = 1.01325,
+    t_ref_c: float = 0.0,
+    t_gaz_c: float = 15.0,
+) -> float:
+    """V = katsayi * Q / (P_abs * D^2) icin katsayi (P_abs bar, D mm).
+
+    Q_act = Q_ref * (p_ref / P_abs) * (T_gaz / T_ref) (ideal gaz, Kelvin).
+    Varsayilan (p_ref=1,01325 bar, T_ref=0 C, T_gaz=15 C) muhafazakar
+    katsayi 378,0 verir; Q 15 C referansli ise t_ref_c=15 girilmelidir (~358,4).
+    """
+    t_ref_k = 273.15 + float(t_ref_c)
+    t_gaz_k = 273.15 + float(t_gaz_c)
+    if not all(math.isfinite(x) for x in (p_ref, t_ref_k, t_gaz_k)):
+        raise ValueError("referans kosullari sonlu olmali")
+    if p_ref <= 0 or t_ref_k <= 0 or t_gaz_k <= 0:
+        raise ValueError("referans basinc ve mutlak sicakliklar pozitif olmali")
+    return _K0_HIZ * float(p_ref) * (t_gaz_k / t_ref_k)
+
+
+_KATSAYI_VARSAYILAN = _hiz_katsayisi()  # ~378,0
+
+
+def hbk_hiz(
+    Q: Union[int, float],
+    P: Union[int, float],
+    Dmm: Union[int, float],
+    *,
+    p_ref: float = 1.01325,
+    t_ref_c: float = 0.0,
+    t_gaz_c: float = 15.0,
+) -> float:
+    """Hat ici gaz hizi, m/s; V = katsayi*Q/(D^2*P_abs).
+
+    Q: debi (m3/h, referans kosullarinda). P: mutlak basinc (bar).
+    D: gercek ic cap (mm). Referans kosullari (p_ref, t_ref_c) ve gaz
+    sicakligi (t_gaz_c) anahtar parametrelerdir; varsayilan muhafazakar
+    (378). Dagitim sirketi referansi 15 C ise t_ref_c=15 girilmelidir.
+    Dagitim sirketi sartnamesiyle teyit edilmeden farkli referans
+    kullanilmamalidir.
     """
     Q = float(Q)
     P = float(P)
@@ -58,7 +91,8 @@ def hbk_hiz(
         raise ValueError("girisler sonlu sayilar olmali")
     if Q < 0 or P <= 0 or Dmm <= 0:
         raise ValueError("Q negatif olmayan; P ve D pozitif olmali")
-    return 378.0 * Q / (P * Dmm * Dmm)
+    katsayi = _hiz_katsayisi(p_ref, t_ref_c, t_gaz_c)
+    return katsayi * Q / (P * Dmm * Dmm)
 
 
 def isil_genlesme(
@@ -167,10 +201,9 @@ def boru_capi(
 ) -> float:
     """Ön gaz boru çapı seçimi, mm; bir üst dizin çapına yuvarlanır.
 
-    V = 378*Q/(P_abs*D²) bağıntısına göre hız sınırını sağlayan çapı seçer.
-    378 katsayısının debi referans koşulu ve gaz çalışma sıcaklığı yerel
-    dağıtım şirketi şartnamesiyle teyit edilmelidir; farklı referans sıcaklık
-    ve katsayılar için sonuç geçerli olmayabilir. P mutlak basınçtır.
+    V = 378*Q/(P_abs*D²) (muhafazakar varsayılan referans) bağıntısına göre
+    hız sınırını sağlayan çapı seçer. Referans koşulları yerel dağıtım
+    şirketi şartnamesiyle teyit edilmelidir. P mutlak basınçtır.
     Bu işlem sürtünme basınç kaybı, gerçek boru iç çapı/et kalınlığı veya
     regülatör ve sayaç kayıplarının nihai kontrolünün yerine geçmez.
     """
@@ -183,7 +216,7 @@ def boru_capi(
         raise ValueError("girisler sonlu sayilar olmali")
     if q <= 0 or basinc < 0 or p_bar <= 0 or v_lim <= 0:
         raise ValueError("girisler pozitif olmali")
-    d_mm = math.sqrt(378.0 * q / (p_bar * v_lim))
+    d_mm = math.sqrt(_KATSAYI_VARSAYILAN * q / (p_bar * v_lim))
     for cap in (15, 20, 25, 32, 40, 50, 65, 80, 100, 150, 200):
         if cap >= d_mm:
             return float(cap)
