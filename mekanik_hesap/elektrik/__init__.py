@@ -44,7 +44,7 @@ _ANMA = (6, 10, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250, 400, 63
 # Trafo standart guc dizisi, kVA.
 _TRAFO = (25, 50, 100, 160, 250, 400, 630, 800, 1000, 1250, 1600, 2000, 2500)
 
-_BAKIR_RHO = 0.0178  # ohm.mm2/m (20 C pratik)
+_BAKIR_RHO = 0.0225  # ohm.mm2/m, bakır iletken normal servis sıcaklığı (IEC 60364-5-52:2009)
 
 
 def yuk_akimi(
@@ -140,29 +140,54 @@ def gerilim_dusumu(
     gerilim_v: float = 400.0,
     faz: int = 3,
     cosfi: float = 0.8,
+    reaktans_ohm_m: float = 0.00008,
 ) -> float:
-    """Gerilim dusumu, %. Tek faz: 2 rho L I cos/S; 3 faz: kok3 ...
+    """Bakır kabloda gerilim düşümü, %.
 
-    IEC 60364-5-52 ek G esasli pratik baginti [STANDART-TEYIT: TS HD 60364, IEC 60364];
-    reaktans dusumu ihmal edilmistir (aydinlatma/priz hatti pratigi).
-    Sinir deger (%3 aydinlatma, %5 kuvvet) projede teyit edilir.
+    ΔU = b*I*L*(ρ1*cosφ/S + X*sinφ)
+    b=2 (tek faz), b=√3 (dengeli üç faz). Tek fazda gerilim_v
+    faz-nötr, üç fazda faz-faz gerilimidir.
+
+    ρ1=0,0225 Ω·mm²/m: IEC 60364-5-52:2009 Ek G'deki bakır iletken
+    normal servis sıcaklığı direnci (20 °C özdirencinin 1,25 katı).
+    X varsayılanı 0,08 mΩ/m'dir; daha doğru kablo/yerleşim verisi varsa
+    reaktans_ohm_m ile verilmelidir. 50 mm² altındaki yaygın kablolarda
+    X çoğu uygulamada ihmal edilebilir; bu değer genel bir ön kabuldür.
+
+    Varsayım: dengeli yük, sabit akım ve tek hat uzunluğu. Motor kalkışı,
+    harmonikler, dengesizlik, paralel kablolar, gerçek iletken sıcaklığı,
+    kablo gruplaması ve ulusal/proje gerilim sınırları ayrıca incelenir.
+    Alüminyum iletken için kullanılmamalıdır.
     """
     i = float(akim_a)
     l_m = float(uzunluk_m)
     s = float(kesit_mm2)
     u = float(gerilim_v)
     cosf = float(cosfi)
-    if i < 0 or l_m < 0 or s <= 0 or u <= 0:
-        raise ValueError("girisler gecerli olmali")
-    if not (0 < cosf <= 1.0):
-        raise ValueError("cosfi (0,1] araliginda olmali")
-    if int(faz) == 1:
-        du = 2.0 * _BAKIR_RHO * l_m * i * cosf / s
-    elif int(faz) == 3:
-        du = math.sqrt(3.0) * _BAKIR_RHO * l_m * i * cosf / s
-    else:
-        raise ValueError("faz 1 veya 3 olmali")
-    return du / u * 100.0
+    x_ohm_m = float(reaktans_ohm_m)
+    phase_value = float(faz)
+    if not all(
+        math.isfinite(value)
+        for value in (i, l_m, s, u, cosf, x_ohm_m, phase_value)
+    ):
+        raise ValueError("Girişler sonlu sayılar olmalıdır")
+    if (
+        i < 0
+        or l_m < 0
+        or s <= 0
+        or u <= 0
+        or x_ohm_m < 0
+        or not (0 < cosf <= 1.0)
+    ):
+        raise ValueError("Akım/uzunluk negatif olamaz; kesit/gerilim pozitif, cosφ (0,1], X >= 0 olmalıdır")
+    if not phase_value.is_integer() or int(phase_value) not in (1, 3):
+        raise ValueError("faz 1 veya 3 tam sayısı olmalıdır")
+
+    sin_phi = math.sqrt(max(1.0 - cosf**2, 0.0))
+    impedance_term = _BAKIR_RHO * cosf / s + x_ohm_m * sin_phi
+    phase_factor = 2.0 if int(phase_value) == 1 else math.sqrt(3.0)
+    delta_u_v = phase_factor * i * l_m * impedance_term
+    return delta_u_v / u * 100.0
 
 
 def sigorta_secimi(yuk_akim_a: float, tasima_akim_a: Optional[float] = None) -> float:
