@@ -38,7 +38,11 @@ class TestYangin(unittest.TestCase):
 
     def test_hidrant(self):
         debi, basinc = hidrant_hatti(2)
-        self.assertTrue(debi > 0 and basinc > 70.0)
+        self.assertAlmostEqual(debi, 1900.0)
+        self.assertGreaterEqual(basinc, 10.0 + 700000.0 / (1000.0 * 9.80665))
+        # Hidrant adedi toplam sistem tasarim debisini carpmaz.
+        self.assertAlmostEqual(hidrant_hatti(4)[0], 1900.0)
+        self.assertAlmostEqual(hidrant_hatti(2, toplam_debi_ldk=2200.0)[0], 2200.0)
 
     def test_pompa_depo(self):
         debi, basinc, jokey = pompa_secimi(60.0, 80.0)
@@ -50,7 +54,9 @@ class TestYangin(unittest.TestCase):
         self.assertAlmostEqual(_gazli_miktar(100.0, 10.0, 0.1), 100.0 * 10.0 / (0.1 * 90.0))
         m, n = fm200(100.0, alan_m2=60.0)
         self.assertTrue(m > 0 and n == 2)
-        self.assertTrue(co2_miktar(100.0) == 120.0)
+        with self.assertRaises(ValueError):
+            co2_miktar(100.0)
+        self.assertAlmostEqual(co2_miktar(100.0, faktor_kg_m3=1.2), 120.0)
         self.assertTrue(novec1230(100.0) > 0)
 
     def test_kopuk(self):
