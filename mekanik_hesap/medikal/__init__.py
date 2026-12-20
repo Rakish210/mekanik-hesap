@@ -1,4 +1,4 @@
-"""Medikal gaz hesaplari (KATALOG.md 11. baslik, 5 hesap).
+"""Medikal gaz hesaplari (docs/KATALOG.md 11. baslik, 5 hesap).
 
 Dayanak: HTM 02-01 (medikal gaz boru sistemleri tasarim ve
 isletme), ISO 7396-1 (Tibbi gaz boru sistemleri).
@@ -14,7 +14,7 @@ from typing import Union
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
 # Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
-# uygulama kararlarinda kullanilmamalidir (bkz. STANDART-TEYIT.md).
+# uygulama kararlarinda kullanilmamalidir (bkz. docs/STANDART-TEYIT.md).
 
 
 def oksijen_debi(

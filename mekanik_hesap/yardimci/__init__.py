@@ -1,4 +1,4 @@
-"""Yardimci hesaplar (KATALOG.md 13. baslik, 7 hesap).
+"""Yardimci hesaplar (docs/KATALOG.md 13. baslik, 7 hesap).
 
 Dayanak: [STANDART-TEYIT]. Bu paket yeni formul uretmez; mevcut
 altyapiyi (units, colebrook, water) katalog kalemi olarak sarar ve

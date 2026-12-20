@@ -1,4 +1,4 @@
-"""Gurultu ve NC karsilastirmasi (KATALOG.md Ek, 4. hesap).
+"""Gurultu ve NC karsilastirmasi (docs/KATALOG.md Ek, 4. hesap).
 
 Fan ses gucu ampirik kestirimdir [STANDART-TEYIT: TS ISO 3744, ASHRAE Handbook]; uretici
 oktaiv bant verisi esastir. NC hedefleri pratik [STANDART-TEYIT: TS ISO 3744, ASHRAE Handbook].

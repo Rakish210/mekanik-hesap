@@ -1,4 +1,4 @@
-"""Basınçlı hava ön hesapları (KATALOG.md 10. başlık).
+"""Basınçlı hava ön hesapları (docs/KATALOG.md 10. başlık).
 
 ISO 1217 kompresör debi performans deneyini, ISO 8573 ise basınçlı hava
 kalite sınıflarını ele alır; bu standartlar aşağıdaki tank hacmi

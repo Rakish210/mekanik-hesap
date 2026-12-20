@@ -1,4 +1,4 @@
-"""Gunes enerjisi hesaplari (KATALOG.md 5. baslik, 5 hesap).
+"""Gunes enerjisi hesaplari (docs/KATALOG.md 5. baslik, 5 hesap).
 
 Dayanak: TS EN 12975 (gunes kolektorleri), TS EN 12976
 (fabrika yapimi sistemler), TS EN 12977 (ozel sistemler).

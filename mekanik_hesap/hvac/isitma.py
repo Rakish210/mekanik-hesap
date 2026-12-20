@@ -1,4 +1,4 @@
-"""Isitma hesaplari (KATALOG.md 1. baslik, 14 hesap).
+"""Isitma hesaplari (docs/KATALOG.md 1. baslik, 14 hesap).
 
 Dayanak: TS EN 12831 (isitma yuku), TS 825 (yalitim),
 TS 2164 (kalorifer tesisati esaslari), TS EN 1264 (yerden isitma),

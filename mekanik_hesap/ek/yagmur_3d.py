@@ -1,4 +1,4 @@
-"""Yagmur suyu boru agi hesabi (KATALOG.md Ek, 6. hesap).
+"""Yagmur suyu boru agi hesabi (docs/KATALOG.md Ek, 6. hesap).
 
 Dayanak: TS EN 12056-3 (yagmur suyu drenaji).
 Q = A*i/3600 (L/s). Yagis siddeti MGM/yerel idareden secilir

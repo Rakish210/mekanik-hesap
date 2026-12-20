@@ -1,4 +1,4 @@
-"""Havuz tesisati hesaplari (KATALOG.md 6. baslik, 4 hesap).
+"""Havuz tesisati hesaplari (docs/KATALOG.md 6. baslik, 4 hesap).
 
 Dayanak: TS EN 15288 (yuzme havuzlari guvenlik),
 TS EN 13451 (havuz donanimi). Devir suresi, filtrasyon hizi

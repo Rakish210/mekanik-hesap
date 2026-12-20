@@ -1,4 +1,4 @@
-"""Baca cekisi ve yogusma kontrolu (KATALOG.md Ek, 2. hesap).
+"""Baca cekisi ve yogusma kontrolu (docs/KATALOG.md Ek, 2. hesap).
 
 Dayanak: TS 13384 (baca tasarimi; cekis ve kesit hesabi).
 Cekis: dp = p/R * (1/Tdis - 1/Tbaca) * g * H.

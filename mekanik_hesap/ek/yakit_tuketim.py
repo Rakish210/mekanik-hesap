@@ -1,4 +1,4 @@
-"""Yakit tuketimi hesabi (KATALOG.md Ek, 1. hesap).
+"""Yakit tuketimi hesabi (docs/KATALOG.md Ek, 1. hesap).
 
 B = P / (eta * Hu). Hu alt isil degerdir; yakit tablosu
 pratik katalog degeridir [STANDART-TEYIT], fatura/sartname

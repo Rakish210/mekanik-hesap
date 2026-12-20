@@ -1,4 +1,4 @@
-"""Sismik aski hesabi (KATALOG.md Ek, 3. hesap).
+"""Sismik aski hesabi (docs/KATALOG.md Ek, 3. hesap).
 
 Dayanak: TBDY (bina disi/mekanik donanim esdeger sismik yuk).
 Eski sismik_kuvvet() bagintisi yalnizca kaba taramadir. TBDY 2018
@@ -15,7 +15,7 @@ from mekanik_hesap._dogrulama import sonlu_hepsi
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
 # Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
-# uygulama kararlarinda kullanilmamalidir (bkz. STANDART-TEYIT.md).
+# uygulama kararlarinda kullanilmamalidir (bkz. docs/STANDART-TEYIT.md).
 
 # DN'ye gore pratik max aski araligi, m [STANDART-TEYIT: TS 498, Eurocode 8]
 ASKI_MESAFE = {

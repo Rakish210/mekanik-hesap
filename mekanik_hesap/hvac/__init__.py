@@ -1,6 +1,6 @@
 """HVAC hesap paketi: isitma, iklimlendirme, havalandirma.
 
-KATALOG.md 1-3. basliklar (38 hesap). Her modul Turkce docstring,
+docs/KATALOG.md 1-3. basliklar (38 hesap). Her modul Turkce docstring,
 birim ve dayanak yazar; dayanagi bilinmeyene [STANDART-TEYIT] koyar.
 """
 

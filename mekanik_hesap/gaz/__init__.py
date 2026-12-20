@@ -1,6 +1,6 @@
 """Dogalgaz hesap motoru: TTT, HBK-hiz, isil genlesme, konsol,
 basin kaybi, boru capi, sayac, baca ve havalandirma menfezi,
-alarm/selenoid zonu (KATALOG.md 8. baslik).
+alarm/selenoid zonu (docs/KATALOG.md 8. baslik).
 
 Dayanak: TS 7363 (ic tesisat), TS 13384 (baca). Basin kaybi
 Darcy-Weisbach ile gaz yogunlugu uzerinden bulunur (fizik tabanli;
@@ -18,7 +18,7 @@ from mekanik_hesap._dogrulama import sonlu_hepsi
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
 # Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
-# uygulama kararlarinda kullanilmamalidir (bkz. STANDART-TEYIT.md).
+# uygulama kararlarinda kullanilmamalidir (bkz. docs/STANDART-TEYIT.md).
 
 
 def ttt_toplam(

@@ -1,4 +1,4 @@
-"""Ek hesaplar: ara faz 6 hesap (KATALOG.md 15. baslik)."""
+"""Ek hesaplar: ara faz 6 hesap (docs/KATALOG.md 15. baslik)."""
 
 from mekanik_hesap.ek import (  # noqa: F401
     yakit_tuketim,

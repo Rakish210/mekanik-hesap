@@ -1,4 +1,4 @@
-"""Elektrik arayuz testleri (KATALOG.md 14. baslik, 20 hesap)."""
+"""Elektrik arayuz testleri (docs/KATALOG.md 14. baslik, 20 hesap)."""
 
 import math
 import unittest

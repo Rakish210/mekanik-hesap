@@ -32,6 +32,8 @@ jobs:
         run: ruff format --check mekanik_hesap tests
       - name: Mypy type check
         run: mypy
+      - name: Status report is up to date
+        run: python scripts/durum_raporu.py --check
       - name: Run tests with branch coverage
         run: coverage run -m pytest -q
       - name: Enforce coverage threshold

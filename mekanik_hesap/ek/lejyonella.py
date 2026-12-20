@@ -1,4 +1,4 @@
-"""Lejyonella risk skoru ve onlemler (KATALOG.md Ek, 5. hesap).
+"""Lejyonella risk skoru ve onlemler (docs/KATALOG.md Ek, 5. hesap).
 
 Dayanak: HTM 04-01 (sicak/soguk su guvenligi prensipleri).
 Skor agirliklari pratik [STANDART-TEYIT]; sahada su guvenlik

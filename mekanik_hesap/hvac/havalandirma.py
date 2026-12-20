@@ -1,4 +1,4 @@
-"""Havalandirma hesaplari (KATALOG.md 3. baslik, 12 hesap).
+"""Havalandirma hesaplari (docs/KATALOG.md 3. baslik, 12 hesap).
 
 Dayanak adaylari: EN 16798-1:2019 (ic ortam tasarim girdileri),
 EN 16798-3:2017 (konut-disi havalandirma sistemleri), ASHRAE 62.1

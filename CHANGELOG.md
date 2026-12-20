@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Yol haritasi adim 4: dokumanlar `docs/` altina tasindi (KATALOG, STANDART-TEYIT, IZLENEBILIRLIK-MATRISI, *-INCELEME). Tum referanslar guncellendi.
+- `docs/DURUM.md` `scripts/durum_raporu.py` ile katalog, fonksiyon ve isaretli modul sayilarindan uretilir; katalog basligindaki sayilar madde sayisiyla dogrulanir. README'deki elle yazilmis sayilar kaldirildi (eski '211 fonksiyon' tahmini yerine olculen 213). CI `--check` ile guncelligi denetler.
+
 - Yol haritasi adim 3: dogrulama yardimcilari `mekanik_hesap/_dogrulama.py` icinde toplandi (sonlu_sayi, pozitif, negatif_olmayan, tam_sayi, pozitif_tam_sayi, sonuc_sonlu, sonuc_kontrol). yangin ve elektrik modullerindeki kopyalar kaldirildi; davranis korundu.
 - `hvac.isitma.isi_kaybi_mahal` artik sonluluk ve negatiflik kontrolu yapiyor (daha once NaN/negatif girdiyi sessizce kabul ediyordu).
 - Yol haritasi adim 3 (tamamlama): tum satir ici `math.isfinite` kontrolleri (14 modul, 64 yer) `_dogrulama.sonlu_hepsi` cagrisina tasindi. Mesajlar ilgili hesap baglamina gore korunmustur; hata tipi ValueError olarak kalmistir.

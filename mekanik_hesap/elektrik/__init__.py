@@ -1,4 +1,4 @@
-"""Elektrik tesisat arayuz hesaplari (KATALOG.md 14. baslik, 20 hesap).
+"""Elektrik tesisat arayuz hesaplari (docs/KATALOG.md 14. baslik, 20 hesap).
 
 Dayanak: IEC 60364 (alcak gerilim tesisleri: 4-41 koruma, 4-43 asiri
 akim, 5-52 kablo, 5-54 topraklama), IEC 62305 (paratoner/YKS),
@@ -22,7 +22,7 @@ from mekanik_hesap._dogrulama import sonlu_hepsi, sonlu_sayi, sonuc_kontrol, tam
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
 # Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
-# uygulama kararlarinda kullanilmamalidir (bkz. STANDART-TEYIT.md).
+# uygulama kararlarinda kullanilmamalidir (bkz. docs/STANDART-TEYIT.md).
 
 
 # Bakir iletken tasima akimi, A: PVC, 3 yuklu damar, 70 C iletken,

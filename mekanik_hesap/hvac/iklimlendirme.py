@@ -1,4 +1,4 @@
-"""Iklimlendirme hesaplari (KATALOG.md 2. baslik, 12 hesap).
+"""Iklimlendirme hesaplari (docs/KATALOG.md 2. baslik, 12 hesap).
 
 Dayanak: ASHRAE Handbook Fundamentals (sogutma yuku bilesen toplami),
 TS EN 13779 (hava debileri). Katalog karsilastirmalari ve dagitim

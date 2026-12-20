@@ -1,4 +1,4 @@
-"""Yangin tesisati hesaplari (KATALOG.md 7. baslik, 10 katalog hesabi ve 1 yardimci fonksiyon).
+"""Yangin tesisati hesaplari (docs/KATALOG.md 7. baslik, 10 katalog hesabi ve 1 yardimci fonksiyon).
 
 Dayanak: TS EN 12845 (sprinkler), TS EN 671 (yangin dolabi),
 TS EN 14384 (hidrant), TS EN 15004 (gazli sondurme),
@@ -27,7 +27,7 @@ from mekanik_hesap._dogrulama import (
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
 # Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
-# uygulama kararlarinda kullanilmamalidir (bkz. STANDART-TEYIT.md).
+# uygulama kararlarinda kullanilmamalidir (bkz. docs/STANDART-TEYIT.md).
 
 # Hazen-Williams puruzluluk katsayisi icin celik boru on kabulu.
 # Gercek C degeri boru malzemesi, yasi ve durumuna gore proje verisidir.

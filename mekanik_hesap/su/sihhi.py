@@ -1,4 +1,4 @@
-"""Sihhi tesisat hesaplari (KATALOG.md 4. baslik, 13 hesap).
+"""Sihhi tesisat hesaplari (docs/KATALOG.md 4. baslik, 13 hesap).
 
 Dayanak: TS EN 806 (bina ici temiz su tesisati), DIN 1988
 (boru capi tayini ve hiz sinirlari), TS EN 12056 (pis su ve

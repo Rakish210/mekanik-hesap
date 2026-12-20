@@ -1,4 +1,4 @@
-"""Temiz oda hesaplari (KATALOG.md 12. baslik, 4 hesap).
+"""Temiz oda hesaplari (docs/KATALOG.md 12. baslik, 4 hesap).
 
 Dayanak: ISO 14644-1 (siniflandirma), ISO 14644-2 (izleme),
 ISO 14644-4 (tasarim). ISO parçacık konsantrasyon limitleri ve örnekleme
@@ -18,7 +18,7 @@ from mekanik_hesap._dogrulama import sonlu_hepsi
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
 # Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
-# uygulama kararlarinda kullanilmamalidir (bkz. STANDART-TEYIT.md).
+# uygulama kararlarinda kullanilmamalidir (bkz. docs/STANDART-TEYIT.md).
 
 # Sinifa gore tipik hava degisim sayisi, 1/h.
 # Pratik aralik [STANDART-TEYIT: ISO 14644-1/2/4]; ISO 14644 sinif + geri kazanim

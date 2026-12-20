@@ -1,4 +1,4 @@
-"""Asansör ön boyutlandırma ve trafik tahminleri (KATALOG.md 9. başlık).
+"""Asansör ön boyutlandırma ve trafik tahminleri (docs/KATALOG.md 9. başlık).
 
 Kaynak kapsamı ve baskı durumu:
 - Trafik planlaması: ISO 8100-32:2020 (özellikle saf yukarı yönlü trafik
