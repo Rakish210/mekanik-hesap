@@ -11,7 +11,7 @@ import json
 import sys
 from pathlib import Path
 
-MIN_PERCENT = 70.0
+MIN_PERCENT = 80.0
 REPORT = Path("coverage.json")
 
 

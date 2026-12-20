@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Kapsam: `hvac/havalandirma` (%75 -> %95), `hvac/iklimlendirme` (%74 -> %90), `elektrik` (%81 -> %88) icin formul ve dogrulama dallari testleri eklendi (tests/test_hvac_kapsam.py, tests/test_elektrik_kapsam.py). Toplam kapsam %92.
+- Modul bazli coverage esigi %70'ten %80'e yukseltildi (en dusuk modul artik %83).
+
 ## 0.2.0
 
 - Surum numarasi 1.0.0'dan 0.2.0'a cekildi: `1.0.0` kararli API ve dogrulanmis hesap garantisi ima ederdi; 88 fonksiyonun 0'i standart maddesiyle teyitli degil (bkz. docs/DURUM.md). Onceki 1.0.0 etiketi yayimlanmamis bir paket surumuydu ve geriye donuk olarak degistirilmedi.
