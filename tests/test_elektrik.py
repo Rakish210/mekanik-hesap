@@ -59,11 +59,20 @@ class TestElektrik(unittest.TestCase):
             kablo_kesit(9999)
 
     def test_gerilim_dusumu(self):
+        # IEC 60364-5-52:2009 Annex G: rho1=0.0225 ohm.mm2/m
+        # for copper at normal service temperature; lambda=0.08 mOhm/m.
         du = gerilim_dusumu(20, 50, 2.5, 400, 3, 0.8)
-        bek = math.sqrt(3) * 0.0178 * 50 * 20 * 0.8 / 2.5 / 400 * 100
-        self.assertAlmostEqual(du, bek)
+        self.assertAlmostEqual(du, 3.138476063314806, places=10)
+        self.assertGreater(
+            gerilim_dusumu(20, 50, 2.5, 400, 3, 0.8, 0.00016),
+            du,
+        )
         with self.assertRaises(ValueError):
             gerilim_dusumu(20, 50, 0)
+        with self.assertRaises(ValueError):
+            gerilim_dusumu(20, 50, 2.5, faz=2)
+        with self.assertRaises(ValueError):
+            gerilim_dusumu(20, 50, 2.5, reaktans_ohm_m=float("nan"))
 
     def test_sigorta(self):
         self.assertEqual(sigorta_secimi(28), 32.0)
