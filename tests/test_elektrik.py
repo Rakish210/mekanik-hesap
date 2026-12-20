@@ -135,6 +135,7 @@ class TestElektrik(unittest.TestCase):
             (10000, float("inf")),
             (10000, 15, float("nan")),
             (10000, 15, 0.9, float("inf")),
+            (10000, 15, 0.9, 12.0, 32.5),
         ):
             with self.assertRaises(ValueError):
                 ups_secimi(*args)
