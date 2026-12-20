@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Yol haritasi adim 3: dogrulama yardimcilari `mekanik_hesap/_dogrulama.py` icinde toplandi (sonlu_sayi, pozitif, negatif_olmayan, tam_sayi, pozitif_tam_sayi, sonuc_sonlu, sonuc_kontrol). yangin ve elektrik modullerindeki kopyalar kaldirildi; davranis korundu.
+- `hvac.isitma.isi_kaybi_mahal` artik sonluluk ve negatiflik kontrolu yapiyor (daha once NaN/negatif girdiyi sessizce kabul ediyordu).
+- `ek/yakit_tuketim.py` icindeki kullanilmayan type-ignore yorumu kaldirildi.
+
 - Yol haritasi adim 1 (P0):
   - Guvenlik-kritik modullere (yangin, medikal, elektrik, temiz_oda, ek/sismik_aski, gaz) `DOGRULAMA_DURUMU = "dogrulanmamis"` isareti eklendi.
   - Dogalgaz hiz katsayisi (`gaz.hbk_hiz`, `boru_capi`) fiziksel turetmeyle hesaplanir hale getirildi: V = K0*(p_ref/P)*(T_gaz/T_ref)*Q/D^2. Varsayilan (p_ref=1,01325 bar, T_ref=0 C, T_gaz=15 C) muhafazakar 378,04 katsayisini verir; onceki davranis korunur. Q 15 C referansliysa `t_ref_c=15` (katsayi 358,36) kullanilir. Karar: hiz sinir kontrolunde muhafazakar taraf secildi.

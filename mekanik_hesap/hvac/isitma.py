@@ -10,6 +10,8 @@ yazilir, standart uydurulmaz.
 import math
 from typing import Union
 
+from mekanik_hesap._dogrulama import negatif_olmayan, sonlu_sayi
+
 _SU_OMZGUL_ISI = 1.161  # kWh/m3K esdegeri: 1000 kg/m3 * 4.18 kJ/kgK / 3600 kJ/kWh
 _HAVA_OMZGUL = 0.34  # Wh/m3K: havalandirma isisi icin (TS EN 12831)
 
@@ -29,11 +31,18 @@ def isi_kaybi_mahal(
     ti_c: ic sicaklik C; td_c: dis tasarim sicakligi C.
     Donus: (toplam_W, iletim_W, havalandirma_W).
     """
-    dt = float(ti_c) - float(td_c)
+    ti = sonlu_sayi(ti_c, "ti_c")
+    td = sonlu_sayi(td_c, "td_c")
+    dt = ti - td
     if dt <= 0:
         raise ValueError("ic sicaklik dis sicakliktan buyuk olmali")
-    iletim = sum(float(u) * float(a) for u, a in ua_list) * dt
-    hav = _HAVA_OMZGUL * float(hacim_m3) * float(hava_degisim) * dt
+    iletim = 0.0
+    for u, a in ua_list:
+        iletim += negatif_olmayan(u, "U") * negatif_olmayan(a, "alan")
+    iletim *= dt
+    hacim = negatif_olmayan(hacim_m3, "hacim_m3")
+    degisim = negatif_olmayan(hava_degisim, "hava_degisim")
+    hav = _HAVA_OMZGUL * hacim * degisim * dt
     return iletim + hav, iletim, hav
 
 

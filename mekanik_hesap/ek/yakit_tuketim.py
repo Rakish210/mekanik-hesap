@@ -35,7 +35,7 @@ def saatlik_tuketim(
     if hu_kwh is None:
         if str(yakit) not in YAKIT_HU:
             raise ValueError("bilinmeyen yakit: %r" % (yakit,))
-        hu = float(YAKIT_HU[str(yakit)]["hu"])  # type: ignore[index]
+        hu = float(YAKIT_HU[str(yakit)]["hu"])
         birim = str(YAKIT_HU[str(yakit)]["tuketim_birim"])
     else:
         hu = float(hu_kwh)
