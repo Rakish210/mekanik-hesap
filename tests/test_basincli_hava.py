@@ -86,12 +86,20 @@ class TestBasincliHava(unittest.TestCase):
     def test_hatalar(self):
         for fn in (
             lambda: tuketim_toplam([(-1, 1)]),
+            lambda: tuketim_toplam([(float("nan"), 1)]),
+            lambda: tuketim_toplam([(1, float("inf"))]),
+            lambda: tuketim_toplam([(1, 1)], eszamanlilik=float("nan")),
+            lambda: tuketim_toplam([(1, 1)], kacak_pay=float("inf")),
             lambda: kompresor_secimi(0),
+            lambda: kompresor_secimi(float("nan")),
+            lambda: kompresor_secimi(100, float("inf")),
             lambda: tank_hacmi(1, 0),
             lambda: tank_hacmi(float("nan")),
             lambda: tank_hacmi(1, p_atm_bar=-1),
             lambda: tank_hacmi(1, p_atm_bar=float("inf")),
             lambda: kurutucu_secimi(0),
+            lambda: kurutucu_secimi(100, float("nan")),
+            lambda: kurutucu_secimi(100, -0.1),
         ):
             with self.assertRaises(ValueError):
                 fn()
