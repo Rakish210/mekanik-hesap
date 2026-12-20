@@ -30,8 +30,8 @@ CP_HAVA = 1.005
 def ach_debi(hacim_m3: Union[int, float], ach: Union[int, float]) -> float:
     """Besleme debisi, m3/h. Q = V*ACH."""
     v, n = float(hacim_m3), float(ach)
-    if v <= 0 or n <= 0:
-        raise ValueError("hacim ve ACH pozitif olmali")
+    if not all(math.isfinite(x) for x in (v, n)) or v <= 0 or n <= 0:
+        raise ValueError("Hacim ve ACH sonlu ve pozitif olmalıdır")
     return v * n
 
 
@@ -169,8 +169,8 @@ def hepa_sayisi(debi_m3h: Union[int, float], birim_m3h: float = 1000.0) -> int:
     Birim kapasite katalog degeridir [STANDART-TEYIT: ISO 14644-1/2/4].
     """
     debi, birim = float(debi_m3h), float(birim_m3h)
-    if debi <= 0 or birim <= 0:
-        raise ValueError("debi ve birim kapasite pozitif olmali")
+    if not all(math.isfinite(x) for x in (debi, birim)) or debi <= 0 or birim <= 0:
+        raise ValueError("Debi ve birim kapasite sonlu ve pozitif olmalıdır")
     return int(math.ceil(debi / birim))
 
 
@@ -185,8 +185,13 @@ def isi_nem_yuku(
     """
     debi = float(debi_m3h)
     dt, dn = float(dt_k), float(dn_g_kg)
-    if debi <= 0 or dt < 0 or dn < 0:
-        raise ValueError("girisler gecerli olmali")
+    if (
+        not all(math.isfinite(x) for x in (debi, dt, dn))
+        or debi <= 0
+        or dt < 0
+        or dn < 0
+    ):
+        raise ValueError("Debi sonlu/pozitif; sıcaklık ve nem farkları sonlu/non-negatif olmalıdır")
     duy = RHO_HAVA * CP_HAVA * (debi / 3600.0) * dt
     giz = RHO_HAVA * (debi / 3600.0) * (dn / 1000.0) * 2500.0
     return duy, giz
