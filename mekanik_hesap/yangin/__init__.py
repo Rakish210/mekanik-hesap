@@ -22,6 +22,28 @@ from typing import Union
 C_CELIK = 120.0
 
 
+def _sonlu_sayi(deger, ad: str, *, sifira_izin: bool = False) -> float:
+    """Sayisal girdiyi sonlu ve istenen isaret araliginda dogrula."""
+    if isinstance(deger, bool):
+        raise ValueError(f"{ad} bool olamaz")
+    try:
+        sonuc = float(deger)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError(f"{ad} sayisal olmali") from exc
+    if not math.isfinite(sonuc) or (sonuc < 0 if sifira_izin else sonuc <= 0):
+        kosul = "sonlu ve sifirdan kucuk olamaz" if sifira_izin else "sonlu ve pozitif olmali"
+        raise ValueError(f"{ad} {kosul}")
+    return sonuc
+
+
+def _tam_sayi(deger, ad: str) -> int:
+    """Bool, kesirli, sonsuz ve NaN degerleri kabul etmeyen tam sayi girdisi."""
+    sayi = _sonlu_sayi(deger, ad)
+    if not sayi.is_integer():
+        raise ValueError(f"{ad} tam sayi olmali")
+    return int(sayi)
+
+
 def hazen_williams_kayip(
     uzunluk_m: Union[int, float],
     debi_m3h: Union[int, float],
@@ -32,11 +54,11 @@ def hazen_williams_kayip(
 
     hf = 10.67*L*Q^1.852 / (C^1.852*D^4.871); Q m3/s, D m.
     """
-    l_m, cap = float(uzunluk_m), float(cap_mm)
-    c = float(c)
-    if l_m < 0 or float(debi_m3h) < 0 or cap <= 0 or c <= 0:
-        raise ValueError("girisler gecerli olmali")
-    q = float(debi_m3h) / 3600.0
+    l_m = _sonlu_sayi(uzunluk_m, "uzunluk_m", sifira_izin=True)
+    debi = _sonlu_sayi(debi_m3h, "debi_m3h", sifira_izin=True)
+    cap = _sonlu_sayi(cap_mm, "cap_mm")
+    c = _sonlu_sayi(c, "c")
+    q = debi / 3600.0
     d = cap / 1000.0
     return 10.67 * l_m * q**1.852 / (c**1.852 * d**4.871)
 
@@ -46,9 +68,8 @@ def sprinkler_debi(k_faktor: Union[int, float], basinc_bar: Union[int, float]) -
 
     K metrik: L/dk/bar^0.5 (or. K80, K115).
     """
-    k, p = float(k_faktor), float(basinc_bar)
-    if k <= 0 or p <= 0:
-        raise ValueError("K ve basinc pozitif olmali")
+    k = _sonlu_sayi(k_faktor, "k_faktor")
+    p = _sonlu_sayi(basinc_bar, "basinc_bar")
     return k * math.sqrt(p)
 
 
@@ -93,11 +114,11 @@ def dolap_debi(
     [STANDART-TEYIT: TS EN 12845, TS EN 671]; hortum boyu TS EN 671-1 (20/25/30 m) projede
     secilir.
     """
-    adet = int(dolap_adet)
-    if adet <= 0 or float(birim_debi_ldk) <= 0 or int(es_zaman) <= 0:
-        raise ValueError("girisler pozitif olmali")
-    aktif = min(adet, int(es_zaman))
-    return aktif * float(birim_debi_ldk)
+    adet = _tam_sayi(dolap_adet, "dolap_adet")
+    es_zamanli = _tam_sayi(es_zaman, "es_zaman")
+    birim_debi = _sonlu_sayi(birim_debi_ldk, "birim_debi_ldk")
+    aktif = min(adet, es_zamanli)
+    return aktif * birim_debi
 
 
 def hidrant_hatti(
@@ -119,24 +140,12 @@ def hidrant_hatti(
     ring/ag hidroligi, eszamanli hidrant dagilimi, fittings ve gercek
     boru ic capi hesaplanmaz. Nihai tasarim degildir.
     """
-    adet_degeri = float(hidrant_adet)
-    if not math.isfinite(adet_degeri) or not adet_degeri.is_integer():
-        raise ValueError("hidrant adedi tam sayi olmali")
-    adet = int(adet_degeri)
-    toplam = float(toplam_debi_ldk)
-    statik, artik = float(statik_mss), float(artik_mss)
-    if (
-        adet <= 0
-        or not math.isfinite(toplam)
-        or toplam <= 0
-        or not math.isfinite(statik)
-        or statik < 0
-        or not math.isfinite(artik)
-        or artik < 0
-    ):
-        raise ValueError(
-            "hidrant adedi/debisi pozitif; statik ve artik basinc sonlu ve negatif olmayan olmali"
-        )
+    adet = _tam_sayi(hidrant_adet, "hidrant_adet")
+    toplam = _sonlu_sayi(toplam_debi_ldk, "toplam_debi_ldk")
+    statik = _sonlu_sayi(statik_mss, "statik_mss", sifira_izin=True)
+    artik = _sonlu_sayi(artik_mss, "artik_mss", sifira_izin=True)
+    if adet <= 0:
+        raise ValueError("hidrant_adet pozitif tam sayi olmali")
     kayip = hazen_williams_kayip(uzunluk_m, toplam * 0.06, cap_mm)
     basinc = statik + kayip + artik
     return toplam, basinc
@@ -152,10 +161,11 @@ def pompa_secimi(
     motor gucu ve kontrol ekipmani secimi yapilmaz. Pratik kabul
     [STANDART-TEYIT: TS EN 12845, TS EN 671]; nihai secim projeye aittir.
     """
-    debi, basinc = float(debi_m3h), float(basinc_mss)
-    oran = float(jokey_oran)
-    if debi <= 0 or basinc <= 0 or not (0 < oran < 1.0):
-        raise ValueError("girisler gecerli olmali")
+    debi = _sonlu_sayi(debi_m3h, "debi_m3h")
+    basinc = _sonlu_sayi(basinc_mss, "basinc_mss")
+    oran = _sonlu_sayi(jokey_oran, "jokey_oran")
+    if oran >= 1.0:
+        raise ValueError("jokey_oran 0 ile 1 arasinda olmali")
     return debi, basinc, debi * oran
 
 
@@ -164,9 +174,8 @@ def su_deposu(debi_m3h: Union[int, float], sure_dk: float = 60.0) -> float:
 
     Sure kabulu projeye/BYKHY'a gore secilir [STANDART-TEYIT: TS EN 12845, TS EN 671].
     """
-    debi, sure = float(debi_m3h), float(sure_dk)
-    if debi <= 0 or sure <= 0:
-        raise ValueError("debi ve sure pozitif olmali")
+    debi = _sonlu_sayi(debi_m3h, "debi_m3h")
+    sure = _sonlu_sayi(sure_dk, "sure_dk")
     return debi * sure / 60.0
 
 
@@ -236,12 +245,11 @@ def fm200(
             stacklevel=2,
         )
     miktar = _gazli_miktar(hacim_m3, konsantrasyon, ozgul_hacim)
-    alan = float(alan_m2)
-    if alan <= 0:
-        return miktar, 1
-    if float(nozul_kapsama_m2) <= 0:
-        raise ValueError("nozul kapsama alani pozitif olmali")
-    return miktar, int(math.ceil(alan / float(nozul_kapsama_m2)))
+    alan = _sonlu_sayi(alan_m2, "alan_m2", sifira_izin=True)
+    kapsama = _sonlu_sayi(nozul_kapsama_m2, "nozul_kapsama_m2")
+    if alan == 0:
+        return miktar, 1  # Alan verilmediginde tarihsel on hesap yer tutucusu.
+    return miktar, int(math.ceil(alan / kapsama))
 
 
 def co2_miktar(
@@ -256,15 +264,13 @@ def co2_miktar(
     CO2 sistem tasarimi, konsantrasyon/hold-time, aciklik telafisi,
     nozul-boru hidroligi veya personel guvenligi hesabini yapmaz.
     """
-    v = float(hacim_m3)
+    v = _sonlu_sayi(hacim_m3, "hacim_m3")
     if faktor_kg_m3 is None:
         raise ValueError(
             "CO2 faktorunu varsaymayin; uygulanabilir standart ve proje "
             "tasarim girdileriyle acikca belirtin"
         )
-    f = float(faktor_kg_m3)
-    if not math.isfinite(v) or not math.isfinite(f) or v <= 0 or f <= 0:
-        raise ValueError("hacim ve faktor pozitif ve sonlu olmali")
+    f = _sonlu_sayi(faktor_kg_m3, "faktor_kg_m3")
     return v * f
 
 
@@ -318,9 +324,10 @@ def kopuk_konsantresi(
     Uygulama yogunlugu, sure ve karisim orani tehlike sinifina gore
     secilir [STANDART-TEYIT: TS EN 12845, TS EN 671].
     """
-    alan = float(alan_m2)
-    q = float(uygulama_ldk_m2)
-    sure, oran = float(sure_dk), float(oran)
-    if alan <= 0 or q <= 0 or sure <= 0 or not (0 < oran < 1.0):
-        raise ValueError("girisler gecerli olmali")
+    alan = _sonlu_sayi(alan_m2, "alan_m2")
+    q = _sonlu_sayi(uygulama_ldk_m2, "uygulama_ldk_m2")
+    sure = _sonlu_sayi(sure_dk, "sure_dk")
+    oran = _sonlu_sayi(oran, "oran")
+    if oran >= 1.0:
+        raise ValueError("oran 0 ile 1 arasinda olmali")
     return alan * q * sure * oran

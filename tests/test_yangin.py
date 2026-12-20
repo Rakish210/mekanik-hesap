@@ -21,12 +21,26 @@ from mekanik_hesap.yangin import (
 
 class TestYangin(unittest.TestCase):
     def test_hazen_williams(self):
+        # Bagimsiz sayisal referans: SI Hazen-Williams bagintisi.
         hf = hazen_williams_kayip(100.0, 60.0, 100.0)
-        self.assertTrue(0 < hf < 20.0, hf)
+        self.assertAlmostEqual(hf, 5.693569627031754, places=9)
+        self.assertEqual(hazen_williams_kayip(0.0, 60.0, 100.0), 0.0)
+        for args in (
+            (float("nan"), 60.0, 100.0),
+            (100.0, float("inf"), 100.0),
+            (100.0, 60.0, float("nan")),
+            (100.0, 60.0, 100.0, float("inf")),
+            (True, 60.0, 100.0),
+        ):
+            with self.subTest(args=args), self.assertRaises(ValueError):
+                hazen_williams_kayip(*args)
 
     def test_sprinkler(self):
         self.assertAlmostEqual(sprinkler_debi(80.0, 1.0), 80.0)
         self.assertAlmostEqual(sprinkler_debi(80.0, 4.0), 160.0)
+        for args in ((float("nan"), 1.0), (80.0, float("inf")), (True, 1.0)):
+            with self.subTest(args=args), self.assertRaises(ValueError):
+                sprinkler_debi(*args)
 
     def test_zon(self):
         debi, adet = sprinkler_zon(100.0, 5.0, 12.0)
@@ -46,6 +60,14 @@ class TestYangin(unittest.TestCase):
     def test_dolap(self):
         self.assertAlmostEqual(dolap_debi(5), 200.0)
         self.assertAlmostEqual(dolap_debi(1), 100.0)
+        for kwargs in (
+            {"dolap_adet": 1.5}, {"dolap_adet": True},
+            {"dolap_adet": 2, "es_zaman": 1.5},
+            {"dolap_adet": 2, "birim_debi_ldk": float("nan")},
+            {"dolap_adet": 2, "birim_debi_ldk": float("inf")},
+        ):
+            with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
+                dolap_debi(**kwargs)
 
     def test_hidrant(self):
         debi, basinc = hidrant_hatti(2)
@@ -80,6 +102,15 @@ class TestYangin(unittest.TestCase):
         debi, basinc, jokey = pompa_secimi(60.0, 80.0)
         self.assertAlmostEqual(jokey, 0.6)
         self.assertAlmostEqual(su_deposu(60.0, 60.0), 60.0)
+        for fn in (
+            lambda: pompa_secimi(float("nan"), 80.0),
+            lambda: pompa_secimi(60.0, float("inf")),
+            lambda: pompa_secimi(60.0, 80.0, float("nan")),
+            lambda: su_deposu(float("inf"), 60.0),
+            lambda: su_deposu(60.0, float("nan")),
+        ):
+            with self.assertRaises(ValueError):
+                fn()
 
     def test_gazli(self):
         # Genel toplam-basma bagintisi icin ayri cebirsel referans.
@@ -129,6 +160,16 @@ class TestYangin(unittest.TestCase):
     def test_kopuk(self):
         v = kopuk_konsantresi(100.0)
         self.assertAlmostEqual(v, 100.0 * 6.5 * 15.0 * 0.03)
+        self.assertAlmostEqual(kopuk_konsantresi(100.0, 4.0, 10.0, 0.06), 240.0)
+        for kwargs in (
+            {"alan_m2": float("nan")},
+            {"alan_m2": 100.0, "uygulama_ldk_m2": float("inf")},
+            {"alan_m2": 100.0, "sure_dk": float("nan")},
+            {"alan_m2": 100.0, "oran": float("inf")},
+            {"alan_m2": True},
+        ):
+            with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
+                kopuk_konsantresi(**kwargs)
 
     def test_errors(self):
         for fn in (
