@@ -52,25 +52,35 @@ def sprinkler_debi(k_faktor: Union[int, float], basinc_bar: Union[int, float]) -
 
 
 def sprinkler_zon(
-    zon_alani_m2: Union[int, float],
+    tasarim_alani_m2: Union[int, float],
     yogunluk_mm_dk: Union[int, float],
-    k_faktor: Union[int, float] = 80.0,
-    basinc_bar: Union[int, float] = 1.0,
+    baslik_kapsama_alani_m2: Union[int, float],
 ) -> tuple[float, int]:
-    """Islak/kuru boru zon hesabi: (zon_debi_Ldk, sprinkler_sayisi).
+    """On sprinkler alan/debi gostergesi: (tasarim_debisi_Ldk, kaba_baslik_adedi).
 
-    Debi = alan * tasarim yogunlugu; sprinkler sayisi debi / tekil
-    debiye yuvarlanir. Bu yalnizca toplam debi ve kaba adet gostergesidir;
-    hidrolik tasarim alani, tehlike sinifi, sprinkler yerlesimi ve en elverissiz
-    alan borulama hesabini yapmaz. [STANDART-TEYIT: TS EN 12845, TS EN 671].
+    Debi = acikca verilen tasarim alani * tasarim yogunlugu
+    (1 mm/dk = 1 L/dk/m2). Baslik adedi, tasarim alaninin acikca verilen
+    baslik kapsama alanina bolunup yukari yuvarlanmasidir. Bu deger yalnizca
+    geometrik on tahmindir; yerlesim, engeller, baslik tipi/araligi, tehlike
+    sinifi ve en elverissiz alan hidrolik hesabini yapmaz. Tasarim alanini ve
+    kapsama alanini proje/uygulanabilir standarttan secin. [STANDART-TEYIT:
+    TS EN 12845; ulusal baski ve madde teyidi ayrica gereklidir.]
     """
-    alan = float(zon_alani_m2)
+    alan = float(tasarim_alani_m2)
     yog = float(yogunluk_mm_dk)
-    if alan <= 0 or yog <= 0:
-        raise ValueError("alan ve yogunluk pozitif olmali")
-    zon_debi = alan * yog
-    tekil = sprinkler_debi(k_faktor, basinc_bar)
-    return zon_debi, int(math.ceil(zon_debi / tekil))
+    kapsama = float(baslik_kapsama_alani_m2)
+    if (
+        not math.isfinite(alan)
+        or not math.isfinite(yog)
+        or not math.isfinite(kapsama)
+        or alan <= 0
+        or yog <= 0
+        or kapsama <= 0
+    ):
+        raise ValueError("tasarim alani, yogunluk ve baslik kapsama alani sonlu ve pozitif olmali")
+    tasarim_debisi = alan * yog
+    baslik_adedi = int(math.ceil(alan / kapsama))
+    return tasarim_debisi, baslik_adedi
 
 
 def dolap_debi(
