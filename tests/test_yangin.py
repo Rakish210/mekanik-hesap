@@ -87,11 +87,17 @@ class TestYangin(unittest.TestCase):
             100.0, konsantrasyon=8.7, ozgul_hacim=0.1373, alan_m2=60.0
         )
         self.assertTrue(m > 0 and n == 2)
-        with self.assertRaises(TypeError):
-            fm200(100.0)
-        with self.assertRaises(TypeError):
-            novec1230(100.0)
-        self.assertTrue(novec1230(100.0, 5.6, 0.0733) > 0)
+        with self.assertWarns(RuntimeWarning) as fm_warning:
+            fm_default, _ = fm200(100.0)
+        self.assertIn("0.1373 m3/kg", str(fm_warning.warning))
+        self.assertAlmostEqual(fm_default, _gazli_miktar(100.0, 8.7, 0.1373))
+        with self.assertWarns(RuntimeWarning) as novec_warning:
+            novec_default = novec1230(100.0)
+        self.assertIn("0.0733 m3/kg", str(novec_warning.warning))
+        self.assertAlmostEqual(novec_default, _gazli_miktar(100.0, 5.6, 0.0733))
+        # Acik proje girdileri verildiginde varsayim uyarisi uretilmez.
+        with self.assertNoLogs(level="WARNING"):
+            self.assertTrue(novec1230(100.0, 5.6, 0.0733) > 0)
         for args in (
             (float("nan"), 10.0, 0.1),
             (100.0, float("inf"), 0.1),
