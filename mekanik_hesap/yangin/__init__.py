@@ -164,13 +164,14 @@ def hidrant_hatti(
     cap_mm: Union[int, float, None] = None,
     statik_mss: Union[int, float, None] = None,
     artik_mss: float = 700000.0 / (1000.0 * 9.80665),
+    c_hazen: Union[int, float, None] = None,
 ) -> tuple[float, float]:
     """Hidrant hatti: (toplam_debi_Ldk, yaklasik pompa basinci_mSS).
 
     BYKHY Madde 95(2) minimum toplam sistem tasarim debisini 1900 L/dk
     ve hidrant cikis basincini 700 kPa olarak tanimlar. Hat uzunlugu,
     boru capi ve statik yukseklik verilmezse 100 m, 100 mm ve 10 mSS
-    on kabulleri RuntimeWarning ile kullanilir; proje verileriyle degistirin. Debi hidrant
+    on kabulleri; C_Hazen verilmezse C=120 kabulü RuntimeWarning ile kullanilir. Debi hidrant
     adediyle carpilmaz: hidrant_adet yalnizca pozitiflik kontroludur.
     toplam_debi_ldk daha yuksek tehlike sinifi/proje talebi icin acikca
     artirilabilir. Basinc; statik kot + tek hat Hazen-Williams kaybi +
@@ -192,13 +193,16 @@ def hidrant_hatti(
     if statik_mss is None:
         statik_mss = 10.0
         varsayilanlar.append("statik kot/basinc=10 mSS")
+    if c_hazen is None:
+        c_hazen = C_CELIK
+        varsayilanlar.append("Hazen-Williams C=120 celik boru kabulü")
     _varsayim_uyarisi("hidrant_hatti", varsayilanlar)
     toplam = _sonlu_sayi(toplam_debi_ldk, "toplam_debi_ldk")
     statik = _sonlu_sayi(statik_mss, "statik_mss", sifira_izin=True)
     artik = _sonlu_sayi(artik_mss, "artik_mss", sifira_izin=True)
     if adet <= 0:
         raise ValueError("hidrant_adet pozitif tam sayi olmali")
-    kayip = hazen_williams_kayip(uzunluk_m, toplam * 0.06, cap_mm)
+    kayip = hazen_williams_kayip(uzunluk_m, toplam * 0.06, cap_mm, c=c_hazen)
     basinc = _sonuc_sonlu(statik + kayip + artik, "hidrant hatti basinci")
     return toplam, basinc
 

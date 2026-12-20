@@ -216,7 +216,7 @@ class TestYangin(unittest.TestCase):
         explicit_calls = (
             lambda: hazen_williams_kayip(100.0, 60.0, 100.0, c=120.0),
             lambda: dolap_debi(2, 100.0, 2),
-            lambda: hidrant_hatti(2, 1900.0, 100.0, 100.0, 10.0),
+            lambda: hidrant_hatti(2, 1900.0, 100.0, 100.0, 10.0, c_hazen=120.0),
             lambda: pompa_secimi(60.0, 80.0, 0.01),
             lambda: su_deposu(60.0, 60.0),
             lambda: kopuk_konsantresi(100.0, 6.5, 15.0, 0.03),
