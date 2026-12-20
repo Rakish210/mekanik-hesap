@@ -207,7 +207,7 @@ Dayanak: TS 13384 (baca), TBDY (sismik askı), TS EN 12056-3 (yağmur drenajı),
 
 Bu tablodaki **kod mevcut** ifadesi yalnızca ilgili hesap/modül kodunun depoda bulunduğunu belirtir. Matematiksel doğrulama, standart baskısı ve madde doğrulaması ile projede kullanılabilirlik ayrı aşamalardır; kodun varlığı veya testlerden geçmesi bu aşamaları karşılamaz.
 
-`STANDART-TEYIT.md` içinde 17 dosyada 88 fonksiyon tek tek kayıtlıdır. Bu 88 fonksiyonun tamamı kodlanmıştır; ancak bağımsız matematiksel doğrulaması 0, standart baskısı/maddesi teyidi 0 ve projeye özel kullanım onayı 0'dır. Aşağıdaki kategori durumları yalnızca kodlama durumunu gösterir.
+`STANDART-TEYIT.md` içinde 17 dosyada 88 hedef fonksiyon tek tek kayıtlıdır. Bu 88 fonksiyonun tamamı kodlanmıştır. Bunlardan 7'si için yalnızca belirtilen denklem/örnek girdileri düzeyinde kısmi bağımsız matematiksel karşılaştırma yapılmıştır; bu, fonksiyonun tüm tasarım kabullerinin doğrulandığı anlamına gelmez. Kalan 81 hedef için bağımsız matematiksel karşılaştırma yapılmamıştır. 88 hedefin tamamında standart baskısı/maddesi teyidi 0 ve projeye özel kullanım onayı 0'dır. Aşağıdaki kategori durumları yalnızca kodlama durumunu gösterir.
 
 | Kategori | Hesap | Kod durumu | Matematiksel doğrulama | Standart doğrulama | Projede kullanım | Modül |
 |---|---:|---|---|---|---|---|
