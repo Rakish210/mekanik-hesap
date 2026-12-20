@@ -16,11 +16,11 @@
 | Tekil hedef kayıt | 88 / 88 |
 | Kodda mevcut | 88 / 88 |
 | Testlerde doğrudan fonksiyon çağrısı bulunan | 88 / 88 |
-| Bağımsız matematiksel doğrulama (test örneklerinden ayrı kaynak/elle referans karşılaştırması) | 4 / 88 |
+| Bağımsız matematiksel doğrulama (test örneklerinden ayrı kaynak/elle referans karşılaştırması) | 5 / 88 |
 | Madde/baskı bazında standart doğrulaması | 0 / 88 |
 | Projeye özel kullanım onayı | 0 / 88 |
 
-**P0 mühendislik doğrulaması tamamlanmış değildir.** Test takımında 88 fonksiyonun tamamı doğrudan çağrılmaktadır. Asansör modülündeki `tasiyabilirlik` fonksiyonunun beş dakikalık kapasite bağıntısı ISO 8100-32:2020 Ek D örneğiyle; basınçlı hava modülündeki `tank_hacmi` fonksiyonunun bağıntısı CAGI Compressed Air & Gas Handbook 7. baskı, Bölüm 4, Şekil 4.28 örneğiyle; `boru_capi` fonksiyonunun serbest hava debisi dönüşümü ideal gaz bağıntısıyla; `basinc_kaybi` fonksiyonunun tam izotermal sıkıştırılabilir akış bağıntısı ise `fluids` teknik dokümantasyonunda verilen denklemle bağımsız olarak karşılaştırılmıştır. Bu nedenle matematiksel doğrulama sayısı 4/88'dir. Bu kayıtlar yalnızca belirtilen formül ve örnek girdilerinin matematiksel karşılaştırmasını ifade eder; fonksiyonların tüm tasarım kabullerinin/standart uygunluğunun doğrulandığı anlamına gelmez. Diğer 84 fonksiyon için bağımsız matematiksel doğrulama yapılmamıştır. Madde/baskı bazında Türkiye'deki ulusal kabul ve proje uygunluğu tamamlanmadığından standart doğrulaması ve proje onayı 0/88 olarak kalır.
+**P0 mühendislik doğrulaması tamamlanmış değildir.** Test takımında 88 fonksiyonun tamamı doğrudan çağrılmaktadır. Asansör modülündeki `tasiyabilirlik` fonksiyonunun beş dakikalık kapasite bağıntısı ISO 8100-32:2020 Ek D örneğiyle; basınçlı hava modülündeki `tank_hacmi` fonksiyonunun bağıntısı CAGI Compressed Air & Gas Handbook 7. baskı, Bölüm 4, Şekil 4.28 örneğiyle; `boru_capi` fonksiyonunun serbest hava debisi dönüşümü ideal gaz bağıntısıyla; `basinc_kaybi` fonksiyonunun tam izotermal sıkıştırılabilir akış bağıntısı `fluids` teknik dokümantasyonuyla; elektrik modülündeki `gerilim_dusumu` fonksiyonunun normal servis sıcaklığı direnci ve reaktanslı gerilim düşümü bağıntısı ise IEC 60364-5-52:2009 Ek G ve Schneider Electrical Installation Guide formülüyle bağımsız sayısal olarak karşılaştırılmıştır. Bu nedenle matematiksel doğrulama sayısı 5/88'dir. Bu kayıtlar yalnızca belirtilen formül ve örnek girdilerinin matematiksel karşılaştırmasını ifade eder; fonksiyonların tüm tasarım kabullerinin/standart uygunluğunun doğrulandığı anlamına gelmez. Diğer 83 fonksiyon için bağımsız matematiksel doğrulama yapılmamıştır. Madde/baskı bazında Türkiye'deki ulusal kabul ve proje uygunluğu tamamlanmadığından standart doğrulaması ve proje onayı 0/88 olarak kalır.
 
 ## Kapatma şartı
 
@@ -254,6 +254,16 @@ Aşağıdaki iki yardımcı fonksiyon katalogdaki 88 fonksiyonluk teyit listesin
 ### mekanik_hesap/elektrik/__init__.py
 
 **Modülün beyan ettiği kaynak/dayanak (aday kaynak; henüz doğrulanmadı):** Elektrik tesisat arayuz hesaplari (KATALOG.md 14. baslik, 20 hesap). Dayanak: IEC 60364 (alcak gerilim tesisleri: 4-41 koruma, 4-43 asiri akim, 5-52 kablo, 5-54 topraklama), IEC 62305 (paratoner/YKS), TS EN 12464-1 (ic aydinlatma), EN 54-14 (yangin algilama tasarim), EN 1838 (acil aydinlatma), EN 50173 (data kablolama), IEC 60831 (kompanzasyon kondansatoru), IEC 61537 (kablo tasiyi sistemi). Tasima akimi tablolari, eszamanlilik katsayilari, aydinlatma duzey secimi ve pratik kabuller projeye aittir. Bu fonksiyonlarin cogu yalnizca tekil on hesap yapar; kisa devre dayanimi, acma suresi, selektivite, kablo koruma koordinasyonu, doseme/ortam duzeltmeleri ve topraklama olcumleri tam koruma tasarimi olarak kapsanmaz. Yetkin elektrik muhendisi ve guncel mevzuatla teyit edilmeden uygulamaya esas alinmamali; degeri bilinmeyen baslik [STANDART-TEYIT: TS HD 60364, IEC 60364] ile isaretlidir.
+
+#### `gerilim_dusumu`
+
+- **Kod:** Mevcut. Bakır iletken, tek faz veya dengeli üç faz gerilim düşümü yüzde olarak hesaplanır.
+- **Kaynak ve baskı:** IEC 60364-5-52:2009 Ek G; gerilim düşümü formülü, normal servis sıcaklığında bakır özdirenci `ρ1=0,0225 Ω·mm²/m` (20 °C değerinin 1,25 katı) ve varsayılan reaktans `λ=0,08 mΩ/m`. Bu uluslararası baskının Türkiye'de yürürlükteki TS HD/TS IEC benimsemesi ayrıca kontrol edilmelidir. [IEC 60364-5-52:2009 metin özeti](https://standards.isodoc.my/iec/IEC%2060364-5-52-2009%20PDF.pdf#page=76) · [Schneider Electrical Installation Guide, G20](https://download.se.com/files?p_Doc_Ref=Elektrik_Kurulum_Kilavuzu_G_H&p_File_Name=Electrical+Installation+Guide+2018+G-H.pdf&p_enDocType=User+guide#page=21).
+- **Formül ve birim:** `ΔU=b*I*L*(ρ1*cosφ/S + λ*sinφ)`; `b=2` tek faz, `b=√3` dengeli üç faz. `I` [A], `L` [m], `ρ1` [Ω·mm²/m], `S` [mm²], `λ` [Ω/m], çıktı `100*ΔU/U_n` [%].
+- **Bağımsız sayısal karşılaştırma:** `I=20 A`, `L=50 m`, `S=2,5 mm²`, `U_n=400 V`, `cosφ=0,8`, `ρ1=0,0225`, `λ=0,00008 Ω/m` için `ΔU=12,553904 V`, yani `3,138476 %`. `tests/test_elektrik.py::TestElektrik.test_gerilim_dusumu` bu sonuçla bağımsız sabit beklenen değeri karşılaştırır ve reaktansın artışını kontrol eder.
+- **Önceki davranışa etkisi:** 20 °C bakır özdirenci `0,0178` ve reaktanssız model aynı örneği yaklaşık `2,466440 %` veriyordu. Servis sıcaklığı düzeltmesi ve reaktans eklendiğinde sonuç yaklaşık %27,2 artar.
+- **Sınırlar:** Bakır iletken, sabit akım, dengeli yük, tek hat uzunluğu ve sabit cosφ varsayılır. İletken sıcaklığı/yalıtım, kablo yerleşimi, harmonikler, dengesizlik, kalkış rejimi ve gerçek üretici R/X verileri projede ele alınmalıdır. Alüminyum kablo için bu fonksiyon kullanılmamalıdır.
+- **Sonuç:** Kodlanmış = evet; formülün bağımsız sayısal kontrolü = tamamlandı; Türkiye'deki ulusal standardın güncel baskısı ve proje uygunluğu = açık; standart doğrulama = hayır; proje onayı = hayır.
 
 #### `kablo_kesit`
 
