@@ -138,9 +138,9 @@ def dolap_debi(
 ) -> float:
     """Yangin dolabi debisi, L/dk. TS EN 671 esasli pratik.
 
-    Birim debi ve es zamanli dolap sayisi pratik kabul
-    [STANDART-TEYIT: TS EN 12845, TS EN 671]; hortum boyu TS EN 671-1 (20/25/30 m) projede
-    secilir.
+    Birim debi ve es zamanli dolap sayisi proje/tehlike sinifi girdisidir.
+    Verilmezse 100 L/dk ve 2 dolap on kabulleri RuntimeWarning ile kullanilir;
+    hortum boyu TS EN 671-1 (20/25/30 m) projede secilir.
     """
     adet = _tam_sayi(dolap_adet, "dolap_adet")
     varsayilanlar = []
@@ -309,7 +309,11 @@ def fm200(
     kapsama = _sonlu_sayi(nozul_kapsama_m2, "nozul_kapsama_m2")
     if alan == 0:
         return miktar, 1  # Alan verilmediginde tarihsel on hesap yer tutucusu.
-    return miktar, int(math.ceil(alan / kapsama))
+    try:
+        nozul_adedi = int(math.ceil(alan / kapsama))
+    except (OverflowError, ValueError) as exc:
+        raise ValueError("geometrik nozul adedi sayisal araligi asti") from exc
+    return miktar, nozul_adedi
 
 
 def co2_miktar(
