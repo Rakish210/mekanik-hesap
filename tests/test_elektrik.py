@@ -125,10 +125,11 @@ class TestElektrik(unittest.TestCase):
             jenerator_gucu(200, 1.5)
 
     def test_ups(self):
+        # Energy balance: Ah = P*t/(Vdc*eta), PF=1 conservative W=VA.
+        # 10 kVA, 15 min, 32 x 12 V series, 90% efficiency.
         ups, ah = ups_secimi(10000, 15, 0.9, 12.0, 32.0)
         self.assertAlmostEqual(ups, 12.5)
-        self.assertAlmostEqual(ah, 10000 * 0.25 / (12 * 32 * 0.9))
-        self.assertAlmostEqual(ah, 7.2337962963, places=8)
+        self.assertAlmostEqual(ah, 7.233796296296296, places=10)
         for args in (
             (0, 15),
             (float("nan"), 15),
