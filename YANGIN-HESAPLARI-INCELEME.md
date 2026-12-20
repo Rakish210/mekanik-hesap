@@ -135,3 +135,22 @@ Bu nedenle API'de şu değişiklikler yapıldı:
 **API değişikliği:** `fm200(hacim)` ve `novec1230(hacim)` çağrıları artık eksik argüman nedeniyle hata verir. Çağıran kod, uygulanabilir standart/üretici dokümanı ve proje tasarım koşullarıyla belirlenmiş `konsantrasyon` ve `ozgul_hacim` değerlerini açıkça sağlamalıdır. Eski sayısal değerlerin testlerde açıkça geçirilmesi, bu değerlerin tasarım için onaylandığı anlamına gelmez.
 
 Bu değişiklikler gazlı söndürme sistem tasarımını tamamlamaz; yalnızca doğrulanmamış varsayılanları kaldırır ve sayısal giriş doğrulamasını güçlendirir. Yetkin tasarımcı incelemesi ve lisanslı standart/üretici verileri gereklidir.
+
+
+## 8. Sprinkler alanı ve başlık adedi API düzeltmesi — 20.12.2026
+
+Önceki `sprinkler_zon` uygulaması, tasarım alanı × yoğunluk ile bulunan toplam debiyi tek sprinkler debisine bölerek başlık adedi üretiyordu. Bu yöntem, başlık kapsama alanı ve geometrik yerleşim girdilerini içermediğinden gerçek başlık adedi olarak yorumlanamaz; ayrıca tüm başlıkların aynı basınçta çalıştığı varsayımını örtük biçimde taşıyordu.
+
+API şu şekilde değiştirildi:
+
+- `zon_alani_m2` yerine anlamı açık `tasarim_alani_m2` kullanılır.
+- `baslik_kapsama_alani_m2` artık zorunlu girdidir.
+- Debi yalnızca `tasarim_alani_m2 × yogunluk_mm_dk` ile hesaplanır (1 mm/dk = 1 L/dk/m²).
+- Kaba başlık adedi `ceil(tasarim_alani_m2 / baslik_kapsama_alani_m2)` olarak hesaplanır; tek başlık K-faktörü debisine bölme yöntemi kaldırıldı.
+- Alan, yoğunluk ve kapsama girdilerinde sonlu/pozitif değer doğrulaması eklendi.
+
+**API değişikliği:** `sprinkler_zon(100, 5)` çağrıları artık `sprinkler_zon(100, 5, baslik_kapsama_alani_m2=...)` biçiminde açık kapsama alanı vermelidir. Yeni adet sonucu da yalnızca geometrik ön tahmindir; tehlike sınıfı, gerçek başlık yerleşimi, engeller, tasarım standardı alanı ve hidrolik açıdan en elverişsiz bölge hesabı değildir.
+
+Testlerde 100 m² alan ve 12 m²/başlık açık kapsama girdisiyle 9 başlık geometrik tahmini ve geçersiz/sonlu olmayan girdiler kontrol edilir. Önceki gazlı söndürme değişikliğinden sonra eski imzayla kalmış `novec1230(100.0)` test çağrısı da zorunlu parametreleri açıkça verecek şekilde düzeltildi.
+
+Bu değişiklik standart uygunluğu veya sprinkler sistem tasarım onayı değildir. Uygulanabilir TS EN baskısı, tehlike sınıfı, tasarım alanı, başlık aralıkları/yerleşimi ve hidrolik ağ hesabı ayrıca doğrulanmalıdır.
