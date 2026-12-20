@@ -42,6 +42,10 @@ class TestElektrik(unittest.TestCase):
         self.assertAlmostEqual(yuk_akimi(2000, 230, 1, 0.9), 2000 / (230 * 0.9))
         with self.assertRaises(ValueError):
             yuk_akimi(1000, 400, 2)
+        with self.assertRaises(ValueError):
+            yuk_akimi(float("nan"), 400, 3)
+        with self.assertRaises(ValueError):
+            yuk_akimi(1000, 400, 1.5)
 
     def test_guc_ucgeni(self):
         p, s, q, c = guc_ucgeni(p_kw=80, s_kva=100)
@@ -51,10 +55,15 @@ class TestElektrik(unittest.TestCase):
         self.assertAlmostEqual(p2, 80.0)
         with self.assertRaises(ValueError):
             guc_ucgeni(p_kw=80)
+        with self.assertRaises(ValueError):
+            guc_ucgeni(p_kw=80, s_kva=100, q_kvar=1)
 
     def test_kablo_kesit(self):
+        self.assertEqual(kablo_kesit(15), 1.5)
+        self.assertEqual(kablo_kesit(15.0001), 2.5)
         self.assertEqual(kablo_kesit(20), 2.5)
-        self.assertEqual(kablo_kesit(100), 35.0)
+        self.assertEqual(kablo_kesit(100), 50.0)
+        self.assertEqual(kablo_kesit(339), 300.0)
         with self.assertRaises(ValueError):
             kablo_kesit(9999)
 
@@ -88,13 +97,15 @@ class TestElektrik(unittest.TestCase):
 
     def test_topraklama(self):
         r = topraklama_cubugu(100, 3.0, 16.0)
-        bek = 100 / (2 * math.pi * 3) * math.log(4 * 3 / 0.016)
+        bek = 100 / (2 * math.pi * 3) * (math.log(8 * 3 / 0.016) - 1.0)
         self.assertAlmostEqual(r, bek)
         self.assertEqual(topraklama_elektrot(40, 10), 4)
         with self.assertRaises(ValueError):
             topraklama_cubugu(-5)
         with self.assertRaises(ValueError):
             topraklama_cubugu(100, boy_m=1.0, cap_mm=5000.0)
+        with self.assertRaises(ValueError):
+            topraklama_elektrot(float("inf"), 10.0)
 
     def test_paratoner(self):
         self.assertAlmostEqual(paratoner_yaricap(10, 45), math.sqrt(2 * 45 * 10 - 100))
@@ -152,6 +163,10 @@ class TestElektrik(unittest.TestCase):
         self.assertAlmostEqual(bakir_agirlik(95, 100, 3), 95 * 100 * 3 * 8.96 / 1000)
         with self.assertRaises(ValueError):
             busbar_kesit(-10)
+        with self.assertRaises(ValueError):
+            busbar_kesit(float("inf"))
+        with self.assertRaises(ValueError):
+            bakir_agirlik(10, 10, 3.5)
 
     def test_tava(self):
         oran = tava_doluluk([10, 10, 10], 300, 60)
