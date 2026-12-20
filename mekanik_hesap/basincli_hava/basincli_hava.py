@@ -81,17 +81,28 @@ def tank_hacmi(
 def boru_capi(
     debi_m3h: float, hiz_ms: float = 10.0, p_mutlak_bar: float = 8.0
 ) -> float:
-    """Basincli hava boru ic capi, mm. Gercek hacimsel debi
-    Q_gercek = Q_normal/p_mutlak; d = kok(4Q/pi v).
+    """Basınçlı hava borusu iç çapı ön hesabı, mm.
 
-    Hiz ve basinc kabulleri pratik [STANDART-TEYIT: TS EN 13443, ISO 8573].
+    debi_m3h, 20 °C ve 1,01325 bar(a) referans koşullarındaki serbest
+    hava debisidir. Hat havasının da 20 °C olduğu kabulüyle:
+        Q_hat = Q_serbest * P_ref / P_hat
+        d = sqrt(4*Q_hat/(pi*v))
+
+    Sonuç yalnızca düzgün dairesel boruda ortalama hız ön boyutlandırmasıdır.
+    Sıcaklık farklılığı, nem, basınç kaybı, yerel kayıplar, ses hızı/boğulma
+    sınırı, gerçek gaz davranışı ve ticari boru iç çapı toleransları dahil
+    değildir; nihai boru çapı basınç kaybı ve ekipman koşullarıyla seçilmelidir.
     """
     debi, hiz = float(debi_m3h), float(hiz_ms)
     pmut = float(p_mutlak_bar)
+    p_ref = 1.01325  # bar(a), 20 °C serbest hava referansı
+    if not all(math.isfinite(x) for x in (debi, hiz, pmut)):
+        raise ValueError("Girişler sonlu sayılar olmalıdır")
     if debi <= 0 or hiz <= 0 or pmut <= 0:
-        raise ValueError("girisler pozitif olmali")
-    q_ger = (debi / 3600.0) / pmut
-    return math.sqrt(4.0 * q_ger / math.pi / hiz) * 1000.0
+        raise ValueError("Debi, hız ve mutlak basınç pozitif olmalıdır")
+    q_serbest_m3s = debi / 3600.0
+    q_hat_m3s = q_serbest_m3s * p_ref / pmut
+    return math.sqrt(4.0 * q_hat_m3s / math.pi / hiz) * 1000.0
 
 
 def basinc_kaybi(
