@@ -65,4 +65,6 @@ Modül ve test dosyası bütün olarak okundu. Girdi/çıktı birimleri, formül
 
 ## 5. Test kapsamı
 
-Testlere B2 tablosu sınırları, güç üçgeni tutarlılığı, Dwight çubuk bağıntısı, NaN/Inf ve kesirli tam sayı girdileri için regresyonlar eklendi. Gerçek test sonucu GitHub Actions tamamlandığında kaydedilecektir.
+Testlere B2 tablosu sınırları, güç üçgeni tutarlılığı, Dwight çubuk bağıntısı, NaN/Inf ve kesirli tam sayı girdileri için regresyonlar eklendi.
+
+**CI doğrulaması:** [GitHub Actions run 50617974853](https://github.com/Rakish210/mekanik-hesap/actions/runs/50617974853) tamamlandı ve başarılı sonuçlandı. Python 3.11 ve 3.12 işlerinin her ikisinde paket kurulumu, Ruff lint, pytest, branch coverage eşiği ve kaynak/wheel paket oluşturma adımları başarılıdır.
