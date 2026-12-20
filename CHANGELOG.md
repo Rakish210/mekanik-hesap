@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Kapsam (yarim kalan): hvac/isitma, ek/lejyonella, su/sihhi, water icin formul ve dogrulama testleri (tests/test_kalan_kapsam.py). Bu dort modul %91-99 kapsama ulasti; toplam kapsam %94.
 - Yarim kalan isaret tutarlilastirildi: can ve saglik guvenligiyle ilgili asansor, basincli hava, baca cekisi, lejyonella, havuz, sihhi tesisat ve duman kontrolu iceren hvac/havalandirma modulleri de `DOGRULAMA_DURUMU = "dogrulanmamis"` ile isaretlendi (toplam 13 modul).
 
 - Kapsam: `hvac/havalandirma` (%75 -> %95), `hvac/iklimlendirme` (%74 -> %90), `elektrik` (%81 -> %88) icin formul ve dogrulama dallari testleri eklendi (tests/test_hvac_kapsam.py, tests/test_elektrik_kapsam.py). Toplam kapsam %92.
