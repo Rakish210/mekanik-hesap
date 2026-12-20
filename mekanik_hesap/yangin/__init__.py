@@ -88,18 +88,9 @@ def sprinkler_zon(
     kapsama alanini proje/uygulanabilir standarttan secin. [STANDART-TEYIT:
     TS EN 12845; ulusal baski ve madde teyidi ayrica gereklidir.]
     """
-    alan = float(tasarim_alani_m2)
-    yog = float(yogunluk_mm_dk)
-    kapsama = float(baslik_kapsama_alani_m2)
-    if (
-        not math.isfinite(alan)
-        or not math.isfinite(yog)
-        or not math.isfinite(kapsama)
-        or alan <= 0
-        or yog <= 0
-        or kapsama <= 0
-    ):
-        raise ValueError("tasarim alani, yogunluk ve baslik kapsama alani sonlu ve pozitif olmali")
+    alan = _sonlu_sayi(tasarim_alani_m2, "tasarim_alani_m2")
+    yog = _sonlu_sayi(yogunluk_mm_dk, "yogunluk_mm_dk")
+    kapsama = _sonlu_sayi(baslik_kapsama_alani_m2, "baslik_kapsama_alani_m2")
     tasarim_debisi = alan * yog
     baslik_adedi = int(math.ceil(alan / kapsama))
     return tasarim_debisi, baslik_adedi
@@ -191,18 +182,11 @@ def _gazli_miktar(
     duzeltmeleri, bosalma suresi, nozul hidroligi veya personel maruziyet
     guvenligini hesaplamaz. [STANDART-TEYIT: TS EN 15004 ilgili bolum].
     """
-    v = float(hacim_m3)
-    c = float(konsantrasyon)
-    s = float(ozgul_hacim)
-    if (
-        not math.isfinite(v)
-        or not math.isfinite(c)
-        or not math.isfinite(s)
-        or v <= 0
-        or not (0 < c < 100)
-        or s <= 0
-    ):
-        raise ValueError("hacim, konsantrasyon ve ozgul hacim sonlu ve gecerli olmali")
+    v = _sonlu_sayi(hacim_m3, "hacim_m3")
+    c = _sonlu_sayi(konsantrasyon, "konsantrasyon")
+    s = _sonlu_sayi(ozgul_hacim, "ozgul_hacim")
+    if c >= 100:
+        raise ValueError("konsantrasyon yuzde olarak 100'den kucuk olmali")
     return v * c / (s * (100.0 - c))
 
 

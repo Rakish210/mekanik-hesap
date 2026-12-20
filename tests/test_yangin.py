@@ -47,6 +47,7 @@ class TestYangin(unittest.TestCase):
         self.assertAlmostEqual(debi, 500.0)
         self.assertEqual(adet, 9)  # ceil(100/12); geometric estimate only
         for args in (
+            (True, 5.0, 12.0),
             (0.0, 5.0, 12.0),
             (100.0, 0.0, 12.0),
             (100.0, 5.0, 0.0),
@@ -133,6 +134,9 @@ class TestYangin(unittest.TestCase):
             self.assertTrue(novec1230(100.0, 5.6, 0.0733) > 0)
         self.assertEqual(caught, [])
         for args in (
+            (True, 10.0, 0.1),
+            (100.0, True, 0.1),
+            (100.0, 10.0, True),
             (float("nan"), 10.0, 0.1),
             (100.0, float("inf"), 0.1),
             (100.0, 10.0, float("nan")),
