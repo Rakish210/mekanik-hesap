@@ -16,11 +16,11 @@
 | Tekil hedef kayıt | 88 / 88 |
 | Kodda mevcut | 88 / 88 |
 | Testlerde doğrudan fonksiyon çağrısı bulunan | 88 / 88 |
-| Bağımsız matematiksel doğrulama (test örneklerinden ayrı kaynak/elle referans karşılaştırması) | 3 / 88 |
+| Bağımsız matematiksel doğrulama (test örneklerinden ayrı kaynak/elle referans karşılaştırması) | 4 / 88 |
 | Madde/baskı bazında standart doğrulaması | 0 / 88 |
 | Projeye özel kullanım onayı | 0 / 88 |
 
-**P0 mühendislik doğrulaması tamamlanmış değildir.** Test takımında 88 fonksiyonun tamamı doğrudan çağrılmaktadır. Asansör modülündeki `tasiyabilirlik` fonksiyonunun beş dakikalık kapasite bağıntısı ISO 8100-32:2020 Ek D örneğiyle; basınçlı hava modülündeki `tank_hacmi` fonksiyonunun bağıntısı CAGI Compressed Air & Gas Handbook 7. baskı, Bölüm 4, Şekil 4.28 örneğiyle; `boru_capi` fonksiyonunun serbest hava debisini hat hacimsel debisine dönüştürmesi ise ideal gaz bağıntısı ve Atlas Copco Compressed Air Manual 9. baskıdaki FAD referans koşullarıyla bağımsız olarak karşılaştırılmıştır. Bu nedenle matematiksel doğrulama sayısı 3/88'dir. Bu kayıtlar yalnızca belirtilen formül ve örnek girdilerinin matematiksel karşılaştırmasını ifade eder; fonksiyonların tüm tasarım kabullerinin/standart uygunluğunun doğrulandığı anlamına gelmez. Diğer 85 fonksiyon için bağımsız matematiksel doğrulama yapılmamıştır. Madde/baskı bazında Türkiye'deki ulusal kabul ve proje uygunluğu tamamlanmadığından standart doğrulaması ve proje onayı 0/88 olarak kalır.
+**P0 mühendislik doğrulaması tamamlanmış değildir.** Test takımında 88 fonksiyonun tamamı doğrudan çağrılmaktadır. Asansör modülündeki `tasiyabilirlik` fonksiyonunun beş dakikalık kapasite bağıntısı ISO 8100-32:2020 Ek D örneğiyle; basınçlı hava modülündeki `tank_hacmi` fonksiyonunun bağıntısı CAGI Compressed Air & Gas Handbook 7. baskı, Bölüm 4, Şekil 4.28 örneğiyle; `boru_capi` fonksiyonunun serbest hava debisi dönüşümü ideal gaz bağıntısıyla; `basinc_kaybi` fonksiyonunun tam izotermal sıkıştırılabilir akış bağıntısı ise `fluids` teknik dokümantasyonunda verilen denklemle bağımsız olarak karşılaştırılmıştır. Bu nedenle matematiksel doğrulama sayısı 4/88'dir. Bu kayıtlar yalnızca belirtilen formül ve örnek girdilerinin matematiksel karşılaştırmasını ifade eder; fonksiyonların tüm tasarım kabullerinin/standart uygunluğunun doğrulandığı anlamına gelmez. Diğer 84 fonksiyon için bağımsız matematiksel doğrulama yapılmamıştır. Madde/baskı bazında Türkiye'deki ulusal kabul ve proje uygunluğu tamamlanmadığından standart doğrulaması ve proje onayı 0/88 olarak kalır.
 
 ## Kapatma şartı
 
@@ -127,15 +127,12 @@ Aşağıdaki iki yardımcı fonksiyon katalogdaki 88 fonksiyonluk teyit listesin
 
 #### `basinc_kaybi`
 
-- **Kod:** Mevcut. İmza: `def basinc_kaybi( uzunluk_m: float, cap_mm: float, debi_m3h: float, p_mutlak_bar: float = 8.0, katsayi: float = 0.02, ) -> float:`
-- **Regresyon testi:** `tests/test_basincli_hava.py` içinde `basinc_kaybi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
-- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Duz boruda Darcy-Weisbach basinc kaybi, bar (izotermal yaklasim). debi_m3h, 1.01325 bar ve 20 C normal kosullarindaki serbest hava debisidir. p_mutlak_bar hat mutlak basincidir. katsayi Darcy surtunme faktorudur (boyutsuz); fittings/yerel kayiplar dahil degildir. Hava ideal gaz, T=20 C ve hat boyunca ortalama basinc sabit kabul edilir. Proje hesabinda gercek gaz/hat profili ve yerel kayiplar ayrica ele alinmalidir.
-- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
-- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
-- **Madde/tablo/ek:** Doğrulanmadı.
-- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
-- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
-- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+- **Kod:** Mevcut. Giriş `debi_m3h`, 20 °C ve 1,01325 bar(a) referansındaki serbest hava debisidir; `katsayi` sabit Darcy sürtünme faktörüdür.
+- **Formül ve birim:** `m_dot² = A²*(p1²−p2²)/(R*T*(f*L/D + 2*ln(p1/p2)))`; çıktı `Δp=p1−p2` [bar]. Basınçlar mutlak [Pa], `A` [m²], `L,D` [m], `R` [J/(kg·K)], `T` [K], `m_dot` [kg/s]. Denklemde `2 ln(p1/p2)` ivmelenme terimi bulunur; çıkış basıncı bu tam bağıntıdan altsonik dalda sayısal çözülür.
+- **Kaynak:** `fluids` 1.3.1 `isothermal_gas` dokümantasyonu tam ideal-gaz bağıntısını açıkça verir ve temel kaynak olarak Rennels & Hudson, *Pipe Flow: A Practical and Comprehensive Guide* (Wiley, 2012) atfeder. [Denklem ve varsayımlar](https://fluids.readthedocs.io/fluids.compressible.html#fluids.compressible.isothermal_gas).
+- **Bağımsız sayısal karşılaştırma:** `p1=8 bar(a)`, `p2=7,9 bar(a)`, `L=100 m`, `D=50 mm`, `f=0,02` için bağıntıdan bulunan serbest hava debisi `403,3402287718 m³/h` olur. `tests/test_basincli_hava.py::TestBasincliHava.test_kayip` aynı debiyle kod çıktısının `Δp=0,1 bar` olduğunu doğrular.
+- **Sınırlar:** Sabit `f`, ideal gaz, sabit 20 °C, yatay/düz boru; yerel kayıplar, kot farkı, sıcaklık değişimi ve gerçek gaz Z faktörü hariç. Kritik/boğulmuş akışta fonksiyon hata verir. `f` gerçek pürüzlülük ve Reynolds sayısına göre ayrıca belirlenmelidir.
+- **Sonuç:** Kodlanmış = evet; tam izotermal bağıntının sayısal örnek kontrolü = tamamlandı; standart doğrulama = hayır; proje onayı = hayır.
 
 #### `kurutucu_secimi`
 
