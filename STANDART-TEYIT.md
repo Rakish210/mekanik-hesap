@@ -16,11 +16,11 @@
 | Tekil hedef kayıt | 88 / 88 |
 | Kodda mevcut | 88 / 88 |
 | Testlerde doğrudan fonksiyon çağrısı bulunan | 88 / 88 |
-| Bağımsız matematiksel doğrulama (test örneklerinden ayrı üçüncü taraf/elle referans incelemesi) | 0 / 88 |
+| Bağımsız matematiksel doğrulama (test örneklerinden ayrı kaynak/elle referans karşılaştırması) | 1 / 88 |
 | Madde/baskı bazında standart doğrulaması | 0 / 88 |
 | Projeye özel kullanım onayı | 0 / 88 |
 
-**P0 mühendislik doğrulaması tamamlanmış değildir.** Test takımında 88 fonksiyonun tamamı doğrudan çağrılmaktadır; mevcut regresyon testleri temel kod davranışını denetler fakat bunların tümü ayrı kaynaktan türetilmiş bağımsız referans hesabı değildir. Bu nedenle matematiksel doğrulama 0/88 olarak kalır. Aşağıdaki kayıtların hiçbiri doğrulanmış gibi işaretlenmemiştir.
+**P0 mühendislik doğrulaması tamamlanmış değildir.** Test takımında 88 fonksiyonun tamamı doğrudan çağrılmaktadır. Yalnızca asansör modülündeki `tasiyabilirlik` fonksiyonunun beş dakikalık kapasite bağıntısı ISO 8100-32:2020 Ek D'deki sayısal örnekle bağımsız olarak karşılaştırılmıştır; bu nedenle matematiksel doğrulama 1/88'dir. Bu kayıt, doluluk varsayımının veya asansör trafik modelinin bütünüyle doğrulandığı anlamına gelmez. Diğer 87 fonksiyon için bağımsız matematiksel doğrulama yapılmamıştır. Madde/baskı bazında Türkiye'deki ulusal kabul ve proje uygunluğu tamamlanmadığından standart doğrulaması ve proje onayı 0/88 olarak kalır.
 
 ## Kapatma şartı
 
@@ -74,31 +74,32 @@ Aşağıdaki iki yardımcı fonksiyon katalogdaki 88 fonksiyonluk teyit listesin
 
 ### mekanik_hesap/asansor/asansor.py
 
-**Modülün beyan ettiği kaynak/dayanak (aday kaynak; henüz doğrulanmadı):** Asansor hesaplari (KATALOG.md 9. baslik, 2 hesap). Dayanak: TS EN 81-20/50 (asansor yapim guvenligi), TS EN ISO 4190 (kabin/kuyu olculeri dizisi). Trafik hesabinda sefer suresi klasik RTT bagintisidir; doluluk ve kapi suresi kabulleri pratik [STANDART-TEYIT: TS EN 81-20/50, TS EN ISO 4190-1].
+**Güncel kaynak metaverisi ve kapsam (20.12.2026):**
+- **Trafik hesabı:** ISO 8100-32:2020, Madde 7; tek liftin yukarı yönlü taşıma kapasitesi Formül (8), RTT Formül (12), duruş kaybı Formüller (14)–(16), olası durak ve ortalama dönüş katı Formüller (17)–(18). ISO kataloğu bu baskıyı 2025 incelemesinde teyit edilmiş güncel baskı olarak göstermektedir. [ISO katalog kaydı](https://www.iso.org/standard/73084.html) · [formüller için standart önizlemesi](https://previewnorm.com/iso/ISO%208100-32-2020%20PDF.pdf#page=24).
+- **Kabin/kuyu boyutları:** ISO 8100-30:2019; ISO katalog kaydında 2025'te teyit edilmiştir. ISO 4190-1:2010 geri çekilmiş ve ISO 8100-30:2019 ile değiştirilmiştir. [ISO 8100-30:2019](https://www.iso.org/standard/73082.html) · [geri çekilmiş ISO 4190-1:2010](https://www.iso.org/standard/43194.html).
+- **Asansör güvenliği:** ISO 8100-1:2026, Mart 2026'da yayımlanmış ve ISO 8100-1:2019'un yerini almıştır. Türkiye'de uygulanacak TS/EN/TS ISO ulusal kabulü, geçiş hükümleri ve proje tarihi ayrıca doğrulanmalıdır; uluslararası ISO baskısı otomatik olarak Türkiye'de yürürlükteki ulusal standardın yerine yazılamaz. [ISO 8100-1:2026](https://www.iso.org/standard/80553.html).
+- **Kapsam uyarısı:** `tip_secimi()` bu 88 fonksiyonluk kayıt listesinin dışındaki yardımcı seçim fonksiyonudur. `_TIP` listesi yaygın nominal eşleştirmelerin sınırlı bir alt kümesidir; ISO standardının eksiksiz/zorunlu tip tablosu olduğu kanıtlanmamıştır. Üretici kataloğu, kabin kullanılabilir alanı ve ulusal mevzuat ayrıca kontrol edilmelidir.
+
+#### `sefer_suresi`
 
 #### `sefer_suresi`
 
 - **Kod:** Mevcut. İmza: `def sefer_suresi( kat: int, kat_arasi_m: float, hiz_ms: float, kapi_sure_s: float = 10.0, durak_sayisi: Optional[Union[int, float]] = None, ) -> float:`
 - **Regresyon testi:** `tests/test_asansor.py` içinde `sefer_suresi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
-- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Tek sefer suresi (RTT), s. RTT = 2*H/v + durak*kapi. H: toplam seyir yuksekligi; durak verilmezse 2*kat/3 pratik kabul [STANDART-TEYIT: TS EN 81-20/50, TS EN ISO 4190-1].
-- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
-- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
-- **Madde/tablo/ek:** Doğrulanmadı.
-- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
-- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Formül ve birim (kodun gerçek hesabı):** `RTT ≈ 2*R/v + S*t_kapi` [s]; `R = kat*kat_arasi_m` toplam modellenen yükselme [m], `S` durak sayısı, `v` [m/s], `t_kapi` [s]. Durak verilmezse `S=2*kat/3` kabul edilir.
+- **Standartla karşılaştırma:** ISO 8100-32:2020 Madde 7 Formül (12) RTT'yi `2*H*t_v + (S+1)*t_s + 2*P_calc*t_p` olarak kurar. Buradaki kod; ortalama en yüksek dönüş katını, standart olası durak hesabını, tek kat uçuş süresini/duruş kayıplarını ve yolcu aktarım süresini içermez. Dolayısıyla mevcut yaklaşım ISO formülü değildir ve yalnızca kaba ön tahmin olabilir.
+- **Bağımsız referans hesabı:** Yapılmadı; mevcut test kodun kendi basitleştirilmiş bağıntısını regresyon olarak kontrol eder.
 - **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
 
 #### `tasiyabilirlik`
 
 - **Kod:** Mevcut. İmza: `def tasiyabilirlik( kabin_kisi: float, sefer_sure_s: float, doluluk: float = 0.7 ) -> float:`
-- **Regresyon testi:** `tests/test_asansor.py` içinde `tasiyabilirlik` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
-- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** 5 dk tasiyabilirlik, kisi. P = kabin*doluluk*300/RTT. Pratik doluluk kabulu [STANDART-TEYIT: TS EN 81-20/50, TS EN ISO 4190-1].
-- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
-- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
-- **Madde/tablo/ek:** Doğrulanmadı.
-- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
-- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
-- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+- **Regresyon ve bağımsız referans testi:** `tests/test_asansor.py::TestAsansor.test_tasiyabilirlik` içinde ISO 8100-32:2020 Ek D.4 örneğinden türetilen sayısal karşılaştırma eklendi.
+- **Formül ve birim:** Tek liftin beş dakikalık yukarı yönlü taşıma kapasitesi `C_h = 300*P_calc/RTT` [kişi/5 dk]. Kod `P_calc` değerini `kabin_kisi*doluluk` kabulüyle tahmin eder.
+- **Kaynak:** ISO 8100-32:2020 Madde 7, Formül (8); Ek D.4'te RTT = 164,9 s ve `P_calc = 13,1` örneği bulunur. [ISO resmi katalog kaydı](https://www.iso.org/standard/73084.html) · [Ek D örneğinin yayımlandığı ulusal standart nüshası](https://www.imanor.gov.ma/wp-content/uploads/2021/05/10.8.150-ISO-8100-32.pdf#page=44).
+- **Bağımsız sayısal karşılaştırma:** `300*13,1/164,9 = 23,8326` kişi/5 dk. Testte `kabin_kisi=15` ve `doluluk=13,1/15` verilerek kodun aynı `P_calc=13,1` için sonucu karşılaştırılır. Bu, taşıma kapasitesi bağıntısının matematiksel kontrolüdür; `doluluk=0,70` varsayımını standart değeri yapmaz.
+- **Sınırlar:** Ortalama yolcu sayısının bina trafiğinden türetilmesi, RTT'nin doğru hesaplanması, karma trafik ve grup asansör simülasyonu bu fonksiyonun kapsamı dışındadır. 0,70 varsayılanı proje kabülüdür.
+- **Sonuç:** Kodlanmış = evet; kapasite bağıntısının matematiksel kontrolü = evet; Türkiye'deki TS/EN ulusal benimseme ve proje standardı doğrulaması = açık; proje onayı = hayır.
 
 
 ### mekanik_hesap/basincli_hava/basincli_hava.py
@@ -1216,4 +1217,4 @@ Aşağıdaki iki yardımcı fonksiyon katalogdaki 88 fonksiyonluk teyit listesin
 
 ---
 
-88 fonksiyonun envanteri ve kayıt şablonu bu sürümde tamamdır. Bununla birlikte 88 fonksiyonun hiçbiri matematiksel/standart doğrulaması tamamlandığı için kapatılmamıştır; bu ayrım güvenlik gerekçesiyle korunur.
+88 fonksiyonun envanteri ve kayıt şablonu tamamdır. `tasiyabilirlik` fonksiyonunun tekil kapasite bağıntısı için bir bağımsız sayısal kaynak karşılaştırması yapılmıştır; bu nedenle matematiksel doğrulama sayısı 1/88'dir. Kalan 87 fonksiyonun matematiksel doğrulaması, 88 fonksiyonun Türkiye'deki uygulanacak baskı/madde bazında standart teyidi ve tüm proje onayları açık durumdadır. Bu ayrım güvenlik gerekçesiyle korunur.
