@@ -4,6 +4,9 @@ import unittest
 
 from mekanik_hesap import gas
 from mekanik_hesap.gaz import (
+    ttt_toplam,
+    isil_genlesme,
+    konsol_pmax,
     gaz_yogunlugu,
     hbk_hiz,
     basinc_kaybi,
@@ -17,6 +20,21 @@ from mekanik_hesap.gaz import (
 
 
 class TestGaz(unittest.TestCase):
+    def test_ttt_genlesme_konsol(self):
+        self.assertEqual(ttt_toplam([(2.0, 3), (1.5, 2)]), (9.0, [6.0, 3.0]))
+        self.assertAlmostEqual(isil_genlesme(10.0, 1.2e-5, 30.0), 0.0036)
+        self.assertGreater(konsol_pmax(10.0, 5.0, 0.5, 1.5), 0.0)
+        for fn in (
+            lambda: ttt_toplam([(1.0, 1.5)]),
+            lambda: ttt_toplam([(float("nan"), 1)]),
+            lambda: isil_genlesme(float("inf"), 1.2e-5, 30),
+            lambda: isil_genlesme(10, 0, 30),
+            lambda: konsol_pmax(-1, 5, 0.5, 1.5),
+            lambda: konsol_pmax(float("nan"), 5, 0.5, 1.5),
+        ):
+            with self.assertRaises(ValueError):
+                fn()
+
     def test_konsol_guvenli_mi(self):
         self.assertTrue(konsol_guvenli_mi(90.0, 100.0))
         self.assertFalse(konsol_guvenli_mi(100.0, 100.0))
@@ -51,14 +69,27 @@ class TestGaz(unittest.TestCase):
         self.assertEqual(sayac_secimi(6.1), "G6")
         with self.assertRaises(ValueError):
             sayac_secimi(500.0)
+        with self.assertRaises(ValueError):
+            sayac_secimi(float("nan"))
 
     def test_menfez_baca(self):
         self.assertAlmostEqual(havalandirma_menfezi(24.0), 72.0)
         self.assertAlmostEqual(baca_kesiti(24.0), 12.0)
+        for fn in (
+            lambda: havalandirma_menfezi(float("nan")),
+            lambda: havalandirma_menfezi(24.0, float("inf")),
+            lambda: baca_kesiti(float("inf")),
+            lambda: baca_kesiti(24.0, float("nan")),
+        ):
+            with self.assertRaises(ValueError):
+                fn()
 
     def test_alarm_zonu(self):
         self.assertEqual(alarm_zonu(5), 2)
         self.assertEqual(alarm_zonu(4), 1)
+        for args in ((4.5, 4), (4, 2.5), (float("nan"), 4), (4, float("inf"))):
+            with self.assertRaises(ValueError):
+                alarm_zonu(*args)
 
     def test_gas_reexport(self):
         self.assertEqual(gas.sayac_secimi(4.0), "G4")
