@@ -9,6 +9,8 @@ TS 13384 sartlari esastir.
 import math
 from typing import Union
 
+from mekanik_hesap._dogrulama import sonlu_hepsi
+
 _R_HAVA = 287.0  # J/(kg.K)
 _G = 9.81
 
@@ -24,7 +26,7 @@ def cekis(
     tb = float(t_baca_c) + 273.15
     td = float(t_dis_c) + 273.15
     p = float(p_pa)
-    if not all(math.isfinite(x) for x in (h, tb, td, p)):
+    if not sonlu_hepsi(h, tb, td, p):
         raise ValueError("girisler sonlu sayilar olmali")
     if h <= 0 or p <= 0 or tb <= 0 or td <= 0:
         raise ValueError("yukseklik, basinc ve mutlak sicakliklar pozitif olmali")
@@ -43,7 +45,7 @@ def yogusma_kontrol(
     [STANDART-TEYIT: TS 13384, TS 7363]: dogalgaz ~55 C, siviyakit ~130 C.
     """
     t = float(t_baca_c)
-    if not math.isfinite(t) or t <= -273.15:
+    if not sonlu_hepsi(t) or t <= -273.15:
         raise ValueError("baca sicakligi sonlu ve mutlak sifirin ustunde olmali")
     esik = {
         "dogalgaz": 55.0,
@@ -67,7 +69,7 @@ def baca_capi(debi_m3h: Union[int, float], hiz_ms: float = 4.0) -> float:
     sarti saglanmalidir.
     """
     debi, hiz = float(debi_m3h), float(hiz_ms)
-    if not all(math.isfinite(x) for x in (debi, hiz)) or debi <= 0 or hiz <= 0:
+    if not sonlu_hepsi(debi, hiz) or debi <= 0 or hiz <= 0:
         raise ValueError("debi ve hiz pozitif olmali")
     d_mm = math.sqrt(4.0 * (debi / 3600.0) / math.pi / hiz) * 1000.0
     return float(math.ceil(d_mm / 10.0) * 10)

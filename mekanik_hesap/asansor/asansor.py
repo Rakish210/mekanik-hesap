@@ -13,8 +13,9 @@ Bu modül ön tahmin içindir; üretici seçimi, trafik simülasyonu, mevzuat
 uygunluğu veya nihai asansör tasarımının yerine geçmez.
 """
 
-import math
 from typing import Optional, Union
+
+from mekanik_hesap._dogrulama import sonlu_hepsi
 
 # Yaygın nominal eşleştirmelerden oluşan sınırlı ön seçim listesi; standartta zorunlu/tam liste değildir.
 # (kişi, nominal yük_kg). Nihai kabin ölçüsü ve kullanılabilir alan üretici kataloğundan doğrulanır.
@@ -39,11 +40,11 @@ def tip_secimi(
     load = 0.0
     if kisi is not None:
         people = float(kisi)
-        if not math.isfinite(people) or people <= 0 or not people.is_integer():
+        if not sonlu_hepsi(people) or people <= 0 or not people.is_integer():
             raise ValueError("Kişi sayısı sonlu, pozitif ve tam sayı olmalıdır")
     elif yuk_kg is not None:
         load = float(yuk_kg)
-        if not math.isfinite(load) or load <= 0:
+        if not sonlu_hepsi(load) or load <= 0:
             raise ValueError("Yük sonlu ve pozitif olmalıdır")
     for kisi_t, yuk_t in _TIP:
         if kisi is not None and people <= kisi_t:
@@ -79,7 +80,7 @@ def sefer_suresi(
     speed = float(hiz_ms)
     door_time = float(kapi_sure_s)
     if (
-        not all(math.isfinite(x) for x in (floors, spacing, speed, door_time))
+        not sonlu_hepsi(floors, spacing, speed, door_time)
         or not floors.is_integer()
         or floors < 2
         or spacing <= 0
@@ -96,7 +97,7 @@ def sefer_suresi(
     else:
         stops_value = float(durak_sayisi)
         if (
-            not math.isfinite(stops_value)
+            not sonlu_hepsi(stops_value)
             or not stops_value.is_integer()
             or stops_value < 1
             or stops_value > kat_n
@@ -125,7 +126,7 @@ def tasiyabilirlik(
     rtt = float(sefer_sure_s)
     dol = float(doluluk)
     if (
-        not all(math.isfinite(x) for x in (kab, rtt, dol))
+        not sonlu_hepsi(kab, rtt, dol)
         or kab <= 0
         or not kab.is_integer()
         or rtt <= 0

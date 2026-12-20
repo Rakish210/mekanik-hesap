@@ -17,7 +17,7 @@ baslik [STANDART-TEYIT: TS HD 60364, IEC 60364] ile isaretlidir.
 import math
 from typing import Optional, Union
 
-from mekanik_hesap._dogrulama import sonlu_sayi, sonuc_kontrol, tam_sayi
+from mekanik_hesap._dogrulama import sonlu_hepsi, sonlu_sayi, sonuc_kontrol, tam_sayi
 
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
@@ -241,9 +241,7 @@ def gerilim_dusumu(
     cosf = sonlu_sayi(cosfi)
     x_ohm_m = sonlu_sayi(reaktans_ohm_m)
     phase_value = sonlu_sayi(faz)
-    if not all(
-        math.isfinite(value) for value in (i, l_m, s, u, cosf, x_ohm_m, phase_value)
-    ):
+    if not sonlu_hepsi(i, l_m, s, u, cosf, x_ohm_m, phase_value):
         raise ValueError("Girişler sonlu sayılar olmalıdır")
     if i < 0 or l_m < 0 or s <= 0 or u <= 0 or x_ohm_m < 0 or not (0 < cosf <= 1.0):
         raise ValueError(
@@ -437,7 +435,7 @@ def ups_secimi(
     ver = sonlu_sayi(verim)
     v = sonlu_sayi(aku_v)
     n = sonlu_sayi(hucre)
-    if not all(math.isfinite(x) for x in (s, t, ver, v, n)):
+    if not sonlu_hepsi(s, t, ver, v, n):
         raise ValueError("UPS/akü girdileri sonlu sayılar olmalıdır")
     if s <= 0 or t <= 0 or v <= 0 or n <= 0 or not n.is_integer():
         raise ValueError(
@@ -526,12 +524,7 @@ def tava_doluluk(
     w = sonlu_sayi(tava_mm)
     h = sonlu_sayi(yukseklik_mm)
     lim = sonlu_sayi(sinir)
-    if (
-        not all(math.isfinite(x) for x in (w, h, lim, *caps))
-        or w <= 0
-        or h <= 0
-        or not (0 < lim <= 1.0)
-    ):
+    if not sonlu_hepsi(w, h, lim, *caps) or w <= 0 or h <= 0 or not (0 < lim <= 1.0):
         raise ValueError("tava olculeri ve sinir sonlu/gecerli olmali")
     kablo_alan = sum(math.pi * (c / 2.0) ** 2 for c in caps)
     doluluk = kablo_alan / (w * h)
@@ -666,12 +659,12 @@ def pano_isi(
     """
     p = sonlu_sayi(kayip_w)
     dt = sonlu_sayi(dt_k)
-    if not math.isfinite(p) or not math.isfinite(dt) or p < 0 or dt <= 0:
+    if not sonlu_hepsi(p) or not sonlu_hepsi(dt) or p < 0 or dt <= 0:
         raise ValueError("kayip sonlu/non-negatif, dt sonlu/pozitif olmali")
     gerekli_debi = p / (1.2 * 1.005 * 1000.0 * dt) * 3600.0
     if debi_m3h is not None:
         mevcut_debi = sonlu_sayi(debi_m3h)
-        if not math.isfinite(mevcut_debi) or mevcut_debi < 0:
+        if not sonlu_hepsi(mevcut_debi) or mevcut_debi < 0:
             raise ValueError("mevcut fan debisi sonlu ve negatif olmayan olmali")
         if mevcut_debi + 1e-9 < gerekli_debi:
             raise ValueError(

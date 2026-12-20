@@ -10,6 +10,8 @@ teyit edilir; sozlesme/guzergah karari icin kullanilmaz.
 import math
 from typing import Union
 
+from mekanik_hesap._dogrulama import sonlu_hepsi
+
 _R = 6371.0  # yer yari capi, km.
 
 # sehir -> (enlem_deg, boylam_deg) yaklasik [SEHIR-TEYIT].
@@ -44,7 +46,7 @@ def kus_ucusu_km(
     la1, lo1 = math.radians(float(enlem1)), math.radians(float(boylam1))
     la2, lo2 = math.radians(float(enlem2)), math.radians(float(boylam2))
     for v in (la1, lo1, la2, lo2):
-        if not math.isfinite(v):
+        if not sonlu_hepsi(v):
             raise ValueError("koordinatlar sayi olmali")
     dlat, dlon = la2 - la1, lo2 - lo1
     a = (

@@ -11,6 +11,8 @@ dayanır. Borulama ve nihai ekipman seçimi ayrıca mühendislik hesabı ister.
 import math
 from typing import Union
 
+from mekanik_hesap._dogrulama import sonlu_hepsi
+
 
 def tuketim_toplam(
     kalemler: list[tuple[Union[int, float], Union[int, float]]],
@@ -25,19 +27,14 @@ def tuketim_toplam(
     top = 0.0
     for tuk, adet in kalemler:
         tuketim, sayi = float(tuk), float(adet)
-        if not all(math.isfinite(x) for x in (tuketim, sayi)):
+        if not sonlu_hepsi(tuketim, sayi):
             raise ValueError("Tüketim ve adet sonlu sayılar olmalıdır")
         if tuketim < 0 or sayi < 0:
             raise ValueError("Tüketim ve adet negatif olamaz")
         top += tuketim * sayi
     esz = float(eszamanlilik)
     kac = float(kacak_pay)
-    if (
-        not math.isfinite(esz)
-        or not math.isfinite(kac)
-        or not (0 < esz <= 1.0)
-        or kac < 0
-    ):
+    if not sonlu_hepsi(esz) or not sonlu_hepsi(kac) or not (0 < esz <= 1.0) or kac < 0:
         raise ValueError(
             "Eşzamanlılık (0,1] aralığında; kaçak payı sonlu ve >=0 olmalıdır"
         )
@@ -47,7 +44,7 @@ def tuketim_toplam(
 def kompresor_secimi(ihtiyac_nm3h: float, yedek_pay: float = 0.1) -> float:
     """Kompresor kapasitesi, Nm3/h. Kapasite = ihtiyac*(1+yedek)."""
     iht, yed = float(ihtiyac_nm3h), float(yedek_pay)
-    if not math.isfinite(iht) or not math.isfinite(yed) or iht <= 0 or yed < 0:
+    if not sonlu_hepsi(iht) or not sonlu_hepsi(yed) or iht <= 0 or yed < 0:
         raise ValueError("İhtiyaç sonlu ve pozitif; yedek payı sonlu ve >=0 olmalıdır")
     return iht * (1.0 + yed)
 
@@ -81,7 +78,7 @@ def tank_hacmi(
     dp = float(dp_bar)
     t_dk = float(bos_sure_dk)
     p_atm = float(p_atm_bar)
-    if not all(math.isfinite(x) for x in (q_m3m, dp, t_dk, p_atm)):
+    if not sonlu_hepsi(q_m3m, dp, t_dk, p_atm):
         raise ValueError("Girişler sonlu sayılar olmalıdır")
     if q_m3m <= 0 or dp <= 0 or t_dk <= 0 or p_atm <= 0:
         raise ValueError(
@@ -108,7 +105,7 @@ def boru_capi(
     debi, hiz = float(debi_m3h), float(hiz_ms)
     pmut = float(p_mutlak_bar)
     p_ref = 1.01325  # bar(a), 20 °C serbest hava referansı
-    if not all(math.isfinite(x) for x in (debi, hiz, pmut)):
+    if not sonlu_hepsi(debi, hiz, pmut):
         raise ValueError("Girişler sonlu sayılar olmalıdır")
     if debi <= 0 or hiz <= 0 or pmut <= 0:
         raise ValueError("Debi, hız ve mutlak basınç pozitif olmalıdır")
@@ -148,7 +145,7 @@ def basinc_kaybi(
     p_ref_pa = 101325.0
     gas_constant = 287.05
 
-    if not all(math.isfinite(x) for x in (l_m, d_m, q_free_m3h, p1_pa, f)):
+    if not sonlu_hepsi(l_m, d_m, q_free_m3h, p1_pa, f):
         raise ValueError("Girişler sonlu sayılar olmalıdır")
     if l_m < 0 or d_m <= 0 or q_free_m3h <= 0 or p1_pa <= 0 or not (0 < f < 1):
         raise ValueError(
@@ -165,7 +162,7 @@ def basinc_kaybi(
     friction_length = f * l_m / d_m
     flow_parameter = mass_flux**2 * gas_constant * t_k / p1_pa**2
 
-    if not all(math.isfinite(x) for x in (friction_length, flow_parameter)):
+    if not sonlu_hepsi(friction_length, flow_parameter):
         raise ValueError("Hesaplanan akış parametreleri sonlu aralık dışında")
 
     # With x=ln(p1/p2), the complete isothermal equation becomes:
@@ -213,6 +210,6 @@ def kurutucu_secimi(debi_nm3h: float, artirim: float = 0.15) -> float:
     debi*(1+artirim). Ciy noktasi sinifi projeye gore
     secilir [STANDART-TEYIT: TS EN 13443, ISO 8573]."""
     debi, pay = float(debi_nm3h), float(artirim)
-    if not math.isfinite(debi) or not math.isfinite(pay) or debi <= 0 or pay < 0:
+    if not sonlu_hepsi(debi) or not sonlu_hepsi(pay) or debi <= 0 or pay < 0:
         raise ValueError("Debi sonlu ve pozitif; artırım sonlu ve >=0 olmalıdır")
     return debi * (1.0 + pay)

@@ -10,7 +10,7 @@ yazilir, standart uydurulmaz.
 import math
 from typing import Union
 
-from mekanik_hesap._dogrulama import negatif_olmayan, sonlu_sayi
+from mekanik_hesap._dogrulama import negatif_olmayan, sonlu_hepsi, sonlu_sayi
 
 _SU_OMZGUL_ISI = 1.161  # kWh/m3K esdegeri: 1000 kg/m3 * 4.18 kJ/kgK / 3600 kJ/kWh
 _HAVA_OMZGUL = 0.34  # Wh/m3K: havalandirma isisi icin (TS EN 12831)
@@ -154,7 +154,7 @@ def balans_kv(debi_m3h: Union[int, float], dp_bar: Union[int, float]) -> float:
     Glikol/başka akışkanlar için yoğunluk düzeltmesi gerekir.
     """
     debi, dp = float(debi_m3h), float(dp_bar)
-    if not all(math.isfinite(x) for x in (debi, dp)) or debi <= 0 or dp <= 0:
+    if not sonlu_hepsi(debi, dp) or debi <= 0 or dp <= 0:
         raise ValueError("Su debisi ve vana basınç farkı sonlu ve pozitif olmalıdır")
     return debi / math.sqrt(dp)
 
@@ -179,7 +179,7 @@ def uc_yollu_kvs(
     dp_diger = float(dp_diger_bar)
     esik = float(otorite_min)
     debi = float(debi_m3h)
-    if not all(math.isfinite(x) for x in (debi, dp_vana, dp_diger, esik)):
+    if not sonlu_hepsi(debi, dp_vana, dp_diger, esik):
         raise ValueError("Debi, basınç kayıpları ve otorite eşiği sonlu olmalıdır")
     if debi <= 0 or dp_vana <= 0 or dp_diger < 0 or not (0 < esik <= 1):
         raise ValueError(

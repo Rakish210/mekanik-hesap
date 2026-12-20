@@ -13,6 +13,8 @@ from typing import Union
 
 from mekanik_hesap import colebrook
 
+from mekanik_hesap._dogrulama import sonlu_hepsi
+
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
 # Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
@@ -28,7 +30,7 @@ def ttt_toplam(
     for birim, adet in kalemler:
         birim_debi = float(birim)
         sayi = float(adet)
-        if not all(math.isfinite(x) for x in (birim_debi, sayi)):
+        if not sonlu_hepsi(birim_debi, sayi):
             raise ValueError("birim tüketim ve adet sonlu olmalıdır")
         if birim_debi < 0 or sayi < 0 or not sayi.is_integer():
             raise ValueError(
@@ -58,7 +60,7 @@ def _hiz_katsayisi(
     """
     t_ref_k = 273.15 + float(t_ref_c)
     t_gaz_k = 273.15 + float(t_gaz_c)
-    if not all(math.isfinite(x) for x in (p_ref, t_ref_k, t_gaz_k)):
+    if not sonlu_hepsi(p_ref, t_ref_k, t_gaz_k):
         raise ValueError("referans kosullari sonlu olmali")
     if p_ref <= 0 or t_ref_k <= 0 or t_gaz_k <= 0:
         raise ValueError("referans basinc ve mutlak sicakliklar pozitif olmali")
@@ -89,7 +91,7 @@ def hbk_hiz(
     Q = float(Q)
     P = float(P)
     Dmm = float(Dmm)
-    if not all(math.isfinite(x) for x in (Q, P, Dmm)):
+    if not sonlu_hepsi(Q, P, Dmm):
         raise ValueError("girisler sonlu sayilar olmali")
     if Q < 0 or P <= 0 or Dmm <= 0:
         raise ValueError("Q negatif olmayan; P ve D pozitif olmali")
@@ -102,7 +104,7 @@ def isil_genlesme(
 ) -> float:
     """Isil uzama, metre."""
     uzunluk, katsayi, delta_t = float(Lo), float(a), float(dT)
-    if not all(math.isfinite(x) for x in (uzunluk, katsayi, delta_t)):
+    if not sonlu_hepsi(uzunluk, katsayi, delta_t):
         raise ValueError(
             "uzunluk, genleşme katsayısı ve sıcaklık farkı sonlu olmalıdır"
         )
@@ -122,7 +124,7 @@ def konsol_pmax(
     D_cm = float(D_cm)
     L_m = float(L_m)
     EF = float(EF)
-    if not all(math.isfinite(x) for x in (A_cm2, D_cm, L_m, EF)):
+    if not sonlu_hepsi(A_cm2, D_cm, L_m, EF):
         raise ValueError("girişler sonlu sayılar olmalıdır")
     if A_cm2 <= 0 or D_cm <= 0 or L_m <= 0 or EF <= 0:
         raise ValueError("A, D, L ve EF pozitif olmalıdır")
@@ -136,12 +138,7 @@ def konsol_guvenli_mi(F: Union[int, float], Pmax: Union[int, float]) -> bool:
     eccentricity, connection/anchor strength and material resistance are omitted.
     """
     load, capacity = float(F), float(Pmax)
-    if (
-        not math.isfinite(load)
-        or not math.isfinite(capacity)
-        or load < 0
-        or capacity <= 0
-    ):
+    if not sonlu_hepsi(load) or not sonlu_hepsi(capacity) or load < 0 or capacity <= 0:
         raise ValueError(
             "yuk sonlu/non-negatif ve tasima kapasitesi sonlu/pozitif olmali"
         )
@@ -163,7 +160,7 @@ _G = 9.81
 def gaz_yogunlugu(basinc_mbar: Union[int, float]) -> float:
     """Isletme basincinda gaz yogunlugu, kg/m3 (izotermal ideal gaz)."""
     p = float(basinc_mbar)
-    if not math.isfinite(p) or p <= 0:
+    if not sonlu_hepsi(p) or p <= 0:
         raise ValueError("basinc sonlu ve pozitif olmali")
     return _RHO_HAVA * _GAZ_BAGIL * (1013.25 + p) / 1013.25
 
@@ -187,7 +184,7 @@ def basinc_kaybi(
     basinc = float(basinc_mbar)
     puruz = float(puruzluluk_mm)
     yerel = float(zeta)
-    if not all(math.isfinite(x) for x in (l_m, debi, cap, basinc, puruz, yerel)):
+    if not sonlu_hepsi(l_m, debi, cap, basinc, puruz, yerel):
         raise ValueError("girisler sonlu sayilar olmali")
     if l_m < 0 or debi < 0 or cap <= 0 or basinc <= 0 or puruz < 0 or yerel < 0:
         raise ValueError(
@@ -225,7 +222,7 @@ def boru_capi(
     basinc = float(basinc_mbar)
     p_bar = (1013.25 + basinc) / 1000.0
     v_lim = float(hiz_sinir_ms)
-    if not all(math.isfinite(x) for x in (q, basinc, p_bar, v_lim)):
+    if not sonlu_hepsi(q, basinc, p_bar, v_lim):
         raise ValueError("girisler sonlu sayilar olmali")
     if q <= 0 or basinc < 0 or p_bar <= 0 or v_lim <= 0:
         raise ValueError("girisler pozitif olmali")
@@ -253,7 +250,7 @@ _SAYAC = (
 def sayac_secimi(debi_m3h: Union[int, float]) -> str:
     """Sayac sinifi secimi. Debiyi karsilayan ilk G sinifi doner."""
     q = float(debi_m3h)
-    if not math.isfinite(q) or q <= 0:
+    if not sonlu_hepsi(q) or q <= 0:
         raise ValueError("debi sonlu ve pozitif olmalıdır")
     for sinif, qmaks in _SAYAC:
         if q <= qmaks:
@@ -270,7 +267,7 @@ def havalandirma_menfezi(
     menfez dagilimi ve yerlesim sarti dagitim sirketi onayina tabidir.
     """
     p, k = float(guc_kw), float(katsayi_cm2_kw)
-    if not all(math.isfinite(x) for x in (p, k)) or p <= 0 or k <= 0:
+    if not sonlu_hepsi(p, k) or p <= 0 or k <= 0:
         raise ValueError("güç ve katsayı sonlu ve pozitif olmalıdır")
     return p * k
 
@@ -282,7 +279,7 @@ def baca_kesiti(guc_kw: Union[int, float], katsayi_cm2_kw: float = 0.5) -> float
     [STANDART-TEYIT: TS 7363, TS 13384].
     """
     p, k = float(guc_kw), float(katsayi_cm2_kw)
-    if not all(math.isfinite(x) for x in (p, k)) or p <= 0 or k <= 0:
+    if not sonlu_hepsi(p, k) or p <= 0 or k <= 0:
         raise ValueError("güç ve katsayı sonlu ve pozitif olmalıdır")
     return p * k
 
@@ -292,7 +289,7 @@ def alarm_zonu(cihaz_adet: int, zon_kapasite: int = 4) -> int:
     [STANDART-TEYIT: TS 7363, TS 13384]; yerlesim ve vana tipi projeye aittir."""
     adet_value, kapasite_value = float(cihaz_adet), float(zon_kapasite)
     if (
-        not all(math.isfinite(x) for x in (adet_value, kapasite_value))
+        not sonlu_hepsi(adet_value, kapasite_value)
         or not adet_value.is_integer()
         or not kapasite_value.is_integer()
         or adet_value <= 0

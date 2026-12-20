@@ -3,6 +3,7 @@
 Tum hesap modulleri girdilerini bu modul uzerinden dogrular. Hata tipi her
 zaman ValueError'dir; mesajlar kullanici girdisinin adini icerir.
 
+- sonlu_hepsi: birden fazla degerin sonlu olup olmadigini bool dondurur.
 - sonlu_sayi: bool, sayisal olmayan, NaN ve sonsuz degerleri reddeder.
 - pozitif: sonlu ve > 0 olmali.
 - negatif_olmayan: sonlu ve >= 0 olmali.
@@ -18,6 +19,21 @@ import math
 from typing import Any, TypeVar
 
 _T = TypeVar("_T")
+
+
+def sonlu_hepsi(*degerler: Any) -> bool:
+    """Tum degerler float'a donusup sonluysa True; aksi halde False.
+
+    Hata firlatmaz: cagiran kendi baglamina uygun ValueError mesajini verir.
+    """
+    for deger in degerler:
+        try:
+            sayi = float(deger)
+        except (TypeError, ValueError, OverflowError):
+            return False
+        if not math.isfinite(sayi):
+            return False
+    return True
 
 
 def sonlu_sayi(deger: Any, ad: str = "girdi") -> float:

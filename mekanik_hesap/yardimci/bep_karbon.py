@@ -8,8 +8,9 @@ katsayilar ile TEYIT EDILMEDEN belgelendirmede kullanilmaz.
 Standart uydurulmaz.
 """
 
-import math
 from typing import Optional, Union
+
+from mekanik_hesap._dogrulama import sonlu_hepsi
 
 # Yakıt -> (birincil enerji dönüşüm katsayısı, emisyon katsayısı).
 # Emisyon katsayısı kg CO2/kWh veya kg CO2-eşd./kWh; yakıtın kaynağına
@@ -177,7 +178,7 @@ def birincil_enerji(
     cevrim verilirse tablo yerine kullanilir.
     """
     t = float(tuketim_kwh)
-    if not math.isfinite(t) or t < 0:
+    if not sonlu_hepsi(t) or t < 0:
         raise ValueError("Tüketim sonlu ve negatif olmayan olmalıdır")
     key = str(yakit).strip().lower()
     if cevrim is None:
@@ -191,7 +192,7 @@ def birincil_enerji(
             )
     else:
         k = float(cevrim)
-        if not math.isfinite(k) or k <= 0:
+        if not sonlu_hepsi(k) or k <= 0:
             raise ValueError("Çevrim katsayısı sonlu ve pozitif olmalıdır")
     return t * k
 
@@ -207,7 +208,7 @@ def karbon_emisyon(
     Farklı gaz/raporlama sınırı kullanan faktörler tek toplamda birleştirilmemelidir.
     """
     t = float(tuketim_kwh)
-    if not math.isfinite(t) or t < 0:
+    if not sonlu_hepsi(t) or t < 0:
         raise ValueError("Tüketim sonlu ve negatif olmayan bir değer olmalıdır")
     key = str(yakit).strip().lower()
     if faktor is None:
@@ -221,7 +222,7 @@ def karbon_emisyon(
             )
     else:
         f = float(faktor)
-        if not math.isfinite(f) or f < 0:
+        if not sonlu_hepsi(f) or f < 0:
             raise ValueError("Emisyon faktörü sonlu ve negatif olmayan olmalıdır")
     return t * f
 

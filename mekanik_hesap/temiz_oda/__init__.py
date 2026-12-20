@@ -13,6 +13,8 @@ import math
 import warnings
 from typing import Optional, Union
 
+from mekanik_hesap._dogrulama import sonlu_hepsi
+
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
 # Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
@@ -35,7 +37,7 @@ CP_HAVA = 1.005
 def ach_debi(hacim_m3: Union[int, float], ach: Union[int, float]) -> float:
     """Besleme debisi, m3/h. Q = V*ACH."""
     v, n = float(hacim_m3), float(ach)
-    if not all(math.isfinite(x) for x in (v, n)) or v <= 0 or n <= 0:
+    if not sonlu_hepsi(v, n) or v <= 0 or n <= 0:
         raise ValueError("Hacim ve ACH sonlu ve pozitif olmalıdır")
     return v * n
 
@@ -100,8 +102,8 @@ def iso_ust_limit(
         )
     d = float(partikul_um)
     if (
-        not math.isfinite(n)
-        or not math.isfinite(d)
+        not sonlu_hepsi(n)
+        or not sonlu_hepsi(d)
         or not (1 <= n <= 9)
         or not (0.1 <= d <= 5.0)
     ):
@@ -168,7 +170,7 @@ def ornek_nokta(alan_m2: Union[int, float]) -> int:
     use A.4.3/Formula A.1: NL = ceil(27 * A / 1,000).
     """
     area = float(alan_m2)
-    if not math.isfinite(area) or area <= 0:
+    if not sonlu_hepsi(area) or area <= 0:
         raise ValueError("alan sonlu ve pozitif olmali")
     for area_limit, locations in _SAMPLE_LOCATIONS:
         if area <= area_limit:
@@ -189,7 +191,7 @@ def basinc_kacak_debi(
     """
     a, dp, density, discharge = map(float, (aciklik_m2, dp_pa, rho, cd))
     if (
-        not all(math.isfinite(x) for x in (a, dp, density, discharge))
+        not sonlu_hepsi(a, dp, density, discharge)
         or a <= 0
         or dp <= 0
         or density <= 0
@@ -206,7 +208,7 @@ def hepa_sayisi(debi_m3h: Union[int, float], birim_m3h: float = 1000.0) -> int:
     Birim kapasite katalog degeridir [STANDART-TEYIT: ISO 14644-1/2/4].
     """
     debi, birim = float(debi_m3h), float(birim_m3h)
-    if not all(math.isfinite(x) for x in (debi, birim)) or debi <= 0 or birim <= 0:
+    if not sonlu_hepsi(debi, birim) or debi <= 0 or birim <= 0:
         raise ValueError("Debi ve birim kapasite sonlu ve pozitif olmalıdır")
     return int(math.ceil(debi / birim))
 
@@ -222,12 +224,7 @@ def isi_nem_yuku(
     """
     debi = float(debi_m3h)
     dt, dn = float(dt_k), float(dn_g_kg)
-    if (
-        not all(math.isfinite(x) for x in (debi, dt, dn))
-        or debi <= 0
-        or dt < 0
-        or dn < 0
-    ):
+    if not sonlu_hepsi(debi, dt, dn) or debi <= 0 or dt < 0 or dn < 0:
         raise ValueError(
             "Debi sonlu/pozitif; sıcaklık ve nem farkları sonlu/non-negatif olmalıdır"
         )
@@ -259,13 +256,13 @@ def maco(
     tddb = float(sonraki_gunluk_doz_mg)
     mbs = float(parti_buyuklugu_kg if sonraki_parti_kg is None else sonraki_parti_kg)
     sf = float(guvenlik)
-    if not all(math.isfinite(x) for x in (tdda, tddb, mbs, sf)):
+    if not sonlu_hepsi(tdda, tddb, mbs, sf):
         raise ValueError("Doz, parti kütlesi ve güvenlik faktörü sonlu olmalı")
     if tdda <= 0 or tddb <= 0 or mbs <= 0 or sf <= 0:
         raise ValueError("Doz, parti kütlesi ve güvenlik faktörü pozitif olmalı")
     if paylasilan_alan_m2 is not None:
         area = float(paylasilan_alan_m2)
-        if not math.isfinite(area) or area <= 0:
+        if not sonlu_hepsi(area) or area <= 0:
             raise ValueError("Paylaşılan alan sonlu ve pozitif olmalı")
         warnings.warn(
             "paylasilan_alan_m2 maco() içinde kullanılmaz; "
@@ -291,7 +288,7 @@ def maco_yuzey_limiti(
     değildir; swab/rinse planı, HBEL/PDE ve yüzey alanı envanteri ayrıca onaylanır.
     """
     area = float(paylasilan_alan_m2)
-    if not math.isfinite(area) or area <= 0:
+    if not sonlu_hepsi(area) or area <= 0:
         raise ValueError("Paylaşılan alan sonlu ve pozitif olmalı")
     mass_mg = maco(
         onceki_gunluk_doz_mg,

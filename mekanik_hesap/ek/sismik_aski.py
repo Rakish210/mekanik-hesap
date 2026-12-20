@@ -8,8 +8,9 @@ yerel SDS ve bina onem katsayisi girilmelidir. Bu hesap ankraj/askı
 detayini veya goreli yerdegistirme tahkikini yapmaz. Bu modul yalnizca kaba on inceleme/egitim aracidir; yatay kuvvet bagintisi ve DN'ye gore aski mesafesi TBDY uygunlugunun kaniti degildir. Yerel deprem parametreleri, bina/eleman davranisi, ekipman onem ve performans kategorisi, baglanti/ankraj kapasitesi, tasiyici altlik, bracing geometrisi, boru doluluk ve agirliklari, katlar arasi goreli yerdegistirme, yuk birlesimleri ve uretici/ankraj onaylari projeye ozel hesaplanmalidir. Bagimsiz yetkin muhendis incelemesi olmadan imalat icin kullanilamaz.
 """
 
-import math
 from typing import Union
+
+from mekanik_hesap._dogrulama import sonlu_hepsi
 
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
@@ -96,9 +97,9 @@ def tbdy_donanim_yuku(
     """
     mass = float(agirlik_kg)
     importance = float(bina_onem)
-    if not math.isfinite(mass) or mass <= 0:
+    if not sonlu_hepsi(mass) or mass <= 0:
         raise ValueError("Donanım kütlesi sonlu ve pozitif olmalıdır")
-    if not math.isfinite(importance) or importance <= 0:
+    if not sonlu_hepsi(importance) or importance <= 0:
         raise ValueError("Bina önem katsayısı sonlu ve pozitif olmalıdır")
 
     weight_n = mass * 9.80665
@@ -122,7 +123,7 @@ def tbdy_donanim_yuku(
         raise ValueError("Sabit bağlantıda kat_ivmesi_ms2 ve sds zorunludur")
 
     a_ie, s_ds = float(kat_ivmesi_ms2), float(sds)
-    if not math.isfinite(a_ie) or not math.isfinite(s_ds) or a_ie < 0 or s_ds <= 0:
+    if not sonlu_hepsi(a_ie) or not sonlu_hepsi(s_ds) or a_ie < 0 or s_ds <= 0:
         raise ValueError(
             "Kat ivmesi sonlu/negatif olmayan, SDS sonlu/pozitif olmalıdır"
         )
@@ -156,13 +157,7 @@ def sismik_kuvvet(
     karşılaştırma/eğitim amaçlıdır; yeni hesap için tbdy_donanim_yuku() kullanın.
     """
     w, s, i, r = (float(agirlik_kg), float(sds), float(onem), float(rp))
-    if (
-        not all(math.isfinite(x) for x in (w, s, i, r))
-        or w <= 0
-        or s <= 0
-        or i <= 0
-        or r <= 0
-    ):
+    if not sonlu_hepsi(w, s, i, r) or w <= 0 or s <= 0 or i <= 0 or r <= 0:
         raise ValueError("Girdiler sonlu ve pozitif olmalıdır")
     return w * 9.81 * s * i / r
 

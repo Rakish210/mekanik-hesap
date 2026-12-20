@@ -5,6 +5,7 @@ import unittest
 
 from mekanik_hesap._dogrulama import (
     negatif_olmayan,
+    sonlu_hepsi,
     pozitif,
     pozitif_tam_sayi,
     sonlu_sayi,
@@ -38,6 +39,13 @@ class TestDogrulama(unittest.TestCase):
             tam_sayi(4.5, "adet")
         with self.assertRaises(ValueError):
             tam_sayi(True, "adet")
+
+    def test_sonlu_hepsi(self):
+        self.assertTrue(sonlu_hepsi())
+        self.assertTrue(sonlu_hepsi(1, 2.5, True))
+        self.assertFalse(sonlu_hepsi(1, math.nan))
+        self.assertFalse(sonlu_hepsi("abc"))
+        self.assertFalse(sonlu_hepsi(None, 1))
 
     def test_pozitif_tam_sayi(self):
         self.assertEqual(pozitif_tam_sayi(2.0), 2)

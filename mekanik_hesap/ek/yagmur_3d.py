@@ -5,8 +5,9 @@ Q = A*i/3600 (L/s). Yagis siddeti MGM/yerel idareden secilir
 [STANDART-TEYIT: TS EN 12056-3]. Cap tablosu pratik [STANDART-TEYIT: TS EN 12056-3].
 """
 
-import math
 from typing import Union
+
+from mekanik_hesap._dogrulama import sonlu_hepsi
 
 # Debi aralığı -> ön seçim çapı, mm. Bu ampirik tablo yalnızca
 # 25 L/s değerine kadar kullanılabilir; üstü için DIN/TS EN 12056-3
@@ -17,7 +18,7 @@ CAP_TABLOSU = ((2.0, 75.0), (5.0, 110.0), (9.0, 125.0), (14.0, 160.0), (25.0, 20
 def cati_debisi(alan_m2: Union[int, float], yagis_mm_h: float = 150.0) -> float:
     """Cati debisi, L/s. Q = A*i/3600."""
     alan, yagis = float(alan_m2), float(yagis_mm_h)
-    if not math.isfinite(alan) or not math.isfinite(yagis) or alan <= 0 or yagis <= 0:
+    if not sonlu_hepsi(alan) or not sonlu_hepsi(yagis) or alan <= 0 or yagis <= 0:
         raise ValueError("alan ve yagis sonlu ve pozitif olmali")
     return alan * yagis / 3600.0
 
@@ -46,7 +47,7 @@ def yagmur_boru_capi(debi_ls: Union[int, float]) -> float:
     gerekir. Tablo değerleri TS EN 12056-3 uygunluğu olarak yorumlanmamalıdır.
     """
     debi = float(debi_ls)
-    if not math.isfinite(debi) or debi <= 0:
+    if not sonlu_hepsi(debi) or debi <= 0:
         raise ValueError("debi sonlu ve pozitif olmali")
     for sinir, cap in CAP_TABLOSU:
         if debi <= sinir:

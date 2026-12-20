@@ -20,6 +20,8 @@ basinc tahliye, kapi açma kuvveti, kontrol ve yedeklilik ayrica tasarlanir.
 import math
 from typing import Union
 
+from mekanik_hesap._dogrulama import sonlu_hepsi
+
 
 def taze_hava(kisi: Union[int, float], qp_m3h: float = 30.0) -> float:
     """Taze hava debisi, m3/h. V = n*qp.
@@ -155,7 +157,7 @@ def duman_plumu_debisi(
     fraction = float(konvektif_pay)
     pressure = float(basinc_pa)
     values = (hrr, area_fire, z, smoke_temp_k, fraction, pressure)
-    if not all(math.isfinite(x) for x in values):
+    if not sonlu_hepsi(*values):
         raise ValueError("Yangın ve plume girdileri sonlu olmalıdır")
     if hrr <= 0 or area_fire <= 0 or z <= 0 or smoke_temp_k <= 0 or pressure <= 0:
         raise ValueError(
@@ -242,7 +244,7 @@ def merdiven_basinc_senaryosu(
         density,
         margin,
     )
-    if any(not math.isfinite(x) for x in numeric):
+    if not sonlu_hepsi(*numeric):
         raise ValueError("Kapı ve basınç girdileri sonlu olmalıdır")
     if open_count < 0 or closed_count < 0 or open_count + closed_count == 0:
         raise ValueError("En az bir açık veya kapalı kapı senaryoda bulunmalıdır")
