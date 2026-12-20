@@ -4,8 +4,8 @@ import unittest
 
 from mekanik_hesap.ek.yakit_tuketim import (
     YAKIT_HU,
-    saatlik_tuketim,
     gunluk_tuketim,
+    saatlik_tuketim,
     sezonluk_tuketim,
 )
 

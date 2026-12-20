@@ -6,15 +6,14 @@ kaynak ve site icerigi yoktur.
 """
 
 import math
-from typing import Union
 
 
-def us_al(taban: Union[int, float], us: Union[int, float]) -> float:
+def us_al(taban: int | float, us: int | float) -> float:
     """Ust alma: taban**us."""
     return float(taban) ** float(us)
 
 
-def kok(deger: Union[int, float], derece: Union[int, float] = 2.0) -> float:
+def kok(deger: int | float, derece: int | float = 2.0) -> float:
     """n. dereceden kok. deger >= 0, derece > 0 olmali."""
     x, n = float(deger), float(derece)
     if x < 0 or n <= 0:
@@ -22,7 +21,7 @@ def kok(deger: Union[int, float], derece: Union[int, float] = 2.0) -> float:
     return x ** (1.0 / n)
 
 
-def log10(deger: Union[int, float]) -> float:
+def log10(deger: int | float) -> float:
     """10 tabaninda logaritma. deger > 0 olmali."""
     x = float(deger)
     if x <= 0:
@@ -30,7 +29,7 @@ def log10(deger: Union[int, float]) -> float:
     return math.log10(x)
 
 
-def ln(deger: Union[int, float]) -> float:
+def ln(deger: int | float) -> float:
     """Dogal logaritma. deger > 0 olmali."""
     x = float(deger)
     if x <= 0:
@@ -38,27 +37,27 @@ def ln(deger: Union[int, float]) -> float:
     return math.log(x)
 
 
-def exp(deger: Union[int, float]) -> float:
+def exp(deger: int | float) -> float:
     """Ustel fonksiyon: e**deger."""
     return math.exp(float(deger))
 
 
-def sin_deg(aci_deg: Union[int, float]) -> float:
+def sin_deg(aci_deg: int | float) -> float:
     """Sinus, aci derece."""
     return math.sin(math.radians(float(aci_deg)))
 
 
-def cos_deg(aci_deg: Union[int, float]) -> float:
+def cos_deg(aci_deg: int | float) -> float:
     """Kosinus, aci derece."""
     return math.cos(math.radians(float(aci_deg)))
 
 
-def tan_deg(aci_deg: Union[int, float]) -> float:
+def tan_deg(aci_deg: int | float) -> float:
     """Tanjant, aci derece."""
     return math.tan(math.radians(float(aci_deg)))
 
 
-def faktoriyel(n: Union[int, float]) -> float:
+def faktoriyel(n: int | float) -> float:
     """Faktoriyel. n negatif olmayan tamsayi olmali."""
     k = int(n)
     if k != float(n) or k < 0:
@@ -66,7 +65,7 @@ def faktoriyel(n: Union[int, float]) -> float:
     return float(math.factorial(k))
 
 
-def yuzde(parca: Union[int, float], butun: Union[int, float]) -> float:
+def yuzde(parca: int | float, butun: int | float) -> float:
     """Yuzde: parca/butun*100. butun sifir olamaz."""
     p, b = float(parca), float(butun)
     if b == 0:
@@ -74,16 +73,16 @@ def yuzde(parca: Union[int, float], butun: Union[int, float]) -> float:
     return p / b * 100.0
 
 
-def hipotenus(a: Union[int, float], b: Union[int, float]) -> float:
+def hipotenus(a: int | float, b: int | float) -> float:
     """Dik kenarlardan hipotenus: kok(a2+b2)."""
     return math.hypot(float(a), float(b))
 
 
-def deg_to_rad(aci_deg: Union[int, float]) -> float:
+def deg_to_rad(aci_deg: int | float) -> float:
     """Dereceyi radyana cevirir."""
     return math.radians(float(aci_deg))
 
 
-def rad_to_deg(aci_rad: Union[int, float]) -> float:
+def rad_to_deg(aci_rad: int | float) -> float:
     """Radyani dereceye cevirir."""
     return math.degrees(float(aci_rad))

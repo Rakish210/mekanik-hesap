@@ -8,10 +8,7 @@ yerel SDS ve bina onem katsayisi girilmelidir. Bu hesap ankraj/askı
 detayini veya goreli yerdegistirme tahkikini yapmaz. Bu modul yalnizca kaba on inceleme/egitim aracidir; yatay kuvvet bagintisi ve DN'ye gore aski mesafesi TBDY uygunlugunun kaniti degildir. Yerel deprem parametreleri, bina/eleman davranisi, ekipman onem ve performans kategorisi, baglanti/ankraj kapasitesi, tasiyici altlik, bracing geometrisi, boru doluluk ve agirliklari, katlar arasi goreli yerdegistirme, yuk birlesimleri ve uretici/ankraj onaylari projeye ozel hesaplanmalidir. Bagimsiz yetkin muhendis incelemesi olmadan imalat icin kullanilamaz.
 """
 
-from typing import Union
-
 from mekanik_hesap._dogrulama import sonlu_hepsi
-
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
 # Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
@@ -62,12 +59,12 @@ TBDY_TABLO_6_2 = {
 
 
 def tbdy_donanim_yuku(
-    agirlik_kg: Union[int, float],
+    agirlik_kg: int | float,
     baglanti_tipi: str = "sabit",
     donanim_tipi: str = "diger_mekanik_elektrik",
-    kat_ivmesi_ms2: Union[int, float, None] = None,
-    sds: Union[int, float, None] = None,
-    bina_onem: Union[int, float] = 1.0,
+    kat_ivmesi_ms2: int | float | None = None,
+    sds: int | float | None = None,
+    bina_onem: int | float = 1.0,
 ) -> dict[str, float]:
     """TBDY 2018 Bölüm 6'ya göre donanım deprem yükü ön hesabı, N.
 
@@ -145,10 +142,10 @@ def tbdy_donanim_yuku(
 
 
 def sismik_kuvvet(
-    agirlik_kg: Union[int, float],
-    sds: Union[int, float],
-    onem: Union[int, float] = 1.0,
-    rp: Union[int, float] = 2.5,
+    agirlik_kg: int | float,
+    sds: int | float,
+    onem: int | float = 1.0,
+    rp: int | float = 2.5,
 ) -> float:
     """Eski sadeleştirilmiş yatay kuvvet tahmini, N; TBDY tasarımı değildir.
 
@@ -163,10 +160,10 @@ def sismik_kuvvet(
 
 
 def aski_tasarim_yuku(
-    agirlik_kg: Union[int, float],
-    sds: Union[int, float],
-    onem: Union[int, float] = 1.0,
-    rp: Union[int, float] = 2.5,
+    agirlik_kg: int | float,
+    sds: int | float,
+    onem: int | float = 1.0,
+    rp: int | float = 2.5,
 ) -> tuple[float, float, float]:
     """Aski tasarim yuku -> (dusey_N, yatay_N, bileske_N).
 
@@ -184,5 +181,5 @@ def max_aski_mesafe(dn: int) -> float:
     """DN'ye gore max aski araligi, m [STANDART-TEYIT: TS 498, Eurocode 8]."""
     d = int(dn)
     if d not in ASKI_MESAFE:
-        raise ValueError("tabloda yok DN: %r" % (dn,))
+        raise ValueError(f"tabloda yok DN: {dn!r}")
     return ASKI_MESAFE[d]

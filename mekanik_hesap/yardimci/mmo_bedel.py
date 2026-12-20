@@ -7,8 +7,6 @@ tarife ve sartnamesi ile TEYIT EDILMEDEN sozlesmede
 kullanilmaz. Standart uydurulmaz.
 """
 
-from typing import Optional, Union
-
 # Yapi sinifi -> katsayi, pratik onhesap [STANDART-TEYIT].
 SINIF_KATSAYI = {
     "konut": 1.0,
@@ -29,10 +27,10 @@ def siniflar() -> list[str]:
 
 
 def proje_bedeli(
-    alan_m2: Union[int, float],
-    birim_fiyat_tl_m2: Union[int, float],
+    alan_m2: int | float,
+    birim_fiyat_tl_m2: int | float,
     sinif: str = "konut",
-    katsayi: Optional[Union[int, float]] = None,
+    katsayi: int | float | None = None,
 ) -> float:
     """Proje bedeli, TL. bedel = alan * birim_fiyat * katsayi.
 
@@ -46,7 +44,7 @@ def proje_bedeli(
     if katsayi is None:
         key = str(sinif).strip().lower()
         if key not in SINIF_KATSAYI:
-            raise ValueError("bilinmeyen sinif: %r" % (sinif,))
+            raise ValueError(f"bilinmeyen sinif: {sinif!r}")
         k = SINIF_KATSAYI[key]
     else:
         k = float(katsayi)
@@ -55,7 +53,7 @@ def proje_bedeli(
     return alan * fiyat * k
 
 
-def kdv_dahil(bedel_tl: Union[int, float], kdv_oran: float = KDV_ORAN) -> float:
+def kdv_dahil(bedel_tl: int | float, kdv_oran: float = KDV_ORAN) -> float:
     """KDV dahil bedel, TL. dahil = bedel * (1 + oran)."""
     b = float(bedel_tl)
     oran = float(kdv_oran)
@@ -64,7 +62,7 @@ def kdv_dahil(bedel_tl: Union[int, float], kdv_oran: float = KDV_ORAN) -> float:
     return b * (1.0 + oran)
 
 
-def birim_alana_bedel(bedel_tl: Union[int, float], alan_m2: Union[int, float]) -> float:
+def birim_alana_bedel(bedel_tl: int | float, alan_m2: int | float) -> float:
     """m2 basina bedel, TL/m2. bedel / alan."""
     b, a = float(bedel_tl), float(alan_m2)
     if b < 0 or a <= 0:

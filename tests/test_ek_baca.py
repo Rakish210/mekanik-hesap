@@ -2,7 +2,7 @@
 
 import unittest
 
-from mekanik_hesap.ek.baca_cekis import cekis, yogusma_kontrol, baca_capi
+from mekanik_hesap.ek.baca_cekis import baca_capi, cekis, yogusma_kontrol
 
 
 class TestBaca(unittest.TestCase):

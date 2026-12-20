@@ -7,8 +7,6 @@ degerler [SEHIR-TEYIT] isaretlidir. Emin olunmayan sehir
 EKlenMEZ; yeni sehir yalnizca dayanak notuyla eklenir.
 """
 
-from typing import Union
-
 # sehir -> (kis_tasarim_C, yaz_tasarim_C, kaynak_not) [SEHIR-TEYIT]
 SEHIRLER = {
     "istanbul": (-3.0, 33.0, "TS 825 2. bolge kabulu [SEHIR-TEYIT]"),
@@ -22,19 +20,19 @@ def sehirler() -> list[str]:
     return sorted(SEHIRLER)
 
 
-def tasarim_sicakligi(sehir: str) -> tuple[Union[int, float], Union[int, float], str]:
+def tasarim_sicakligi(sehir: str) -> tuple[int | float, int | float, str]:
     """(kis_C, yaz_C, kaynak_not) doner. Bilinmeyen sehir KeyError."""
     ad = str(sehir).strip().lower()
     if ad not in SEHIRLER:
-        raise KeyError("kayitli sehir degil [SEHIR-TEYIT]: %r" % (sehir,))
+        raise KeyError(f"kayitli sehir degil [SEHIR-TEYIT]: {sehir!r}")
     return SEHIRLER[ad]
 
 
-def kis_tasarim(sehir: str) -> Union[int, float]:
+def kis_tasarim(sehir: str) -> int | float:
     """Kis dis tasarim sicakligi, C [SEHIR-TEYIT]."""
     return tasarim_sicakligi(sehir)[0]
 
 
-def yaz_tasarim(sehir: str) -> Union[int, float]:
+def yaz_tasarim(sehir: str) -> int | float:
     """Yaz dis tasarim sicakligi, C [SEHIR-TEYIT]."""
     return tasarim_sicakligi(sehir)[1]

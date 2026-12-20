@@ -2,7 +2,7 @@
 
 import unittest
 
-from mekanik_hesap.units import convert, c_to_k, k_to_c
+from mekanik_hesap.units import c_to_k, convert, k_to_c
 
 
 class TestUnits(unittest.TestCase):

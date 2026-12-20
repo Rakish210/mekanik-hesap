@@ -3,9 +3,9 @@
 import unittest
 
 from mekanik_hesap.iklim_verisi import (
+    kis_tasarim,
     sehirler,
     tasarim_sicakligi,
-    kis_tasarim,
     yaz_tasarim,
 )
 

@@ -18,17 +18,15 @@ basinc tahliye, kapi açma kuvveti, kontrol ve yedeklilik ayrica tasarlanir.
 """
 
 import math
-from typing import Union
 
 from mekanik_hesap._dogrulama import sonlu_hepsi
-
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
 # Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
 # uygulama kararlarinda kullanilmamalidir (bkz. docs/STANDART-TEYIT.md).
 
 
-def taze_hava(kisi: Union[int, float], qp_m3h: float = 30.0) -> float:
+def taze_hava(kisi: int | float, qp_m3h: float = 30.0) -> float:
     """Taze hava debisi, m3/h. V = n*qp.
 
     qp varsayilani 30 m3/(h kisi) kaba on kabuludur; EN 16798-1:2019
@@ -40,7 +38,7 @@ def taze_hava(kisi: Union[int, float], qp_m3h: float = 30.0) -> float:
     return float(kisi) * float(qp_m3h)
 
 
-def hava_degisim(hacim_m3: Union[int, float], ach: Union[int, float]) -> float:
+def hava_degisim(hacim_m3: int | float, ach: int | float) -> float:
     """Hava degisim debisi, m3/h. V = hacim*ACH."""
     if float(hacim_m3) <= 0 or float(ach) <= 0:
         raise ValueError("hacim ve ACH pozitif olmali")
@@ -48,9 +46,9 @@ def hava_degisim(hacim_m3: Union[int, float], ach: Union[int, float]) -> float:
 
 
 def kanal_basinc_kaybi(
-    uzunluk_m: Union[int, float],
-    cap_m: Union[int, float],
-    hiz_ms: Union[int, float],
+    uzunluk_m: int | float,
+    cap_m: int | float,
+    hiz_ms: int | float,
     rho: float = 1.2,
     lamda: float = 0.02,
     zeta: float = 0.0,
@@ -62,9 +60,7 @@ def kanal_basinc_kaybi(
     return (float(lamda) * l_m / d_m + float(zeta)) * float(rho) * v * v / 2.0
 
 
-def fan_gucu(
-    debi_m3h: Union[int, float], dp_pa: Union[int, float], verim: float = 0.6
-) -> float:
+def fan_gucu(debi_m3h: int | float, dp_pa: int | float, verim: float = 0.6) -> float:
     """Fan mil gucu, kW. P = V*dP/eta."""
     debi, dp = float(debi_m3h), float(dp_pa)
     if debi <= 0 or dp < 0 or not (0 < float(verim) <= 1.0):
@@ -73,7 +69,7 @@ def fan_gucu(
 
 
 def duman_zonu(
-    alan_m2: Union[int, float], yukseklik_m: Union[int, float], ach: float = 6.0
+    alan_m2: int | float, yukseklik_m: int | float, ach: float = 6.0
 ) -> float:
     """Kaba egzoz debisi tahmini, m3/h; yangin/duman muhendisligi tasarimi degildir.
 
@@ -84,7 +80,7 @@ def duman_zonu(
     return float(alan_m2) * float(yukseklik_m) * float(ach)
 
 
-def otopark_debi(arac_sayisi: Union[int, float], q_arac_m3h: float = 300.0) -> float:
+def otopark_debi(arac_sayisi: int | float, q_arac_m3h: float = 300.0) -> float:
     """Otopark havalandirmasi icin kaba on debi, m3/h.
 
     q_arac varsayilani standart degildir. CO/NO2 emisyonu, doluluk,
@@ -96,14 +92,14 @@ def otopark_debi(arac_sayisi: Union[int, float], q_arac_m3h: float = 300.0) -> f
     return float(arac_sayisi) * float(q_arac_m3h)
 
 
-def davlumbaz_debi(uzunluk_m: Union[int, float], q_birim: float = 1000.0) -> float:
+def davlumbaz_debi(uzunluk_m: int | float, q_birim: float = 1000.0) -> float:
     """Mutfak davlumbaz egzoz debisi, m3/h. VDI 2052 esasli pratik."""
     if float(uzunluk_m) <= 0 or float(q_birim) <= 0:
         raise ValueError("girisler pozitif olmali")
     return float(uzunluk_m) * float(q_birim)
 
 
-def siginak_debi(kisi: Union[int, float], qp_m3h: float = 10.0) -> float:
+def siginak_debi(kisi: int | float, qp_m3h: float = 10.0) -> float:
     """Siginak icin kaba kisi-basi debi tahmini, m3/h.
 
     10 m3/(h kisi) varsayilani siginak standardi veya mevzuat onayi degildir.
@@ -116,7 +112,7 @@ def siginak_debi(kisi: Union[int, float], qp_m3h: float = 10.0) -> float:
 
 
 def merdiven_basinc(
-    kapi_adet: Union[int, float], kapi_alan_m2: float = 2.0, hiz_ms: float = 1.0
+    kapi_adet: int | float, kapi_alan_m2: float = 2.0, hiz_ms: float = 1.0
 ) -> float:
     """Acik kapi kesitinden gecen kaba debi, m3/h. V = n*A*v.
 
@@ -132,10 +128,10 @@ def merdiven_basinc(
 
 
 def duman_plumu_debisi(
-    yangin_gucu_kw: Union[int, float],
-    yangin_alani_m2: Union[int, float],
-    arayuz_yuksekligi_m: Union[int, float],
-    duman_sicakligi_c: Union[int, float],
+    yangin_gucu_kw: int | float,
+    yangin_alani_m2: int | float,
+    arayuz_yuksekligi_m: int | float,
+    duman_sicakligi_c: int | float,
     konvektif_pay: float = 0.7,
     basinc_pa: float = 101325.0,
 ) -> dict[str, float]:
@@ -298,9 +294,7 @@ def tuvalet_egzoz(
     return int(klozet) * float(q_klozet) + int(pisuvar) * float(q_pisuvar)
 
 
-def endustriyel_egzoz(
-    alan_m2: Union[int, float], v_capture_ms: Union[int, float]
-) -> float:
+def endustriyel_egzoz(alan_m2: int | float, v_capture_ms: int | float) -> float:
     """Endustriyel egzoz debisi, m3/h. V = A*v_yakalama."""
     if float(alan_m2) <= 0 or float(v_capture_ms) <= 0:
         raise ValueError("girisler pozitif olmali")
@@ -308,9 +302,9 @@ def endustriyel_egzoz(
 
 
 def susturucu_kaybi(
-    dp_katalog_pa: Union[int, float],
-    v_tasarim_ms: Union[int, float],
-    v_katalog_ms: Union[int, float],
+    dp_katalog_pa: int | float,
+    v_tasarim_ms: int | float,
+    v_katalog_ms: int | float,
 ) -> float:
     """Susturucu basinc kaybi, Pa. dP ~ v2 olcekleme (dinamik basinc)."""
     dp, v_t, v_k = (float(dp_katalog_pa), float(v_tasarim_ms), float(v_katalog_ms))

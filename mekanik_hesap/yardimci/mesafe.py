@@ -8,7 +8,6 @@ teyit edilir; sozlesme/guzergah karari icin kullanilmaz.
 """
 
 import math
-from typing import Union
 
 from mekanik_hesap._dogrulama import sonlu_hepsi
 
@@ -37,10 +36,10 @@ def sehirler() -> list[str]:
 
 
 def kus_ucusu_km(
-    enlem1: Union[int, float],
-    boylam1: Union[int, float],
-    enlem2: Union[int, float],
-    boylam2: Union[int, float],
+    enlem1: int | float,
+    boylam1: int | float,
+    enlem2: int | float,
+    boylam2: int | float,
 ) -> float:
     """Iki koordinat arasi kus ucusu, km (Haversine)."""
     la1, lo1 = math.radians(float(enlem1)), math.radians(float(boylam1))
@@ -69,14 +68,14 @@ def sehir_mesafesi(
     a = str(sehir1).strip().lower()
     b = str(sehir2).strip().lower()
     if a not in SEHIR_KOORD:
-        raise KeyError("kayitli sehir degil [SEHIR-TEYIT]: %r" % (sehir1,))
+        raise KeyError(f"kayitli sehir degil [SEHIR-TEYIT]: {sehir1!r}")
     if b not in SEHIR_KOORD:
-        raise KeyError("kayitli sehir degil [SEHIR-TEYIT]: %r" % (sehir2,))
+        raise KeyError(f"kayitli sehir degil [SEHIR-TEYIT]: {sehir2!r}")
     kus = kus_ucusu_km(*SEHIR_KOORD[a], *SEHIR_KOORD[b])
     return kus, kus * k
 
 
-def yol_mesafesi(kus_km: Union[int, float], yol_katsayi: float = YOL_KATSAYI) -> float:
+def yol_mesafesi(kus_km: int | float, yol_katsayi: float = YOL_KATSAYI) -> float:
     """Kus ucusundan yol mesafesi, km. yol = kus * katsayi."""
     kus, k = float(kus_km), float(yol_katsayi)
     if kus < 0 or k <= 0:
@@ -84,7 +83,7 @@ def yol_mesafesi(kus_km: Union[int, float], yol_katsayi: float = YOL_KATSAYI) ->
     return kus * k
 
 
-def seyahat_suresi(mesafe_km: Union[int, float], hiz_kmh: float = 90.0) -> float:
+def seyahat_suresi(mesafe_km: int | float, hiz_kmh: float = 90.0) -> float:
     """Seyahat suresi, saat. sure = mesafe / hiz."""
     m, h = float(mesafe_km), float(hiz_kmh)
     if m < 0 or h <= 0:

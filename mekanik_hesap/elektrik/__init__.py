@@ -15,10 +15,8 @@ baslik [STANDART-TEYIT: TS HD 60364, IEC 60364] ile isaretlidir.
 """
 
 import math
-from typing import Optional, Union
 
 from mekanik_hesap._dogrulama import sonlu_hepsi, sonlu_sayi, sonuc_kontrol, tam_sayi
-
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
 # Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
@@ -129,10 +127,10 @@ def yuk_akimi(
 
 
 def guc_ucgeni(
-    p_kw: Optional[float] = None,
-    s_kva: Optional[float] = None,
-    q_kvar: Optional[float] = None,
-    cosfi: Optional[float] = None,
+    p_kw: float | None = None,
+    s_kva: float | None = None,
+    q_kvar: float | None = None,
+    cosfi: float | None = None,
 ) -> tuple[float, float, float, float]:
     """Aktif/gorunur/reaktif guc donusumu: (P_kW, S_kVA, Q_kVAr, cosfi).
 
@@ -257,7 +255,7 @@ def gerilim_dusumu(
     return sonuc_kontrol(delta_u_v / u * 100.0, "gerilim dusumu")
 
 
-def sigorta_secimi(yuk_akim_a: float, tasima_akim_a: Optional[float] = None) -> float:
+def sigorta_secimi(yuk_akim_a: float, tasima_akim_a: float | None = None) -> float:
     """Sigorta/salter secimi, A. Ib <= In sarti + standart dizi.
 
     IEC 60364-4-43 (Ib <= In <= Iz) esaslidir; Iz verilirse
@@ -647,7 +645,7 @@ def data_limit(protokol: str = "ethernet") -> float:
 
 
 def pano_isi(
-    kayip_w: float, debi_m3h: Optional[float] = None, dt_k: float = 10.0
+    kayip_w: float, debi_m3h: float | None = None, dt_k: float = 10.0
 ) -> tuple[float, float]:
     """Pano isi yuku ve fan: (kayip_kW, gerekli_debi_m3h).
 
@@ -675,14 +673,14 @@ def pano_isi(
 
 
 def talep_guc(
-    kalemler_kw: Union[float, list[float]], eszaman: float = 0.7
+    kalemler_kw: float | list[float], eszaman: float = 0.7
 ) -> tuple[float, float]:
     """Talep guc, kW. Talep=kurulu*eszaman.
 
     Eszamanlilik katsayisi yuk tipine gore secilir, pratik kabul
     [STANDART-TEYIT: TS HD 60364, IEC 60364]; dagitim sirketi sarti projede teyit edilir.
     """
-    if isinstance(kalemler_kw, (int, float)):
+    if isinstance(kalemler_kw, int | float):
         kalemler = [sonlu_sayi(kalemler_kw)]
     else:
         kalemler = [sonlu_sayi(x) for x in kalemler_kw]

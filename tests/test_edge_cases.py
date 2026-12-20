@@ -6,10 +6,10 @@ ve sinir degerler test edilir.
 
 import unittest
 
-from mekanik_hesap.asansor import asansor
-from mekanik_hesap.su import sihhi
-from mekanik_hesap.hvac import isitma
 from mekanik_hesap import gaz
+from mekanik_hesap.asansor import asansor
+from mekanik_hesap.hvac import isitma
+from mekanik_hesap.su import sihhi
 
 
 class TestEdgeCases(unittest.TestCase):

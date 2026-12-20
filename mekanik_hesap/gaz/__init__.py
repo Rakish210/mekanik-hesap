@@ -9,12 +9,9 @@ formulleri kaynak modulden alinmistir.
 """
 
 import math
-from typing import Union
 
 from mekanik_hesap import colebrook
-
 from mekanik_hesap._dogrulama import sonlu_hepsi
-
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
 # Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
@@ -22,7 +19,7 @@ DOGRULAMA_DURUMU = "dogrulanmamis"
 
 
 def ttt_toplam(
-    kalemler: list[tuple[Union[int, float], Union[int, float]]],
+    kalemler: list[tuple[int | float, int | float]],
 ) -> tuple[float, list[float]]:
     """kalemler: [(birim_tuketim, adet), ...] -> (toplam, detay_list)"""
     detay = []
@@ -71,9 +68,9 @@ _KATSAYI_VARSAYILAN = _hiz_katsayisi()  # ~378,0
 
 
 def hbk_hiz(
-    Q: Union[int, float],
-    P: Union[int, float],
-    Dmm: Union[int, float],
+    Q: int | float,
+    P: int | float,
+    Dmm: int | float,
     *,
     p_ref: float = 1.01325,
     t_ref_c: float = 0.0,
@@ -99,9 +96,7 @@ def hbk_hiz(
     return katsayi * Q / (P * Dmm * Dmm)
 
 
-def isil_genlesme(
-    Lo: Union[int, float], a: Union[int, float], dT: Union[int, float]
-) -> float:
+def isil_genlesme(Lo: int | float, a: int | float, dT: int | float) -> float:
     """Isil uzama, metre."""
     uzunluk, katsayi, delta_t = float(Lo), float(a), float(dT)
     if not sonlu_hepsi(uzunluk, katsayi, delta_t):
@@ -114,10 +109,10 @@ def isil_genlesme(
 
 
 def konsol_pmax(
-    A_cm2: Union[int, float],
-    D_cm: Union[int, float],
-    L_m: Union[int, float],
-    EF: Union[int, float],
+    A_cm2: int | float,
+    D_cm: int | float,
+    L_m: int | float,
+    EF: int | float,
 ) -> float:
     """Konsol tasiyici yuk, kg."""
     A_cm2 = float(A_cm2)
@@ -131,7 +126,7 @@ def konsol_pmax(
     return 885.0 * A_cm2 * D_cm / (L_m * EF)
 
 
-def konsol_guvenli_mi(F: Union[int, float], Pmax: Union[int, float]) -> bool:
+def konsol_guvenli_mi(F: int | float, Pmax: int | float) -> bool:
     """Tasiyici yuk guvenlik taramasi; F and Pmax must be non-negative loads.
 
     The boolean comparison is not a structural design check: load combinations,
@@ -157,7 +152,7 @@ _GAZ_BAGIL = 0.6
 _G = 9.81
 
 
-def gaz_yogunlugu(basinc_mbar: Union[int, float]) -> float:
+def gaz_yogunlugu(basinc_mbar: int | float) -> float:
     """Isletme basincinda gaz yogunlugu, kg/m3 (izotermal ideal gaz)."""
     p = float(basinc_mbar)
     if not sonlu_hepsi(p) or p <= 0:
@@ -166,12 +161,12 @@ def gaz_yogunlugu(basinc_mbar: Union[int, float]) -> float:
 
 
 def basinc_kaybi(
-    uzunluk_m: Union[int, float],
-    debi_m3h: Union[int, float],
-    cap_mm: Union[int, float],
-    basinc_mbar: Union[int, float],
-    puruzluluk_mm: Union[int, float] = 0.05,
-    zeta: Union[int, float] = 2.0,
+    uzunluk_m: int | float,
+    debi_m3h: int | float,
+    cap_mm: int | float,
+    basinc_mbar: int | float,
+    puruzluluk_mm: int | float = 0.05,
+    zeta: int | float = 2.0,
 ) -> float:
     """Boru basin kaybi, mbar. Darcy-Weisbach + colebrook surtunmesi.
 
@@ -205,8 +200,8 @@ def basinc_kaybi(
 
 
 def boru_capi(
-    debi_m3h: Union[int, float],
-    basinc_mbar: Union[int, float],
+    debi_m3h: int | float,
+    basinc_mbar: int | float,
     hiz_sinir_ms: float = 6.0,
 ) -> float:
     """Ön gaz boru çapı seçimi, mm; bir üst dizin çapına yuvarlanır.
@@ -247,7 +242,7 @@ _SAYAC = (
 )
 
 
-def sayac_secimi(debi_m3h: Union[int, float]) -> str:
+def sayac_secimi(debi_m3h: int | float) -> str:
     """Sayac sinifi secimi. Debiyi karsilayan ilk G sinifi doner."""
     q = float(debi_m3h)
     if not sonlu_hepsi(q) or q <= 0:
@@ -258,9 +253,7 @@ def sayac_secimi(debi_m3h: Union[int, float]) -> str:
     raise ValueError("debi sayac araligini asiyor")
 
 
-def havalandirma_menfezi(
-    guc_kw: Union[int, float], katsayi_cm2_kw: float = 3.0
-) -> float:
+def havalandirma_menfezi(guc_kw: int | float, katsayi_cm2_kw: float = 3.0) -> float:
     """Havalandirma menfez alani, cm2. A = P*k.
 
     Katsayi TS 7363 esasli pratik kabul [STANDART-TEYIT: TS 7363, TS 13384]; alt/ust
@@ -272,7 +265,7 @@ def havalandirma_menfezi(
     return p * k
 
 
-def baca_kesiti(guc_kw: Union[int, float], katsayi_cm2_kw: float = 0.5) -> float:
+def baca_kesiti(guc_kw: int | float, katsayi_cm2_kw: float = 0.5) -> float:
     """Baca kesit alani, cm2. A = P*k (TS 13384 esasli pratik).
 
     Katsayi ve cekis sarti proje/baca raporuna gore teyit edilir

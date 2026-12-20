@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Yol haritasi adim 7a: ruff kural seti `E, F, W, B, I, SIM, UP` olarak genisletildi; ihlaller duzeltildi (yuzde-bicimleme f-string'e, kullanilmayan importlar kaldirildi). Mesajlar degismedi.
+
 - Kapsam (yarim kalan): hvac/isitma, ek/lejyonella, su/sihhi, water icin formul ve dogrulama testleri (tests/test_kalan_kapsam.py). Bu dort modul %91-99 kapsama ulasti; toplam kapsam %94.
 - Yarim kalan isaret tutarlilastirildi: can ve saglik guvenligiyle ilgili asansor, basincli hava, baca cekisi, lejyonella, havuz, sihhi tesisat ve duman kontrolu iceren hvac/havalandirma modulleri de `DOGRULAMA_DURUMU = "dogrulanmamis"` ile isaretlendi (toplam 13 modul).
 

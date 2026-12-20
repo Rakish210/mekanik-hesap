@@ -4,9 +4,9 @@ import math
 import unittest
 
 from mekanik_hesap.ek.sismik_aski import (
-    sismik_kuvvet,
     aski_tasarim_yuku,
     max_aski_mesafe,
+    sismik_kuvvet,
     tbdy_donanim_yuku,
 )
 

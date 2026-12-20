@@ -5,9 +5,6 @@ Skor agirliklari pratik [STANDART-TEYIT]; sahada su guvenlik
 plani esastir.
 """
 
-from typing import Union
-
-
 DOGRULAMA_DURUMU = "dogrulanmamis"
 # Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
 # uygulama kararlarinda kullanilmamalidir (bkz. docs/STANDART-TEYIT.md).
@@ -17,9 +14,9 @@ SEVIYE = ((34, "dusuk"), (66, "orta"), (100, "yuksek"))
 
 
 def risk_skoru(
-    sicaklik_c: Union[int, float],
-    bekleme_gun: Union[int, float],
-    dead_leg_m: Union[int, float],
+    sicaklik_c: int | float,
+    bekleme_gun: int | float,
+    dead_leg_m: int | float,
 ) -> tuple[float, str]:
     """Risk skoru -> (skor 0-100, seviye).
 
@@ -55,7 +52,7 @@ def risk_skoru(
 def onlem_listesi(seviye: str) -> list[str]:
     """Seviyeye gore onlem listesi (HTM 04-01 prensipleri)."""
     if str(seviye) not in ("dusuk", "orta", "yuksek"):
-        raise ValueError("bilinmeyen seviye: %r" % (seviye,))
+        raise ValueError(f"bilinmeyen seviye: {seviye!r}")
     onlem = ["sicak su >=60 C, dagitim >=55 C tut", "dead-legleri kaldir veya kisalt"]
     if seviye in ("orta", "yuksek"):
         onlem += [

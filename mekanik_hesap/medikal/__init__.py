@@ -9,8 +9,6 @@ isaretlidir. Teyit edilmeden imalata esas alinmaz. Bu fonksiyonlar yalnizca ihti
 """
 
 import math
-from typing import Union
-
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
 # Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
@@ -18,7 +16,7 @@ DOGRULAMA_DURUMU = "dogrulanmamis"
 
 
 def oksijen_debi(
-    kalemler: list[tuple[Union[int, float], Union[int, float]]],
+    kalemler: list[tuple[int | float, int | float]],
     eszamanlilik: float = 0.3,
 ) -> float:
     """Oksijen toplami, L/dk.
@@ -40,7 +38,7 @@ def oksijen_debi(
 
 
 def manifold_ihtiyaci(
-    gunluk_m3: Union[int, float],
+    gunluk_m3: int | float,
     otonomi_gun: float = 7.0,
     tup_su_hacmi_l: float = 50.0,
     dolum_bar: float = 200.0,
@@ -92,7 +90,7 @@ def medikal_hava_debisi(
     return adet * birim * esz
 
 
-def medikal_boru_capi(debi_l_dk: Union[int, float], hiz_ms: float = 8.0) -> float:
+def medikal_boru_capi(debi_l_dk: int | float, hiz_ms: float = 8.0) -> float:
     """Medikal gaz boru ic capi, mm. d = kok(4Q/pi v).
 
     Gaz hizi siniri HTM 02-01 esasli pratik kabul

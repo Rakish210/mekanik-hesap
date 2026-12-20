@@ -8,7 +8,6 @@ yazilir, standart uydurulmaz.
 """
 
 import math
-from typing import Union
 
 from mekanik_hesap._dogrulama import negatif_olmayan, sonlu_hepsi, sonlu_sayi
 
@@ -19,11 +18,11 @@ _STANDART_CAP = (15, 20, 25, 32, 40, 50, 65, 80, 100, 125, 150, 200)
 
 
 def isi_kaybi_mahal(
-    ua_list: list[tuple[Union[int, float], Union[int, float]]],
-    hacim_m3: Union[int, float],
-    hava_degisim: Union[int, float],
-    ti_c: Union[int, float],
-    td_c: Union[int, float],
+    ua_list: list[tuple[int | float, int | float]],
+    hacim_m3: int | float,
+    hava_degisim: int | float,
+    ti_c: int | float,
+    td_c: int | float,
 ) -> tuple[float, float, float]:
     """Mahal isi kaybi, W. TS EN 12831: iletim + havalandirma toplami.
 
@@ -47,7 +46,7 @@ def isi_kaybi_mahal(
 
 
 def radyator_secimi(
-    q_mahal_w: Union[int, float], q_dilim_w: Union[int, float], artirim: float = 1.15
+    q_mahal_w: int | float, q_dilim_w: int | float, artirim: float = 1.15
 ) -> int:
     """Radyator dilim sayisi. Pratik: secim artirim katsayili (TS 2164)."""
     q = float(q_mahal_w) * float(artirim)
@@ -56,7 +55,7 @@ def radyator_secimi(
     return int(math.ceil(q / float(q_dilim_w)))
 
 
-def yerden_isitma_hatve(q_m2: Union[int, float]) -> int:
+def yerden_isitma_hatve(q_m2: int | float) -> int:
     """Yerden isitma boru araligi, cm. TS EN 1264 esasli pratik secim."""
     q = float(q_m2)
     if q <= 0:
@@ -70,7 +69,7 @@ def yerden_isitma_hatve(q_m2: Union[int, float]) -> int:
     return 10
 
 
-def devre_debisi(q_w: Union[int, float], dt_k: float = 8.0) -> float:
+def devre_debisi(q_w: int | float, dt_k: float = 8.0) -> float:
     """Yerden isitma / radyator devre debisi, m3/h. Q = m*c*dT (su)."""
     q_w, dt_k = float(q_w), float(dt_k)
     if q_w <= 0 or dt_k <= 0:
@@ -78,7 +77,7 @@ def devre_debisi(q_w: Union[int, float], dt_k: float = 8.0) -> float:
     return q_w / (1161.0 * dt_k)
 
 
-def boru_capi(debi_m3h: Union[int, float], hiz_ms: Union[int, float]) -> float:
+def boru_capi(debi_m3h: int | float, hiz_ms: int | float) -> float:
     """Boru ic capi, mm; bir ust standart capa yuvarlanir. Pratik (TS 2164)."""
     debi_m3h, hiz_ms = float(debi_m3h), float(hiz_ms)
     if debi_m3h <= 0 or hiz_ms <= 0:
@@ -91,7 +90,7 @@ def boru_capi(debi_m3h: Union[int, float], hiz_ms: Union[int, float]) -> float:
 
 
 def pompa_isitma(
-    q_kw: Union[int, float], dt_k: float = 20.0, kayip_kpa: float = 30.0
+    q_kw: int | float, dt_k: float = 20.0, kayip_kpa: float = 30.0
 ) -> tuple[float, float]:
     """Sirkulasyon pompasi: (debi_m3h, basma_mSS). Pratik secim (TS 2164)."""
     q_kw, dt_k, kayip_kpa = float(q_kw), float(dt_k), float(kayip_kpa)
@@ -102,7 +101,7 @@ def pompa_isitma(
 
 
 def genlesme_tanki(
-    v_sistem_l: Union[int, float],
+    v_sistem_l: int | float,
     t_soguk: float = 10.0,
     t_sicak: float = 90.0,
     p_min_bar: float = 1.5,
@@ -122,16 +121,16 @@ def genlesme_tanki(
 
 
 def kazan_kapasitesi(
-    q_toplam_kw: Union[int, float], artirim: float = 0.15, boyler_kw: float = 0.0
+    q_toplam_kw: int | float, artirim: float = 0.15, boyler_kw: float = 0.0
 ) -> float:
     """Kazan kapasitesi, kW. TS EN 12831 toplami + artirim + boyler payi."""
     return float(q_toplam_kw) * (1.0 + float(artirim)) + float(boyler_kw)
 
 
 def baca_cekisi(
-    yukseklik_m: Union[int, float],
-    t_dis_c: Union[int, float],
-    t_baca_c: Union[int, float],
+    yukseklik_m: int | float,
+    t_dis_c: int | float,
+    t_baca_c: int | float,
 ) -> float:
     """Baca cekisi (tabii cekis), Pa. Fizik: dP = H*g*(rho_dis-rho_baca).
 
@@ -145,7 +144,7 @@ def baca_cekisi(
     return 9.81 * h * (rho_dis - rho_baca)
 
 
-def balans_kv(debi_m3h: Union[int, float], dp_bar: Union[int, float]) -> float:
+def balans_kv(debi_m3h: int | float, dp_bar: int | float) -> float:
     """Su için vana Kv değeri, m³/h.
 
     IEC 60534-1:2023 Kv tanımından, su (SG≈1) için:
@@ -160,9 +159,9 @@ def balans_kv(debi_m3h: Union[int, float], dp_bar: Union[int, float]) -> float:
 
 
 def uc_yollu_kvs(
-    debi_m3h: Union[int, float],
-    dp_vana_bar: Union[int, float],
-    dp_diger_bar: Union[int, float] | None = None,
+    debi_m3h: int | float,
+    dp_vana_bar: int | float,
+    dp_diger_bar: int | float | None = None,
     otorite_min: float = 0.25,
 ) -> tuple[float, bool]:
     """Üç yollu vana Kv ve vana otoritesi ön kontrolü.
@@ -191,7 +190,7 @@ def uc_yollu_kvs(
 
 
 def esanjor_kapasite(
-    debi_m3h: Union[int, float], t_giris: Union[int, float], t_cikis: Union[int, float]
+    debi_m3h: int | float, t_giris: int | float, t_cikis: int | float
 ) -> float:
     """Plakali esanjor kapasitesi, kW. Q = m*c*dT (su, 1.161 katsayisi)."""
     dt = abs(float(t_giris) - float(t_cikis))
@@ -201,10 +200,10 @@ def esanjor_kapasite(
 
 
 def lmtd(
-    t1_sicak: Union[int, float],
-    t1_soguk: Union[int, float],
-    t2_sicak: Union[int, float],
-    t2_soguk: Union[int, float],
+    t1_sicak: int | float,
+    t1_soguk: int | float,
+    t2_sicak: int | float,
+    t2_soguk: int | float,
 ) -> float:
     """Logaritmik ortalama sicaklik farki, K. Genel isi transferi."""
     a = float(t1_sicak) - float(t1_soguk)
@@ -217,8 +216,8 @@ def lmtd(
 
 
 def yakit_tuketimi(
-    q_kw: Union[int, float],
-    hu_kj_birim: Union[int, float],
+    q_kw: int | float,
+    hu_kj_birim: int | float,
     verim: float = 0.9,
     saat: float = 1.0,
 ) -> float:
@@ -230,7 +229,7 @@ def yakit_tuketimi(
 
 
 def yalitim_kalinligi(
-    u_hedef: Union[int, float], lamda: Union[int, float], r_diger: float = 0.17
+    u_hedef: int | float, lamda: int | float, r_diger: float = 0.17
 ) -> float:
     """Gerekli yalitim kalinligi, m. TS 825: d = lamda*(1/U - R_diger)."""
     u_hedef, lamda = float(u_hedef), float(lamda)
@@ -243,7 +242,7 @@ def yalitim_kalinligi(
 
 
 def zon_debi_dagilimi(
-    q_zon_list: list[Union[int, float]], dt_k: float = 8.0
+    q_zon_list: list[int | float], dt_k: float = 8.0
 ) -> tuple[float, list[float], list[float]]:
     """Kollektor zon dagilimi: (toplam_kW, [oran, ...], [debi_m3h, ...]).
 

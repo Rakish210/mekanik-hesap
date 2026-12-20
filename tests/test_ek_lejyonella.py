@@ -2,7 +2,7 @@
 
 import unittest
 
-from mekanik_hesap.ek.lejyonella import risk_skoru, onlem_listesi
+from mekanik_hesap.ek.lejyonella import onlem_listesi, risk_skoru
 
 
 class TestLejyonella(unittest.TestCase):

@@ -5,10 +5,8 @@ pratik katalog degeridir [STANDART-TEYIT], fatura/sartname
 Hu degeri esastir.
 """
 
-from typing import Optional, Union
-
 # Hu: kWh birimi basina (m3 veya kg). [STANDART-TEYIT]
-YAKIT_HU: dict[str, dict[str, Union[float, str]]] = {
+YAKIT_HU: dict[str, dict[str, float | str]] = {
     "dogalgaz": {"hu": 9.64, "tuketim_birim": "m3/h"},
     "lpg": {"hu": 12.8, "tuketim_birim": "kg/h"},
     "motorin": {"hu": 11.86, "tuketim_birim": "kg/h"},
@@ -19,10 +17,10 @@ YAKIT_HU: dict[str, dict[str, Union[float, str]]] = {
 
 
 def saatlik_tuketim(
-    guc_kw: Union[int, float],
-    verim: Union[int, float],
+    guc_kw: int | float,
+    verim: int | float,
     yakit: str = "dogalgaz",
-    hu_kwh: Optional[Union[int, float]] = None,
+    hu_kwh: int | float | None = None,
 ) -> tuple[float, str]:
     """Saatlik yakit tuketimi -> (tuketim, birim).
 
@@ -34,7 +32,7 @@ def saatlik_tuketim(
         raise ValueError("guc pozitif, verim (0,1] olmali")
     if hu_kwh is None:
         if str(yakit) not in YAKIT_HU:
-            raise ValueError("bilinmeyen yakit: %r" % (yakit,))
+            raise ValueError(f"bilinmeyen yakit: {yakit!r}")
         hu = float(YAKIT_HU[str(yakit)]["hu"])
         birim = str(YAKIT_HU[str(yakit)]["tuketim_birim"])
     else:
@@ -45,9 +43,7 @@ def saatlik_tuketim(
     return p / eta / hu, birim
 
 
-def gunluk_tuketim(
-    saatlik: Union[int, float], calisma_saat: Union[int, float]
-) -> float:
+def gunluk_tuketim(saatlik: int | float, calisma_saat: int | float) -> float:
     """Gunluk tuketim = saatlik * calisma saati."""
     b, t = float(saatlik), float(calisma_saat)
     if b < 0 or t <= 0:
@@ -56,7 +52,7 @@ def gunluk_tuketim(
 
 
 def sezonluk_tuketim(
-    gunluk: Union[int, float], gun: Union[int, float], es_zaman: float = 1.0
+    gunluk: int | float, gun: int | float, es_zaman: float = 1.0
 ) -> float:
     """Sezonluk tuketim = gunluk * gun * es_zamanlilik."""
     g, n, e = float(gunluk), float(gun), float(es_zaman)

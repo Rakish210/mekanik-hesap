@@ -8,8 +8,6 @@ katsayilar ile TEYIT EDILMEDEN belgelendirmede kullanilmaz.
 Standart uydurulmaz.
 """
 
-from typing import Optional, Union
-
 from mekanik_hesap._dogrulama import sonlu_hepsi
 
 # Yakıt -> (birincil enerji dönüşüm katsayısı, emisyon katsayısı).
@@ -159,7 +157,7 @@ def faktor_metaverisi(yakit: str) -> dict:
 
     key = str(yakit).strip().lower()
     if key not in FAKTOR_METAVERISI:
-        raise ValueError("Bilinmeyen yakıt: %r" % (yakit,))
+        raise ValueError(f"Bilinmeyen yakıt: {yakit!r}")
     return copy.deepcopy(FAKTOR_METAVERISI[key])
 
 
@@ -169,9 +167,9 @@ def yakitlar() -> list[str]:
 
 
 def birincil_enerji(
-    tuketim_kwh: Union[int, float],
+    tuketim_kwh: int | float,
     yakit: str = "dogalgaz",
-    cevrim: Optional[Union[int, float]] = None,
+    cevrim: int | float | None = None,
 ) -> float:
     """Birincil enerji, kWh. tuketim * cevrim_katsayi.
 
@@ -183,7 +181,7 @@ def birincil_enerji(
     key = str(yakit).strip().lower()
     if cevrim is None:
         if key not in YAKIT_KATSAYI:
-            raise ValueError("bilinmeyen yakit: %r" % (yakit,))
+            raise ValueError(f"bilinmeyen yakit: {yakit!r}")
         k = YAKIT_KATSAYI[key][0]
         if k is None:
             raise ValueError(
@@ -198,9 +196,9 @@ def birincil_enerji(
 
 
 def karbon_emisyon(
-    tuketim_kwh: Union[int, float],
+    tuketim_kwh: int | float,
     yakit: str = "dogalgaz",
-    faktor: Optional[Union[int, float]] = None,
+    faktor: int | float | None = None,
 ) -> float:
     """Faktörün raporlama biriminde emisyon kütlesi.
 
@@ -213,7 +211,7 @@ def karbon_emisyon(
     key = str(yakit).strip().lower()
     if faktor is None:
         if key not in YAKIT_KATSAYI:
-            raise ValueError("bilinmeyen yakit: %r" % (yakit,))
+            raise ValueError(f"bilinmeyen yakit: {yakit!r}")
         f = YAKIT_KATSAYI[key][1]
         if f is None:
             raise ValueError(
@@ -227,7 +225,7 @@ def karbon_emisyon(
     return t * f
 
 
-def toplam_emisyon(kalemler_kwh: list[tuple[str, Union[int, float]]]) -> float:
+def toplam_emisyon(kalemler_kwh: list[tuple[str, int | float]]) -> float:
     """Aynı emisyon birimi ve raporlama sınırındaki yakıt kalemlerinin toplamı.
 
     Farklı faktörlerin CO2/CO2-eşd. tanımları veya kapsamları uyuşmuyorsa
@@ -239,7 +237,7 @@ def toplam_emisyon(kalemler_kwh: list[tuple[str, Union[int, float]]]) -> float:
     return toplam
 
 
-def birim_alan_gosterge(deger: Union[int, float], alan_m2: Union[int, float]) -> float:
+def birim_alan_gosterge(deger: int | float, alan_m2: int | float) -> float:
     """m2 basina gosterge: deger / alan (kWh/m2 veya kgCO2/m2)."""
     d, a = float(deger), float(alan_m2)
     if d < 0 or a <= 0:

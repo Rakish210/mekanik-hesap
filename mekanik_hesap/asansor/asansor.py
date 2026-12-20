@@ -13,10 +13,7 @@ Bu modül ön tahmin içindir; üretici seçimi, trafik simülasyonu, mevzuat
 uygunluğu veya nihai asansör tasarımının yerine geçmez.
 """
 
-from typing import Optional, Union
-
 from mekanik_hesap._dogrulama import sonlu_hepsi
-
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
 # Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
@@ -28,7 +25,7 @@ _TIP: list[tuple[int, int]] = [(4, 320), (6, 450), (8, 630), (10, 800), (13, 100
 
 
 def tip_secimi(
-    kisi: Optional[Union[int, float]] = None, yuk_kg: Optional[Union[int, float]] = None
+    kisi: int | float | None = None, yuk_kg: int | float | None = None
 ) -> tuple[float, float]:
     """Ön kabin kapasitesi seçimi: (kişi, nominal yük_kg).
 
@@ -64,7 +61,7 @@ def sefer_suresi(
     kat_arasi_m: float,
     hiz_ms: float,
     kapi_sure_s: float = 10.0,
-    durak_sayisi: Optional[Union[int, float]] = None,
+    durak_sayisi: int | float | None = None,
 ) -> float:
     """Basitleştirilmiş tek sefer süresi ön tahmini (s).
 

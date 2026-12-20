@@ -3,12 +3,12 @@
 import unittest
 
 from mekanik_hesap.basincli_hava.basincli_hava import (
-    tuketim_toplam,
-    kompresor_secimi,
-    tank_hacmi,
-    boru_capi,
     basinc_kaybi,
+    boru_capi,
+    kompresor_secimi,
     kurutucu_secimi,
+    tank_hacmi,
+    tuketim_toplam,
 )
 
 

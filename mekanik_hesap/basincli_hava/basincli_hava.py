@@ -9,10 +9,8 @@ dayanır. Borulama ve nihai ekipman seçimi ayrıca mühendislik hesabı ister.
 """
 
 import math
-from typing import Union
 
 from mekanik_hesap._dogrulama import sonlu_hepsi
-
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
 # Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
@@ -20,7 +18,7 @@ DOGRULAMA_DURUMU = "dogrulanmamis"
 
 
 def tuketim_toplam(
-    kalemler: list[tuple[Union[int, float], Union[int, float]]],
+    kalemler: list[tuple[int | float, int | float]],
     eszamanlilik: float = 0.7,
     kacak_pay: float = 0.1,
 ) -> float:

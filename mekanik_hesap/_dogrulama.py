@@ -96,7 +96,10 @@ def sonuc_kontrol(deger: _T, ad: str = "hesap sonucu") -> _T:
     """Tekil veya tuple sayisal sonuclarda NaN/sonsuz degeri engeller."""
     degerler = deger if isinstance(deger, tuple) else (deger,)
     for oge in degerler:
-        if isinstance(oge, (int, float)) and not isinstance(oge, bool):
-            if not math.isfinite(sonlu_sayi(oge, ad)):
-                raise ValueError(f"{ad} sonlu araligin disina cikti")
+        if (
+            isinstance(oge, int | float)
+            and not isinstance(oge, bool)
+            and not math.isfinite(sonlu_sayi(oge, ad))
+        ):
+            raise ValueError(f"{ad} sonlu araligin disina cikti")
     return deger

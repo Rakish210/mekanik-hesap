@@ -3,12 +3,12 @@
 import unittest
 
 from mekanik_hesap.gunes.gunes import (
-    kolektor_alan,
-    gunluk_enerji,
-    gunes_boyler,
-    solar_pompa,
-    solar_genlesme,
     geri_odeme,
+    gunes_boyler,
+    gunluk_enerji,
+    kolektor_alan,
+    solar_genlesme,
+    solar_pompa,
 )
 
 

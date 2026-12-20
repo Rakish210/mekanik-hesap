@@ -11,10 +11,8 @@ MACO (izin verilen azami tasima) farmasotik temizlik validasyonu ve toksikolojik
 
 import math
 import warnings
-from typing import Optional, Union
 
 from mekanik_hesap._dogrulama import sonlu_hepsi
-
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
 # Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
@@ -34,7 +32,7 @@ RHO_HAVA = 1.2
 CP_HAVA = 1.005
 
 
-def ach_debi(hacim_m3: Union[int, float], ach: Union[int, float]) -> float:
+def ach_debi(hacim_m3: int | float, ach: int | float) -> float:
     """Besleme debisi, m3/h. Q = V*ACH."""
     v, n = float(hacim_m3), float(ach)
     if not sonlu_hepsi(v, n) or v <= 0 or n <= 0:
@@ -42,7 +40,7 @@ def ach_debi(hacim_m3: Union[int, float], ach: Union[int, float]) -> float:
     return v * n
 
 
-def sinif_debisi(hacim_m3: Union[int, float], iso_sinif: str = "ISO7") -> float:
+def sinif_debisi(hacim_m3: int | float, iso_sinif: str = "ISO7") -> float:
     """Sinifa gore besleme debisi, m3/h. ACH tablosu pratik
     [STANDART-TEYIT: ISO 14644-1/2/4]."""
     if iso_sinif not in ACH_TABLOSU:
@@ -84,7 +82,7 @@ def _round_three_significant(value: float) -> float:
 
 
 def iso_ust_limit(
-    sinif_n: Union[int, float], partikul_um: float = 0.5, durum: Optional[str] = None
+    sinif_n: int | float, partikul_um: float = 0.5, durum: str | None = None
 ) -> float:
     """ISO 14644-1:2015 maximum concentration, particles/m3.
 
@@ -163,7 +161,7 @@ _SAMPLE_LOCATIONS = (
 )
 
 
-def ornek_nokta(alan_m2: Union[int, float]) -> int:
+def ornek_nokta(alan_m2: int | float) -> int:
     """ISO 14644-1:2015 minimum sample locations, count.
 
     Use Annex A, A.4.1/Table A.1 up to 1,000 m2; for larger areas
@@ -179,7 +177,7 @@ def ornek_nokta(alan_m2: Union[int, float]) -> int:
 
 
 def basinc_kacak_debi(
-    aciklik_m2: Union[int, float],
+    aciklik_m2: int | float,
     dp_pa: float = 12.5,
     rho: float = RHO_HAVA,
     cd: float = 0.65,
@@ -202,7 +200,7 @@ def basinc_kacak_debi(
     return q * 3600.0
 
 
-def hepa_sayisi(debi_m3h: Union[int, float], birim_m3h: float = 1000.0) -> int:
+def hepa_sayisi(debi_m3h: int | float, birim_m3h: float = 1000.0) -> int:
     """HEPA filtre adedi. Adet = tavan(debi/birim).
 
     Birim kapasite katalog degeridir [STANDART-TEYIT: ISO 14644-1/2/4].
@@ -214,7 +212,7 @@ def hepa_sayisi(debi_m3h: Union[int, float], birim_m3h: float = 1000.0) -> int:
 
 
 def isi_nem_yuku(
-    debi_m3h: Union[int, float], dt_k: float = 5.0, dn_g_kg: float = 2.0
+    debi_m3h: int | float, dt_k: float = 5.0, dn_g_kg: float = 2.0
 ) -> tuple[float, float]:
     """Sicaklik ve nem kontrol yuku: (duyulur_kW, gizli_kW).
 
@@ -234,12 +232,12 @@ def isi_nem_yuku(
 
 
 def maco(
-    onceki_gunluk_doz_mg: Union[int, float],
-    sonraki_gunluk_doz_mg: Union[int, float],
-    parti_buyuklugu_kg: Union[int, float],
-    paylasilan_alan_m2: Optional[Union[int, float]] = None,
+    onceki_gunluk_doz_mg: int | float,
+    sonraki_gunluk_doz_mg: int | float,
+    parti_buyuklugu_kg: int | float,
+    paylasilan_alan_m2: int | float | None = None,
     guvenlik: float = 1000.0,
-    sonraki_parti_kg: Optional[Union[int, float]] = None,
+    sonraki_parti_kg: int | float | None = None,
 ) -> float:
     """MACO kütlesi, mg: TDDa*MBS / (SF*TDDb).
 
@@ -274,12 +272,12 @@ def maco(
 
 
 def maco_yuzey_limiti(
-    onceki_gunluk_doz_mg: Union[int, float],
-    sonraki_gunluk_doz_mg: Union[int, float],
-    parti_buyuklugu_kg: Union[int, float],
-    paylasilan_alan_m2: Union[int, float],
+    onceki_gunluk_doz_mg: int | float,
+    sonraki_gunluk_doz_mg: int | float,
+    parti_buyuklugu_kg: int | float,
+    paylasilan_alan_m2: int | float,
     guvenlik: float = 1000.0,
-    sonraki_parti_kg: Optional[Union[int, float]] = None,
+    sonraki_parti_kg: int | float | None = None,
 ) -> float:
     """Paylaşılan yüzey için ortalama MACO sınırı, mg/m².
 

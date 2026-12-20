@@ -5,8 +5,6 @@ Q = A*i/3600 (L/s). Yagis siddeti MGM/yerel idareden secilir
 [STANDART-TEYIT: TS EN 12056-3]. Cap tablosu pratik [STANDART-TEYIT: TS EN 12056-3].
 """
 
-from typing import Union
-
 from mekanik_hesap._dogrulama import sonlu_hepsi
 
 # Debi aralığı -> ön seçim çapı, mm. Bu ampirik tablo yalnızca
@@ -15,7 +13,7 @@ from mekanik_hesap._dogrulama import sonlu_hepsi
 CAP_TABLOSU = ((2.0, 75.0), (5.0, 110.0), (9.0, 125.0), (14.0, 160.0), (25.0, 200.0))
 
 
-def cati_debisi(alan_m2: Union[int, float], yagis_mm_h: float = 150.0) -> float:
+def cati_debisi(alan_m2: int | float, yagis_mm_h: float = 150.0) -> float:
     """Cati debisi, L/s. Q = A*i/3600."""
     alan, yagis = float(alan_m2), float(yagis_mm_h)
     if not sonlu_hepsi(alan) or not sonlu_hepsi(yagis) or alan <= 0 or yagis <= 0:
@@ -24,7 +22,7 @@ def cati_debisi(alan_m2: Union[int, float], yagis_mm_h: float = 150.0) -> float:
 
 
 def suzgec_dagilimi(
-    alanlar_m2: list[Union[int, float]], yagis_mm_h: float = 150.0
+    alanlar_m2: list[int | float], yagis_mm_h: float = 150.0
 ) -> list[tuple[float, float]]:
     """Suzgec basina dusen alan listesi -> [(alan, debi_Ls)].
 
@@ -39,7 +37,7 @@ def suzgec_dagilimi(
     return dag
 
 
-def yagmur_boru_capi(debi_ls: Union[int, float]) -> float:
+def yagmur_boru_capi(debi_ls: int | float) -> float:
     """Tabloya göre ön seçim yağmur borusu çapı, mm.
 
     Yalnızca 0 < Q <= 25 L/s aralığı kapsanır. Tablo dışı debilerde
@@ -58,7 +56,7 @@ def yagmur_boru_capi(debi_ls: Union[int, float]) -> float:
     )
 
 
-def ag_hesabi(alanlar_m2: list[Union[int, float]], yagis_mm_h: float = 150.0) -> dict:
+def ag_hesabi(alanlar_m2: list[int | float], yagis_mm_h: float = 150.0) -> dict:
     """Boru ağı ön seçimi -> dallar, toplam debi ve ana kol çapı.
 
     Her dalın ve ana kolun debisi ayrı ayrı tablo sınırına tabi tutulur.

@@ -7,10 +7,8 @@ TS 13384 sartlari esastir.
 """
 
 import math
-from typing import Union
 
 from mekanik_hesap._dogrulama import sonlu_hepsi
-
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
 # Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
@@ -21,9 +19,9 @@ _G = 9.81
 
 
 def cekis(
-    h_m: Union[int, float],
-    t_baca_c: Union[int, float],
-    t_dis_c: Union[int, float],
+    h_m: int | float,
+    t_baca_c: int | float,
+    t_dis_c: int | float,
     p_pa: float = 101325.0,
 ) -> float:
     """Baca cekisi, Pa. Tbaca > Tdis olmalidir."""
@@ -40,9 +38,7 @@ def cekis(
     return p / _R_HAVA * (1.0 / td - 1.0 / tb) * _G * h
 
 
-def yogusma_kontrol(
-    t_baca_c: Union[int, float], yakit: str = "dogalgaz"
-) -> tuple[bool, str]:
+def yogusma_kontrol(t_baca_c: int | float, yakit: str = "dogalgaz") -> tuple[bool, str]:
     """Yogusma riski -> (risk: bool, aciklama).
 
     Esikler yalnizca yaklasik tarama degeridir; gercek su/asit ciy noktasi,
@@ -61,13 +57,13 @@ def yogusma_kontrol(
         "pelet": 60.0,
     }
     if str(yakit) not in esik:
-        raise ValueError("bilinmeyen yakit: %r" % (yakit,))
+        raise ValueError(f"bilinmeyen yakit: {yakit!r}")
     if t >= esik[str(yakit)]:
         return False, "yogusma riski dusuk"
     return True, "baca gazi esik altinda: yogusmali baca gerekir"
 
 
-def baca_capi(debi_m3h: Union[int, float], hiz_ms: float = 4.0) -> float:
+def baca_capi(debi_m3h: int | float, hiz_ms: float = 4.0) -> float:
     """Baca ic capi, mm; bir ust 10 mm'ye yuvarlanir.
 
     Hiz kabulu pratik [STANDART-TEYIT: TS 13384, TS 7363]; TS 13384 basin kaybi

@@ -3,20 +3,20 @@
 import unittest
 
 from mekanik_hesap.su.sihhi import (
-    cihaz_toplam_debi,
-    temiz_su_boru_capi,
-    hidrofor,
-    su_deposu,
-    pis_su_boru_cap,
-    yagmur_suyu,
-    yag_tutucu,
-    fosseptik,
-    dalgic_pompa,
-    sicak_su_sirkulasyon,
-    boyler,
-    yumusatma,
-    basinc_dusurucu_kademe,
     bahce_sulama,
+    basinc_dusurucu_kademe,
+    boyler,
+    cihaz_toplam_debi,
+    dalgic_pompa,
+    fosseptik,
+    hidrofor,
+    pis_su_boru_cap,
+    sicak_su_sirkulasyon,
+    su_deposu,
+    temiz_su_boru_capi,
+    yag_tutucu,
+    yagmur_suyu,
+    yumusatma,
 )
 
 

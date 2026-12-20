@@ -2,7 +2,7 @@
 
 import unittest
 
-from mekanik_hesap.colebrook import reynolds, haaland, colebrook
+from mekanik_hesap.colebrook import colebrook, haaland, reynolds
 
 
 class TestColebrook(unittest.TestCase):

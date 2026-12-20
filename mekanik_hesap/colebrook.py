@@ -5,16 +5,15 @@ p: puruzluluk (m), D: ic cap (m), Re: Reynolds sayisi.
 """
 
 import math
-from typing import Union
 
 from mekanik_hesap._dogrulama import sonlu_hepsi
 
 
 def reynolds(
-    rho: Union[int, float],
-    V: Union[int, float],
-    D: Union[int, float],
-    mu: Union[int, float],
+    rho: int | float,
+    V: int | float,
+    D: int | float,
+    mu: int | float,
 ) -> float:
     """Reynolds sayisi: rho (kg/m3), V (m/s), D (m), mu (Pa.s)."""
     rho, V, D, mu = float(rho), float(V), float(D), float(mu)
@@ -25,9 +24,7 @@ def reynolds(
     return rho * V * D / mu
 
 
-def haaland(
-    Re: Union[int, float], eps: Union[int, float], D: Union[int, float]
-) -> float:
+def haaland(Re: int | float, eps: int | float, D: int | float) -> float:
     """Haaland acik formu. Turbulansli akis (Re >= 2300) ister."""
     Re, eps, D = float(Re), float(eps), float(D)
     if not sonlu_hepsi(Re, eps, D):
@@ -39,9 +36,9 @@ def haaland(
 
 
 def colebrook(
-    Re: Union[int, float],
-    eps: Union[int, float],
-    D: Union[int, float],
+    Re: int | float,
+    eps: int | float,
+    D: int | float,
     tol: float = 1e-8,
     max_iter: int = 50,
 ) -> float:

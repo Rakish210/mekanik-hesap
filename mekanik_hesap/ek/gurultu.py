@@ -5,7 +5,6 @@ oktaiv bant verisi esastir. NC hedefleri pratik [STANDART-TEYIT: TS ISO 3744, AS
 """
 
 import math
-from typing import Union
 
 # Mahal turu -> hedef NC [STANDART-TEYIT: TS ISO 3744, ASHRAE Handbook]
 NC_HEDEF = {
@@ -22,7 +21,7 @@ NC_HEDEF = {
 }
 
 
-def fan_guc_duzeyi(debi_m3h: Union[int, float], basinc_pa: Union[int, float]) -> float:
+def fan_guc_duzeyi(debi_m3h: int | float, basinc_pa: int | float) -> float:
     """Fan ses guc duzeyi kestirimi, dBA.
 
     LwA = 10*log10(Q) + 20*log10(P) - 8 (Q: m3/h, P: Pa).
@@ -34,7 +33,7 @@ def fan_guc_duzeyi(debi_m3h: Union[int, float], basinc_pa: Union[int, float]) ->
     return 10.0 * math.log10(q) + 20.0 * math.log10(p) - 8.0
 
 
-def kanal_degerlendirme(hiz_ms: Union[int, float]) -> tuple[str, str]:
+def kanal_degerlendirme(hiz_ms: int | float) -> tuple[str, str]:
     """Kanal hizina gore gurultu degerlendirmesi [STANDART-TEYIT: TS ISO 3744, ASHRAE Handbook].
 
     -> (durum, aciklama). Sinir: 3 m/s sessiz, 5 m/s kabul.
@@ -50,7 +49,7 @@ def kanal_degerlendirme(hiz_ms: Union[int, float]) -> tuple[str, str]:
 
 
 def nc_karsilastir(
-    olculen_dba: Union[int, float], mahal: str = "ofis"
+    olculen_dba: int | float, mahal: str = "ofis"
 ) -> tuple[int, bool, str]:
     """Olculen dBA'yi mahal NC hedefine karsilastir.
 
@@ -61,7 +60,7 @@ def nc_karsilastir(
     if dba <= 0:
         raise ValueError("dBA pozitif olmali")
     if str(mahal) not in NC_HEDEF:
-        raise ValueError("bilinmeyen mahal: %r" % (mahal,))
+        raise ValueError(f"bilinmeyen mahal: {mahal!r}")
     hedef = NC_HEDEF[str(mahal)]
     nc = dba - 7.0
     if nc <= hedef:

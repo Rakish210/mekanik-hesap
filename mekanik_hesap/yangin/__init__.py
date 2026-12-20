@@ -15,7 +15,6 @@ edilmeden uygulama/imalat icin kullanilamaz. ISO katalog metaverisinde genel gaz
 
 import math
 import warnings
-from typing import Union
 
 from mekanik_hesap._dogrulama import (
     negatif_olmayan,
@@ -23,7 +22,6 @@ from mekanik_hesap._dogrulama import (
     pozitif_tam_sayi,
     sonuc_sonlu,
 )
-
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
 # Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
@@ -48,10 +46,10 @@ def _varsayim_uyarisi(fonksiyon: str, varsayilanlar: list[str]) -> None:
 
 
 def hazen_williams_kayip(
-    uzunluk_m: Union[int, float],
-    debi_m3h: Union[int, float],
-    cap_mm: Union[int, float],
-    c: Union[int, float, None] = None,
+    uzunluk_m: int | float,
+    debi_m3h: int | float,
+    cap_mm: int | float,
+    c: int | float | None = None,
 ) -> float:
     """Hazen-Williams boru kaybi, mSS.
 
@@ -74,7 +72,7 @@ def hazen_williams_kayip(
     return sonuc_sonlu(kayip, "Hazen-Williams kaybi")
 
 
-def sprinkler_debi(k_faktor: Union[int, float], basinc_bar: Union[int, float]) -> float:
+def sprinkler_debi(k_faktor: int | float, basinc_bar: int | float) -> float:
     """Tek sprinkler debisi, L/dk. q = K*kok(p) (TS EN 12845).
 
     K metrik: L/dk/bar^0.5 (or. K80, K115).
@@ -85,9 +83,9 @@ def sprinkler_debi(k_faktor: Union[int, float], basinc_bar: Union[int, float]) -
 
 
 def sprinkler_zon(
-    tasarim_alani_m2: Union[int, float],
-    yogunluk_mm_dk: Union[int, float],
-    baslik_kapsama_alani_m2: Union[int, float],
+    tasarim_alani_m2: int | float,
+    yogunluk_mm_dk: int | float,
+    baslik_kapsama_alani_m2: int | float,
 ) -> tuple[float, int]:
     """On sprinkler alan/debi gostergesi: (tasarim_debisi_Ldk, kaba_baslik_adedi).
 
@@ -112,8 +110,8 @@ def sprinkler_zon(
 
 def dolap_debi(
     dolap_adet: int,
-    birim_debi_ldk: Union[int, float, None] = None,
-    es_zaman: Union[int, None] = None,
+    birim_debi_ldk: int | float | None = None,
+    es_zaman: int | None = None,
 ) -> float:
     """Yangin dolabi debisi, L/dk; yalnizca on hesap.
 
@@ -138,12 +136,12 @@ def dolap_debi(
 
 def hidrant_hatti(
     hidrant_adet: int,
-    toplam_debi_ldk: Union[int, float, None] = None,
-    uzunluk_m: Union[int, float, None] = None,
-    cap_mm: Union[int, float, None] = None,
-    statik_mss: Union[int, float, None] = None,
+    toplam_debi_ldk: int | float | None = None,
+    uzunluk_m: int | float | None = None,
+    cap_mm: int | float | None = None,
+    statik_mss: int | float | None = None,
     artik_mss: float = 700000.0 / (1000.0 * 9.80665),
-    c_hazen: Union[int, float, None] = None,
+    c_hazen: int | float | None = None,
 ) -> tuple[float, float]:
     """Hidrant hatti: (toplam_debi_Ldk, yaklasik pompa basinci_mSS).
 
@@ -187,9 +185,9 @@ def hidrant_hatti(
 
 
 def pompa_secimi(
-    debi_m3h: Union[int, float],
-    basinc_mss: Union[int, float],
-    jokey_oran: Union[int, float, None] = None,
+    debi_m3h: int | float,
+    basinc_mss: int | float,
+    jokey_oran: int | float | None = None,
 ) -> tuple[float, float, float]:
     """Yangin pompasi: (ana_debi_m3h, ana_basinc_mSS, jokey_debi_m3h).
 
@@ -210,9 +208,7 @@ def pompa_secimi(
     return debi, basinc, sonuc_sonlu(debi * oran, "jokey pompa debisi")
 
 
-def su_deposu(
-    debi_m3h: Union[int, float], sure_dk: Union[int, float, None] = None
-) -> float:
+def su_deposu(debi_m3h: int | float, sure_dk: int | float | None = None) -> float:
     """Yangin su deposu (rezerv) hacmi, m3. V = Q*t.
 
     Sure kabulu projeye ve uygulanabilir yangin suyu sartlarina gore secilir;
@@ -228,9 +224,9 @@ def su_deposu(
 
 
 def _gazli_miktar(
-    hacim_m3: Union[int, float],
-    konsantrasyon: Union[int, float],
-    ozgul_hacim: Union[int, float],
+    hacim_m3: int | float,
+    konsantrasyon: int | float,
+    ozgul_hacim: int | float,
 ) -> float:
     """Genel toplam basma gazli sondurme bagintisi, kg.
 
@@ -252,10 +248,10 @@ def _gazli_miktar(
 
 
 def fm200(
-    hacim_m3: Union[int, float],
-    konsantrasyon: Union[int, float, None] = None,
-    ozgul_hacim: Union[int, float, None] = None,
-    nozul_kapsama_m2: Union[int, float, None] = None,
+    hacim_m3: int | float,
+    konsantrasyon: int | float | None = None,
+    ozgul_hacim: int | float | None = None,
+    nozul_kapsama_m2: int | float | None = None,
     alan_m2: float = 0.0,
 ) -> tuple[float, int]:
     """FM200 (HFC-227ea) miktari: (kg, nozul_adet), yalnizca on hesap.
@@ -305,9 +301,7 @@ def fm200(
     return miktar, nozul_adedi
 
 
-def co2_miktar(
-    hacim_m3: Union[int, float], faktor_kg_m3: Union[int, float, None] = None
-) -> float:
+def co2_miktar(hacim_m3: int | float, faktor_kg_m3: int | float | None = None) -> float:
     """Yalnizca acikca verilen faktorle CO2 kütle carpimi, kg.
 
     Evrensel bir kg/m3 katsayisi yoktur; faktor varsayilani bilerek
@@ -328,9 +322,9 @@ def co2_miktar(
 
 
 def novec1230(
-    hacim_m3: Union[int, float],
-    konsantrasyon: Union[int, float, None] = None,
-    ozgul_hacim: Union[int, float, None] = None,
+    hacim_m3: int | float,
+    konsantrasyon: int | float | None = None,
+    ozgul_hacim: int | float | None = None,
 ) -> float:
     """Novec 1230 (FK-5-1-12) miktari, kg; yalnizca on hesap.
 
@@ -367,10 +361,10 @@ def novec1230(
 
 
 def kopuk_konsantresi(
-    alan_m2: Union[int, float],
-    uygulama_ldk_m2: Union[int, float, None] = None,
-    sure_dk: Union[int, float, None] = None,
-    oran: Union[int, float, None] = None,
+    alan_m2: int | float,
+    uygulama_ldk_m2: int | float | None = None,
+    sure_dk: int | float | None = None,
+    oran: int | float | None = None,
 ) -> float:
     """Kopuk konsantresi miktari, L. V = A*q*t*oran.
 

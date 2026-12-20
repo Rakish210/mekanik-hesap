@@ -3,11 +3,11 @@
 import unittest
 
 from mekanik_hesap.medikal import (
-    oksijen_debi,
     manifold_ihtiyaci,
-    vakum_kapasitesi,
-    medikal_hava_debisi,
     medikal_boru_capi,
+    medikal_hava_debisi,
+    oksijen_debi,
+    vakum_kapasitesi,
     zon_vana,
 )
 

@@ -5,9 +5,9 @@ import unittest
 
 from mekanik_hesap._dogrulama import (
     negatif_olmayan,
-    sonlu_hepsi,
     pozitif,
     pozitif_tam_sayi,
+    sonlu_hepsi,
     sonlu_sayi,
     sonuc_kontrol,
     sonuc_sonlu,
