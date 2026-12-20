@@ -22,6 +22,21 @@ class TestBasincliHava(unittest.TestCase):
     def test_tank(self):
         self.assertAlmostEqual(tank_hacmi(2.0, 1.0, 2.0), 4000.0)
 
+    def test_tank_cagi_reference(self):
+        # CAGI Handbook 7th ed. (2021), Ch. 4, Fig. 4.28:
+        # 62 cfm free air for 15 s; receiver falls 100 -> 85 psig;
+        # atmospheric pressure is 14.5 psia (site about 300 ft above sea level).
+        cfm_to_m3min = 0.028316846592
+        psi_to_bar = 0.0689475729
+        flow_m3min = 62.0 * cfm_to_m3min
+        pressure_drop_bar = 15.0 * psi_to_bar
+        atmosphere_bar = 14.5 * psi_to_bar
+        expected_l = (0.25 * 62.0 * 14.5 / 15.0) * 28.316846592
+        self.assertAlmostEqual(
+            tank_hacmi(flow_m3min, pressure_drop_bar, 0.25, atmosphere_bar),
+            expected_l,
+        )
+
     def test_boru(self):
         self.assertGreater(boru_capi(100, 10.0, 8.0), 0)
         with self.assertRaises(ValueError):
@@ -61,6 +76,9 @@ class TestBasincliHava(unittest.TestCase):
             lambda: tuketim_toplam([(-1, 1)]),
             lambda: kompresor_secimi(0),
             lambda: tank_hacmi(1, 0),
+            lambda: tank_hacmi(float("nan")),
+            lambda: tank_hacmi(1, p_atm_bar=-1),
+            lambda: tank_hacmi(1, p_atm_bar=float("inf")),
             lambda: kurutucu_secimi(0),
         ):
             with self.assertRaises(ValueError):
