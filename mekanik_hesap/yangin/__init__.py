@@ -90,7 +90,7 @@ def hazen_williams_kayip(
     d = cap / 1000.0
     try:
         kayip = 10.67 * l_m * q**1.852 / (c**1.852 * d**4.871)
-    except OverflowError as exc:
+    except (OverflowError, ZeroDivisionError) as exc:
         raise ValueError("Hazen-Williams sonucu sayisal araligi asti") from exc
     return _sonuc_sonlu(kayip, "Hazen-Williams kaybi")
 
@@ -212,8 +212,9 @@ def pompa_secimi(
 
     Ana pompa debi+basinci verilen degerlerden aktarilir; jokey pompa debisi
     yalnizca girilen orandan tahmin edilir. Pompa egrisi, test debileri, yedeklilik,
-    motor gucu ve kontrol ekipmani secimi yapilmaz. Pratik kabul
-    [STANDART-TEYIT: TS EN 12845, TS EN 671]; nihai secim projeye aittir.
+    motor gucu ve kontrol ekipmani secimi yapilmaz. Jokey orani verilmezse
+    %1 yalnizca pratik on kabul olarak RuntimeWarning ile kullanilir; bu oran
+    evrensel standart sartı degildir. Nihai secim projeye aittir.
     """
     debi = _sonlu_sayi(debi_m3h, "debi_m3h")
     basinc = _sonlu_sayi(basinc_mss, "basinc_mss")
@@ -259,7 +260,11 @@ def _gazli_miktar(
     s = _sonlu_sayi(ozgul_hacim, "ozgul_hacim")
     if c >= 100:
         raise ValueError("konsantrasyon yuzde olarak 100'den kucuk olmali")
-    return _sonuc_sonlu(v * c / (s * (100.0 - c)), "gazli sondurme ajan miktari")
+    try:
+        miktar = v * c / (s * (100.0 - c))
+    except (OverflowError, ZeroDivisionError) as exc:
+        raise ValueError("gazli sondurme miktari sayisal araligi asti") from exc
+    return _sonuc_sonlu(miktar, "gazli sondurme ajan miktari")
 
 
 def fm200(

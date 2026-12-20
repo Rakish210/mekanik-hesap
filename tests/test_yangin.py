@@ -49,7 +49,7 @@ class TestYangin(unittest.TestCase):
         self.assertAlmostEqual(debi, 500.0)
         self.assertEqual(adet, 9)
         with self.assertRaises(ValueError):
-            sprinkler_zon(1e308, 1e308, 1.0)  # ceil(100/12); geometric estimate only
+            sprinkler_zon(1e308, 1e308, 1.0)
         for args in (
             (True, 5.0, 12.0),
             (0.0, 5.0, 12.0),
@@ -66,6 +66,7 @@ class TestYangin(unittest.TestCase):
         self.assertAlmostEqual(dolap_debi(5), 200.0)
         self.assertAlmostEqual(dolap_debi(1), 100.0)
         for kwargs in (
+            {"dolap_adet": 0}, {"dolap_adet": -1},
             {"dolap_adet": 1.5}, {"dolap_adet": True},
             {"dolap_adet": 2, "es_zaman": 1.5},
             {"dolap_adet": 2, "birim_debi_ldk": float("nan")},
@@ -113,6 +114,8 @@ class TestYangin(unittest.TestCase):
             lambda: pompa_secimi(float("nan"), 80.0),
             lambda: pompa_secimi(60.0, float("inf")),
             lambda: pompa_secimi(60.0, 80.0, float("nan")),
+            lambda: pompa_secimi(60.0, 80.0, 0.0),
+            lambda: pompa_secimi(60.0, 80.0, 1.0),
             lambda: su_deposu(float("inf"), 60.0),
             lambda: su_deposu(60.0, float("nan")),
         ):
@@ -138,6 +141,17 @@ class TestYangin(unittest.TestCase):
         with warnings.catch_warnings(record=True) as caught:
             warnings.simplefilter("always")
             self.assertTrue(novec1230(100.0, 5.6, 0.0733) > 0)
+        for kwargs in (
+            {"alan_m2": -1.0},
+            {"alan_m2": float("nan")},
+            {"alan_m2": 60.0, "nozul_kapsama_m2": 0.0},
+            {"alan_m2": 60.0, "nozul_kapsama_m2": float("inf")},
+            {"konsantrasyon": 100.0},
+            {"ozgul_hacim": float("nan")},
+        ):
+            params = {"konsantrasyon": 8.7, "ozgul_hacim": 0.1373, **kwargs}
+            with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
+                fm200(100.0, **params)
         self.assertEqual(caught, [])
         for args in (
             (True, 10.0, 0.1),
@@ -154,6 +168,8 @@ class TestYangin(unittest.TestCase):
         with self.assertRaises(ValueError):
             co2_miktar(100.0)
         self.assertAlmostEqual(co2_miktar(100.0, faktor_kg_m3=1.2), 120.0)
+        with self.assertRaises(ValueError):
+            co2_miktar(1e308, faktor_kg_m3=1e308)
         for hacim, faktor in (
             (0.0, 1.2),
             (-1.0, 1.2),
