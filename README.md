@@ -14,6 +14,18 @@ Bu paket ön boyutlandırma ve mühendislik hesaplarını desteklemek amacıyla 
 
 `STANDART-TEYIT.md` dosyasında listelenen hesapların standart maddeleri ve katsayıları henüz doğrudan kaynak metinleriyle bütünüyle doğrulanmamıştır. Bir modülün kodlanmış veya testlerden geçmiş olması, standartla doğrulandığı anlamına gelmez. Yangın, medikal gaz, elektrik koruması, duman kontrolü, temiz oda ve sismik sabitleme gibi can güvenliğiyle ilişkili konularda sonuçlar; yetkin mühendis tarafından güncel mevzuat, proje koşulları ve üretici verileriyle bağımsız olarak doğrulanmadan uygulamada kullanılmamalıdır.
 
+## Doğrulama envanteri ve mevcut durum
+
+Sayılar farklı envanterleri ifade eder ve birbirinin yerine kullanılmamalıdır:
+
+- **126 katalog hesabı / 15 kategori:** `KATALOG.md` içindeki kullanıcıya dönük hesap başlıkları.
+- **Yaklaşık 211 kaynak fonksiyonu:** Paket kaynak kodundaki fonksiyonların yaklaşık toplamı; yardımcı ve yeniden dışa aktarılan işlevler bu sayıyı etkileyebilir.
+- **88 hedef fonksiyon:** `STANDART-TEYIT.md` içinde fonksiyon bazında izlenen doğrulama kapsamı.
+- **7/88 kısmi bağımsız matematiksel karşılaştırma:** Yalnızca belirtilen denklem/örnek girdilerinin bağımsız kaynak veya elle hesapla sayısal karşılaştırmasıdır; bu fonksiyonların tüm tasarım kabullerini ya da genel doğruluğunu onaylamaz.
+- **0/88 standart madde/baskı teyidi** ve **0/88 projeye özel kullanım onayı:** Bu aşamalar tamamlanmış değildir.
+
+Testlerin geçmesi, kodun bulunması veya sınırlı bir örnek hesabın karşılaştırılması tek başına standart uygunluğu ya da projede kullanılabilirlik anlamına gelmez. Ayrıntılı kapsam ve her fonksiyonun durumu için `KATALOG.md` ve `STANDART-TEYIT.md` dosyalarına bakın.
+
 ## Kurulum
 
 ```bash
