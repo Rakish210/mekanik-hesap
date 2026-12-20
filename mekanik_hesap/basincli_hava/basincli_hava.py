@@ -24,21 +24,29 @@ def tuketim_toplam(
     """
     top = 0.0
     for tuk, adet in kalemler:
-        if float(tuk) < 0 or float(adet) < 0:
-            raise ValueError("tuketim ve adet negatif olamaz")
-        top += float(tuk) * float(adet)
+        tuketim, sayi = float(tuk), float(adet)
+        if not all(math.isfinite(x) for x in (tuketim, sayi)):
+            raise ValueError("Tüketim ve adet sonlu sayılar olmalıdır")
+        if tuketim < 0 or sayi < 0:
+            raise ValueError("Tüketim ve adet negatif olamaz")
+        top += tuketim * sayi
     esz = float(eszamanlilik)
     kac = float(kacak_pay)
-    if not (0 < esz <= 1.0) or kac < 0:
-        raise ValueError("katsayilar gecerli olmali")
+    if (
+        not math.isfinite(esz)
+        or not math.isfinite(kac)
+        or not (0 < esz <= 1.0)
+        or kac < 0
+    ):
+        raise ValueError("Eşzamanlılık (0,1] aralığında; kaçak payı sonlu ve >=0 olmalıdır")
     return top * esz * (1.0 + kac)
 
 
 def kompresor_secimi(ihtiyac_nm3h: float, yedek_pay: float = 0.1) -> float:
     """Kompresor kapasitesi, Nm3/h. Kapasite = ihtiyac*(1+yedek)."""
     iht, yed = float(ihtiyac_nm3h), float(yedek_pay)
-    if iht <= 0 or yed < 0:
-        raise ValueError("girisler gecerli olmali")
+    if not math.isfinite(iht) or not math.isfinite(yed) or iht <= 0 or yed < 0:
+        raise ValueError("İhtiyaç sonlu ve pozitif; yedek payı sonlu ve >=0 olmalıdır")
     return iht * (1.0 + yed)
 
 
@@ -159,7 +167,7 @@ def kurutucu_secimi(debi_nm3h: float, artirim: float = 0.15) -> float:
     """Kurutucu/filtre kapasitesi, Nm3/h. Kapasite =
     debi*(1+artirim). Ciy noktasi sinifi projeye gore
     secilir [STANDART-TEYIT: TS EN 13443, ISO 8573]."""
-    debi = float(debi_nm3h)
-    if debi <= 0:
-        raise ValueError("debi pozitif olmali")
-    return debi * (1.0 + float(artirim))
+    debi, pay = float(debi_nm3h), float(artirim)
+    if not math.isfinite(debi) or not math.isfinite(pay) or debi <= 0 or pay < 0:
+        raise ValueError("Debi sonlu ve pozitif; artırım sonlu ve >=0 olmalıdır")
+    return debi * (1.0 + pay)
