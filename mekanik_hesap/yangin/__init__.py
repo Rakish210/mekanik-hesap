@@ -55,11 +55,24 @@ def _sonuc_sonlu(deger, ad: str) -> float:
     return sonuc
 
 
+def _varsayim_uyarisi(fonksiyon: str, varsayilanlar: list[str]) -> None:
+    """Kaynak/proje kosuluna gore secilmesi gereken varsayimlari gorunur kil."""
+    if varsayilanlar:
+        warnings.warn(
+            f"{fonksiyon} on hesap varsayimi kullaniliyor: "
+            + ", ".join(varsayilanlar)
+            + ". Uygulanabilir mevzuat/standart, tehlike sinifi ve proje "
+              "tasarim girdileriyle dogrulayin; gerekiyorsa degerleri acikca girin.",
+            RuntimeWarning,
+            stacklevel=3,
+        )
+
+
 def hazen_williams_kayip(
     uzunluk_m: Union[int, float],
     debi_m3h: Union[int, float],
     cap_mm: Union[int, float],
-    c: float = C_CELIK,
+    c: Union[int, float, None] = None,
 ) -> float:
     """Hazen-Williams boru kaybi, mSS.
 
@@ -68,6 +81,9 @@ def hazen_williams_kayip(
     l_m = _sonlu_sayi(uzunluk_m, "uzunluk_m", sifira_izin=True)
     debi = _sonlu_sayi(debi_m3h, "debi_m3h", sifira_izin=True)
     cap = _sonlu_sayi(cap_mm, "cap_mm")
+    if c is None:
+        c = C_CELIK
+        _varsayim_uyarisi("hazen_williams_kayip", ["C=120 celik boru pratik kabulü"])
     c = _sonlu_sayi(c, "c")
     q = debi / 3600.0
     d = cap / 1000.0
@@ -115,7 +131,9 @@ def sprinkler_zon(
 
 
 def dolap_debi(
-    dolap_adet: int, birim_debi_ldk: float = 100.0, es_zaman: int = 2
+    dolap_adet: int,
+    birim_debi_ldk: Union[int, float, None] = None,
+    es_zaman: Union[int, None] = None
 ) -> float:
     """Yangin dolabi debisi, L/dk. TS EN 671 esasli pratik.
 
@@ -124,6 +142,14 @@ def dolap_debi(
     secilir.
     """
     adet = _tam_sayi(dolap_adet, "dolap_adet")
+    varsayilanlar = []
+    if birim_debi_ldk is None:
+        birim_debi_ldk = 100.0
+        varsayilanlar.append("birim_debi=100 L/dk")
+    if es_zaman is None:
+        es_zaman = 2
+        varsayilanlar.append("es_zaman=2 dolap")
+    _varsayim_uyarisi("dolap_debi", varsayilanlar)
     es_zamanli = _tam_sayi(es_zaman, "es_zaman")
     birim_debi = _sonlu_sayi(birim_debi_ldk, "birim_debi_ldk")
     aktif = min(adet, es_zamanli)
@@ -132,10 +158,10 @@ def dolap_debi(
 
 def hidrant_hatti(
     hidrant_adet: int,
-    toplam_debi_ldk: float = 1900.0,
-    uzunluk_m: Union[int, float] = 100.0,
-    cap_mm: Union[int, float] = 100.0,
-    statik_mss: float = 10.0,
+    toplam_debi_ldk: Union[int, float, None] = None,
+    uzunluk_m: Union[int, float, None] = None,
+    cap_mm: Union[int, float, None] = None,
+    statik_mss: Union[int, float, None] = None,
     artik_mss: float = 700000.0 / (1000.0 * 9.80665),
 ) -> tuple[float, float]:
     """Hidrant hatti: (toplam_debi_Ldk, yaklasik pompa basinci_mSS).
@@ -150,6 +176,20 @@ def hidrant_hatti(
     boru ic capi hesaplanmaz. Nihai tasarim degildir.
     """
     adet = _tam_sayi(hidrant_adet, "hidrant_adet")
+    varsayilanlar = []
+    if toplam_debi_ldk is None:
+        toplam_debi_ldk = 1900.0
+        varsayilanlar.append("toplam_debi=1900 L/dk BYKHY minimum kabulü")
+    if uzunluk_m is None:
+        uzunluk_m = 100.0
+        varsayilanlar.append("hat uzunlugu=100 m")
+    if cap_mm is None:
+        cap_mm = 100.0
+        varsayilanlar.append("boru capi=100 mm")
+    if statik_mss is None:
+        statik_mss = 10.0
+        varsayilanlar.append("statik kot/basinc=10 mSS")
+    _varsayim_uyarisi("hidrant_hatti", varsayilanlar)
     toplam = _sonlu_sayi(toplam_debi_ldk, "toplam_debi_ldk")
     statik = _sonlu_sayi(statik_mss, "statik_mss", sifira_izin=True)
     artik = _sonlu_sayi(artik_mss, "artik_mss", sifira_izin=True)
@@ -161,7 +201,9 @@ def hidrant_hatti(
 
 
 def pompa_secimi(
-    debi_m3h: Union[int, float], basinc_mss: Union[int, float], jokey_oran: float = 0.01
+    debi_m3h: Union[int, float],
+    basinc_mss: Union[int, float],
+    jokey_oran: Union[int, float, None] = None,
 ) -> tuple[float, float, float]:
     """Yangin pompasi: (ana_debi_m3h, ana_basinc_mSS, jokey_debi_m3h).
 
@@ -172,18 +214,26 @@ def pompa_secimi(
     """
     debi = _sonlu_sayi(debi_m3h, "debi_m3h")
     basinc = _sonlu_sayi(basinc_mss, "basinc_mss")
+    if jokey_oran is None:
+        jokey_oran = 0.01
+        _varsayim_uyarisi("pompa_secimi", ["jokey_oran=%1 pratik kabulü"])
     oran = _sonlu_sayi(jokey_oran, "jokey_oran")
     if oran >= 1.0:
         raise ValueError("jokey_oran 0 ile 1 arasinda olmali")
     return debi, basinc, _sonuc_sonlu(debi * oran, "jokey pompa debisi")
 
 
-def su_deposu(debi_m3h: Union[int, float], sure_dk: float = 60.0) -> float:
+def su_deposu(
+    debi_m3h: Union[int, float], sure_dk: Union[int, float, None] = None
+) -> float:
     """Yangin su deposu (rezerv) hacmi, m3. V = Q*t.
 
     Sure kabulu projeye/BYKHY'a gore secilir [STANDART-TEYIT: TS EN 12845, TS EN 671].
     """
     debi = _sonlu_sayi(debi_m3h, "debi_m3h")
+    if sure_dk is None:
+        sure_dk = 60.0
+        _varsayim_uyarisi("su_deposu", ["yangin suyu suresi=60 dk"])
     sure = _sonlu_sayi(sure_dk, "sure_dk")
     return _sonuc_sonlu(debi * sure / 60.0, "yangin suyu rezerv hacmi")
 
@@ -212,7 +262,7 @@ def fm200(
     hacim_m3: Union[int, float],
     konsantrasyon: Union[int, float, None] = None,
     ozgul_hacim: Union[int, float, None] = None,
-    nozul_kapsama_m2: float = 30.0,
+    nozul_kapsama_m2: Union[int, float, None] = None,
     alan_m2: float = 0.0,
 ) -> tuple[float, int]:
     """FM200 (HFC-227ea) miktari: (kg, nozul_adet), yalnizca on hesap.
@@ -248,6 +298,10 @@ def fm200(
         )
     miktar = _gazli_miktar(hacim_m3, konsantrasyon, ozgul_hacim)
     alan = _sonlu_sayi(alan_m2, "alan_m2", sifira_izin=True)
+    if nozul_kapsama_m2 is None:
+        nozul_kapsama_m2 = 30.0
+        if alan > 0:
+            _varsayim_uyarisi("fm200", ["nozul kapsama alani=30 m2 geometrik kabulü"])
     kapsama = _sonlu_sayi(nozul_kapsama_m2, "nozul_kapsama_m2")
     if alan == 0:
         return miktar, 1  # Alan verilmediginde tarihsel on hesap yer tutucusu.
@@ -317,9 +371,9 @@ def novec1230(
 
 def kopuk_konsantresi(
     alan_m2: Union[int, float],
-    uygulama_ldk_m2: float = 6.5,
-    sure_dk: float = 15.0,
-    oran: float = 0.03,
+    uygulama_ldk_m2: Union[int, float, None] = None,
+    sure_dk: Union[int, float, None] = None,
+    oran: Union[int, float, None] = None,
 ) -> float:
     """Kopuk konsantresi miktari, L. V = A*q*t*oran.
 
@@ -327,6 +381,17 @@ def kopuk_konsantresi(
     secilir [STANDART-TEYIT: TS EN 12845, TS EN 671].
     """
     alan = _sonlu_sayi(alan_m2, "alan_m2")
+    varsayilanlar = []
+    if uygulama_ldk_m2 is None:
+        uygulama_ldk_m2 = 6.5
+        varsayilanlar.append("uygulama yogunlugu=6.5 L/dk/m2")
+    if sure_dk is None:
+        sure_dk = 15.0
+        varsayilanlar.append("uygulama suresi=15 dk")
+    if oran is None:
+        oran = 0.03
+        varsayilanlar.append("konsantre orani=%3")
+    _varsayim_uyarisi("kopuk_konsantresi", varsayilanlar)
     q = _sonlu_sayi(uygulama_ldk_m2, "uygulama_ldk_m2")
     sure = _sonlu_sayi(sure_dk, "sure_dk")
     oran = _sonlu_sayi(oran, "oran")
