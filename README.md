@@ -6,6 +6,7 @@ Mekanik tesisat hesap kütüphanesi: TTT/HBK/ML/keşif hesap motoru ve testler.
 
 - Isıtma, iklimlendirme, havalandırma, sıhhi tesisat, güneş enerjisi, havuz tesisatı, yangın tesisatı, doğalgaz, asansör, basınçlı hava, medikal gaz, temiz oda, yardımcı hesaplar ve elektrik tesisatı arayüz hesapları.
 - Tam hesap listesi: `docs/KATALOG.md`.
+- Kullanim ornekleri: `docs/kullanim.md`. Dil politikasi: `docs/DIL.md`.
 - Doğalgaz hesap modülü: `mekanik_hesap/gaz/`. Bu modüldeki hesapların standart teyit durumu `docs/STANDART-TEYIT.md` dosyasında izlenir.
 
 ## Mühendislik güvenliği ve kullanım sınırları
