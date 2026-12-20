@@ -38,9 +38,22 @@ class TestBasincliHava(unittest.TestCase):
         )
 
     def test_boru(self):
-        self.assertGreater(boru_capi(100, 10.0, 8.0), 0)
-        with self.assertRaises(ValueError):
-            boru_capi(0)
+        import math
+
+        # Ideal-gas conversion from 20 °C / 1.01325 bar(a) free air
+        # to the same-temperature line volume at 8 bar(a).
+        q_free_m3s = 100.0 / 3600.0
+        q_line_m3s = q_free_m3s * 1.01325 / 8.0
+        expected_mm = math.sqrt(4.0 * q_line_m3s / math.pi / 10.0) * 1000.0
+        self.assertAlmostEqual(boru_capi(100, 10.0, 8.0), expected_mm)
+        self.assertGreater(boru_capi(100, 10.0, 6.0), boru_capi(100, 10.0, 8.0))
+        for args in (
+            (0, 10.0, 8.0),
+            (100, float("nan"), 8.0),
+            (100, 10.0, float("inf")),
+        ):
+            with self.assertRaises(ValueError):
+                boru_capi(*args)
 
     def test_kayip(self):
         import math
