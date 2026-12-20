@@ -16,11 +16,11 @@
 | Tekil hedef kayıt | 88 / 88 |
 | Kodda mevcut | 88 / 88 |
 | Testlerde doğrudan fonksiyon çağrısı bulunan | 88 / 88 |
-| Bağımsız matematiksel doğrulama (test örneklerinden ayrı kaynak/elle referans karşılaştırması) | 2 / 88 |
+| Bağımsız matematiksel doğrulama (test örneklerinden ayrı kaynak/elle referans karşılaştırması) | 3 / 88 |
 | Madde/baskı bazında standart doğrulaması | 0 / 88 |
 | Projeye özel kullanım onayı | 0 / 88 |
 
-**P0 mühendislik doğrulaması tamamlanmış değildir.** Test takımında 88 fonksiyonun tamamı doğrudan çağrılmaktadır. Asansör modülündeki `tasiyabilirlik` fonksiyonunun beş dakikalık kapasite bağıntısı ISO 8100-32:2020 Ek D örneğiyle; basınçlı hava modülündeki `tank_hacmi` fonksiyonunun bağıntısı CAGI Compressed Air & Gas Handbook 7. baskı, Bölüm 4, Şekil 4.28 örneğiyle bağımsız olarak karşılaştırılmıştır. Bu nedenle matematiksel doğrulama sayısı 2/88'dir. Bu kayıtlar yalnızca belirtilen formül ve örnek girdilerinin matematiksel karşılaştırmasını ifade eder; fonksiyonların tüm tasarım kabullerinin/standart uygunluğunun doğrulandığı anlamına gelmez. Diğer 86 fonksiyon için bağımsız matematiksel doğrulama yapılmamıştır. Madde/baskı bazında Türkiye'deki ulusal kabul ve proje uygunluğu tamamlanmadığından standart doğrulaması ve proje onayı 0/88 olarak kalır.
+**P0 mühendislik doğrulaması tamamlanmış değildir.** Test takımında 88 fonksiyonun tamamı doğrudan çağrılmaktadır. Asansör modülündeki `tasiyabilirlik` fonksiyonunun beş dakikalık kapasite bağıntısı ISO 8100-32:2020 Ek D örneğiyle; basınçlı hava modülündeki `tank_hacmi` fonksiyonunun bağıntısı CAGI Compressed Air & Gas Handbook 7. baskı, Bölüm 4, Şekil 4.28 örneğiyle; `boru_capi` fonksiyonunun serbest hava debisini hat hacimsel debisine dönüştürmesi ise ideal gaz bağıntısı ve Atlas Copco Compressed Air Manual 9. baskıdaki FAD referans koşullarıyla bağımsız olarak karşılaştırılmıştır. Bu nedenle matematiksel doğrulama sayısı 3/88'dir. Bu kayıtlar yalnızca belirtilen formül ve örnek girdilerinin matematiksel karşılaştırmasını ifade eder; fonksiyonların tüm tasarım kabullerinin/standart uygunluğunun doğrulandığı anlamına gelmez. Diğer 85 fonksiyon için bağımsız matematiksel doğrulama yapılmamıştır. Madde/baskı bazında Türkiye'deki ulusal kabul ve proje uygunluğu tamamlanmadığından standart doğrulaması ve proje onayı 0/88 olarak kalır.
 
 ## Kapatma şartı
 
@@ -117,15 +117,13 @@ Aşağıdaki iki yardımcı fonksiyon katalogdaki 88 fonksiyonluk teyit listesin
 
 #### `boru_capi`
 
-- **Kod:** Mevcut. İmza: `def boru_capi( debi_m3h: float, hiz_ms: float = 10.0, p_mutlak_bar: float = 8.0 ) -> float:`
-- **Regresyon testi:** `tests/test_basincli_hava.py` içinde `boru_capi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
-- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Basincli hava boru ic capi, mm. Gercek hacimsel debi Q_gercek = Q_normal/p_mutlak; d = kok(4Q/pi v). Hiz ve basinc kabulleri pratik [STANDART-TEYIT: TS EN 13443, ISO 8573].
-- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
-- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
-- **Madde/tablo/ek:** Doğrulanmadı.
-- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
-- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
-- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+- **Kod:** Mevcut; `debi_m3h` girişi 20 °C ve 1,01325 bar(a) serbest hava referans debisidir.
+- **Regresyon ve bağımsız referans testi:** `tests/test_basincli_hava.py::TestBasincliHava.test_boru` ideal gaz bağıntısıyla sayısal karşılaştırma ve basınç etkisi testini içerir.
+- **Formül ve birim:** Aynı sıcaklık varsayımında `Q_hat = Q_free*(P_ref/P_hat)` [m³/s]; `P_ref=1,01325 bar(a)`, `P_hat` hat mutlak basıncıdır. Dairesel boru için `d=sqrt(4*Q_hat/(π*v))` [m], çıktı mm'ye çevrilir.
+- **Bağımsız kaynak:** İdeal gaz denkleminden `P₁V₁/T₁=P₂V₂/T₂`; aynı sıcaklıkta debi dönüşümü `Q₂=Q₁P₁/P₂` olur. Atlas Copco Compressed Air Manual, 9. baskı, Bölüm 1.2.6, FAD referans koşulunu 1 bar(a), 20 °C olarak tanımlar ve Normal/FAD farkını açıklar. Kodun kullandığı 1,01325 bar referansı modülün `basinc_kaybi` serbest hava referansı ile tutarlı olacak şekilde sabitlenmiştir. [Atlas Copco Compressed Air Manual, 9th ed.](https://www.atlascopco.com/content/dam/atlas-copco/compressor-technique/compressor-technique-service/documents/Compressed-Air-Manual-9th-edition.pdf#page=15).
+- **Bağımsız sayısal karşılaştırma:** `Q_free=100 m³/h`, `P_hat=8 bar(a)`, `v=10 m/s` için `Q_hat=(100/3600)*(1,01325/8)` ve `d=66,72 mm` (hesap makinesi referansı). Test aynı formülü kodla karşılaştırır.
+- **Kabuller/geçerlilik:** Hat sıcaklığı da 20 °C varsayılır; sıcaklık farklıysa ideal gaz denklemindeki `T_hat/T_ref` çarpanı eklenmelidir. Bu yalnızca hızdan çap ön seçimidir; basınç kaybı, yerel elemanlar, akustik/boğulma, ticari iç çap ve ekipman gereklilikleri ayrıca denetlenir.
+- **Sonuç:** Kodlanmış = evet; serbest hava dönüşümünün matematiksel kontrolü = evet; Türkiye'de uygulanacak standart ve proje doğrulaması = açık; proje onayı = hayır.
 
 #### `basinc_kaybi`
 
