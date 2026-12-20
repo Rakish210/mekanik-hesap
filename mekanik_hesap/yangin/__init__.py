@@ -1,4 +1,4 @@
-"""Yangin tesisati hesaplari (KATALOG.md 7. baslik, 11 public hesap).
+"""Yangin tesisati hesaplari (KATALOG.md 7. baslik, 10 katalog hesabi ve 1 yardimci fonksiyon).
 
 Dayanak: TS EN 12845 (sprinkler), TS EN 671 (yangin dolabi),
 TS EN 14384 (hidrant), TS EN 15004 (gazli sondurme),

@@ -177,7 +177,7 @@ Ayrica aritmetik tasma sonucu olusabilecek sonsuz/temsil edilemeyen hesap sonucl
 
 Guncellenen testler Hazen-Williams icin bagimsiz SI sayisal referansi (100 m, 60 m3/h, 100 mm, C=120 -> 5.693569627 mSS), NaN/sonsuz/bool ve tasma durumlarini; diger fonksiyonlarda da girdi sinirlari ve tasma durumlarini kapsar. Bu testlerin CI'da basarili oldugu, ilgili GitHub Actions calismasi tamamlanmadan iddia edilmez.
 
-Modulde 11 public hesap fonksiyonu ve bir private ortak gaz bagintisi bulunur. Bu sayisal dogrulamalar, yangin tesisati standartlarina veya projeye ozel tasarim onayi vermez. Uygulanabilir TS EN/TSE baskilari, mevzuat maddeleri, uretici verileri, hidrolik ag/nozul tasarimi ve yetkin muhendis incelemesi ayri gerekliliklerdir.
+Modulde KATALOG.md ile eslesen 10 yangin hesabi, bunlarin kullandigi 1 public Hazen-Williams yardimci fonksiyonu ve 1 private ortak gaz bagintisi bulunur. Bu sayisal dogrulamalar, yangin tesisati standartlarina veya projeye ozel tasarim onayi vermez. Uygulanabilir TS EN/TSE baskilari, mevzuat maddeleri, uretici verileri, hidrolik ag/nozul tasarimi ve yetkin muhendis incelemesi ayri gerekliliklerdir.
 
 ## 11. On hesap varsayimlarinin acik uyarilmasi — 20.12.2026
 
