@@ -1,6 +1,7 @@
 """yangin testleri."""
 
 import unittest
+import warnings
 
 from mekanik_hesap.yangin import (
     hazen_williams_kayip,
@@ -96,8 +97,10 @@ class TestYangin(unittest.TestCase):
         self.assertIn("0.0733 m3/kg", str(novec_warning.warning))
         self.assertAlmostEqual(novec_default, _gazli_miktar(100.0, 5.6, 0.0733))
         # Acik proje girdileri verildiginde varsayim uyarisi uretilmez.
-        with self.assertNoLogs(level="WARNING"):
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
             self.assertTrue(novec1230(100.0, 5.6, 0.0733) > 0)
+        self.assertEqual(caught, [])
         for args in (
             (float("nan"), 10.0, 0.1),
             (100.0, float("inf"), 0.1),
