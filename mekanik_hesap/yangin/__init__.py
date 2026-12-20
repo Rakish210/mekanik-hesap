@@ -17,8 +17,8 @@ import math
 import warnings
 from typing import Union
 
-# Hazen-Williams puruzluluk katsayisi, celik boru pratik kabul
-# (TS EN 12845 hidrolik hesap eki esasli pratik).
+# Hazen-Williams puruzluluk katsayisi icin celik boru on kabulu.
+# Gercek C degeri boru malzemesi, yasi ve durumuna gore proje verisidir.
 C_CELIK = 120.0
 
 
@@ -136,7 +136,7 @@ def dolap_debi(
     birim_debi_ldk: Union[int, float, None] = None,
     es_zaman: Union[int, None] = None
 ) -> float:
-    """Yangin dolabi debisi, L/dk. TS EN 671 esasli pratik.
+    """Yangin dolabi debisi, L/dk; yalnizca on hesap.
 
     Birim debi ve es zamanli dolap sayisi proje/tehlike sinifi girdisidir.
     Verilmezse 100 L/dk ve 2 dolap on kabulleri RuntimeWarning ile kullanilir;
@@ -236,7 +236,8 @@ def su_deposu(
 ) -> float:
     """Yangin su deposu (rezerv) hacmi, m3. V = Q*t.
 
-    Sure kabulu projeye/BYKHY'a gore secilir [STANDART-TEYIT: TS EN 12845, TS EN 671].
+    Sure kabulu projeye ve uygulanabilir yangin suyu sartlarina gore secilir;
+    bu fonksiyon rezerv hacmini Q*t ile hesaplar.
     Sure verilmezse 60 dk yalnizca on kabul olarak uyarıyla kullanilir.
     """
     debi = _sonlu_sayi(debi_m3h, "debi_m3h")

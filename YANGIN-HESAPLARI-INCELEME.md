@@ -74,8 +74,8 @@ Kod V_konsantre=A×q×t×oran hesaplar. Bu, q'nun köpük çözeltisi uygulama d
 
 | Fonksiyon | İnceleme sonucu | Tasarım için açık kalan |
 |---|---|---|
-| dolap_debi | min(adet, eşzamanlı)×birim_debi aritmetiği doğru. | 100 L/dk ve 2 eşzamanlı dolap varsayımlarının her bina/yangın senaryosu için dayanağı bu taramada doğrulanmadı; Madde 94 ve ilgili TS EN 671 hükümleriyle eşleştirme gerekli. |
-| pompa_secimi | Ana debi/basıncı aynen geri döndürür; jokey debisini oranla çarpar. | Pompa eğrisi, görev noktası, test debileri, yedeklilik, motor/sürücü ve kontrol şartları yok. %1 jokey oranı genel standart şartı olarak doğrulanmadı. |
+| dolap_debi | min(adet, eşzamanlı)×birim_debi aritmetiği doğru. | Varsayılan 100 L/dk ve 2 eşzamanlı dolap artık uyarıyla kullanılır; uygulanabilir BYKHY/TS EN 671 maddesi ve bina senaryosu ayrıca doğrulanmalıdır. Hortum boyu hesaplanmaz, proje girdisidir. |
+| pompa_secimi | Ana debi/basıncı aynen aktarır; jokey debisini girilen oranla hesaplar. | Bu bir pompa seçimi değildir; pompa eğrisi, test debileri, yedeklilik, motor/sürücü ve kontrol şartları yoktur. %1 jokey varsayımı uyarıyla kullanılır ve standart şartı olarak sunulmaz. |
 | su_deposu | V=Q×t birim dönüşümü doğru. | Süre ve eşzamanlı sistem talepleri mevzuat/tehlike sınıfı/su kaynağına göre belirlenmeli. |
 | fm200 | Ortak halokarbon kütle bağıntısı cebirsel olarak doğru. | Varsayılan %8.7 evrensel değil; net hacim, sıcaklık, irtifa, yakıt sınıfı, boşalma ve nozul hidrolikleri eksik. |
 | novec1230 | Ortak halokarbon kütle bağıntısı cebirsel olarak doğru. | Varsayılan %5.6 ve özgül hacim ajan/tehlike/sıcaklık özelinde doğrulanmalı; üretici ve standart tasarım girdileri eksik. |
@@ -185,7 +185,7 @@ Yangin modulu icinde proje/tehlike sinifina gore secilmesi gereken bazi pratik v
 
 - Hazen-Williams: C=120 celik boru kabulü.
 - Yangin dolabi: 100 L/dk birim debi ve 2 eszamanli dolap.
-- Hidrant hatti: 1900 L/dk BYKHY minimum kabulü ile birlikte, verilmezse 100 m hat, 100 mm cap ve 10 mSS statik yukseklik.
+- Hidrant hatti: 1900 L/dk BYKHY minimum kabulü ile birlikte, verilmezse 100 m hat, 100 mm cap, 10 mSS statik yukseklik ve C=120 Hazen-Williams katsayisi. C degeri c_hazen girdisiyle acikca verilebilir.
 - Pompa: %1 jokey debi orani.
 - Su deposu: 60 dakika rezerv suresi.
 - FM-200 nozul adedi on tahmini: alan verildiginde, verilmemis kapsama alani icin 30 m2/nozul.

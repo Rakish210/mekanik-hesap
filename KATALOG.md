@@ -96,16 +96,16 @@ Dayanak: `[STANDART-TEYIT]`.
 
 Dayanak adayları: TS EN 12845, TS EN 671, TS EN 14384 ve ilgili gazlı söndürme standartları. ISO katalog metaverisinde HFC-227ea/FM-200 için ISO 14520-9:2019, FK-5-1-12/Novec için ISO 14520-5:2024, CO₂ için ayrı ISO 6183:2022 listelenir; ISO 14520-1:2023 CO₂'yi kapsamaz. Türkiye'de uygulanacak TS EN/TSE baskısı ve maddeleri ayrıca `STANDART-TEYIT.md` dosyasında doğrulanmalıdır.
 
-1. Sprinkler debisi ve pompa basıncı
-2. Islak ve kuru boru zon hesabı
-3. Yangın dolabı debisi ve hortum boyu
-4. Hidrant hattı debisi ve basıncı
-5. Yangın pompası seçimi (elektrik/dizel/jokey)
-6. Yangın su deposu (rezerv) hacmi
-7. FM-200 gaz miktarı ve nozul dağılımı
-8. CO₂ söndürme miktarı
-9. Novec 1230 söndürme miktarı
-10. Köpük konsantresi miktarı
+1. Tek sprinkler K-faktörü debisi
+2. Sprinkler tasarım alanı debisi ve geometrik başlık adedi ön tahmini
+3. Yangın dolabı eşzamanlı debi ön hesabı (hortum boyu proje girdisidir)
+4. Hidrant hattı tek-hat basınç kaybı ve artık basınç ön tahmini
+5. Yangın pompası görev noktası aktarımı ve jokey debisi ön tahmini (pompa seçimi değildir)
+6. Yangın suyu rezerv hacmi (Q×t ön hesabı)
+7. FM-200 ajan kütlesi ve geometrik nozul adedi ön tahmini
+8. CO₂ hacim×açık katsayı kütle çarpımı (sistem tasarımı değildir)
+9. FK-5-1-12 (Novec 1230) ajan kütlesi ön hesabı
+10. Köpük konsantresi hacmi ön hesabı
 
 ## 8. Doğalgaz (8)
 
