@@ -1,10 +1,9 @@
 """mekanik_hesap: mekanik tesisat hesap kutuphanesi."""
 
-from mekanik_hesap import (  # noqa: F401  # noqa: F401  # noqa: F401
+from mekanik_hesap import (  # noqa: F401
     colebrook,
     ek,  # noqa: F401
     elektrik,  # noqa: F401
-    gas,
     gaz,
     iklim_verisi,
     medikal,
@@ -32,7 +31,6 @@ __all__ = [
     "gunes",
     "asansor",
     "basincli_hava",
-    "gas",
     "gaz",
     "yangin",
     "iklim_verisi",

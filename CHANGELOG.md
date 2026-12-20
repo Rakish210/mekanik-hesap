@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Yol haritasi adim 7b: `mekanik_hesap.gas` kullanimdan kaldirildi. Paket artik `gas`'i yuklemez (`mekanik_hesap.gas` alani ve `__all__` girdisi kaldirildi); `import mekanik_hesap.gas` DeprecationWarning uretir ve 0.3'te silinecektir. Kullanim `mekanik_hesap.gaz` olmalidir.
+
 - Yol haritasi adim 7a: ruff kural seti `E, F, W, B, I, SIM, UP` olarak genisletildi; ihlaller duzeltildi (yuzde-bicimleme f-string'e, kullanilmayan importlar kaldirildi). Mesajlar degismedi.
 
 - Kapsam (yarim kalan): hvac/isitma, ek/lejyonella, su/sihhi, water icin formul ve dogrulama testleri (tests/test_kalan_kapsam.py). Bu dort modul %91-99 kapsama ulasti; toplam kapsam %94.

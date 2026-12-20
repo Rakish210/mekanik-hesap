@@ -199,3 +199,23 @@ class TestWaterInterpolasyon(unittest.TestCase):
         orta = (water._T[2] + water._T[3]) / 2.0
         self.assertAlmostEqual(water._lin(orta, ys), 2.5)
         self.assertEqual(water._lin(water._T[-1] + 1.0, ys), ys[-1])
+
+
+class TestGasKullanimdanKaldirma(unittest.TestCase):
+    def test_gas_shim_uyari_uretir(self):
+        import importlib
+        import sys
+        import warnings
+
+        sys.modules.pop("mekanik_hesap.gas", None)
+        with warnings.catch_warnings(record=True) as kayitlar:
+            warnings.simplefilter("always")
+            importlib.import_module("mekanik_hesap.gas")
+        self.assertTrue(
+            any(issubclass(k.category, DeprecationWarning) for k in kayitlar)
+        )
+
+    def test_paket_gas_olmadan_yuklenir(self):
+        import mekanik_hesap
+
+        self.assertNotIn("gas", mekanik_hesap.__all__)

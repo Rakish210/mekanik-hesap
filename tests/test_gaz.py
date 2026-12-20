@@ -2,7 +2,7 @@
 
 import unittest
 
-from mekanik_hesap import gas
+from mekanik_hesap import gaz as gas
 from mekanik_hesap.gaz import (
     alarm_zonu,
     baca_kesiti,
@@ -57,7 +57,7 @@ class TestGaz(unittest.TestCase):
     def test_boru_capi(self):
         self.assertEqual(boru_capi(10.0, 21.0), 25.0)
         # Secilen cap hiz sinirini saglamali (gas.hbk_hiz ile tutarli)
-        from mekanik_hesap.gas import hbk_hiz
+        from mekanik_hesap.gaz import hbk_hiz
 
         cap = boru_capi(10.0, 21.0)
         p_bar = (1013.25 + 21.0) / 1000.0

@@ -2,7 +2,7 @@
 
 import unittest
 
-from mekanik_hesap.gas import (
+from mekanik_hesap.gaz import (
     hbk_hiz,
     isil_genlesme,
     konsol_guvenli_mi,
