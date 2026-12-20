@@ -579,7 +579,9 @@ Aşağıdaki iki yardımcı fonksiyon katalogdaki 88 fonksiyonluk teyit listesin
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
 - **Madde/tablo/ek:** Doğrulanmadı.
 - **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
-- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
+- **Açık referans koşulu uyuşmazlığı:** Kodda ve `hbk_hiz()` fonksiyonunda `378*Q/(P_abs*D²)` kullanılır. Çinigaz'ın bulunan 2019 şartname nüshası bu katsayıyı `Q=1,013 bar ve 15 °C` ile tanımlarken, Samgaz'ın bulunan iç tesisat şartnamesinde `353,677*Q/(D²*P₂)` verilir. Debi referans sıcaklığı ve boru içi gerçek gaz sıcaklığı açıkça eşlenmeden bu sabitler birbirinin yerine kullanılamaz. Bu fark yerel dağıtım şirketinin güncel şartnamesi/ölçüm bazında teyit edilmelidir. [Çinigaz şartnamesi](https://www.etimaden.gov.tr/storage/tenders/2019/07/uULqM4lCZEsBYfM1xDYDMoDkjiyy8KdTTwyprcCS.pdf#page=10) · [Samgaz iç tesisat şartnamesi](https://samgaz.com.tr/Dosya/ae8fd78c-c8d5-4175-9dad-4b02e938b49b.pdf#page=192).
+- **Test bağımsızlığı:** Mevcut `test_boru_capi` seçilen çapı aynı `hbk_hiz()` bağıntısıyla kontrol eder; bu, katsayının fiziksel/referans koşulu doğrulaması değildir. Ayrı bir standart örneği veya ideal-gaz kütle/hacim dönüşümüyle bağımsız test henüz yoktur.
+- **Karar:** 378 katsayısı mevcut kaynak belirsizliği nedeniyle bu turda değiştirilmedi; fonksiyon matematiksel/standart doğrulama sayısına dahil edilmedi.
 - **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
 
 #### `havalandirma_menfezi`
