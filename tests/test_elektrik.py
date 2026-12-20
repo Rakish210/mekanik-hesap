@@ -129,8 +129,15 @@ class TestElektrik(unittest.TestCase):
         self.assertAlmostEqual(ups, 12.5)
         self.assertAlmostEqual(ah, 10000 * 0.25 / (12 * 32 * 0.9))
         self.assertAlmostEqual(ah, 7.2337962963, places=8)
-        with self.assertRaises(ValueError):
-            ups_secimi(0, 15)
+        for args in (
+            (0, 15),
+            (float("nan"), 15),
+            (10000, float("inf")),
+            (10000, 15, float("nan")),
+            (10000, 15, 0.9, float("inf")),
+        ):
+            with self.assertRaises(ValueError):
+                ups_secimi(*args)
 
     def test_trafo_salter(self):
         self.assertEqual(trafo_gucu(1000, 0.7), 800.0)
