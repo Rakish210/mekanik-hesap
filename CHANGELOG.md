@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Yol haritasi adim 7c: `elektrik/__init__.py` (703 satir) konu bazli alt modullere bolundu: `kablo.py`, `koruma.py`, `guc.py`. Tum 27 public fonksiyon `mekanik_hesap.elektrik` altindan hala erisilebilir; davranis degismedi. Birim taban dosya yollari guncellendi (29 kayit tasindi, yeni ihlal yok).
+
 - Yol haritasi adim 7b: `mekanik_hesap.gas` kullanimdan kaldirildi. Paket artik `gas`'i yuklemez (`mekanik_hesap.gas` alani ve `__all__` girdisi kaldirildi); `import mekanik_hesap.gas` DeprecationWarning uretir ve 0.3'te silinecektir. Kullanim `mekanik_hesap.gaz` olmalidir.
 
 - Yol haritasi adim 7a: ruff kural seti `E, F, W, B, I, SIM, UP` olarak genisletildi; ihlaller duzeltildi (yuzde-bicimleme f-string'e, kullanilmayan importlar kaldirildi). Mesajlar degismedi.

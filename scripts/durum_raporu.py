@@ -127,7 +127,7 @@ def uret() -> tuple[str, list[str]]:
         "## Kod",
         "",
         f"- Genel (alt cizgisiz) fonksiyon sayisi: {len(fonksiyonlar)}",
-        f"- Dogrulanmamis olarak isaretli modul sayisi: {len(isaretliler)}",
+        f"- Dogrulanmamis olarak isaretli dosya sayisi: {len(isaretliler)}",
     ]
     satirlar += [f"  - `{yol}`" for yol in isaretliler]
     satirlar += [
