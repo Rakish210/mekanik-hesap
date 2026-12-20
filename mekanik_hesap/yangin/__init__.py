@@ -174,15 +174,22 @@ def _gazli_miktar(
     v = float(hacim_m3)
     c = float(konsantrasyon)
     s = float(ozgul_hacim)
-    if v <= 0 or not (0 < c < 100) or s <= 0:
-        raise ValueError("girisler gecerli olmali")
+    if (
+        not math.isfinite(v)
+        or not math.isfinite(c)
+        or not math.isfinite(s)
+        or v <= 0
+        or not (0 < c < 100)
+        or s <= 0
+    ):
+        raise ValueError("hacim, konsantrasyon ve ozgul hacim sonlu ve gecerli olmali")
     return v * c / (s * (100.0 - c))
 
 
 def fm200(
     hacim_m3: Union[int, float],
-    konsantrasyon: float = 8.7,
-    ozgul_hacim: float = 0.1373,
+    konsantrasyon: float,
+    ozgul_hacim: float,
     nozul_kapsama_m2: float = 30.0,
     alan_m2: float = 0.0,
 ) -> tuple[float, int]:
@@ -227,7 +234,7 @@ def co2_miktar(
 
 
 def novec1230(
-    hacim_m3: Union[int, float], konsantrasyon: float = 5.6, ozgul_hacim: float = 0.0733
+    hacim_m3: Union[int, float], konsantrasyon: float, ozgul_hacim: float
 ) -> float:
     """Novec 1230 (FK-5-1-12) miktari, kg. TS EN 15004-2.
 
