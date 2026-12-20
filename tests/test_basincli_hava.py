@@ -42,10 +42,9 @@ class TestBasincliHava(unittest.TestCase):
 
         # Ideal-gas conversion from 20 °C / 1.01325 bar(a) free air
         # to the same-temperature line volume at 8 bar(a).
-        q_free_m3s = 100.0 / 3600.0
-        q_line_m3s = q_free_m3s * 1.01325 / 8.0
-        expected_mm = math.sqrt(4.0 * q_line_m3s / math.pi / 10.0) * 1000.0
-        self.assertAlmostEqual(boru_capi(100, 10.0, 8.0), expected_mm)
+        # Independently evaluated from Q_line=Q_free*P_ref/P_line
+        # and d=sqrt(4*Q_line/(pi*v)).
+        self.assertAlmostEqual(boru_capi(100, 10.0, 8.0), 21.1649438989)
         self.assertGreater(boru_capi(100, 10.0, 6.0), boru_capi(100, 10.0, 8.0))
         for args in (
             (0, 10.0, 8.0),
