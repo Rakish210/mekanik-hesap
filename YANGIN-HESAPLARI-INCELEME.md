@@ -104,3 +104,17 @@ tests/test_yangin.py fonksiyonların çalıştığını ve birkaç temel aritmet
 6. Her düzeltme için standardın lisanslı tam nüshası, uygulanacak TS/EN baskısı, madde/tablo, bağımsız referans örneği ve yetkin mühendis incelemesi gerekir.
 
 **Sonuç:** Yangın modülünde 12 fonksiyonun kodu incelendi; Hazen–Williams ve sprinkler K bağıntısı için bağımsız sayısal karşılaştırma yapıldı. Hidrant varsayılanı mevzuattaki toplam tasarım debisiyle açıkça uyumsuz; CO₂ sabit katsayısı tasarım için temellendirilemedi; gazlı söndürme ve köpük hesapları eksik tasarım girdileri nedeniyle yalnızca ön hesap seviyesinde. Yangın modülüne standart uygunluğu veya projede kullanım onayı verilmemiştir.
+
+
+## 6. İlk kritik düzeltme — 20.12.2026
+
+İnceleme bulguları üzerine iki güvenli API düzeltmesi doğrudan `main` dalına işlendi:
+
+- `hidrant_hatti`: varsayılan `birim_debi_ldk=1900/12` kaldırıldı. Parametre `toplam_debi_ldk` olarak adlandırıldı ve varsayılan toplam sistem debisi 1.900 L/dak yapıldı. Debi artık hidrant adediyle çarpılmıyor. 700 kPa çıkış basıncının mSS karşılığı (ρ=1000 kg/m³, g=9.80665 m/s²) varsayılan artık basınç girdisine taşındı. Bu hâlâ tek-hat ön tahminidir; ring/ağ hidrolik hesabı değildir.
+- `co2_miktar`: doğrulanmamış 1.2 kg/m³ varsayılanı kaldırıldı. Katsayı açıkça verilmezse fonksiyon `ValueError` üretir. Açık katsayı verilse bile fonksiyon yalnızca hacim×katsayı aritmetiğidir; ISO 6183 sistem tasarımı değildir. ISO 6183:2022'nin yayımlanmış üçüncü baskı olduğu ve sabit CO₂ sistemlerinin tasarım, kurulum, test, bakım ve güvenliğini kapsadığı ISO kataloğundan teyit edildi. [ISO 6183:2022](https://www.iso.org/standard/74513.html)
+
+Testler hidrant toplam debisinin hidrant adedinden bağımsız kaldığını, açık toplam debi girdisini ve CO₂ katsayısı verilmeden hata üretildiğini kapsayacak şekilde güncellendi.
+
+**Önemli API değişikliği:** `hidrant_hatti(..., birim_debi_ldk=...)` kullanan çağrılar `toplam_debi_ldk=...` biçimine geçirilmelidir. `co2_miktar(hacim)` çağrıları artık açıkça belirlenmiş `faktor_kg_m3` vermelidir; rastgele katsayıyla üretim hesabı yapılmamalıdır.
+
+Bu düzeltmeler mevzuata/standarda tam uygunluk veya proje tasarım onayı anlamına gelmez. Tam hidrolik ağ hesabı, ulusal standart baskısı ve yetkin mühendis kontrolü hâlâ gereklidir.
