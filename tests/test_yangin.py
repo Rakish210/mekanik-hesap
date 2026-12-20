@@ -28,9 +28,19 @@ class TestYangin(unittest.TestCase):
         self.assertAlmostEqual(sprinkler_debi(80.0, 4.0), 160.0)
 
     def test_zon(self):
-        debi, adet = sprinkler_zon(100.0, 5.0)
+        debi, adet = sprinkler_zon(100.0, 5.0, 12.0)
         self.assertAlmostEqual(debi, 500.0)
-        self.assertEqual(adet, 7)  # 500/80 -> 6.25 -> 7
+        self.assertEqual(adet, 9)  # ceil(100/12); geometric estimate only
+        for args in (
+            (0.0, 5.0, 12.0),
+            (100.0, 0.0, 12.0),
+            (100.0, 5.0, 0.0),
+            (float("nan"), 5.0, 12.0),
+            (100.0, float("inf"), 12.0),
+            (100.0, 5.0, float("nan")),
+        ):
+            with self.subTest(args=args), self.assertRaises(ValueError):
+                sprinkler_zon(*args)
 
     def test_dolap(self):
         self.assertAlmostEqual(dolap_debi(5), 200.0)
@@ -105,7 +115,7 @@ class TestYangin(unittest.TestCase):
         ):
             with self.subTest(hacim=hacim, faktor=faktor), self.assertRaises(ValueError):
                 co2_miktar(hacim, faktor_kg_m3=faktor)
-        self.assertTrue(novec1230(100.0) > 0)
+        self.assertTrue(novec1230(100.0, 5.6, 0.0733) > 0)
 
     def test_kopuk(self):
         v = kopuk_konsantresi(100.0)
