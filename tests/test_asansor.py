@@ -42,6 +42,13 @@ class TestAsansor(unittest.TestCase):
     def test_tasiyabilirlik(self):
         p_m3h = tasiyabilirlik(8, 100)
         self.assertAlmostEqual(p_m3h, 8 * 0.7 * 300 / 100)
+
+        # ISO 8100-32:2020 Annex D worked example: P_calc=13.1 and
+        # RTT=164.9 s. Formula (8) gives the single-lift 5-minute capacity.
+        self.assertAlmostEqual(
+            tasiyabilirlik(15, 164.9, 13.1 / 15),
+            300 * 13.1 / 164.9,
+        )
         with self.assertRaises(ValueError):
             tasiyabilirlik(8, 0)
         with self.assertRaises(ValueError):
