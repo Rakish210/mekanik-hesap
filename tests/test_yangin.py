@@ -78,6 +78,17 @@ class TestYangin(unittest.TestCase):
         with self.assertRaises(ValueError):
             co2_miktar(100.0)
         self.assertAlmostEqual(co2_miktar(100.0, faktor_kg_m3=1.2), 120.0)
+        for hacim, faktor in (
+            (0.0, 1.2),
+            (-1.0, 1.2),
+            (float("nan"), 1.2),
+            (100.0, 0.0),
+            (100.0, -1.2),
+            (100.0, float("inf")),
+            (100.0, float("nan")),
+        ):
+            with self.subTest(hacim=hacim, faktor=faktor), self.assertRaises(ValueError):
+                co2_miktar(hacim, faktor_kg_m3=faktor)
         self.assertTrue(novec1230(100.0) > 0)
 
     def test_kopuk(self):
