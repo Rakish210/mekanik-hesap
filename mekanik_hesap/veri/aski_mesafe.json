@@ -1,0 +1,20 @@
+{
+ "ad": "ASKI_MESAFE",
+ "aciklama": "DN'ye gore pratik max aski araligi, m [STANDART-TEYIT: TS 498, Eurocode 8]",
+ "kapsayici": "dict",
+ "anahtar_tipi": "int",
+ "veri": {
+  "15": 2.0,
+  "20": 2.0,
+  "25": 2.5,
+  "32": 2.5,
+  "40": 3.0,
+  "50": 3.0,
+  "65": 3.5,
+  "80": 3.5,
+  "100": 4.0,
+  "125": 4.0,
+  "150": 4.5,
+  "200": 5.0
+ }
+}

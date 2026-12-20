@@ -9,6 +9,8 @@ standart uydurulmaz.
 
 import math
 
+from mekanik_hesap import _veri
+
 DOGRULAMA_DURUMU = "dogrulanmamis"
 # Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
 # uygulama kararlarinda kullanilmamalidir (bkz. docs/STANDART-TEYIT.md).
@@ -16,16 +18,7 @@ DOGRULAMA_DURUMU = "dogrulanmamis"
 _STANDART_CAP = (15, 20, 25, 32, 40, 50, 65, 80, 100, 125, 150, 200)
 
 # Pratik cihaz birim debileri, L/s [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056]
-CIHAZ_DEBI = {
-    "lavabo": 0.10,
-    "klozet": 0.15,
-    "dus": 0.15,
-    "banyo": 0.20,
-    "eviye": 0.15,
-    "bulasik": 0.15,
-    "camasir": 0.20,
-    "pisuvar": 0.10,
-}
+CIHAZ_DEBI = _veri.yukle("cihaz_debi")
 
 
 def cihaz_toplam_debi(cihazlar: list[tuple[str, int | float]]) -> float:

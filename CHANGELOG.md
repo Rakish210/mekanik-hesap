@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Yol haritasi adim 7d: sabit tablolar koddan `mekanik_hesap/veri/*.json` dosyalarina tasindi (`NC_HEDEF`, `ASKI_MESAFE`, `TBDY_TABLO_6_2`, `_TRAFO`, `_KESIT_AKIM`, `_ANMA`, `CIHAZ_DEBI`, `_RHO`, `YAKIT_KATSAYI`, `FAKTOR_METAVERISI`, `SEHIR_KOORD`, `SINIF_KATSAYI`). Yukleyici `mekanik_hesap/_veri.py`; degerler tipleri dahil birebir ayni (dogrulandi). `units.py` donusum sabitleri kodda kaldi. `veri/*.json` paket verisi olarak wheel'e eklendi.
 - Yol haritasi adim 7c: `elektrik/__init__.py` (703 satir) konu bazli alt modullere bolundu: `kablo.py`, `koruma.py`, `guc.py`. Tum 27 public fonksiyon `mekanik_hesap.elektrik` altindan hala erisilebilir; davranis degismedi. Birim taban dosya yollari guncellendi (29 kayit tasindi, yeni ihlal yok).
 
 - Yol haritasi adim 7b: `mekanik_hesap.gas` kullanimdan kaldirildi. Paket artik `gas`'i yuklemez (`mekanik_hesap.gas` alani ve `__all__` girdisi kaldirildi); `import mekanik_hesap.gas` DeprecationWarning uretir ve 0.3'te silinecektir. Kullanim `mekanik_hesap.gaz` olmalidir.

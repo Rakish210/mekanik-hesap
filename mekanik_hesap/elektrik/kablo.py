@@ -4,6 +4,7 @@ Dayanak: IEC 60364-5-52 (kablo), IEC 60364 (gerilim dusumu). Tum fonksiyonlar on
 
 import math
 
+from mekanik_hesap import _veri
 from mekanik_hesap._dogrulama import sonlu_hepsi, sonlu_sayi, sonuc_kontrol, tam_sayi
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
@@ -20,24 +21,7 @@ DOGRULAMA_DURUMU = "dogrulanmamis"
 # Tablo B.52.4, referans doseme yontemi B2 (duvarda boru icinde cok damarlı kablo).
 # Bu tek kolon yalnizca on secimdir; duzeltme katsayilari ve tesisat kosullari
 # 523 ve Ek B tablolarina gore ayrica uygulanmalidir.
-_KESIT_AKIM = (
-    (1.5, 15.0),
-    (2.5, 20.0),
-    (4.0, 27.0),
-    (6.0, 34.0),
-    (10.0, 46.0),
-    (16.0, 62.0),
-    (25.0, 80.0),
-    (35.0, 99.0),
-    (50.0, 118.0),
-    (70.0, 149.0),
-    (95.0, 179.0),
-    (120.0, 206.0),
-    (150.0, 225.0),
-    (185.0, 255.0),
-    (240.0, 297.0),
-    (300.0, 339.0),
-)
+_KESIT_AKIM = _veri.yukle("kesit_akim")
 
 
 _BAKIR_RHO = (

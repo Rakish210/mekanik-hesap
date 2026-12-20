@@ -4,6 +4,7 @@ Dayanak: IEC 60831, TS EN 12464-1, IEC 60364. Tum fonksiyonlar on hesaptir."""
 
 import math
 
+from mekanik_hesap import _veri
 from mekanik_hesap._dogrulama import sonlu_hepsi, sonlu_sayi, sonuc_kontrol
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
@@ -145,24 +146,7 @@ def ups_secimi(
 
 
 # Trafo standart guc dizisi, kVA.
-_TRAFO = (
-    25,
-    50,
-    63,
-    100,
-    160,
-    250,
-    315,
-    400,
-    500,
-    630,
-    800,
-    1000,
-    1250,
-    1600,
-    2000,
-    2500,
-)
+_TRAFO = _veri.yukle("trafo")
 
 
 def trafo_gucu(kurulu_kva: float, talep: float = 0.7) -> float:

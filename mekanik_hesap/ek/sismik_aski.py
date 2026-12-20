@@ -8,6 +8,7 @@ yerel SDS ve bina onem katsayisi girilmelidir. Bu hesap ankraj/askı
 detayini veya goreli yerdegistirme tahkikini yapmaz. Bu modul yalnizca kaba on inceleme/egitim aracidir; yatay kuvvet bagintisi ve DN'ye gore aski mesafesi TBDY uygunlugunun kaniti degildir. Yerel deprem parametreleri, bina/eleman davranisi, ekipman onem ve performans kategorisi, baglanti/ankraj kapasitesi, tasiyici altlik, bracing geometrisi, boru doluluk ve agirliklari, katlar arasi goreli yerdegistirme, yuk birlesimleri ve uretici/ankraj onaylari projeye ozel hesaplanmalidir. Bagimsiz yetkin muhendis incelemesi olmadan imalat icin kullanilamaz.
 """
 
+from mekanik_hesap import _veri
 from mekanik_hesap._dogrulama import sonlu_hepsi
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
@@ -15,47 +16,13 @@ DOGRULAMA_DURUMU = "dogrulanmamis"
 # uygulama kararlarinda kullanilmamalidir (bkz. docs/STANDART-TEYIT.md).
 
 # DN'ye gore pratik max aski araligi, m [STANDART-TEYIT: TS 498, Eurocode 8]
-ASKI_MESAFE = {
-    15: 2.0,
-    20: 2.0,
-    25: 2.5,
-    32: 2.5,
-    40: 3.0,
-    50: 3.0,
-    65: 3.5,
-    80: 3.5,
-    100: 4.0,
-    125: 4.0,
-    150: 4.5,
-    200: 5.0,
-}
+ASKI_MESAFE = _veri.yukle("aski_mesafe")
 
 
 # TBDY 2018 Bölüm 6, Tablo 6.2: mekanik/elektrik donanım katsayıları.
 # (Be, Re). Sınıf, tasarlanan donanıma ve gerçek bağlantı biçimine göre
 # tasarım mühendisi tarafından seçilmelidir.
-TBDY_TABLO_6_2 = {
-    "sac_metal_hvac": (2.5, 6.0),
-    "esnek_malzeme_mekanik": (1.0, 2.5),
-    "motor_pompa_kompresor": (1.0, 2.5),
-    "asansor": (1.0, 2.5),
-    "jenerator_transformator": (1.0, 2.5),
-    "ince_sac_kontrol_paneli": (2.5, 6.0),
-    "haberlesme_bilgisayar_kontrol": (1.0, 2.5),
-    "cati_baca_kule_agirlik_merkezi_alti": (2.5, 3.0),
-    "cati_baca_kule_agirlik_merkezi_ustu": (1.0, 2.5),
-    "aydinlatma": (1.0, 1.5),
-    "diger_mekanik_elektrik": (1.0, 1.5),
-    "titreşim_yalitimi_uygulanmis": (2.5, 2.5),
-    "icinden_yalitilmis": (2.5, 2.0),
-    "yalitimli_aski_sistemi": (2.5, 2.5),
-    "dusuk_sekil_degistirme_borusu": (2.5, 3.0),
-    "yuksek_sekil_degistirme_kaynakli_kanal": (2.5, 9.0),
-    "yuksek_sekil_degistirme_mekanik_baglantili_kanal": (2.5, 6.0),
-    "dusuk_sekil_degistirme_kanal": (2.5, 3.0),
-    "rijit_baglanti_su_borusu_kablo_tavasi": (1.0, 2.5),
-    "asili_kablo_tavasi": (2.5, 6.0),
-}
+TBDY_TABLO_6_2 = _veri.yukle("tbdy_tablo_6_2")
 
 
 def tbdy_donanim_yuku(

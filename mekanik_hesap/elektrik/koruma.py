@@ -4,6 +4,7 @@ Dayanak: IEC 60364-4-41/4-43, IEC 62305, EN 54-14, EN 1838. Tum fonksiyonlar on 
 
 import math
 
+from mekanik_hesap import _veri
 from mekanik_hesap._dogrulama import sonlu_sayi, sonuc_kontrol
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
@@ -12,38 +13,7 @@ DOGRULAMA_DURUMU = "dogrulanmamis"
 
 
 # Sigorta/salter anma akim dizisi, A (pratik pano dizisi).
-_ANMA = (
-    6,
-    10,
-    13,
-    16,
-    20,
-    25,
-    32,
-    40,
-    50,
-    63,
-    80,
-    100,
-    125,
-    160,
-    200,
-    250,
-    315,
-    400,
-    500,
-    630,
-    800,
-    1000,
-    1250,
-    1600,
-    2000,
-    2500,
-    3200,
-    4000,
-    5000,
-    6300,
-)
+_ANMA = _veri.yukle("anma")
 
 
 def sigorta_secimi(yuk_akim_a: float, tasima_akim_a: float | None = None) -> float:

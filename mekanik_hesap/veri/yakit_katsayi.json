@@ -1,0 +1,36 @@
+{
+ "ad": "YAKIT_KATSAYI",
+ "aciklama": "Yakıt -> (birincil enerji dönüşüm katsayısı, emisyon katsayısı). Emisyon katsayısı kg CO2/kWh veya kg CO2-eşd./kWh; yakıtın kaynağına ve raporlama sınırına göre değişir. \"pelet\" için evrensel varsayılan yoktur.",
+ "kapsayici": "dict",
+ "anahtar_tipi": "str",
+ "veri": {
+  "elektrik": [
+   1.788,
+   0.462
+  ],
+  "dogalgaz": [
+   1.0,
+   0.234
+  ],
+  "lpg": [
+   1.0,
+   0.277
+  ],
+  "motorin": [
+   1.0,
+   0.26676
+  ],
+  "fueloil": [
+   1.0,
+   0.33
+  ],
+  "komur": [
+   1.0,
+   0.34056
+  ],
+  "pelet": [
+   null,
+   null
+  ]
+ }
+}

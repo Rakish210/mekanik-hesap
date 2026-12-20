@@ -5,20 +5,10 @@ verileri). Ara sicakliklar tablodan enterpolasyonla bulunur
 (doyma basincinda logaritmik enterpolasyon).
 """
 
+from mekanik_hesap import _veri
+
 _T = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
-_RHO = [  # kg/m3, doymus sivi yogunlugu
-    999.84,
-    999.70,
-    998.21,
-    995.65,
-    992.22,
-    988.03,
-    983.20,
-    977.76,
-    971.80,
-    965.32,
-    958.35,
-]
+_RHO = _veri.yukle("rho")
 _MU = [  # mPa.s, dinamik viskozite
     1.787,
     1.307,

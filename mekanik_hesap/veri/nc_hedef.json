@@ -1,0 +1,18 @@
+{
+ "ad": "NC_HEDEF",
+ "aciklama": "Mahal turu -> hedef NC [STANDART-TEYIT: TS ISO 3744, ASHRAE Handbook]",
+ "kapsayici": "dict",
+ "anahtar_tipi": "str",
+ "veri": {
+  "yatak_odasi": 30,
+  "hastane": 30,
+  "konut": 30,
+  "ofis": 35,
+  "sinif": 35,
+  "toplanti": 35,
+  "lokanta": 40,
+  "avm": 40,
+  "spor": 45,
+  "atolye": 50
+ }
+}

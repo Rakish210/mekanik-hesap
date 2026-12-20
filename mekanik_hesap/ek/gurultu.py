@@ -6,19 +6,10 @@ oktaiv bant verisi esastir. NC hedefleri pratik [STANDART-TEYIT: TS ISO 3744, AS
 
 import math
 
+from mekanik_hesap import _veri
+
 # Mahal turu -> hedef NC [STANDART-TEYIT: TS ISO 3744, ASHRAE Handbook]
-NC_HEDEF = {
-    "yatak_odasi": 30,
-    "hastane": 30,
-    "konut": 30,
-    "ofis": 35,
-    "sinif": 35,
-    "toplanti": 35,
-    "lokanta": 40,
-    "avm": 40,
-    "spor": 45,
-    "atolye": 50,
-}
+NC_HEDEF = _veri.yukle("nc_hedef")
 
 
 def fan_guc_duzeyi(debi_m3h: int | float, basinc_pa: int | float) -> float:

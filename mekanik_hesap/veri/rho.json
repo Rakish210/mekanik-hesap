@@ -1,0 +1,19 @@
+{
+ "ad": "_RHO",
+ "aciklama": "kg/m3, doymus sivi yogunlugu",
+ "kapsayici": "list",
+ "anahtar_tipi": null,
+ "veri": [
+  999.84,
+  999.7,
+  998.21,
+  995.65,
+  992.22,
+  988.03,
+  983.2,
+  977.76,
+  971.8,
+  965.32,
+  958.35
+ ]
+}

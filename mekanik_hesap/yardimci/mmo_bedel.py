@@ -7,16 +7,10 @@ tarife ve sartnamesi ile TEYIT EDILMEDEN sozlesmede
 kullanilmaz. Standart uydurulmaz.
 """
 
+from mekanik_hesap import _veri
+
 # Yapi sinifi -> katsayi, pratik onhesap [STANDART-TEYIT].
-SINIF_KATSAYI = {
-    "konut": 1.0,
-    "ofis": 1.1,
-    "otel": 1.2,
-    "hastane": 1.35,
-    "avm": 1.25,
-    "endustriyel": 1.3,
-    "egitim": 1.1,
-}
+SINIF_KATSAYI = _veri.yukle("sinif_katsayi")
 
 KDV_ORAN = 0.20  # pratik kabul [STANDART-TEYIT], guncel oran teyit edilir.
 

@@ -27,7 +27,7 @@ dev = [
 include = ["mekanik_hesap*"]
 
 [tool.setuptools.package-data]
-mekanik_hesap = ["py.typed"]
+mekanik_hesap = ["py.typed", "veri/*.json"]
 
 [tool.ruff]
 target-version = "py311"

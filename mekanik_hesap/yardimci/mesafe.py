@@ -9,23 +9,13 @@ teyit edilir; sozlesme/guzergah karari icin kullanilmaz.
 
 import math
 
+from mekanik_hesap import _veri
 from mekanik_hesap._dogrulama import sonlu_hepsi
 
 _R = 6371.0  # yer yari capi, km.
 
 # sehir -> (enlem_deg, boylam_deg) yaklasik [SEHIR-TEYIT].
-SEHIR_KOORD = {
-    "istanbul": (41.0, 29.0),
-    "ankara": (39.9, 32.8),
-    "izmir": (38.4, 27.1),
-    "bursa": (40.2, 29.1),
-    "antalya": (36.9, 30.7),
-    "adana": (37.0, 35.3),
-    "konya": (37.9, 32.5),
-    "gaziantep": (37.1, 37.4),
-    "trabzon": (41.0, 39.7),
-    "erzurum": (39.9, 41.3),
-}
+SEHIR_KOORD = _veri.yukle("sehir_koord")
 
 YOL_KATSAYI = 1.3  # pratik kabul [STANDART-TEYIT].
 

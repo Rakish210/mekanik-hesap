@@ -1,0 +1,16 @@
+{
+ "ad": "CIHAZ_DEBI",
+ "aciklama": "Pratik cihaz birim debileri, L/s [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056]",
+ "kapsayici": "dict",
+ "anahtar_tipi": "str",
+ "veri": {
+  "lavabo": 0.1,
+  "klozet": 0.15,
+  "dus": 0.15,
+  "banyo": 0.2,
+  "eviye": 0.15,
+  "bulasik": 0.15,
+  "camasir": 0.2,
+  "pisuvar": 0.1
+ }
+}
