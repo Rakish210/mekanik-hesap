@@ -21,7 +21,13 @@ def ttt_toplam(
     detay = []
     toplam = 0.0
     for birim, adet in kalemler:
-        satir = float(birim) * float(adet)
+        birim_debi = float(birim)
+        sayi = float(adet)
+        if not all(math.isfinite(x) for x in (birim_debi, sayi)):
+            raise ValueError("birim tüketim ve adet sonlu olmalıdır")
+        if birim_debi < 0 or sayi < 0 or not sayi.is_integer():
+            raise ValueError("birim tüketim negatif olamaz; adet negatif olmayan tam sayı olmalıdır")
+        satir = birim_debi * sayi
         detay.append(satir)
         toplam += satir
     return toplam, detay
@@ -54,7 +60,12 @@ def isil_genlesme(
     Lo: Union[int, float], a: Union[int, float], dT: Union[int, float]
 ) -> float:
     """Isil uzama, metre."""
-    return float(Lo) * float(a) * float(dT)
+    uzunluk, katsayi, delta_t = float(Lo), float(a), float(dT)
+    if not all(math.isfinite(x) for x in (uzunluk, katsayi, delta_t)):
+        raise ValueError("uzunluk, genleşme katsayısı ve sıcaklık farkı sonlu olmalıdır")
+    if uzunluk <= 0 or katsayi <= 0:
+        raise ValueError("uzunluk ve genleşme katsayısı pozitif olmalıdır")
+    return uzunluk * katsayi * delta_t
 
 
 def konsol_pmax(
@@ -68,8 +79,10 @@ def konsol_pmax(
     D_cm = float(D_cm)
     L_m = float(L_m)
     EF = float(EF)
-    if L_m <= 0 or EF <= 0:
-        raise ValueError("L ve EF pozitif olmali")
+    if not all(math.isfinite(x) for x in (A_cm2, D_cm, L_m, EF)):
+        raise ValueError("girişler sonlu sayılar olmalıdır")
+    if A_cm2 <= 0 or D_cm <= 0 or L_m <= 0 or EF <= 0:
+        raise ValueError("A, D, L ve EF pozitif olmalıdır")
     return 885.0 * A_cm2 * D_cm / (L_m * EF)
 
 
@@ -189,8 +202,8 @@ _SAYAC = (
 def sayac_secimi(debi_m3h: Union[int, float]) -> str:
     """Sayac sinifi secimi. Debiyi karsilayan ilk G sinifi doner."""
     q = float(debi_m3h)
-    if q <= 0:
-        raise ValueError("debi pozitif olmali")
+    if not math.isfinite(q) or q <= 0:
+        raise ValueError("debi sonlu ve pozitif olmalıdır")
     for sinif, qmaks in _SAYAC:
         if q <= qmaks:
             return sinif
@@ -206,8 +219,8 @@ def havalandirma_menfezi(
     menfez dagilimi ve yerlesim sarti dagitim sirketi onayina tabidir.
     """
     p, k = float(guc_kw), float(katsayi_cm2_kw)
-    if p <= 0 or k <= 0:
-        raise ValueError("guc ve katsayi pozitif olmali")
+    if not all(math.isfinite(x) for x in (p, k)) or p <= 0 or k <= 0:
+        raise ValueError("güç ve katsayı sonlu ve pozitif olmalıdır")
     return p * k
 
 
@@ -218,16 +231,22 @@ def baca_kesiti(guc_kw: Union[int, float], katsayi_cm2_kw: float = 0.5) -> float
     [STANDART-TEYIT: TS 7363, TS 13384].
     """
     p, k = float(guc_kw), float(katsayi_cm2_kw)
-    if p <= 0 or k <= 0:
-        raise ValueError("guc ve katsayi pozitif olmali")
+    if not all(math.isfinite(x) for x in (p, k)) or p <= 0 or k <= 0:
+        raise ValueError("güç ve katsayı sonlu ve pozitif olmalıdır")
     return p * k
 
 
 def alarm_zonu(cihaz_adet: int, zon_kapasite: int = 4) -> int:
     """Gaz alarm/selenoid vana zon sayisi. Pratik zon kapasitesi
     [STANDART-TEYIT: TS 7363, TS 13384]; yerlesim ve vana tipi projeye aittir."""
-    adet = int(cihaz_adet)
-    kap = int(zon_kapasite)
-    if adet <= 0 or kap <= 0:
-        raise ValueError("girisler pozitif olmali")
+    adet_value, kapasite_value = float(cihaz_adet), float(zon_kapasite)
+    if (
+        not all(math.isfinite(x) for x in (adet_value, kapasite_value))
+        or not adet_value.is_integer()
+        or not kapasite_value.is_integer()
+        or adet_value <= 0
+        or kapasite_value <= 0
+    ):
+        raise ValueError("cihaz adedi ve zon kapasitesi sonlu pozitif tam sayı olmalıdır")
+    adet, kap = int(adet_value), int(kapasite_value)
     return int(math.ceil(adet / kap))
