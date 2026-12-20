@@ -51,16 +51,22 @@ class TestIsitma(unittest.TestCase):
         self.assertAlmostEqual(dp, bek)
 
     def test_balans_kv(self):
-        self.assertAlmostEqual(I.balans_kv(2.0, 0.1), 2.0 / 0.1**0.5)
+        # Kv definition: water flow at 1 bar drop; Q=2 m3/h, dp=0.1 bar.
+        self.assertAlmostEqual(I.balans_kv(2.0, 0.1), 6.324555320336759, places=12)
+        with self.assertRaises(ValueError):
+            I.balans_kv(float("nan"), 0.1)
 
     def test_uc_yollu(self):
+        # Valve authority = 0.1 / (0.1 + 0.2) = 1/3.
         kvs, ok = I.uc_yollu_kvs(2.0, 0.1, 0.2)
-        self.assertAlmostEqual(kvs, 2.0 / 0.1**0.5)
+        self.assertAlmostEqual(kvs, 6.324555320336759, places=12)
         self.assertTrue(ok)
         _, ok = I.uc_yollu_kvs(2.0, 0.1, 0.4)
         self.assertFalse(ok)
-        with self.assertRaises(ValueError):
-            I.uc_yollu_kvs(2.0, 0.1)
+        for args in ((2.0, 0.1), (float("nan"), 0.1, 0.2),
+                     (2.0, float("inf"), 0.2), (2.0, 0.1, float("nan"))):
+            with self.assertRaises(ValueError):
+                I.uc_yollu_kvs(*args)
 
     def test_esanjor(self):
         self.assertAlmostEqual(
