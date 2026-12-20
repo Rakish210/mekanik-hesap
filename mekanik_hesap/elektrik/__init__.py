@@ -363,8 +363,8 @@ def ups_secimi(
     n = float(hucre)
     if not all(math.isfinite(x) for x in (s, t, ver, v, n)):
         raise ValueError("UPS/akü girdileri sonlu sayılar olmalıdır")
-    if s <= 0 or t <= 0 or v <= 0 or n <= 0:
-        raise ValueError("yük, süre, akü gerilimi ve seri akü sayısı pozitif olmalıdır")
+    if s <= 0 or t <= 0 or v <= 0 or n <= 0 or not n.is_integer():
+        raise ValueError("yük, süre, akü gerilimi pozitif; seri akü sayısı pozitif tam sayı olmalıdır")
     if not (0 < ver <= 1.0):
         raise ValueError("verim (0,1] aralığında olmalıdır")
     ups = s * 1.25 / 1000.0
