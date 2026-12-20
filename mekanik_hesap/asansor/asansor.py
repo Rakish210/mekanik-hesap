@@ -35,11 +35,13 @@ def tip_secimi(
         raise ValueError("Kişi sayısı veya yük verilmelidir")
     if kisi is not None and yuk_kg is not None:
         raise ValueError("Kişi sayısı ve yük aynı anda verilemez")
+    people = 0.0
+    load = 0.0
     if kisi is not None:
         people = float(kisi)
         if not math.isfinite(people) or people <= 0 or not people.is_integer():
             raise ValueError("Kişi sayısı sonlu, pozitif ve tam sayı olmalıdır")
-    else:
+    elif yuk_kg is not None:
         load = float(yuk_kg)
         if not math.isfinite(load) or load <= 0:
             raise ValueError("Yük sonlu ve pozitif olmalıdır")
@@ -84,7 +86,9 @@ def sefer_suresi(
         or speed <= 0
         or door_time < 0
     ):
-        raise ValueError("Kat sayısı tam sayı ve >=2; kat aralığı/hız pozitif; kapı süresi negatif olmayan ve tümü sonlu olmalıdır")
+        raise ValueError(
+            "Kat sayısı tam sayı ve >=2; kat aralığı/hız pozitif; kapı süresi negatif olmayan ve tümü sonlu olmalıdır"
+        )
     kat_n = int(floors)
     h_m = kat_n * spacing
     if durak_sayisi is None:
@@ -97,7 +101,9 @@ def sefer_suresi(
             or stops_value < 1
             or stops_value > kat_n
         ):
-            raise ValueError("Durak sayısı 1 ile kat sayısı arasında tam sayı olmalıdır")
+            raise ValueError(
+                "Durak sayısı 1 ile kat sayısı arasında tam sayı olmalıdır"
+            )
         stops = stops_value
     return 2.0 * h_m / speed + stops * door_time
 
@@ -125,5 +131,7 @@ def tasiyabilirlik(
         or rtt <= 0
         or not (0 < dol <= 1.0)
     ):
-        raise ValueError("Kabin kişi sayısı pozitif tam sayı; RTT pozitif; doluluk (0,1] ve tümü sonlu olmalıdır")
+        raise ValueError(
+            "Kabin kişi sayısı pozitif tam sayı; RTT pozitif; doluluk (0,1] ve tümü sonlu olmalıdır"
+        )
     return kab * dol * 300.0 / rtt

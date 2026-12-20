@@ -173,7 +173,9 @@ def uc_yollu_kvs(
     if not all(math.isfinite(x) for x in (debi, dp_vana, dp_diger, esik)):
         raise ValueError("Debi, basınç kayıpları ve otorite eşiği sonlu olmalıdır")
     if debi <= 0 or dp_vana <= 0 or dp_diger < 0 or not (0 < esik <= 1):
-        raise ValueError("Debi/valf kaybı pozitif; diğer kayıp >=0 ve otorite eşiği (0,1] olmalıdır")
+        raise ValueError(
+            "Debi/valf kaybı pozitif; diğer kayıp >=0 ve otorite eşiği (0,1] olmalıdır"
+        )
     kvs = balans_kv(debi, dp_vana)
     otorite = dp_vana / (dp_vana + dp_diger)
     return kvs, otorite >= esik

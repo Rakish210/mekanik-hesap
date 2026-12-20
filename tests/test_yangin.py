@@ -66,8 +66,10 @@ class TestYangin(unittest.TestCase):
         self.assertAlmostEqual(dolap_debi(5), 200.0)
         self.assertAlmostEqual(dolap_debi(1), 100.0)
         for kwargs in (
-            {"dolap_adet": 0}, {"dolap_adet": -1},
-            {"dolap_adet": 1.5}, {"dolap_adet": True},
+            {"dolap_adet": 0},
+            {"dolap_adet": -1},
+            {"dolap_adet": 1.5},
+            {"dolap_adet": True},
             {"dolap_adet": 2, "es_zaman": 1.5},
             {"dolap_adet": 2, "birim_debi_ldk": float("nan")},
             {"dolap_adet": 2, "birim_debi_ldk": float("inf")},
@@ -124,10 +126,10 @@ class TestYangin(unittest.TestCase):
 
     def test_gazli(self):
         # Genel toplam-basma bagintisi icin ayri cebirsel referans.
-        self.assertAlmostEqual(_gazli_miktar(100.0, 10.0, 0.1), 100.0 * 10.0 / (0.1 * 90.0))
-        m, n = fm200(
-            100.0, konsantrasyon=8.7, ozgul_hacim=0.1373, alan_m2=60.0
+        self.assertAlmostEqual(
+            _gazli_miktar(100.0, 10.0, 0.1), 100.0 * 10.0 / (0.1 * 90.0)
         )
+        m, n = fm200(100.0, konsantrasyon=8.7, ozgul_hacim=0.1373, alan_m2=60.0)
         self.assertTrue(m > 0 and n == 2)
         with self.assertWarns(RuntimeWarning) as fm_warning:
             fm_default, _ = fm200(100.0)
@@ -179,7 +181,10 @@ class TestYangin(unittest.TestCase):
             (100.0, float("inf")),
             (100.0, float("nan")),
         ):
-            with self.subTest(hacim=hacim, faktor=faktor), self.assertRaises(ValueError):
+            with (
+                self.subTest(hacim=hacim, faktor=faktor),
+                self.assertRaises(ValueError),
+            ):
                 co2_miktar(hacim, faktor_kg_m3=faktor)
         self.assertTrue(novec1230(100.0, 5.6, 0.0733) > 0)
 

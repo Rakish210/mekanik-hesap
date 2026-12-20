@@ -95,9 +95,16 @@ def iso_ust_limit(
     """
     n = float(sinif_n)
     if n == 8.5 and str(durum).lower() != "operasyon":
-        raise ValueError("ISO Class 8.5 yalnizca operasyon durumunda uygulanir; durum='operasyon' belirtin")
+        raise ValueError(
+            "ISO Class 8.5 yalnizca operasyon durumunda uygulanir; durum='operasyon' belirtin"
+        )
     d = float(partikul_um)
-    if not math.isfinite(n) or not math.isfinite(d) or not (1 <= n <= 9) or not (0.1 <= d <= 5.0):
+    if (
+        not math.isfinite(n)
+        or not math.isfinite(d)
+        or not (1 <= n <= 9)
+        or not (0.1 <= d <= 5.0)
+    ):
         raise ValueError("sinif 1-9, cap 0.1-5 um olmali")
     size_key = round(d * 10)
     listed_size = abs(d - size_key / 10.0) < 1e-9 and size_key in {1, 2, 3, 5, 10, 50}
@@ -107,9 +114,13 @@ def iso_ust_limit(
         elif n in _ISO_HALF_CLASS_LIMITS:
             limit = _ISO_HALF_CLASS_LIMITS[n].get(size_key)
         else:
-            raise ValueError("ISO sinifi tam sayi veya 0.5 artisli Table E.1 sinifi olmali")
+            raise ValueError(
+                "ISO sinifi tam sayi veya 0.5 artisli Table E.1 sinifi olmali"
+            )
         if limit is None:
-            raise ValueError("ISO 14644-1 bu sinif/parcacik boyutu icin limit tanimlamiyor")
+            raise ValueError(
+                "ISO 14644-1 bu sinif/parcacik boyutu icin limit tanimlamiyor"
+            )
         return limit
     if n.is_integer() or n in _ISO_HALF_CLASS_LIMITS:
         concentration = (10.0**n) * ((0.1 / d) ** 2.08)
@@ -120,12 +131,33 @@ def iso_ust_limit(
 # ISO 14644-1:2015 Annex A, A.4.1/Table A.1.
 # For areas > 1,000 m2, A.4.3/Formula A.1 applies.
 _SAMPLE_LOCATIONS = (
-    (2.0, 1), (4.0, 2), (6.0, 3), (8.0, 4), (10.0, 5),
-    (24.0, 6), (28.0, 7), (32.0, 8), (36.0, 9), (52.0, 10),
-    (56.0, 11), (64.0, 12), (68.0, 13), (72.0, 14), (76.0, 15),
-    (104.0, 16), (108.0, 17), (116.0, 18), (148.0, 19),
-    (156.0, 20), (192.0, 21), (232.0, 22), (276.0, 23),
-    (352.0, 24), (436.0, 25), (636.0, 26), (1000.0, 27),
+    (2.0, 1),
+    (4.0, 2),
+    (6.0, 3),
+    (8.0, 4),
+    (10.0, 5),
+    (24.0, 6),
+    (28.0, 7),
+    (32.0, 8),
+    (36.0, 9),
+    (52.0, 10),
+    (56.0, 11),
+    (64.0, 12),
+    (68.0, 13),
+    (72.0, 14),
+    (76.0, 15),
+    (104.0, 16),
+    (108.0, 17),
+    (116.0, 18),
+    (148.0, 19),
+    (156.0, 20),
+    (192.0, 21),
+    (232.0, 22),
+    (276.0, 23),
+    (352.0, 24),
+    (436.0, 25),
+    (636.0, 26),
+    (1000.0, 27),
 )
 
 
@@ -196,7 +228,9 @@ def isi_nem_yuku(
         or dt < 0
         or dn < 0
     ):
-        raise ValueError("Debi sonlu/pozitif; sıcaklık ve nem farkları sonlu/non-negatif olmalıdır")
+        raise ValueError(
+            "Debi sonlu/pozitif; sıcaklık ve nem farkları sonlu/non-negatif olmalıdır"
+        )
     duy = RHO_HAVA * CP_HAVA * (debi / 3600.0) * dt
     giz = RHO_HAVA * (debi / 3600.0) * (dn / 1000.0) * 2500.0
     return duy, giz

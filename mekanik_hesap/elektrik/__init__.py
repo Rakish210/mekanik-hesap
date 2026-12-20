@@ -53,25 +53,88 @@ def _finite_result(value, name: str = "hesap sonucu"):
                 raise ValueError(f"{name} sonlu araligin disina cikti")
     return value
 
+
 # Bakir iletken tasima akimi, A: PVC, 3 yuklu damar, 70 C iletken,
 # 30 C hava / 20 C zemin referans kosullari. IEC 60364-5-52:2009+A1:2024
 # Tablo B.52.4, referans doseme yontemi B2 (duvarda boru icinde cok damarlı kablo).
 # Bu tek kolon yalnizca on secimdir; duzeltme katsayilari ve tesisat kosullari
 # 523 ve Ek B tablolarina gore ayrica uygulanmalidir.
 _KESIT_AKIM = (
-    (1.5, 15.0), (2.5, 20.0), (4.0, 27.0), (6.0, 34.0),
-    (10.0, 46.0), (16.0, 62.0), (25.0, 80.0), (35.0, 99.0),
-    (50.0, 118.0), (70.0, 149.0), (95.0, 179.0), (120.0, 206.0),
-    (150.0, 225.0), (185.0, 255.0), (240.0, 297.0), (300.0, 339.0),
+    (1.5, 15.0),
+    (2.5, 20.0),
+    (4.0, 27.0),
+    (6.0, 34.0),
+    (10.0, 46.0),
+    (16.0, 62.0),
+    (25.0, 80.0),
+    (35.0, 99.0),
+    (50.0, 118.0),
+    (70.0, 149.0),
+    (95.0, 179.0),
+    (120.0, 206.0),
+    (150.0, 225.0),
+    (185.0, 255.0),
+    (240.0, 297.0),
+    (300.0, 339.0),
 )
 
 # Sigorta/salter anma akim dizisi, A (pratik pano dizisi).
-_ANMA = (6, 10, 13, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3200, 4000, 5000, 6300)
+_ANMA = (
+    6,
+    10,
+    13,
+    16,
+    20,
+    25,
+    32,
+    40,
+    50,
+    63,
+    80,
+    100,
+    125,
+    160,
+    200,
+    250,
+    315,
+    400,
+    500,
+    630,
+    800,
+    1000,
+    1250,
+    1600,
+    2000,
+    2500,
+    3200,
+    4000,
+    5000,
+    6300,
+)
 
 # Trafo standart guc dizisi, kVA.
-_TRAFO = (25, 50, 63, 100, 160, 250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500)
+_TRAFO = (
+    25,
+    50,
+    63,
+    100,
+    160,
+    250,
+    315,
+    400,
+    500,
+    630,
+    800,
+    1000,
+    1250,
+    1600,
+    2000,
+    2500,
+)
 
-_BAKIR_RHO = 0.0225  # ohm.mm2/m, bakır iletken normal servis sıcaklığı (IEC 60364-5-52:2009)
+_BAKIR_RHO = (
+    0.0225  # ohm.mm2/m, bakır iletken normal servis sıcaklığı (IEC 60364-5-52:2009)
+)
 
 
 def yuk_akimi(
@@ -142,7 +205,12 @@ def guc_ucgeni(
     else:
         raise ValueError("bu girdi cifti desteklenmez")
 
-    for supplied, calculated, name in ((p_kw, p, "P"), (s_kva, s, "S"), (q_kvar, q, "Q"), (cosfi, c, "cosfi")):
+    for supplied, calculated, name in (
+        (p_kw, p, "P"),
+        (s_kva, s, "S"),
+        (q_kvar, q, "Q"),
+        (cosfi, c, "cosfi"),
+    ):
         if supplied is not None and not math.isclose(
             _finite_float(supplied, name), calculated, rel_tol=1e-9, abs_tol=1e-9
         ):
@@ -203,19 +271,13 @@ def gerilim_dusumu(
     x_ohm_m = _finite_float(reaktans_ohm_m)
     phase_value = _finite_float(faz)
     if not all(
-        math.isfinite(value)
-        for value in (i, l_m, s, u, cosf, x_ohm_m, phase_value)
+        math.isfinite(value) for value in (i, l_m, s, u, cosf, x_ohm_m, phase_value)
     ):
         raise ValueError("Girişler sonlu sayılar olmalıdır")
-    if (
-        i < 0
-        or l_m < 0
-        or s <= 0
-        or u <= 0
-        or x_ohm_m < 0
-        or not (0 < cosf <= 1.0)
-    ):
-        raise ValueError("Akım/uzunluk negatif olamaz; kesit/gerilim pozitif, cosφ (0,1], X >= 0 olmalıdır")
+    if i < 0 or l_m < 0 or s <= 0 or u <= 0 or x_ohm_m < 0 or not (0 < cosf <= 1.0):
+        raise ValueError(
+            "Akım/uzunluk negatif olamaz; kesit/gerilim pozitif, cosφ (0,1], X >= 0 olmalıdır"
+        )
     if not phase_value.is_integer() or int(phase_value) not in (1, 3):
         raise ValueError("faz 1 veya 3 tam sayısı olmalıdır")
 
@@ -280,7 +342,9 @@ def topraklama_cubugu(
     l_m = _finite_float(boy_m)
     d = _finite_float(cap_mm) / 1000.0
     if rho <= 0 or l_m <= 0 or d <= 0 or d >= l_m:
-        raise ValueError("ozdirenc/uzunluk pozitif olmali ve 0<cap<boy kosulu saglanmali")
+        raise ValueError(
+            "ozdirenc/uzunluk pozitif olmali ve 0<cap<boy kosulu saglanmali"
+        )
     # Tek dikey cubuk icin yaygin Dwight yaklasimi:
     # R = rho/(2*pi*L) * [ln(8L/d) - 1], d cubuk capidir.
     return _finite_result(
@@ -405,7 +469,9 @@ def ups_secimi(
     if not all(math.isfinite(x) for x in (s, t, ver, v, n)):
         raise ValueError("UPS/akü girdileri sonlu sayılar olmalıdır")
     if s <= 0 or t <= 0 or v <= 0 or n <= 0 or not n.is_integer():
-        raise ValueError("yük, süre, akü gerilimi pozitif; seri akü sayısı pozitif tam sayı olmalıdır")
+        raise ValueError(
+            "yük, süre, akü gerilimi pozitif; seri akü sayısı pozitif tam sayı olmalıdır"
+        )
     if not (0 < ver <= 1.0):
         raise ValueError("verim (0,1] aralığında olmalıdır")
     ups = s * 1.25 / 1000.0
@@ -578,7 +644,9 @@ def motor_yol_verme(
     key = str(tip).lower()
     if key not in katsayi:
         raise ValueError("tip dogrudan/yildiz-ucgen/soft/surucu olmali")
-    anma = p * 1000.0 / (math.sqrt(3.0) * u * _finite_float(cosfi) * _finite_float(verim))
+    anma = (
+        p * 1000.0 / (math.sqrt(3.0) * u * _finite_float(cosfi) * _finite_float(verim))
+    )
     return anma, anma * katsayi[key]
 
 

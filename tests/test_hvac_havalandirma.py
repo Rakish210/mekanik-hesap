@@ -60,7 +60,9 @@ class TestHavalandirma(unittest.TestCase):
         )
         self.assertAlmostEqual(result["acik_kapi_debisi_m3_h"], 6804.0)
         self.assertGreater(result["kapali_kapi_kacak_debisi_m3_h"], 0)
-        self.assertGreater(result["yedekli_fan_debisi_m3_h"], result["toplam_debi_m3_h"])
+        self.assertGreater(
+            result["yedekli_fan_debisi_m3_h"], result["toplam_debi_m3_h"]
+        )
         self.assertAlmostEqual(result["kapali_kapi_basinc_kuvveti_N"], 94.5)
         with self.assertRaises(ValueError):
             H.merdiven_basinc_senaryosu(0, 0, 0, 0, 0, 0, 0, 0)

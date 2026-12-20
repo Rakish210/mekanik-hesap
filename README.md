@@ -50,12 +50,15 @@ print(sayac_secimi(6.1))  # G6
 
 ```bash
 ruff check mekanik_hesap tests
+ruff format --check mekanik_hesap tests
+mypy
 coverage run -m pytest -q
 coverage report -m
+coverage json -o coverage.json && python scripts/check_module_coverage.py
 python -m build
 ```
 
-Coverage raporundaki toplam kapsam %85'in altına düştüğünde CI başarısız olur. GitHub Actions bu kontrolleri Python 3.11 ve 3.12 üzerinde çalıştırır.
+Coverage raporundaki toplam kapsam %85'in altına veya herhangi bir kaynak modülünün kapsamı %70'in altına düştüğünde CI başarısız olur. GitHub Actions bu kontrolleri Python 3.11 ve 3.12 üzerinde çalıştırır.
 
 ## Lisans
 

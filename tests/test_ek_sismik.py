@@ -43,7 +43,9 @@ class TestSismik(unittest.TestCase):
     def test_tbdy_hatalar(self):
         for fn in (
             lambda: tbdy_donanim_yuku(0, kat_ivmesi_ms2=2, sds=0.8),
-            lambda: tbdy_donanim_yuku(100, donanim_tipi="bilinmeyen", kat_ivmesi_ms2=2, sds=0.8),
+            lambda: tbdy_donanim_yuku(
+                100, donanim_tipi="bilinmeyen", kat_ivmesi_ms2=2, sds=0.8
+            ),
             lambda: tbdy_donanim_yuku(100, kat_ivmesi_ms2=None, sds=0.8),
         ):
             with self.assertRaises(ValueError):

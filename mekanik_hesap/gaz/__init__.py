@@ -31,7 +31,9 @@ def ttt_toplam(
         if not all(math.isfinite(x) for x in (birim_debi, sayi)):
             raise ValueError("birim tüketim ve adet sonlu olmalıdır")
         if birim_debi < 0 or sayi < 0 or not sayi.is_integer():
-            raise ValueError("birim tüketim negatif olamaz; adet negatif olmayan tam sayı olmalıdır")
+            raise ValueError(
+                "birim tüketim negatif olamaz; adet negatif olmayan tam sayı olmalıdır"
+            )
         satir = birim_debi * sayi
         detay.append(satir)
         toplam += satir
@@ -101,7 +103,9 @@ def isil_genlesme(
     """Isil uzama, metre."""
     uzunluk, katsayi, delta_t = float(Lo), float(a), float(dT)
     if not all(math.isfinite(x) for x in (uzunluk, katsayi, delta_t)):
-        raise ValueError("uzunluk, genleşme katsayısı ve sıcaklık farkı sonlu olmalıdır")
+        raise ValueError(
+            "uzunluk, genleşme katsayısı ve sıcaklık farkı sonlu olmalıdır"
+        )
     if uzunluk <= 0 or katsayi <= 0:
         raise ValueError("uzunluk ve genleşme katsayısı pozitif olmalıdır")
     return uzunluk * katsayi * delta_t
@@ -132,8 +136,15 @@ def konsol_guvenli_mi(F: Union[int, float], Pmax: Union[int, float]) -> bool:
     eccentricity, connection/anchor strength and material resistance are omitted.
     """
     load, capacity = float(F), float(Pmax)
-    if not math.isfinite(load) or not math.isfinite(capacity) or load < 0 or capacity <= 0:
-        raise ValueError("yuk sonlu/non-negatif ve tasima kapasitesi sonlu/pozitif olmali")
+    if (
+        not math.isfinite(load)
+        or not math.isfinite(capacity)
+        or load < 0
+        or capacity <= 0
+    ):
+        raise ValueError(
+            "yuk sonlu/non-negatif ve tasima kapasitesi sonlu/pozitif olmali"
+        )
     return capacity > load
 
 
@@ -179,7 +190,9 @@ def basinc_kaybi(
     if not all(math.isfinite(x) for x in (l_m, debi, cap, basinc, puruz, yerel)):
         raise ValueError("girisler sonlu sayilar olmali")
     if l_m < 0 or debi < 0 or cap <= 0 or basinc <= 0 or puruz < 0 or yerel < 0:
-        raise ValueError("uzunluk/debi/puruzluluk/zeta negatif olamaz; cap ve basinc pozitif olmali")
+        raise ValueError(
+            "uzunluk/debi/puruzluluk/zeta negatif olamaz; cap ve basinc pozitif olmali"
+        )
     rho = gaz_yogunlugu(basinc)
     d = cap / 1000.0
     # Debi normal m3/h -> isletme sartlarinda hiz
@@ -285,6 +298,8 @@ def alarm_zonu(cihaz_adet: int, zon_kapasite: int = 4) -> int:
         or adet_value <= 0
         or kapasite_value <= 0
     ):
-        raise ValueError("cihaz adedi ve zon kapasitesi sonlu pozitif tam sayı olmalıdır")
+        raise ValueError(
+            "cihaz adedi ve zon kapasitesi sonlu pozitif tam sayı olmalıdır"
+        )
     adet, kap = int(adet_value), int(kapasite_value)
     return int(math.ceil(adet / kap))

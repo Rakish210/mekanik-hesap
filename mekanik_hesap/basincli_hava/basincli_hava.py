@@ -38,7 +38,9 @@ def tuketim_toplam(
         or not (0 < esz <= 1.0)
         or kac < 0
     ):
-        raise ValueError("Eşzamanlılık (0,1] aralığında; kaçak payı sonlu ve >=0 olmalıdır")
+        raise ValueError(
+            "Eşzamanlılık (0,1] aralığında; kaçak payı sonlu ve >=0 olmalıdır"
+        )
     return top * esz * (1.0 + kac)
 
 
@@ -82,7 +84,9 @@ def tank_hacmi(
     if not all(math.isfinite(x) for x in (q_m3m, dp, t_dk, p_atm)):
         raise ValueError("Girişler sonlu sayılar olmalıdır")
     if q_m3m <= 0 or dp <= 0 or t_dk <= 0 or p_atm <= 0:
-        raise ValueError("Debi, basınç farkı, süre ve mutlak atmosfer basıncı pozitif olmalıdır")
+        raise ValueError(
+            "Debi, basınç farkı, süre ve mutlak atmosfer basıncı pozitif olmalıdır"
+        )
     return q_m3m * 1000.0 * t_dk * p_atm / dp
 
 
@@ -168,9 +172,7 @@ def basinc_kaybi(
     # flow_parameter = (1-exp(-2*x)) / (f*L/D + 2*x).
     # The right-hand side has a maximum at the critical (choked) condition.
     lo_critical, hi_critical = 0.0, 1.0
-    while 2.0 * hi_critical - math.log(
-        friction_length + 2.0 * hi_critical + 1.0
-    ) < 0.0:
+    while 2.0 * hi_critical - math.log(friction_length + 2.0 * hi_critical + 1.0) < 0.0:
         hi_critical *= 2.0
         if hi_critical > 1024.0:
             raise ValueError("Kritik akış sınırı sayısal aralık dışında")
@@ -184,9 +186,9 @@ def basinc_kaybi(
             hi_critical = mid
 
     x_critical = (lo_critical + hi_critical) / 2.0
-    critical_capacity = (
-        1.0 - math.exp(-2.0 * x_critical)
-    ) / (friction_length + 2.0 * x_critical)
+    critical_capacity = (1.0 - math.exp(-2.0 * x_critical)) / (
+        friction_length + 2.0 * x_critical
+    )
     if flow_parameter > critical_capacity * (1.0 + 1e-12):
         raise ValueError(
             "Debi kritik izotermal akış sınırını aşıyor; çap/basınç yeniden boyutlandırılmalı"
@@ -195,9 +197,7 @@ def basinc_kaybi(
     lo, hi = 0.0, x_critical
     for _ in range(100):
         x_mid = (lo + hi) / 2.0
-        capacity = (1.0 - math.exp(-2.0 * x_mid)) / (
-            friction_length + 2.0 * x_mid
-        )
+        capacity = (1.0 - math.exp(-2.0 * x_mid)) / (friction_length + 2.0 * x_mid)
         if capacity < flow_parameter:
             lo = x_mid
         else:
@@ -206,6 +206,7 @@ def basinc_kaybi(
     x_out = (lo + hi) / 2.0
     p2_pa = p1_pa * math.exp(-x_out)
     return (p1_pa - p2_pa) / 100000.0
+
 
 def kurutucu_secimi(debi_nm3h: float, artirim: float = 0.15) -> float:
     """Kurutucu/filtre kapasitesi, Nm3/h. Kapasite =

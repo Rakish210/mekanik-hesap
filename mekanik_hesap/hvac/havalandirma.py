@@ -124,7 +124,6 @@ def merdiven_basinc(
     return float(kapi_adet) * float(kapi_alan_m2) * float(hiz_ms) * 3600.0
 
 
-
 def duman_plumu_debisi(
     yangin_gucu_kw: Union[int, float],
     yangin_alani_m2: Union[int, float],
@@ -159,21 +158,25 @@ def duman_plumu_debisi(
     if not all(math.isfinite(x) for x in values):
         raise ValueError("Yangın ve plume girdileri sonlu olmalıdır")
     if hrr <= 0 or area_fire <= 0 or z <= 0 or smoke_temp_k <= 0 or pressure <= 0:
-        raise ValueError("HRR, alan, yükseklik, mutlak sıcaklık ve basınç pozitif olmalıdır")
+        raise ValueError(
+            "HRR, alan, yükseklik, mutlak sıcaklık ve basınç pozitif olmalıdır"
+        )
     if not (0 < fraction <= 1.0):
         raise ValueError("Konvektif pay (0,1] aralığında olmalıdır")
 
     diameter = math.sqrt(4.0 * area_fire / math.pi)
     q_conv = hrr * fraction
-    virtual_origin = 0.083 * hrr ** 0.4 - 1.02 * diameter
-    flame_height = 0.235 * hrr ** 0.4 - 1.02 * diameter
+    virtual_origin = 0.083 * hrr**0.4 - 1.02 * diameter
+    flame_height = 0.235 * hrr**0.4 - 1.02 * diameter
 
     if flame_height > 0 and z <= flame_height:
         mass_flow = 0.0056 * q_conv * z / flame_height
     else:
         effective_height = z - virtual_origin
         if effective_height <= 0:
-            raise ValueError("Plume arayüzü Heskestad sanal başlangıcının üzerinde olmalıdır")
+            raise ValueError(
+                "Plume arayüzü Heskestad sanal başlangıcının üzerinde olmalıdır"
+            )
         mass_flow = (
             0.071 * q_conv ** (1.0 / 3.0) * effective_height ** (5.0 / 3.0)
             + 0.00192 * q_conv
@@ -229,24 +232,42 @@ def merdiven_basinc_senaryosu(
     margin = float(yedek_payi)
 
     numeric = (
-        open_width, open_height, open_velocity, leak_area,
-        pressure, door_area, discharge, density, margin,
+        open_width,
+        open_height,
+        open_velocity,
+        leak_area,
+        pressure,
+        door_area,
+        discharge,
+        density,
+        margin,
     )
     if any(not math.isfinite(x) for x in numeric):
         raise ValueError("Kapı ve basınç girdileri sonlu olmalıdır")
     if open_count < 0 or closed_count < 0 or open_count + closed_count == 0:
         raise ValueError("En az bir açık veya kapalı kapı senaryoda bulunmalıdır")
     if open_count and (open_width <= 0 or open_height <= 0 or open_velocity <= 0):
-        raise ValueError("Açık kapı genişliği, yüksekliği ve tasarım hızı pozitif olmalıdır")
+        raise ValueError(
+            "Açık kapı genişliği, yüksekliği ve tasarım hızı pozitif olmalıdır"
+        )
     if closed_count and (leak_area <= 0 or door_area <= 0 or pressure <= 0):
-        raise ValueError("Kapalı kapı adedi varsa kaçak alanı, kapı alanı ve basınç pozitif olmalıdır")
+        raise ValueError(
+            "Kapalı kapı adedi varsa kaçak alanı, kapı alanı ve basınç pozitif olmalıdır"
+        )
     if not (0 < discharge <= 1.0) or density <= 0 or margin < 0:
-        raise ValueError("Cd (0,1], yoğunluk pozitif ve yedek payı negatif olmayan olmalıdır")
+        raise ValueError(
+            "Cd (0,1], yoğunluk pozitif ve yedek payı negatif olmayan olmalıdır"
+        )
 
     open_flow = open_count * open_width * open_height * open_velocity * 3600.0
     leakage_flow = (
-        closed_count * discharge * leak_area * math.sqrt(2.0 * pressure / density) * 3600.0
-        if closed_count else 0.0
+        closed_count
+        * discharge
+        * leak_area
+        * math.sqrt(2.0 * pressure / density)
+        * 3600.0
+        if closed_count
+        else 0.0
     )
     total_flow = open_flow + leakage_flow
     design_flow = total_flow * (1.0 + margin)
@@ -259,6 +280,7 @@ def merdiven_basinc_senaryosu(
         "kapali_kapi_basinc_kuvveti_N": door_pressure_force,
         "hedef_basinc_pa": pressure,
     }
+
 
 def tuvalet_egzoz(
     klozet: int = 1, pisuvar: int = 0, q_klozet: float = 90.0, q_pisuvar: float = 50.0

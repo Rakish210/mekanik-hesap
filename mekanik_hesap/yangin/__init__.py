@@ -36,7 +36,11 @@ def _sonlu_sayi(deger, ad: str, *, sifira_izin: bool = False) -> float:
     except (TypeError, ValueError, OverflowError) as exc:
         raise ValueError(f"{ad} sayisal olmali") from exc
     if not math.isfinite(sonuc) or (sonuc < 0 if sifira_izin else sonuc <= 0):
-        kosul = "sonlu ve sifirdan kucuk olamaz" if sifira_izin else "sonlu ve pozitif olmali"
+        kosul = (
+            "sonlu ve sifirdan kucuk olamaz"
+            if sifira_izin
+            else "sonlu ve pozitif olmali"
+        )
         raise ValueError(f"{ad} {kosul}")
     return sonuc
 
@@ -67,7 +71,7 @@ def _varsayim_uyarisi(fonksiyon: str, varsayilanlar: list[str]) -> None:
             f"{fonksiyon} on hesap varsayimi kullaniliyor: "
             + ", ".join(varsayilanlar)
             + ". Uygulanabilir mevzuat/standart, tehlike sinifi ve proje "
-              "tasarim girdileriyle dogrulayin; gerekiyorsa degerleri acikca girin.",
+            "tasarim girdileriyle dogrulayin; gerekiyorsa degerleri acikca girin.",
             RuntimeWarning,
             stacklevel=3,
         )
@@ -139,7 +143,7 @@ def sprinkler_zon(
 def dolap_debi(
     dolap_adet: int,
     birim_debi_ldk: Union[int, float, None] = None,
-    es_zaman: Union[int, None] = None
+    es_zaman: Union[int, None] = None,
 ) -> float:
     """Yangin dolabi debisi, L/dk; yalnizca on hesap.
 
@@ -310,8 +314,8 @@ def fm200(
             "FM-200 on hesap varsayimi kullaniliyor: "
             + " ve ".join(varsayilanlar)
             + ". Tasarim sicakligi, tehlike/yakit sinifi, uygulanabilir "
-              "standart ve uretici verileriyle dogrulayin; gerekirse "
-              "konsantrasyon ve ozgul_hacmi acikca girin.",
+            "standart ve uretici verileriyle dogrulayin; gerekirse "
+            "konsantrasyon ve ozgul_hacmi acikca girin.",
             RuntimeWarning,
             stacklevel=2,
         )
@@ -384,8 +388,8 @@ def novec1230(
             "FK-5-1-12 on hesap varsayimi kullaniliyor: "
             + " ve ".join(varsayilanlar)
             + ". Tasarim sicakligi, tehlike/yakit sinifi, uygulanabilir "
-              "standart ve uretici verileriyle dogrulayin; gerekirse "
-              "konsantrasyon ve ozgul_hacmi acikca girin.",
+            "standart ve uretici verileriyle dogrulayin; gerekirse "
+            "konsantrasyon ve ozgul_hacmi acikca girin.",
             RuntimeWarning,
             stacklevel=2,
         )

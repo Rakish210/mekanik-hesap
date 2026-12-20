@@ -63,8 +63,12 @@ class TestIsitma(unittest.TestCase):
         self.assertTrue(ok)
         _, ok = I.uc_yollu_kvs(2.0, 0.1, 0.4)
         self.assertFalse(ok)
-        for args in ((2.0, 0.1), (float("nan"), 0.1, 0.2),
-                     (2.0, float("inf"), 0.2), (2.0, 0.1, float("nan"))):
+        for args in (
+            (2.0, 0.1),
+            (float("nan"), 0.1, 0.2),
+            (2.0, float("inf"), 0.2),
+            (2.0, 0.1, float("nan")),
+        ):
             with self.assertRaises(ValueError):
                 I.uc_yollu_kvs(*args)
 

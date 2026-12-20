@@ -76,7 +76,9 @@ class TestTemizOda(unittest.TestCase):
         self.assertAlmostEqual(maco_yuzey_limiti(10.0, 20.0, 100.0, 50.0), 1000.0)
         # Eski parametre açıkça kullanımdan kaldırılır ve MACO kütlesini değiştirmez.
         with self.assertWarns(DeprecationWarning):
-            self.assertAlmostEqual(maco(10.0, 20.0, 100.0, paylasilan_alan_m2=50.0), 50000.0)
+            self.assertAlmostEqual(
+                maco(10.0, 20.0, 100.0, paylasilan_alan_m2=50.0), 50000.0
+            )
         with self.assertRaises(ValueError):
             maco_yuzey_limiti(10.0, 20.0, 100.0, 0.0)
 

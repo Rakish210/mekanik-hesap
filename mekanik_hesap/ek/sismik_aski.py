@@ -33,7 +33,6 @@ ASKI_MESAFE = {
 }
 
 
-
 # TBDY 2018 Bölüm 6, Tablo 6.2: mekanik/elektrik donanım katsayıları.
 # (Be, Re). Sınıf, tasarlanan donanıma ve gerçek bağlantı biçimine göre
 # tasarım mühendisi tarafından seçilmelidir.
@@ -118,20 +117,15 @@ def tbdy_donanim_yuku(
     if connection != "sabit":
         raise ValueError("baglanti_tipi 'sabit' veya 'aski' olmalıdır")
     if donanim_tipi not in TBDY_TABLO_6_2:
-        raise ValueError(
-            "donanim_tipi TBDY_TABLO_6_2 anahtarlarından biri olmalıdır"
-        )
+        raise ValueError("donanim_tipi TBDY_TABLO_6_2 anahtarlarından biri olmalıdır")
     if kat_ivmesi_ms2 is None or sds is None:
         raise ValueError("Sabit bağlantıda kat_ivmesi_ms2 ve sds zorunludur")
 
     a_ie, s_ds = float(kat_ivmesi_ms2), float(sds)
-    if (
-        not math.isfinite(a_ie)
-        or not math.isfinite(s_ds)
-        or a_ie < 0
-        or s_ds <= 0
-    ):
-        raise ValueError("Kat ivmesi sonlu/negatif olmayan, SDS sonlu/pozitif olmalıdır")
+    if not math.isfinite(a_ie) or not math.isfinite(s_ds) or a_ie < 0 or s_ds <= 0:
+        raise ValueError(
+            "Kat ivmesi sonlu/negatif olmayan, SDS sonlu/pozitif olmalıdır"
+        )
 
     be, re = TBDY_TABLO_6_2[donanim_tipi]
     force_calculated = mass * a_ie * be / re
@@ -162,7 +156,13 @@ def sismik_kuvvet(
     karşılaştırma/eğitim amaçlıdır; yeni hesap için tbdy_donanim_yuku() kullanın.
     """
     w, s, i, r = (float(agirlik_kg), float(sds), float(onem), float(rp))
-    if not all(math.isfinite(x) for x in (w, s, i, r)) or w <= 0 or s <= 0 or i <= 0 or r <= 0:
+    if (
+        not all(math.isfinite(x) for x in (w, s, i, r))
+        or w <= 0
+        or s <= 0
+        or i <= 0
+        or r <= 0
+    ):
         raise ValueError("Girdiler sonlu ve pozitif olmalıdır")
     return w * 9.81 * s * i / r
 
