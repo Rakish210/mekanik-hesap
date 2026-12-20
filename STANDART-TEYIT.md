@@ -16,11 +16,11 @@
 | Tekil hedef kayıt | 88 / 88 |
 | Kodda mevcut | 88 / 88 |
 | Testlerde doğrudan fonksiyon çağrısı bulunan | 88 / 88 |
-| Bağımsız matematiksel doğrulama (test örneklerinden ayrı kaynak/elle referans karşılaştırması) | 5 / 88 |
+| Bağımsız matematiksel doğrulama (test örneklerinden ayrı kaynak/elle referans karşılaştırması) | 6 / 88 |
 | Madde/baskı bazında standart doğrulaması | 0 / 88 |
 | Projeye özel kullanım onayı | 0 / 88 |
 
-**P0 mühendislik doğrulaması tamamlanmış değildir.** Test takımında 88 fonksiyonun tamamı doğrudan çağrılmaktadır. Asansör modülündeki `tasiyabilirlik` fonksiyonunun beş dakikalık kapasite bağıntısı ISO 8100-32:2020 Ek D örneğiyle; basınçlı hava modülündeki `tank_hacmi` fonksiyonunun bağıntısı CAGI Compressed Air & Gas Handbook 7. baskı, Bölüm 4, Şekil 4.28 örneğiyle; `boru_capi` fonksiyonunun serbest hava debisi dönüşümü ideal gaz bağıntısıyla; `basinc_kaybi` fonksiyonunun tam izotermal sıkıştırılabilir akış bağıntısı `fluids` teknik dokümantasyonuyla; elektrik modülündeki `gerilim_dusumu` fonksiyonunun normal servis sıcaklığı direnci ve reaktanslı gerilim düşümü bağıntısı ise IEC 60364-5-52:2009 Ek G ve Schneider Electrical Installation Guide formülüyle bağımsız sayısal olarak karşılaştırılmıştır. Bu nedenle matematiksel doğrulama sayısı 5/88'dir. Bu kayıtlar yalnızca belirtilen formül ve örnek girdilerinin matematiksel karşılaştırmasını ifade eder; fonksiyonların tüm tasarım kabullerinin/standart uygunluğunun doğrulandığı anlamına gelmez. Diğer 83 fonksiyon için bağımsız matematiksel doğrulama yapılmamıştır. Madde/baskı bazında Türkiye'deki ulusal kabul ve proje uygunluğu tamamlanmadığından standart doğrulaması ve proje onayı 0/88 olarak kalır.
+**P0 mühendislik doğrulaması tamamlanmış değildir.** Test takımında 88 fonksiyonun tamamı doğrudan çağrılmaktadır. Asansör modülündeki `tasiyabilirlik` fonksiyonunun beş dakikalık kapasite bağıntısı ISO 8100-32:2020 Ek D örneğiyle; basınçlı hava modülündeki `tank_hacmi` fonksiyonunun bağıntısı CAGI Compressed Air & Gas Handbook 7. baskı, Bölüm 4, Şekil 4.28 örneğiyle; `boru_capi` fonksiyonunun serbest hava debisi dönüşümü ideal gaz bağıntısıyla; `basinc_kaybi` fonksiyonunun tam izotermal sıkıştırılabilir akış bağıntısı `fluids` teknik dokümantasyonuyla; elektrik modülündeki `gerilim_dusumu` fonksiyonunun normal servis sıcaklığı direnci ve reaktanslı gerilim düşümü bağıntısı IEC 60364-5-52:2009 Ek G ve Schneider Electrical Installation Guide formülüyle; `ups_secimi` fonksiyonunun akü kapasitesi ise ideal enerji dengesiyle bağımsız sayısal olarak karşılaştırılmıştır. Bu nedenle matematiksel doğrulama sayısı 6/88'dir. UPS karşılaştırması yalnızca sabit güç/nominal DC gerilim/verim varsayımı altındaki `Ah=P*t/(V*η)` aritmetiğini doğrular; deşarj eğrisi, son gerilim, yaşlanma, sıcaklık ve üretici seçimi dahil gerçek akü boyutlandırmasını doğrulamaz. Bu kayıtlar yalnızca belirtilen formül ve örnek girdilerinin matematiksel karşılaştırmasını ifade eder; fonksiyonların tüm tasarım kabullerinin/standart uygunluğunun doğrulandığı anlamına gelmez. Diğer 82 fonksiyon için bağımsız matematiksel doğrulama yapılmamıştır. Madde/baskı bazında Türkiye'deki ulusal kabul ve proje uygunluğu tamamlanmadığından standart doğrulaması ve proje onayı 0/88 olarak kalır.
 
 ## Kapatma şartı
 
@@ -374,6 +374,8 @@ Aşağıdaki iki yardımcı fonksiyon katalogdaki 88 fonksiyonluk teyit listesin
 - **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
 
 #### `ups_secimi`
+- **Bağımsız enerji dengesi kontrolü:** `P=10 000 W` (10 kVA girişte PF=1 kabulü), `t=15/60 h`, `V_{DC}=32×12=384 V`, `η=0,90`; `Ah=P*t/(V_DC*η)=7,233796 Ah`. `tests/test_elektrik.py::TestElektrik.test_ups` sabit referans değeriyle karşılaştırır. Bu, VA değerini W yerine almanın PF=1 varsayımına dayalı üst sınır tahmini olduğunu gösterir; gerçek yük PF'si ve UPS DC giriş karakteristiği ayrıca ele alınmalıdır.
+- **Sınır:** Akü üreticisinin sabit güç deşarj tabloları, son gerilim, sıcaklık, yaşlanma, kapasite rezervi ve seri/paralel batarya düzeni olmadan bu değer gerçek akü seçimi değildir.
 
 - **Kod:** Mevcut. İmza: `def ups_secimi( yuk_va: float, otonomi_dk: float = 15.0, verim: float = 0.9, aku_v: float = 12.0, hucre: float = 32.0, ) -> tuple[float, float]:`
 - **Regresyon testi:** `tests/test_elektrik.py` içinde `ups_secimi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
