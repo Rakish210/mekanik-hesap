@@ -43,6 +43,27 @@ class TestYangin(unittest.TestCase):
         # Hidrant adedi toplam sistem tasarim debisini carpmaz.
         self.assertAlmostEqual(hidrant_hatti(4)[0], 1900.0)
         self.assertAlmostEqual(hidrant_hatti(2, toplam_debi_ldk=2200.0)[0], 2200.0)
+        # Basinc bilesenleri ve hat geometrisi sinir kontrolleri.
+        self.assertAlmostEqual(
+            hidrant_hatti(2, statik_mss=0.0, artik_mss=0.0)[1],
+            hazen_williams_kayip(100.0, 1900.0 * 0.06, 100.0),
+        )
+        for kwargs in (
+            {"toplam_debi_ldk": 0.0},
+            {"toplam_debi_ldk": -1.0},
+            {"toplam_debi_ldk": float("inf")},
+            {"toplam_debi_ldk": float("nan")},
+            {"statik_mss": -0.1},
+            {"statik_mss": float("nan")},
+            {"artik_mss": -0.1},
+            {"artik_mss": float("inf")},
+            {"uzunluk_m": -1.0},
+            {"cap_mm": 0.0},
+        ):
+            with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
+                hidrant_hatti(2, **kwargs)
+        with self.assertRaises((TypeError, ValueError)):
+            hidrant_hatti(1.5)
 
     def test_pompa_depo(self):
         debi, basinc, jokey = pompa_secimi(60.0, 80.0)
