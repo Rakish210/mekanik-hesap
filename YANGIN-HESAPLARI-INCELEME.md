@@ -178,3 +178,17 @@ Ayrica aritmetik tasma sonucu olusabilecek sonsuz/temsil edilemeyen hesap sonucl
 Guncellenen testler Hazen-Williams icin bagimsiz SI sayisal referansi (100 m, 60 m3/h, 100 mm, C=120 -> 5.693569627 mSS), NaN/sonsuz/bool ve tasma durumlarini; diger fonksiyonlarda da girdi sinirlari ve tasma durumlarini kapsar. Bu testlerin CI'da basarili oldugu, ilgili GitHub Actions calismasi tamamlanmadan iddia edilmez.
 
 Modulde 11 public hesap fonksiyonu ve bir private ortak gaz bagintisi bulunur. Bu sayisal dogrulamalar, yangin tesisati standartlarina veya projeye ozel tasarim onayi vermez. Uygulanabilir TS EN/TSE baskilari, mevzuat maddeleri, uretici verileri, hidrolik ag/nozul tasarimi ve yetkin muhendis incelemesi ayri gerekliliklerdir.
+
+## 11. On hesap varsayimlarinin acik uyarilmasi — 20.12.2026
+
+Yangin modulu icinde proje/tehlike sinifina gore secilmesi gereken bazi pratik varsayimlar sessiz varsayilan olmaktan cikarildi. Parametre atlandiginda eski referans degeri korunur ancak RuntimeWarning verilir; kullanici acik deger girdiginde bu varsayim uyarisi uretilmez.
+
+- Hazen-Williams: C=120 celik boru kabulü.
+- Yangin dolabi: 100 L/dk birim debi ve 2 eszamanli dolap.
+- Hidrant hatti: 1900 L/dk BYKHY minimum kabulü ile birlikte, verilmezse 100 m hat, 100 mm cap ve 10 mSS statik yukseklik.
+- Pompa: %1 jokey debi orani.
+- Su deposu: 60 dakika rezerv suresi.
+- FM-200 nozul adedi on tahmini: alan verildiginde, verilmemis kapsama alani icin 30 m2/nozul.
+- Kopuk: 6.5 L/dk/m2 uygulama yogunlugu, 15 dakika sure ve %3 konsantre orani.
+
+Bu degerler standartlarin evrensel zorunlu degerleri degildir. Uyarilar kullaniciyi proje verisi ve uygulanabilir standart/uretici talimatina yonlendirir; fonksiyonlarin on hesap niteligini degistirmez. Varsayilan ve acik girdilerin uyarı davranisi icin test eklendi.

@@ -183,6 +183,35 @@ class TestYangin(unittest.TestCase):
             with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
                 kopuk_konsantresi(**kwargs)
 
+    def test_preliminary_defaults_warn_and_explicit_inputs_do_not(self):
+        default_calls = (
+            lambda: hazen_williams_kayip(100.0, 60.0, 100.0),
+            lambda: dolap_debi(2),
+            lambda: hidrant_hatti(2),
+            lambda: pompa_secimi(60.0, 80.0),
+            lambda: su_deposu(60.0),
+            lambda: kopuk_konsantresi(100.0),
+            lambda: fm200(100.0, 8.7, 0.1373, alan_m2=60.0),
+        )
+        for call in default_calls:
+            with self.subTest(call=call), self.assertWarns(RuntimeWarning):
+                call()
+
+        explicit_calls = (
+            lambda: hazen_williams_kayip(100.0, 60.0, 100.0, c=120.0),
+            lambda: dolap_debi(2, 100.0, 2),
+            lambda: hidrant_hatti(2, 1900.0, 100.0, 100.0, 10.0),
+            lambda: pompa_secimi(60.0, 80.0, 0.01),
+            lambda: su_deposu(60.0, 60.0),
+            lambda: kopuk_konsantresi(100.0, 6.5, 15.0, 0.03),
+            lambda: fm200(100.0, 8.7, 0.1373, nozul_kapsama_m2=30.0, alan_m2=60.0),
+        )
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+            for call in explicit_calls:
+                call()
+        self.assertEqual(caught, [])
+
     def test_errors(self):
         for fn in (
             lambda: sprinkler_debi(0, 1.0),

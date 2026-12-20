@@ -77,6 +77,7 @@ def hazen_williams_kayip(
     """Hazen-Williams boru kaybi, mSS.
 
     hf = 10.67*L*Q^1.852 / (C^1.852*D^4.871); Q m3/s, D m.
+    C verilmezse C=120 celik boru pratik kabulü uyarıyla kullanilir.
     """
     l_m = _sonlu_sayi(uzunluk_m, "uzunluk_m", sifira_izin=True)
     debi = _sonlu_sayi(debi_m3h, "debi_m3h", sifira_izin=True)
@@ -167,7 +168,9 @@ def hidrant_hatti(
     """Hidrant hatti: (toplam_debi_Ldk, yaklasik pompa basinci_mSS).
 
     BYKHY Madde 95(2) minimum toplam sistem tasarim debisini 1900 L/dk
-    ve hidrant cikis basincini 700 kPa olarak tanimlar. Debi hidrant
+    ve hidrant cikis basincini 700 kPa olarak tanimlar. Hat uzunlugu,
+    boru capi ve statik yukseklik verilmezse 100 m, 100 mm ve 10 mSS
+    on kabulleri RuntimeWarning ile kullanilir; proje verileriyle degistirin. Debi hidrant
     adediyle carpilmaz: hidrant_adet yalnizca pozitiflik kontroludur.
     toplam_debi_ldk daha yuksek tehlike sinifi/proje talebi icin acikca
     artirilabilir. Basinc; statik kot + tek hat Hazen-Williams kaybi +
@@ -229,6 +232,7 @@ def su_deposu(
     """Yangin su deposu (rezerv) hacmi, m3. V = Q*t.
 
     Sure kabulu projeye/BYKHY'a gore secilir [STANDART-TEYIT: TS EN 12845, TS EN 671].
+    Sure verilmezse 60 dk yalnizca on kabul olarak uyarıyla kullanilir.
     """
     debi = _sonlu_sayi(debi_m3h, "debi_m3h")
     if sure_dk is None:
@@ -378,7 +382,8 @@ def kopuk_konsantresi(
     """Kopuk konsantresi miktari, L. V = A*q*t*oran.
 
     Uygulama yogunlugu, sure ve karisim orani tehlike sinifina gore
-    secilir [STANDART-TEYIT: TS EN 12845, TS EN 671].
+    secilir [STANDART-TEYIT: ilgili urun/uygulama standardi]. Parametreler
+    verilmezse 6.5 L/dk/m2, 15 dk ve %3 yalnizca on kabul olarak uyarıyla kullanilir.
     """
     alan = _sonlu_sayi(alan_m2, "alan_m2")
     varsayilanlar = []
