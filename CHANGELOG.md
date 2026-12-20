@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Yol haritasi adim 5: birim sistemi karari `docs/BIRIM-SISTEMI.md` ile kaydedildi (sonek konvansiyonu; pint reddedildi). `scripts/birim_denetimi.py` yeni birim soneksiz public parametreleri CI'da reddeder; eski ~230 kayit `docs/birim-taban.txt` ile dondurulmustur.
+
 - Yol haritasi adim 4: dokumanlar `docs/` altina tasindi (KATALOG, STANDART-TEYIT, IZLENEBILIRLIK-MATRISI, *-INCELEME). Tum referanslar guncellendi.
 - `docs/DURUM.md` `scripts/durum_raporu.py` ile katalog, fonksiyon ve isaretli modul sayilarindan uretilir; katalog basligindaki sayilar madde sayisiyla dogrulanir. README'deki elle yazilmis sayilar kaldirildi (eski '211 fonksiyon' tahmini yerine olculen 213). CI `--check` ile guncelligi denetler.
 

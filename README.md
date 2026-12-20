@@ -63,4 +63,5 @@ MIT. Ayrıntılar için `LICENSE` dosyasına bakın.
 
 1. Her modül, dayandığı standardı dosya başında belirtir (örnek: `TS EN 12831`, `TS 7363`). Bilinmeyen standart uydurulmaz; `[STANDART-TEYIT]` ifadesi kullanılır.
 2. Site içeriği veya site kodu depoya kopyalanmaz. Harici sitelerden metin, tablo ya da formül bloğu alınmaz. Yalnızca hesap adı listelenir; formül bağımsız bir kaynaktan (standart veya kaynak kitap) yeniden yazılır.
-3. Her hesap fonksiyonunda açıklama metni (docstring), birim bilgisi, en az bir test ve bağımsız referans örneği bulunmalıdır.
+3. Birimli parametreler birim soneki tasir (`docs/BIRIM-SISTEMI.md`).
+4. Her hesap fonksiyonunda açıklama metni (docstring), birim bilgisi, en az bir test ve bağımsız referans örneği bulunmalıdır.
