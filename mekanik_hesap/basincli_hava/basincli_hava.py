@@ -1,9 +1,11 @@
-"""Basincli hava hesaplari (KATALOG.md 10. baslik, 4 hesap).
+"""Basınçlı hava ön hesapları (KATALOG.md 10. başlık).
 
-Dayanak: ISO 1217 (kompresor hacimsel debi deneyi),
-TS EN 1012 (kompresor guvenligi). Tuketim toplama, tank ve
-boru bagintilari genel muhendislik esaslidir; eszamanlilik ve
-kayip kabulleri pratik [STANDART-TEYIT: TS EN 13443, ISO 8573].
+ISO 1217 kompresör debi performans deneyini, ISO 8573 ise basınçlı hava
+kalite sınıflarını ele alır; bu standartlar aşağıdaki tank hacmi
+yaklaşımının doğrudan formül kaynağı değildir. Tankın kesintili tüketim
+için kaba hacim hesabı CAGI Compressed Air & Gas Handbook, 7. baskı,
+2021, Bölüm 4'teki serbest hava/izin verilen basınç düşümü bağıntısına
+dayanır. Borulama ve nihai ekipman seçimi ayrıca mühendislik hesabı ister.
 """
 
 import math
@@ -46,13 +48,34 @@ def tank_hacmi(
     bos_sure_dk: float = 2.0,
     p_atm_bar: float = 1.0,
 ) -> float:
-    """Hava tanki hacmi, L. V = Q*t*Patm/dp pratik bagintisi
-    [STANDART-TEYIT: TS EN 13443, ISO 8573]."""
-    q_m3m, dp = float(debi_m3min), float(dp_bar)
+    """Kesintili hava tüketimi için tank hacmi ön tahmini, L.
+
+    V = Q_free * t * P_atm / ΔP * 1000
+
+    debi_m3min serbest hava tüketimidir [m³/min]; dp_bar tankın izin
+    verilen basınç farkıdır (P1-P2) [bar]; bos_sure_dk [min];
+    p_atm_bar mutlak atmosfer/referans basıncıdır [bar(a)].
+    Varsayılan 1,0 bar yaklaşık kabuldür; rakım ve gerçek referans
+    koşulları için p_atm_bar açıkça verilmelidir.
+
+    İdeal gaz ve yaklaşık sabit sıcaklık varsayılır; boşalma süresince
+    kompresörden tanka hava beslenmediği kabul edilir. Kompresör aynı
+    anda besleme yapıyorsa talep debisi ile besleme debisinin net açığı
+    kullanılmalıdır. Bu hesap basınçlı kap tasarımı, çevrim sıklığı veya
+    basınçlı kap mevzuat uygunluğu değildir.
+
+    Kaynak: CAGI Compressed Air & Gas Handbook, 7. baskı (2021),
+    Bölüm 4, Şekil 4.27 ve Şekil 4.28 örneği.
+    """
+    q_m3m = float(debi_m3min)
+    dp = float(dp_bar)
     t_dk = float(bos_sure_dk)
-    if q_m3m <= 0 or dp <= 0 or t_dk <= 0:
-        raise ValueError("girisler pozitif olmali")
-    return q_m3m * 1000.0 * t_dk * float(p_atm_bar) / dp
+    p_atm = float(p_atm_bar)
+    if not all(math.isfinite(x) for x in (q_m3m, dp, t_dk, p_atm)):
+        raise ValueError("Girişler sonlu sayılar olmalıdır")
+    if q_m3m <= 0 or dp <= 0 or t_dk <= 0 or p_atm <= 0:
+        raise ValueError("Debi, basınç farkı, süre ve mutlak atmosfer basıncı pozitif olmalıdır")
+    return q_m3m * 1000.0 * t_dk * p_atm / dp
 
 
 def boru_capi(
