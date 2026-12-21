@@ -144,7 +144,10 @@ class TestMesafe(unittest.TestCase):
                 ("boylam2", lambda x: mesafe.kus_ucusu_km(41.0, 29.0, 39.9, x)),
                 ("yol_mesafesi", lambda x: mesafe.yol_mesafesi(x)),
                 ("seyahat_suresi", lambda x: mesafe.seyahat_suresi(x)),
-                ("yol_katsayi", lambda x: mesafe.sehir_mesafesi("istanbul", "ankara", x)),
+                (
+                    "yol_katsayi",
+                    lambda x: mesafe.sehir_mesafesi("istanbul", "ankara", x),
+                ),
             ):
                 with (
                     self.subTest(field=name, value=value),
@@ -197,7 +200,10 @@ class TestBepKarbon(unittest.TestCase):
             for name, function in (
                 ("karbon_emisyon_tuketim", lambda x: bep_karbon.karbon_emisyon(x)),
                 ("birincil_tuketim", lambda x: bep_karbon.birincil_enerji(x)),
-                ("birincil_katsayi", lambda x: bep_karbon.birincil_enerji(10.0, cevrim=x)),
+                (
+                    "birincil_katsayi",
+                    lambda x: bep_karbon.birincil_enerji(10.0, cevrim=x),
+                ),
                 ("emisyon_faktor", lambda x: bep_karbon.karbon_emisyon(10.0, faktor=x)),
                 ("gosterge_deger", lambda x: bep_karbon.birim_alan_gosterge(x, 10.0)),
                 ("gosterge_alan", lambda x: bep_karbon.birim_alan_gosterge(10.0, x)),
