@@ -2,12 +2,14 @@
 
 import math
 import unittest
+import warnings
 
 from mekanik_hesap.ek.sismik_aski import (
     aski_tasarim_yuku,
     max_aski_mesafe,
     sismik_kuvvet,
     tbdy_donanim_yuku,
+    TBDY_TABLO_6_2,
 )
 
 
@@ -63,6 +65,57 @@ class TestSismik(unittest.TestCase):
         self.assertAlmostEqual(result["yatay_alt_sinir_N"], 0.3 * 100.0 * 0.8 * 9.80665)
         self.assertEqual(result["yatay_tasarim_N"], result["yatay_alt_sinir_N"])
         self.assertEqual((result["Be"], result["Re"]), (1.0, 2.5))
+
+    def test_tbdy_resmi_tablosundaki_20_katsayi_kaydi(self):
+        expected = {
+            "sac_metal_hvac": [2.5, 6.0],
+            "esnek_malzeme_mekanik": [1.0, 2.5],
+            "motor_pompa_kompresor": [1.0, 2.5],
+            "asansor": [1.0, 2.5],
+            "jenerator_transformator": [1.0, 2.5],
+            "ince_sac_kontrol_paneli": [2.5, 6.0],
+            "haberlesme_bilgisayar_kontrol": [1.0, 2.5],
+            "cati_baca_kule_agirlik_merkezi_alti": [2.5, 3.0],
+            "cati_baca_kule_agirlik_merkezi_ustu": [1.0, 2.5],
+            "aydinlatma": [1.0, 1.5],
+            "diger_mekanik_elektrik": [1.0, 1.5],
+            "titreşim_yalitimi_uygulanmis": [2.5, 2.5],
+            "icinden_yalitilmis": [2.5, 2.0],
+            "yalitimli_aski_sistemi": [2.5, 2.5],
+            "dusuk_sekil_degistirme_borusu": [2.5, 3.0],
+            "yuksek_sekil_degistirme_kaynakli_kanal": [2.5, 9.0],
+            "yuksek_sekil_degistirme_mekanik_baglantili_kanal": [2.5, 6.0],
+            "dusuk_sekil_degistirme_kanal": [2.5, 3.0],
+            "rijit_baglanti_su_borusu_kablo_tavasi": [1.0, 2.5],
+            "asili_kablo_tavasi": [2.5, 6.0],
+        }
+        self.assertEqual(TBDY_TABLO_6_2, expected)
+
+    def test_tbdy_eq_61_hesaplanan_yuk_alt_siniri_asar(self):
+        result = tbdy_donanim_yuku(
+            agirlik_kg=100.0,
+            donanim_tipi="sac_metal_hvac",
+            kat_ivmesi_ms2=10.0,
+            sds=0.8,
+            bina_onem=1.0,
+        )
+        self.assertAlmostEqual(result["yatay_hesap_N"], 100.0 * 10.0 * 2.5 / 6.0)
+        self.assertGreater(result["yatay_hesap_N"], result["yatay_alt_sinir_N"])
+        self.assertEqual(result["yatay_tasarim_N"], result["yatay_hesap_N"])
+
+    def test_tbdy_implicit_defaults_emit_warnings(self):
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+            result = tbdy_donanim_yuku(
+                agirlik_kg=100.0,
+                kat_ivmesi_ms2=10.0,
+                sds=0.8,
+            )
+        self.assertEqual(len(caught), 2)
+        self.assertTrue(all(item.category is RuntimeWarning for item in caught))
+        self.assertTrue(any("donanim_tipi" in str(item.message) for item in caught))
+        self.assertTrue(any("bina_onem" in str(item.message) for item in caught))
+        self.assertAlmostEqual(result["yatay_hesap_N"], 100.0 * 10.0 / 1.5)
 
     def test_tbdy_asili_baglanti(self):
         result = tbdy_donanim_yuku(100.0, baglanti_tipi="aski")
