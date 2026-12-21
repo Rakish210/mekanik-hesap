@@ -26,6 +26,8 @@ Bu bölüm, `mekanik_hesap/medikal/__init__.py` içindeki altı hesap girişinin
 | `medikal_boru_capi` | `Q=60 L/dk=0,001 m³/s, v=8 m/s` | `d=√(4×0,001/(π×8))=12,6156626101 mm` | Sabit sayısal referansla uyumlu |
 | `zon_vana` | `45 priz, azami 20 priz/zon` | `ceil(45/20)=3 zon` | Tamsayı paketleme hesabı uyumlu |
 
+**Varsayılan kullanım güvenliği:** Oksijen/vakum/medikal hava eşzamanlılıkları; manifold otonomisi ve tüp kabulleri; boru hızı; zon başına priz sınırı kullanıcı tarafından verilmezse artık RuntimeWarning oluşur. Değerler bu aşamada aritmetik geriye uyumluluk için korundu; uyarı, bunların HTM/ISO/TSE normatif değeri olduğunu göstermez.
+
 **Fiziksel uygulama sınırı:** Manifold hesabı gerçek gaz sıkıştırılabilirliği (`Z`), dolum sıcaklığı, mutlak/gösterge basınç ayrımı ve kullanılabilir artık basıncı içermez. Boru çapı bağıntısı, debinin gerçek hat basıncı/sıcaklığı koşullarına ait hacimsel debi olduğunu varsayar; normal koşullarda verilen debiyi hatta dönüştürmez ve basınç kaybı hesaplamaz. Diğer debi fonksiyonlarında birim priz debileri ile `f=0,3` katsayısı salt giriş varsayımlarıdır.
 
 **Sonuç:** Altı fonksiyonun basit aritmetik/formül uygulaması örnek girdilerinde tutarlıdır. Bu, yayımlı normatif bir örnekle bağımsız doğrulama değildir; HTM 02-01:2026 Part A, ISO 7396-1'in geçerli baskısı/değişiklikleri ve Türkiye'deki TS/TS EN benimsemesi madde/tablo bazında henüz incelenmemiştir. Ayrıntılı varsayım ve standart sınırları için `STANDART-TEYIT.md` içindeki medikal gaz kaydına bakın.
