@@ -1,5 +1,6 @@
 """Ek: yagmur agi testleri."""
 
+import math
 import unittest
 
 from mekanik_hesap.ek.yagmur_3d import (
@@ -11,6 +12,27 @@ from mekanik_hesap.ek.yagmur_3d import (
 
 
 class TestYagmur(unittest.TestCase):
+    def test_nonfinite_and_boolean_inputs_are_rejected(self):
+        invalid = (math.nan, math.inf, -math.inf, True)
+        for value in invalid:
+            for function in (
+                lambda x: cati_debisi(x, 150.0),
+                lambda x: cati_debisi(100.0, x),
+                lambda x: suzgec_dagilimi([x], 150.0),
+                yagmur_boru_capi,
+                lambda x: ag_hesabi([x], 150.0),
+            ):
+                with self.subTest(value=value, function=function), self.assertRaises(
+                    ValueError
+                ):
+                    function(value)
+
+    def test_overflow_results_are_rejected(self):
+        with self.assertRaises(ValueError):
+            cati_debisi(1e308, 1e308)
+        with self.assertRaises(ValueError):
+            ag_hesabi([1e308, 1e308], 1e308)
+
     def test_debi(self):
         self.assertAlmostEqual(cati_debisi(360, 150), 15.0)
 
