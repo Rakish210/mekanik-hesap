@@ -50,11 +50,15 @@ def tuketim_toplam(
     if not (0 < esz <= 1.0):
         raise ValueError("eszamanlilik (0,1] araliginda olmali")
     return sonuc_sonlu(top * esz * (1.0 + kac), "toplam hava ihtiyaci")
+
+
 def kompresor_secimi(ihtiyac_nm3h: float, yedek_pay: float = 0.1) -> float:
     """Kompresor kapasitesi, Nm3/h. Kapasite = ihtiyac*(1+yedek)."""
     ihtiyac = pozitif(ihtiyac_nm3h, "ihtiyac_nm3h")
     yedek = negatif_olmayan(yedek_pay, "yedek_pay")
     return sonuc_sonlu(ihtiyac * (1.0 + yedek), "kompresor kapasitesi")
+
+
 def tank_hacmi(
     debi_m3min: float,
     dp_bar: float = 1.0,
@@ -76,6 +80,8 @@ def tank_hacmi(
         "tank hacmi payi",
     )
     return sonuc_sonlu(numerator / pressure_drop, "tank hacmi")
+
+
 def boru_capi(
     debi_m3h: float, hiz_ms: float = 10.0, p_mutlak_bar: float = 8.0
 ) -> float:
@@ -90,9 +96,7 @@ def boru_capi(
     absolute_pressure = pozitif(p_mutlak_bar, "p_mutlak_bar")
     p_ref = 1.01325
     free_flow = flow / 3600.0
-    line_flow = sonuc_sonlu(
-        free_flow * p_ref / absolute_pressure, "hat hava debisi"
-    )
+    line_flow = sonuc_sonlu(free_flow * p_ref / absolute_pressure, "hat hava debisi")
     if line_flow <= 0:
         raise ValueError("hat hava debisi sayisal hassasiyet araliginda sifira dustu")
     diameter_area = sonuc_sonlu(
@@ -101,6 +105,8 @@ def boru_capi(
     if diameter_area <= 0:
         raise ValueError("boru capi alan terimi pozitif olmali")
     return sonuc_sonlu(math.sqrt(diameter_area) * 1000.0, "basincli hava boru capi")
+
+
 def basinc_kaybi(
     uzunluk_m: float,
     cap_mm: float,
@@ -183,9 +189,7 @@ def basinc_kaybi(
 
     for _ in range(100):
         mid = (lo_critical + hi_critical) / 2.0
-        residual = 2.0 * mid - math.log(
-            friction_length + 2.0 * mid + 1.0
-        )
+        residual = 2.0 * mid - math.log(friction_length + 2.0 * mid + 1.0)
         if residual < 0.0:
             lo_critical = mid
         else:
@@ -193,8 +197,7 @@ def basinc_kaybi(
 
     x_critical = (lo_critical + hi_critical) / 2.0
     critical_capacity = sonuc_sonlu(
-        (1.0 - math.exp(-2.0 * x_critical))
-        / (friction_length + 2.0 * x_critical),
+        (1.0 - math.exp(-2.0 * x_critical)) / (friction_length + 2.0 * x_critical),
         "kritik akis kapasitesi",
     )
     if flow_parameter > critical_capacity * (1.0 + 1e-12):
@@ -205,9 +208,7 @@ def basinc_kaybi(
     lo, hi = 0.0, x_critical
     for _ in range(100):
         x_mid = (lo + hi) / 2.0
-        capacity = (
-            1.0 - math.exp(-2.0 * x_mid)
-        ) / (friction_length + 2.0 * x_mid)
+        capacity = (1.0 - math.exp(-2.0 * x_mid)) / (friction_length + 2.0 * x_mid)
         if capacity < flow_parameter:
             lo = x_mid
         else:
@@ -221,6 +222,8 @@ def basinc_kaybi(
         (inlet_pressure - outlet_pressure) / 100000.0,
         "basinc kaybi",
     )
+
+
 def kurutucu_secimi(debi_nm3h: float, artirim: float = 0.15) -> float:
     """Kurutucu/filtre kapasitesi, Nm3/h. Kapasite = debi*(1+artirim)."""
     flow = pozitif(debi_nm3h, "debi_nm3h")
