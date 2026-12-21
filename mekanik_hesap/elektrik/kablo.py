@@ -52,7 +52,7 @@ def yuk_akimi(
 def kablo_kesit(akim_a: float) -> float:
     """Kablo kesit ön secimi, mm2. Akimi karsilayan ilk B2 referans kesiti.
 
-    Tasima akimi dizisi IEC 60364-5-52:2009+A1:2024 Tablo B.52.4,
+    Taşıma akımı dizisi IEC 60364-5-52:2009+A1:2024 Tablo B.52.4,
     PVC/3 yüklü damar/B2 referans kosullariyla eslestirilir. Ortam sıcaklığı,
     gruplanma, döşeme, toprak termal ozdirenci, harmonikler ve diğer düzeltme
     katsayıları uygulanmadığından bu tek basina kablo secimi değildir.
