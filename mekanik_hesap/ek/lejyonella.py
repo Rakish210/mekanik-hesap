@@ -1,17 +1,17 @@
-"""Lejyonella risk skoru ve onlemler (docs/KATALOG.md Ek, 5. hesap).
+"""Lejyonella risk skoru ve önlemler (docs/KATALOG.md Ek, 5. hesap).
 
-Dayanak: HTM 04-01 (sicak/soguk su guvenligi prensipleri).
-Skor agirliklari pratik [STANDART-TEYIT]; sahada su guvenlik
+Dayanak: HTM 04-01 (sıcak/soğuk su güvenliği prensipleri).
+Skor ağırlıkları pratik [STANDART-TEYIT]; sahada su güvenlik
 plani esastir.
 """
 
 from mekanik_hesap._dogrulama import negatif_olmayan, sonlu_sayi, sonuc_sonlu
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
-# Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
-# uygulama kararlarinda kullanilmamalidir (bkz. docs/STANDART-TEYIT.md).
+# Standart madde/baskı teyidi ve proje onayı tamamlanmadı; üretim veya
+# uygulama kararlarında kullanılmamalıdır (bkz. docs/STANDART-TEYIT.md).
 
-# Skor -> seviye esikleri [STANDART-TEYIT]
+# Skor -> seviye eşikleri [STANDART-TEYIT]
 SEVIYE = ((34, "dusuk"), (66, "orta"), (100, "yuksek"))
 
 
@@ -22,8 +22,8 @@ def risk_skoru(
 ) -> tuple[float, str]:
     """Risk skoru -> (skor 0-100, seviye).
 
-    Sicaklik: 25-45 C yuksek risk; <20 veya >60 dusuk.
-    Bekleme >7 gun ve dead-leg >2 m skoru artirir.
+    Sicaklik: 25-45 C yüksek risk; <20 veya >60 düşük.
+    Bekleme >7 gün ve dead-leg >2 m skoru artirir.
     """
     t = sonlu_sayi(sicaklik_c, "sicaklik_c")
     bek = negatif_olmayan(bekleme_gun, "bekleme_gun")
@@ -52,19 +52,19 @@ def risk_skoru(
 
 
 def onlem_listesi(seviye: str) -> list[str]:
-    """Seviyeye gore onlem listesi (HTM 04-01 prensipleri)."""
+    """Seviyeye göre önlem listesi (HTM 04-01 prensipleri)."""
     level = str(seviye).strip().lower()
     if level not in ("dusuk", "orta", "yuksek"):
         raise ValueError(f"bilinmeyen seviye: {seviye!r}")
-    onlem = ["sicak su >=60 C, dagitim >=55 C tut", "dead-legleri kaldir veya kisalt"]
+    onlem = ["sıcak su >=60 C, dağıtım >=55 C tut", "dead-legleri kaldir veya kisalt"]
     if level in ("orta", "yuksek"):
         onlem += [
-            "haftalik dusuk kullanimli uclari purge et",
-            "soguk su <20 C tut, izolasyonu kontrol et",
+            "haftalık düşük kullanimli uçları purge et",
+            "soğuk su <20 C tut, izolasyonu kontrol et",
         ]
     if level == "yuksek":
         onlem += [
             "termal dezenfeksiyon uygula ve numune al",
-            "su guvenlik planini gozden gecir",
+            "su güvenlik planini gözden geçir",
         ]
     return onlem
