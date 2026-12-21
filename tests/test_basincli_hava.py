@@ -120,6 +120,7 @@ class TestBasincliHava(unittest.TestCase):
             lambda: tank_hacmi(1e308, 1e-308, 1e308, 1e308),
             lambda: boru_capi(1e308, hiz_ms=1e-308, p_mutlak_bar=1e-308),
             lambda: basinc_kaybi(100.0, 0.001, 1e308, 1e-308),
+            lambda: basinc_kaybi(100.0, 50.0, 1e-200, 8.0),
             lambda: kurutucu_secimi(1e308, 1e308),
         ):
             with self.assertRaises(ValueError):
