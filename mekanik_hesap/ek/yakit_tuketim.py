@@ -36,7 +36,7 @@ def saatlik_tuketim(
     fuel = str(yakit).strip().lower()
     if hu_kwh is None:
         if fuel not in YAKIT_HU:
-            raise ValueError(f"bilinmeyen yakıt: {yakıt!r}")
+            raise ValueError(f"bilinmeyen yakıt: {fuel!r}")
         heating_value = pozitif(YAKIT_HU[fuel]["hu"], "tablo Hu")
         unit = str(YAKIT_HU[fuel]["tuketim_birim"])
     else:
