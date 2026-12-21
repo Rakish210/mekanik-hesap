@@ -1,38 +1,37 @@
-# Birim sistemi karari
+# Birim sistemi kararı
 
-**Durum:** Kabul edildi (sonek konvansiyonu + baseline ratchet).
+**Durum:** Kabul edildi (sonek uzlaşımı + başlangıç tabanı denetimi).
 
 ## Karar
 
-1. **Birim sonek konvansiyonu.** Dimensional (birimli) bir public parametrenin
-   adi, birimini belirten bir sonekle bitmeli veya bu soneki icermelidir:
+1. **Birim soneki uzlaşımı.** Boyutlu (birimli) bir public parametrenin adı, birimini belirten bir sonekle bitmeli veya bu soneki içermelidir:
    `debi_m3h`, `alan_m2`, `hiz_ms`, `dt_k`, `cap_mm`, `guc_kw`, `sure_dk`.
-   Gecerli birim tokenleri `scripts/birim_denetimi.py` icindeki
-   `BIRIM_TOKENLERI` kumesinde tanimlidir.
-2. **pint reddedildi.** Gerekce: yeni calisma zamani bagimliligi getirir,
-   her cagrida birim nesnesi zorunlu kilar (kirici API degisikligi) ve bu
-   kod tabaninda birim soneki zaten yaygindir. Sonek konvansiyonu, mevcut
-   API'yi bozmadan ayni hata sinifini (yanlis birim) gorunur kilar.
-3. **Dahili hesap.** Her hesap fonksiyonu kendi girdi/cikti birimlerini
-   docstring'de ve parametre adinda belirtir. Birim donusumleri
-   `mekanik_hesap.units.convert` ile yapilir; sicaklik icin `c_to_k` /
-   `k_to_c` kullanilir (fark ve mutlak deger karisikligi onlenir).
-4. **Boyutsuz parametreler** (verim, cosfi, Re, adet, sayi, n gibi) birim
-   soneki tasimak zorunda degildir. Adlari aciklayici olmali ve docstring'de
+   Geçerli birim belirteçleri `scripts/birim_denetimi.py` içindeki
+   `BIRIM_TOKENLERI` kümesinde tanımlıdır.
+2. **pint reddedildi.** Gerekçe: yeni çalışma zamanı bağımlılığı getirir,
+   her çağrıda birim nesnesi zorunlu kılar (kırıcı API değişikliği) ve bu
+   kod tabanında birim soneki zaten yaygındır. Sonek uzlaşımı, mevcut
+   API'yi bozmadan aynı hata sınıfını (yanlış birim) görünür kılar.
+3. **Dahili hesap.** Her hesap fonksiyonu kendi girdi/çıktı birimlerini
+   docstring'de ve parametre adında belirtir. Birim dönüşümleri
+   `mekanik_hesap.units.convert` ile yapılır; sıcaklık için `c_to_k` /
+   `k_to_c` kullanılır (fark ve mutlak değer karışıklığı önlenir).
+4. **Boyutsuz parametreler** (verim, cosfi, Re, adet, sayı, n gibi) birim
+   soneki taşımak zorunda değildir. Adları açıklayıcı olmalı ve docstring'de
    "boyutsuz" belirtilmelidir.
 
-## Ratchet (baseline) denetimi
+## Artımlı taban (baseline) denetimi
 
 - `scripts/birim_denetimi.py`, birim soneki olmayan public parametreleri
-  listeler. Liste `docs/birim-taban.txt` ile karsilastirilir.
-- Tabanda olmayan yeni bir ihlal CI'da hata verir.
-- Taban, bilincli olarak `python scripts/birim_denetimi.py --update` ile
-  yeniden yazilir. Bu degisiklik kod incelemesinde gorunur olmalidir.
-- Taban kucultulmelidir: artik sonek tasiyan kayitlar denetim ciktisinda
+  listeler. Liste `docs/birim-taban.txt` ile karşılaştırılır.
+- Taban dışı yeni bir ihlal CI'da hata verir.
+- Taban, bilinçli olarak `python scripts/birim_denetimi.py --update` ile
+  yeniden yazılır. Bu değişiklik kod incelemesinde görünür olmalıdır.
+- Taban küçültülmelidir: artık sonek taşıyan kayıtlar denetim çıktısında
   "tabandan silinebilir" olarak bildirilir.
 
-## Kapsam disi
+## Kapsam dışı
 
-- Mevcut ~230 eski parametrenin (`Q`, `P`, `Dmm`, `t_soguk`, `kisi` vb.)
-  yeniden adlandirilmasi bu adimda yapilmadi. Bu kirici bir degisikliktir
-  ve sonraki bir surumde (0.x) deprecation uyarisi ile yapilmalidir.
+- Mevcut yaklaşık 230 eski parametrenin (`Q`, `P`, `Dmm`, `t_soguk`, `kisi` vb.)
+  yeniden adlandırılması bu adımda yapılmadı. Bu kırıcı bir değişikliktir
+  ve sonraki bir sürümde (0.x) deprecation uyarısı ile yapılmalıdır.
