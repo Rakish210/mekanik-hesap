@@ -23,7 +23,7 @@ from mekanik_hesap._dogrulama import (
 )
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
-# Standart madde/baskı teyidi ve proje onayı tamamlanmadi; üretim veya
+# Standart madde/baskı teyidi ve proje onayı tamamlanmadı; üretim veya
 # uygulama kararlarında kullanılmamalıdır (bkz. docs/STANDART-TEYIT.md).
 
 # Yaygın nominal eşleştirmelerden oluşan sınırlı ön seçim listesi; standartta zorunlu/tam liste değildir.
