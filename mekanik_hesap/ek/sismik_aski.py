@@ -95,7 +95,9 @@ def tbdy_donanim_yuku(
     be_raw, re_raw = TBDY_TABLO_6_2[donanim_tipi]
     be = pozitif(be_raw, "Be")
     re = pozitif(re_raw, "Re")
-    force_calculated = sonuc_sonlu(mass * a_ie * be / re, "hesaplanan yatay deprem yuku")
+    force_calculated = sonuc_sonlu(
+        mass * a_ie * be / re, "hesaplanan yatay deprem yuku"
+    )
     force_minimum = sonuc_sonlu(
         0.3 * mass * importance * s_ds * 9.80665,
         "yatay deprem yuku alt siniri",
@@ -148,9 +150,7 @@ def aski_tasarim_yuku(
     weight = pozitif(agirlik_kg, "agirlik_kg")
     vertical = sonuc_sonlu(weight * 9.81, "aski dusey yuku")
     horizontal = sismik_kuvvet(agirlik_kg, sds, onem, rp)
-    resultant = sonuc_sonlu(
-        math.hypot(vertical, horizontal), "aski bileske yuku"
-    )
+    resultant = sonuc_sonlu(math.hypot(vertical, horizontal), "aski bileske yuku")
     return vertical, horizontal, resultant
 
 
