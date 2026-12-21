@@ -10,6 +10,14 @@ standart uydurulmaz.
 import math
 
 from mekanik_hesap import _veri
+from mekanik_hesap._dogrulama import (
+    negatif_olmayan,
+    pozitif,
+    pozitif_tam_sayi,
+    sonlu_sayi,
+    sonuc_sonlu,
+    tam_sayi,
+)
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
 # Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
@@ -24,12 +32,20 @@ CIHAZ_DEBI = _veri.yukle("cihaz_debi")
 def cihaz_toplam_debi(cihazlar: list[tuple[str, int | float]]) -> float:
     """Cihaz listesi [(ad, adet)] -> toplam kurulu debi, L/s."""
     toplam = 0.0
-    for ad, adet in cihazlar:
-        if str(ad) not in CIHAZ_DEBI:
+    for sira, kalem in enumerate(cihazlar, start=1):
+        try:
+            ad, adet = kalem
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"{sira}. cihaz (ad, adet) ikilisi olmali") from exc
+        isim = str(ad)
+        if isim not in CIHAZ_DEBI:
             raise ValueError(f"bilinmeyen cihaz: {ad!r}")
-        if float(adet) < 0:
+        birim_debi = pozitif(CIHAZ_DEBI[isim], f"{isim} birim debisi")
+        adet_sayisi = tam_sayi(adet, f"{isim} adedi")
+        if adet_sayisi < 0:
             raise ValueError("adet negatif olamaz")
-        toplam += CIHAZ_DEBI[str(ad)] * float(adet)
+        kalem_debisi = sonuc_sonlu(birim_debi * adet_sayisi, f"{isim} debisi")
+        toplam = sonuc_sonlu(toplam + kalem_debisi, "toplam cihaz debisi")
     return toplam
 
 
@@ -39,14 +55,16 @@ def temiz_su_boru_capi(debi_ls: int | float, hiz_ms: float = 1.5) -> float:
     Q = A*v bagintisi. Hiz siniri DIN 1988 esasli pratik
     (dagitimda ~1.0-2.0 m/s); secim projeye aittir [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056].
     """
-    debi, hiz = float(debi_ls), float(hiz_ms)
-    if debi <= 0 or hiz <= 0:
-        raise ValueError("debi ve hiz pozitif olmali")
-    d_mm = math.sqrt(4.0 * (debi / 1000.0) / math.pi / hiz) * 1000.0
+    debi = pozitif(debi_ls, "debi_ls")
+    hiz = pozitif(hiz_ms, "hiz_ms")
+    cap_gerekli = sonuc_sonlu(
+        math.sqrt(4.0 * (debi / 1000.0) / math.pi / hiz) * 1000.0,
+        "temiz su boru capi",
+    )
     for cap in _STANDART_CAP:
-        if cap >= d_mm:
+        if cap >= cap_gerekli:
             return float(cap)
-    return float(math.ceil(d_mm))
+    return sonuc_sonlu(math.ceil(cap_gerekli), "temiz su boru capi")
 
 
 def hidrofor(
@@ -60,22 +78,23 @@ def hidrofor(
     H = Hgeo + kayip + p_min donusumu. TS EN 806 basinc
     gereksinimi esasli; bina kayip katsayisi pratik.
     """
-    q, hg, hk = float(debi_m3h), float(h_geo_m), float(kayip_mss)
-    pmin = float(p_min_bar)
-    if q <= 0 or hg < 0 or hk < 0 or pmin <= 0:
-        raise ValueError("girisler gecerli olmali")
-    h_mss = hg + hk + pmin * 10.2
-    return q, h_mss, h_mss / 10.2
+    q = pozitif(debi_m3h, "debi_m3h")
+    hg = negatif_olmayan(h_geo_m, "h_geo_m")
+    hk = negatif_olmayan(kayip_mss, "kayip_mss")
+    pmin = pozitif(p_min_bar, "p_min_bar")
+    h_mss = sonuc_sonlu(hg + hk + pmin * 10.2, "hidrofor basma yuksekligi")
+    basinc_bar = sonuc_sonlu(h_mss / 10.2, "hidrofor basinci")
+    return q, h_mss, basinc_bar
 
 
 def su_deposu(
     kisi: int | float, tuketim_l_gun: float = 150.0, gun: float = 1.0
 ) -> float:
     """Su deposu hacmi, L. V = n*q*t. Tuketim kabulu pratik."""
-    n, q, t = float(kisi), float(tuketim_l_gun), float(gun)
-    if n <= 0 or q <= 0 or t <= 0:
-        raise ValueError("girisler pozitif olmali")
-    return n * q * t
+    n = pozitif_tam_sayi(kisi, "kisi")
+    q = pozitif(tuketim_l_gun, "tuketim_l_gun")
+    t = pozitif(gun, "gun")
+    return sonuc_sonlu(n * q * t, "su deposu hacmi")
 
 
 def pis_su_boru_cap(debi_ls: int | float, egim_oran: float = 0.02) -> float:
@@ -84,10 +103,8 @@ def pis_su_boru_cap(debi_ls: int | float, egim_oran: float = 0.02) -> float:
     [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056]: parsel ici minimum cap ve egim tablosu
     icin; burada debi araligina gore cap onerilir.
     """
-    debi = float(debi_ls)
-    egim = float(egim_oran)
-    if debi <= 0 or egim <= 0:
-        raise ValueError("debi ve egim pozitif olmali")
+    debi = pozitif(debi_ls, "debi_ls")
+    pozitif(egim_oran, "egim_oran")
     if debi <= 2.5:
         return 110.0
     if debi <= 6.0:
@@ -103,46 +120,47 @@ def yagmur_suyu(alan_m2: int | float, yagis_mm_h: float = 150.0) -> float:
     Yagis siddeti yerel idare/MGM verisinden secilir
     [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056]; varsayilan pratiktir.
     """
-    alan, yagis = float(alan_m2), float(yagis_mm_h)
-    if alan <= 0 or yagis <= 0:
-        raise ValueError("alan ve yagis pozitif olmali")
-    return alan * yagis / 3600.0
+    alan = pozitif(alan_m2, "alan_m2")
+    yagis = pozitif(yagis_mm_h, "yagis_mm_h")
+    return sonuc_sonlu(alan * yagis / 3600.0, "yagmur suyu debisi")
 
 
 def yag_tutucu(debi_ls: int | float, bekleme_dk: float = 3.0) -> float:
     """Yag tutucu hacmi, L. V = Q*t (bekleme suresi pratik)."""
-    debi, bek = float(debi_ls), float(bekleme_dk)
-    if debi <= 0 or bek <= 0:
-        raise ValueError("girisler pozitif olmali")
-    return debi * bek * 60.0
+    debi = pozitif(debi_ls, "debi_ls")
+    bekleme = pozitif(bekleme_dk, "bekleme_dk")
+    return sonuc_sonlu(debi * bekleme * 60.0, "yag tutucu hacmi")
 
 
 def fosseptik(kisi: int | float, gun: float = 1.0, kisi_basi_l: float = 120.0) -> float:
-    """Fosseptik hacmi, L. V = n*q*t. [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056]: sizdirmazlik ve
-    bolme sartlari yerel idare onayina tabidir."""
-    n, t, q = float(kisi), float(gun), float(kisi_basi_l)
-    if n <= 0 or t <= 0 or q <= 0:
-        raise ValueError("girisler pozitif olmali")
-    return n * q * t
+    """Fosseptik hacmi, L. V = n*q*t.
+
+    Sizdirmazlik ve bolme sartlari yerel idare onayina tabidir.
+    """
+    n = pozitif_tam_sayi(kisi, "kisi")
+    t = pozitif(gun, "gun")
+    q = pozitif(kisi_basi_l, "kisi_basi_l")
+    return sonuc_sonlu(n * q * t, "fosseptik hacmi")
 
 
 def dalgic_pompa(
     debi_m3h: int | float, yukseklik_m: int | float, verim: float = 0.6
 ) -> float:
     """Pis su dalgic pompa mil gucu, kW. P = rho*g*Q*H/eta."""
-    q, h = float(debi_m3h), float(yukseklik_m)
-    eta = float(verim)
-    if q <= 0 or h <= 0 or not (0 < eta <= 1.0):
-        raise ValueError("girisler gecerli olmali")
-    return 1000.0 * 9.81 * (q / 3600.0) * h / eta / 1000.0
+    q = pozitif(debi_m3h, "debi_m3h")
+    h = pozitif(yukseklik_m, "yukseklik_m")
+    eta = sonlu_sayi(verim, "verim")
+    if not (0 < eta <= 1.0):
+        raise ValueError("verim (0,1] araliginda olmali")
+    result = 1000.0 * 9.81 * (q / 3600.0) * h / eta / 1000.0
+    return sonuc_sonlu(result, "dalgic pompa gucu")
 
 
 def sicak_su_sirkulasyon(q_kayip_kw: int | float, dt_k: float = 5.0) -> float:
     """Sicak su sirkulasyon debisi, m3/h. Q = P/(1.161*dT)."""
-    p, dt = float(q_kayip_kw), float(dt_k)
-    if p <= 0 or dt <= 0:
-        raise ValueError("kayip ve dT pozitif olmali")
-    return p / (1.161 * dt)
+    loss = pozitif(q_kayip_kw, "q_kayip_kw")
+    delta_t = pozitif(dt_k, "dt_k")
+    return sonuc_sonlu(loss / (1.161 * delta_t), "sicak su sirkulasyon debisi")
 
 
 def boyler(
@@ -153,15 +171,19 @@ def boyler(
     isitma_saati: float = 2.0,
 ) -> tuple[float, float]:
     """Boyler: (hacim_L, isitici_kW). Hacim kisi basina pratik;
-    guc Q = m*c*dT/t. [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056]: kisi basi tuketim icin."""
-    n = float(kisi)
-    dt = float(t_sicak) - float(t_soguk)
-    t_h = float(isitma_saati)
-    if n <= 0 or dt <= 0 or t_h <= 0 or float(kisi_basi_l) <= 0:
-        raise ValueError("girisler gecerli olmali")
-    hacim = n * float(kisi_basi_l)
-    guc = hacim * 1.161 * dt / 1000.0 / t_h
-    return hacim, guc
+    guc Q = m*c*dT/t.
+    """
+    n = pozitif_tam_sayi(kisi, "kisi")
+    per_person = pozitif(kisi_basi_l, "kisi_basi_l")
+    cold_temp = sonlu_sayi(t_soguk, "t_soguk")
+    hot_temp = sonlu_sayi(t_sicak, "t_sicak")
+    delta_t = sonuc_sonlu(hot_temp - cold_temp, "sicaklik farki")
+    duration = pozitif(isitma_saati, "isitma_saati")
+    if delta_t <= 0:
+        raise ValueError("sicak su sicakligi soguk su sicakligindan buyuk olmali")
+    volume = sonuc_sonlu(n * per_person, "boyler hacmi")
+    power = sonuc_sonlu(volume * 1.161 * delta_t / 1000.0 / duration, "boyler gucu")
+    return volume, power
 
 
 def yumusatma(
@@ -177,14 +199,16 @@ def yumusatma(
     tutulan / kapasite * 1000. Katalog degerleri pratik
     [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056].
     """
-    q = float(debi_m3h)
-    dsert = float(sertlik_giris_fr) - float(sertlik_cikis_fr)
-    t_h = float(calisma_saat)
-    kap = float(recine_kapasite_m3fr)
-    if q <= 0 or dsert <= 0 or t_h <= 0 or kap <= 0:
-        raise ValueError("girisler gecerli olmali")
-    tutulan = q * t_h * dsert
-    return tutulan / kap * 1000.0
+    q = pozitif(debi_m3h, "debi_m3h")
+    incoming = negatif_olmayan(sertlik_giris_fr, "sertlik_giris_fr")
+    outgoing = negatif_olmayan(sertlik_cikis_fr, "sertlik_cikis_fr")
+    duration = pozitif(calisma_saat, "calisma_saat")
+    capacity = pozitif(recine_kapasite_m3fr, "recine_kapasite_m3fr")
+    delta_hardness = incoming - outgoing
+    if delta_hardness <= 0:
+        raise ValueError("giris sertligi cikis sertliginden buyuk olmali")
+    retained = sonuc_sonlu(q * duration * delta_hardness, "tutulan sertlik yuku")
+    return sonuc_sonlu(retained / capacity * 1000.0, "recine hacmi")
 
 
 def basinc_dusurucu_kademe(
@@ -194,15 +218,16 @@ def basinc_dusurucu_kademe(
 ) -> int:
     """Basinc dusurucu kademe sayisi. Tek kademe orani sinirli
     pratik kabul [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056]; donus int kademe."""
-    pg, pc = float(p_giris_bar), float(p_cikis_bar)
-    oran = float(kademe_oran)
-    if pg <= 0 or pc <= 0 or oran <= 1.0:
-        raise ValueError("girisler gecerli olmali")
-    if pc >= pg:
+    p_in = pozitif(p_giris_bar, "p_giris_bar")
+    p_out = pozitif(p_cikis_bar, "p_cikis_bar")
+    ratio = sonlu_sayi(kademe_oran, "kademe_oran")
+    if ratio <= 1.0:
+        raise ValueError("kademe_oran 1'den buyuk olmali")
+    if p_out >= p_in:
         return 1
-    import math as _m
-
-    return int(_m.ceil(_m.log(pg / pc) / _m.log(oran)))
+    pressure_ratio = sonuc_sonlu(p_in / p_out, "basinc orani")
+    stages = sonuc_sonlu(math.log(pressure_ratio) / math.log(ratio), "kademe orani")
+    return math.ceil(stages)
 
 
 def bahce_sulama(
@@ -216,12 +241,11 @@ def bahce_sulama(
     Gunluk su = alan * sulama yuksekligi; debi sulama suresine
     bolunur. Sulama normu iklimsel pratik [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056].
     """
-    alan = float(alan_m2)
-    sul = float(sulama_mm_gun)
-    saat = float(sulama_saat)
-    zon = int(zon_sayisi)
-    if alan <= 0 or sul <= 0 or saat <= 0 or zon <= 0:
-        raise ValueError("girisler pozitif olmali")
-    gunluk = alan * sul / 1000.0
-    debi = gunluk / saat
-    return gunluk, debi, debi / zon
+    area = pozitif(alan_m2, "alan_m2")
+    irrigation = pozitif(sulama_mm_gun, "sulama_mm_gun")
+    duration = pozitif(sulama_saat, "sulama_saat")
+    zones = pozitif_tam_sayi(zon_sayisi, "zon_sayisi")
+    daily_volume = sonuc_sonlu(area * irrigation / 1000.0, "gunluk sulama hacmi")
+    total_flow = sonuc_sonlu(daily_volume / duration, "sulama debisi")
+    zone_flow = sonuc_sonlu(total_flow / zones, "zon sulama debisi")
+    return daily_volume, total_flow, zone_flow
