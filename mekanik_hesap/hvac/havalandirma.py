@@ -1,20 +1,20 @@
-"""Havalandırma hesaplari (docs/KATALOG.md 3. baslik, 12 hesap).
+"""Havalandırma hesapları (docs/KATALOG.md 3. başlık, 12 hesap).
 
-Dayanak adaylari: EN 16798-1:2019 (iç ortam tasarım girdileri),
-EN 16798-3:2017 (konut-disi havalandırma sistemleri), ASHRAE 62.1
+Dayanak adayları: EN 16798-1:2019 (iç ortam tasarım girdileri),
+EN 16798-3:2017 (konut dışı havalandırma sistemleri), ASHRAE 62.1
 (iç hava kalitesi), VDI 2052 (mutfak egzozu) ve EN 12101-13:2022
-(basınç farkli duman kontrol sistemleri). EN 13779 geri cekilmis ve
-EN 16798 serisiyle degistirilmistir. Ulusal TS benimseme ve madde
-teyidi [STANDART-TEYIT] kapsamindadir. Kisi basi debi ve pratik
-katsayilar proje kabulu olup standart degeri olarak sunulmaz.
+(basınç farklı duman kontrol sistemleri). EN 13779 geri çekilmiş ve
+EN 16798 serisiyle değiştirilmiştir. Ulusal TS benimseme ve madde
+teyidi [STANDART-TEYIT] kapsamındadır. Kişi başı debi ve pratik
+katsayılar proje kabulü olup standart değeri olarak sunulmaz.
 
-Eski duman_zonu() ve merdiven_basınç() fonksiyonlari yalnizca kaba
+Eski duman_zonu() ve merdiven_basinc() fonksiyonları yalnızca kaba
 ön tahmindir. Yeni duman_plumu_debisi() serbest eksenel Heskestad
-plumu ve belirli bir duman tabakasi arayuzunu; merdiven_basınç_senaryosu()
-ise açik kapi akisi ile kapali kapi sizintisini ayri senaryolar halinde
-hesaplar. Bunlar EN 12101 tasarım, kabul testi veya yangin muhendisligi
+plumu ve belirli bir duman tabakası arayüzünü; merdiven_basinc_senaryosu()
+ise açik kapi akisi ile kapalı kapı sızıntısını ayri senaryolar halinde
+hesaplar. Bunlar EN 12101 tasarım, kabul testi veya yangın mühendisliği
 analizinin yerini tutmaz; duvar/köşe plumu, duman rezervuari, makeup air,
-basınç tahliye, kapi açma kuvveti, kontrol ve yedeklilik ayrica tasarlanir.
+basınç tahliye, kapi açma kuvveti, kontrol ve yedeklilik ayrıca tasarlanır.
 """
 
 import math
@@ -41,7 +41,7 @@ def taze_hava(kisi: int | float, qp_m3h: float = 30.0) -> float:
 
 
 def hava_degisim(hacim_m3: int | float, ach: int | float) -> float:
-    """Hava degisim debisi, m3/h. V = hacim*ACH."""
+    """Hava değişim debisi, m3/h. V = hacim*ACH."""
     volume = pozitif(hacim_m3, "hacim_m3")
     rate = pozitif(ach, "ach")
     return sonuc_sonlu(volume * rate, "hava degisim debisi")
@@ -67,12 +67,12 @@ def kanal_basinc_kaybi(
 
 
 def fan_gucu(debi_m3h: int | float, dp_pa: int | float, verim: float = 0.6) -> float:
-    """Fan mil gucu, kW. P = V*dP/eta."""
+    """Fan mil gücü, kW. P = V*dP/eta."""
     flow = pozitif(debi_m3h, "debi_m3h")
     pressure = negatif_olmayan(dp_pa, "dp_pa")
     efficiency = sonlu_sayi(verim, "verim")
     if not (0 < efficiency <= 1.0):
-        raise ValueError("verim (0,1] araliginda olmalı")
+        raise ValueError("verim (0,1] aralığında olmalı")
     result = flow / 3600.0 * pressure / efficiency / 1000.0
     return sonuc_sonlu(result, "fan gucu")
 
@@ -80,7 +80,7 @@ def fan_gucu(debi_m3h: int | float, dp_pa: int | float, verim: float = 0.6) -> f
 def duman_zonu(
     alan_m2: int | float, yukseklik_m: int | float, ach: float = 6.0
 ) -> float:
-    """Kaba egzoz debisi tahmini, m3/h; yangin/duman muhendisligi tasarimi degildir."""
+    """Kaba egzoz debisi tahmini, m3/h; yangın/duman mühendisliği tasarımı değildir."""
     area = pozitif(alan_m2, "alan_m2")
     height = pozitif(yukseklik_m, "yukseklik_m")
     air_changes = pozitif(ach, "ach")
@@ -88,21 +88,21 @@ def duman_zonu(
 
 
 def otopark_debi(arac_sayisi: int | float, q_arac_m3h: float = 300.0) -> float:
-    """Otopark havalandirmasi icin kaba on debi, m3/h."""
+    """Otopark havalandırması için kaba ön debi, m3/h."""
     vehicles = pozitif_tam_sayi(arac_sayisi, "arac_sayisi")
     unit_flow = pozitif(q_arac_m3h, "q_arac_m3h")
     return sonuc_sonlu(vehicles * unit_flow, "otopark debisi")
 
 
 def davlumbaz_debi(uzunluk_m: int | float, q_birim: float = 1000.0) -> float:
-    """Mutfak davlumbaz egzoz debisi, m3/h. VDI 2052 esasli pratik."""
+    """Mutfak davlumbaz egzoz debisi, m3/h. VDI 2052 esaslı pratik."""
     length = pozitif(uzunluk_m, "uzunluk_m")
     unit_flow = pozitif(q_birim, "q_birim")
     return sonuc_sonlu(length * unit_flow, "davlumbaz debisi")
 
 
 def siginak_debi(kisi: int | float, qp_m3h: float = 10.0) -> float:
-    """Siginak icin kaba kisi-basi debi tahmini, m3/h."""
+    """Sığınak için kaba kişi başı debi tahmini, m3/h."""
     people = pozitif_tam_sayi(kisi, "kisi")
     unit_flow = pozitif(qp_m3h, "qp_m3h")
     return sonuc_sonlu(people * unit_flow, "siginak debisi")
@@ -111,7 +111,7 @@ def siginak_debi(kisi: int | float, qp_m3h: float = 10.0) -> float:
 def merdiven_basinc(
     kapi_adet: int | float, kapi_alan_m2: float = 2.0, hiz_ms: float = 1.0
 ) -> float:
-    """Açık kapi kesitinden gecen kaba debi, m3/h. V = n*A*v."""
+    """Açık kapı kesitinden geçen kaba debi, m3/h. V = n*A*v."""
     doors = pozitif_tam_sayi(kapi_adet, "kapi_adet")
     area = pozitif(kapi_alan_m2, "kapi_alan_m2")
     velocity = pozitif(hiz_ms, "hiz_ms")
@@ -135,9 +135,9 @@ def duman_plumu_debisi(
     fraction = sonlu_sayi(konvektif_pay, "konvektif_pay")
     pressure = pozitif(basinc_pa, "basinc_pa")
     if smoke_temp_k <= 0:
-        raise ValueError("Dumanin mutlak sıcaklığı pozitif olmalı")
+        raise ValueError("Dumanın mutlak sıcaklığı pozitif olmalı")
     if not (0 < fraction <= 1.0):
-        raise ValueError("Konvektif pay (0,1] araliginda olmalıdır")
+        raise ValueError("Konvektif pay (0,1] aralığında olmalıdır")
 
     diameter = math.sqrt(4.0 * area_fire / math.pi)
     q_conv = hrr * fraction
@@ -150,7 +150,7 @@ def duman_plumu_debisi(
         effective_height = z - virtual_origin
         if effective_height <= 0:
             raise ValueError(
-                "Plume arayuzu Heskestad sanal baslangicinin uzerinde olmalıdır"
+                "Plume arayüzü Heskestad sanal başlangıcının üzerinde olmalıdır"
             )
         mass_flow = (
             0.071 * q_conv ** (1.0 / 3.0) * effective_height ** (5.0 / 3.0)
@@ -162,8 +162,8 @@ def duman_plumu_debisi(
     return {
         "kitle_debisi_kg_s": sonuc_sonlu(mass_flow, "plume kitle debisi"),
         "hacim_debisi_m3_h": sonuc_sonlu(volume_flow, "plume hacim debisi"),
-        "alev_yuksekligi_m": sonuc_sonlu(flame_height, "alev yuksekligi"),
-        "sanal_baslangic_m": sonuc_sonlu(virtual_origin, "sanal baslangic"),
+        "alev_yuksekligi_m": sonuc_sonlu(flame_height, "alev yüksekliği"),
+        "sanal_baslangic_m": sonuc_sonlu(virtual_origin, "sanal başlangıç"),
         "duman_yogunlugu_kg_m3": sonuc_sonlu(smoke_density, "duman yoğunluğu"),
     }
 
@@ -185,7 +185,7 @@ def merdiven_basinc_senaryosu(
     open_count = tam_sayi(acik_kapi_adet, "acik_kapi_adet")
     closed_count = tam_sayi(kapali_kapi_adet, "kapali_kapi_adet")
     if open_count < 0 or closed_count < 0 or open_count + closed_count == 0:
-        raise ValueError("Kapi adetleri negatif olamaz ve toplam sifirdan buyuk olmalı")
+        raise ValueError("Kapı adetleri negatif olamaz ve toplam sıfırdan büyük olmalı")
 
     open_width = sonlu_sayi(acik_kapi_genislik_m, "acik_kapi_genislik_m")
     open_height = sonlu_sayi(acik_kapi_yukseklik_m, "acik_kapi_yukseklik_m")
@@ -198,13 +198,13 @@ def merdiven_basinc_senaryosu(
     margin = negatif_olmayan(yedek_payi, "yedek_payi")
 
     if open_count and (open_width <= 0 or open_height <= 0 or open_velocity <= 0):
-        raise ValueError("Açık kapi genisligi, yuksekligi ve hızı pozitif olmalıdır")
+        raise ValueError("Açık kapı genişliği, yüksekliği ve hızı pozitif olmalıdır")
     if closed_count and (leak_area <= 0 or door_area <= 0 or pressure <= 0):
         raise ValueError(
-            "Kapali kapi icin sizinti alani, kapi alani ve basınç pozitif olmalıdır"
+            "Kapalı kapı için sızıntı alanı, kapı alanı ve basınç pozitif olmalıdır"
         )
     if not (0 < discharge <= 1.0):
-        raise ValueError("Cd (0,1] araliginda olmalıdır")
+        raise ValueError("Cd (0,1] aralığında olmalıdır")
 
     open_flow = open_count * open_width * open_height * open_velocity * 3600.0
     leakage_flow = (
@@ -245,7 +245,7 @@ def tuvalet_egzoz(
 
 
 def endustriyel_egzoz(alan_m2: int | float, v_capture_ms: int | float) -> float:
-    """Endustriyel egzoz debisi, m3/h. V = A*v_yakalama."""
+    """Endüstriyel egzoz debisi, m3/h. V = A*v_yakalama."""
     area = pozitif(alan_m2, "alan_m2")
     velocity = pozitif(v_capture_ms, "v_capture_ms")
     return sonuc_sonlu(area * velocity * 3600.0, "endustriyel egzoz debisi")
@@ -256,7 +256,7 @@ def susturucu_kaybi(
     v_tasarim_ms: int | float,
     v_katalog_ms: int | float,
 ) -> float:
-    """Susturucu basınç kaybı, Pa. dP ~ v2 olcekleme (dinamik basınç)."""
+    """Susturucu basınç kaybı, Pa. dP ~ v2 ölçekleme (dinamik basınç)."""
     dp = negatif_olmayan(dp_katalog_pa, "dp_katalog_pa")
     design_velocity = pozitif(v_tasarim_ms, "v_tasarim_ms")
     catalogue_velocity = pozitif(v_katalog_ms, "v_katalog_ms")
