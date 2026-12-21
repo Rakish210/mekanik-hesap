@@ -64,7 +64,7 @@ def vrf_dagilimi(ic_kapasiteler_kw: list[int | float], diversity: float = 0.9) -
 
 
 def chiller_kapasite(q_toplam_kw: int | float, emniyet: float = 0.10) -> float:
-    """Chiller kapasitesi, kW. Toplam + emniyet (pratik secim)."""
+    """Chiller kapasitesi, kW. Toplam + emniyet (pratik seçim)."""
     load = pozitif(q_toplam_kw, "q_toplam_kw")
     margin = negatif_olmayan(emniyet, "emniyet")
     return sonuc_sonlu(load * (1.0 + margin), "chiller kapasitesi")
@@ -88,7 +88,7 @@ def nem_miktari(debi_m3h: int | float, dx_grkg: int | float, rho: float = 1.2) -
     delta_humidity = negatif_olmayan(dx_grkg, "dx_grkg")
     density = pozitif(rho, "rho")
     result = flow * density * delta_humidity / 1000.0
-    return sonuc_sonlu(result, "nem miktari")
+    return sonuc_sonlu(result, "nem miktarı")
 
 
 def soguk_su_boru(debi_m3h: int | float, hiz_ms: float = 1.0) -> float:
@@ -103,7 +103,7 @@ def soguk_su_boru(debi_m3h: int | float, hiz_ms: float = 1.0) -> float:
 
 
 def kondens_drenaj(q_kw: int | float) -> int:
-    """Kondens drenaj capi, mm. Pratik tablo."""
+    """Kondens drenaj çapı, mm. Pratik tablo."""
     load = pozitif(q_kw, "q_kw")
     if load <= 7:
         return 20
@@ -122,21 +122,21 @@ def kanal_kesiti(debi_m3h: int | float, hiz_ms: float = 5.0) -> tuple[float, flo
     diameter_mm = math.sqrt(4.0 * area / math.pi) * 1000.0
     return (
         sonuc_sonlu(area, "kanal kesiti"),
-        sonuc_sonlu(diameter_mm, "esdeger kanal capi"),
+        sonuc_sonlu(diameter_mm, "eşdeğer kanal çapı"),
     )
 
 
 def menfez_adet(debi_m3h: int | float, menfez_m3h: int | float) -> int:
-    """Menfez/difuzor adedi. Pratik katalog eslestirme."""
+    """Menfez/difüzör adedi. Pratik katalog eşleştirme."""
     flow = pozitif(debi_m3h, "debi_m3h")
     capacity = pozitif(menfez_m3h, "menfez_m3h")
     return math.ceil(flow / capacity)
 
 
 def taze_hava_orani(v_taze_m3h: int | float, v_toplam_m3h: int | float) -> float:
-    """Taze hava orani, %. TS EN 13779 debi orani."""
+    """Taze hava oranı, %. TS EN 13779 debi orani."""
     fresh_flow = negatif_olmayan(v_taze_m3h, "v_taze_m3h")
     total_flow = pozitif(v_toplam_m3h, "v_toplam_m3h")
     if fresh_flow > total_flow:
-        raise ValueError("taze hava debisi toplam debiyi asamaz")
+        raise ValueError("taze hava debisi toplam debiyi aşamaz")
     return sonuc_sonlu(100.0 * fresh_flow / total_flow, "taze hava orani")
