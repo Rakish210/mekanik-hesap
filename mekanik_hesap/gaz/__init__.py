@@ -39,7 +39,9 @@ def ttt_toplam(
         try:
             birim, adet = kalem
         except (TypeError, ValueError) as exc:
-            raise ValueError(f"{sira}. kalem (birim_tuketim, adet) ikilisi olmali") from exc
+            raise ValueError(
+                f"{sira}. kalem (birim_tuketim, adet) ikilisi olmali"
+            ) from exc
         birim_debi = negatif_olmayan(birim, f"{sira}. kalem birim tuketimi")
         sayi = tam_sayi(adet, f"{sira}. kalem adedi")
         if sayi < 0:
@@ -48,6 +50,8 @@ def ttt_toplam(
         detay.append(satir)
         toplam = sonuc_sonlu(toplam + satir, "toplam gaz tuketimi")
     return toplam, detay
+
+
 def _hiz_katsayisi(
     p_ref: float = 1.01325,
     t_ref_c: float = 0.0,
@@ -96,12 +100,16 @@ def hbk_hiz(
     if flow > 0 and result <= 0:
         raise ValueError("gaz hat hizi sayisal hassasiyet araliginda sifira dustu")
     return result
+
+
 def isil_genlesme(Lo: int | float, a: int | float, dT: int | float) -> float:
     """Isil uzama, metre."""
     length = pozitif(Lo, "Lo")
     expansion = pozitif(a, "a")
     delta_t = sonlu_sayi(dT, "dT")
     return sonuc_sonlu(length * expansion * delta_t, "isil genlesme")
+
+
 def konsol_pmax(
     A_cm2: int | float,
     D_cm: int | float,
@@ -118,6 +126,8 @@ def konsol_pmax(
         raise ValueError("konsol paydasi sayisal hassasiyet araliginda sifira dustu")
     numerator = sonuc_sonlu(885.0 * area * diameter, "konsol tasima payi")
     return sonuc_sonlu(numerator / denominator, "konsol tasima kapasitesi")
+
+
 def konsol_guvenli_mi(F: int | float, Pmax: int | float) -> bool:
     """Tasiyici yuk guvenlik taramasi; bu bir yapi tasarim kontrolu degildir."""
     load = negatif_olmayan(F, "F")
@@ -136,6 +146,8 @@ def gaz_yogunlugu(basinc_mbar: int | float) -> float:
         _RHO_HAVA * _GAZ_BAGIL * (1013.25 + pressure) / 1013.25,
         "dogalgaz yogunlugu",
     )
+
+
 def basinc_kaybi(
     uzunluk_m: int | float,
     debi_m3h: int | float,
@@ -170,10 +182,19 @@ def basinc_kaybi(
         raise ValueError("boru kesit alani pozitif aralikta olmali")
     velocity = sonuc_sonlu(operating_flow / area, "gaz boru hizi")
     viscosity = 1.1e-5  # dogalgaz dinamik viskozite, Pa.s (pratik)
-    reynolds = sonuc_sonlu(colebrook.reynolds(density, velocity, diameter_m, viscosity), "Reynolds sayisi")
-    friction = sonuc_sonlu(colebrook.colebrook(reynolds, roughness / 1000.0, diameter_m), "Darcy surtunme katsayisi")
+    reynolds = sonuc_sonlu(
+        colebrook.reynolds(density, velocity, diameter_m, viscosity), "Reynolds sayisi"
+    )
+    friction = sonuc_sonlu(
+        colebrook.colebrook(reynolds, roughness / 1000.0, diameter_m),
+        "Darcy surtunme katsayisi",
+    )
     pressure_drop_pa = sonuc_sonlu(
-        (friction * length / diameter_m + local_loss) * density * velocity * velocity / 2.0,
+        (friction * length / diameter_m + local_loss)
+        * density
+        * velocity
+        * velocity
+        / 2.0,
         "boru basinc kaybi",
     )
     pressure_drop_mbar = sonuc_sonlu(pressure_drop_pa / 100.0, "boru basinc kaybi mbar")
@@ -182,6 +203,8 @@ def basinc_kaybi(
             "basinc kaybi giris basincini asiyor; cap veya debi yeniden boyutlandirilmali"
         )
     return pressure_drop_mbar
+
+
 def boru_capi(
     debi_m3h: int | float,
     basinc_mbar: int | float,
@@ -196,9 +219,7 @@ def boru_capi(
     pressure = negatif_olmayan(basinc_mbar, "basinc_mbar")
     pressure_bar = sonuc_sonlu((1013.25 + pressure) / 1000.0, "mutlak basinc bar")
     velocity_limit = pozitif(hiz_sinir_ms, "hiz_sinir_ms")
-    diameter = math.sqrt(
-        _KATSAYI_VARSAYILAN * flow / pressure_bar / velocity_limit
-    )
+    diameter = math.sqrt(_KATSAYI_VARSAYILAN * flow / pressure_bar / velocity_limit)
     diameter = sonuc_sonlu(diameter, "gerekli gaz boru capi")
     if diameter <= 0:
         raise ValueError("gerekli gaz boru capi sifirdan buyuk olmali")
@@ -226,16 +247,22 @@ def sayac_secimi(debi_m3h: int | float) -> str:
         if flow <= qmaks:
             return sinif
     raise ValueError("debi sayac araligini asiyor")
+
+
 def havalandirma_menfezi(guc_kw: int | float, katsayi_cm2_kw: float = 3.0) -> float:
     """Havalandirma menfez alani, cm2. A = P*k."""
     power = pozitif(guc_kw, "guc_kw")
     coefficient = pozitif(katsayi_cm2_kw, "katsayi_cm2_kw")
     return sonuc_sonlu(power * coefficient, "havalandirma menfez alani")
+
+
 def baca_kesiti(guc_kw: int | float, katsayi_cm2_kw: float = 0.5) -> float:
     """Baca kesit alani, cm2. A = P*k."""
     power = pozitif(guc_kw, "guc_kw")
     coefficient = pozitif(katsayi_cm2_kw, "katsayi_cm2_kw")
     return sonuc_sonlu(power * coefficient, "baca kesit alani")
+
+
 def alarm_zonu(cihaz_adet: int, zon_kapasite: int = 4) -> int:
     """Gaz alarm/selenoid vana zon sayisi. Pratik zon kapasitesi."""
     device_count = pozitif_tam_sayi(cihaz_adet, "cihaz_adet")
