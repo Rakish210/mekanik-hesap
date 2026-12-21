@@ -1,5 +1,6 @@
 """Havuz tesisati testleri (4 hesap)."""
 
+import math
 import unittest
 
 from mekanik_hesap.su.havuz import (
@@ -12,6 +13,31 @@ from mekanik_hesap.su.havuz import (
 
 
 class TestHavuz(unittest.TestCase):
+    def test_nonfinite_and_boolean_inputs_are_rejected(self):
+        invalid = (math.nan, math.inf, -math.inf, True)
+        checks = (
+            ("havuz_hacim", havuz_hacim),
+            ("devir_debisi", devir_debisi),
+            ("filtre_pompa", filtre_pompa),
+            ("havuz_isitma", havuz_isitma),
+            ("kapali_havuz_havalandirma", kapali_havuz_havalandirma),
+        )
+        for value in invalid:
+            for name, function in checks:
+                with self.subTest(function=name, value=value), self.assertRaises(
+                    ValueError
+                ):
+                    function(value)
+
+    def test_overflow_results_are_rejected(self):
+        for function in (
+            lambda: havuz_hacim(1e308, 1e308, 1e308),
+            lambda: devir_debisi(1e308, 1e-308),
+            lambda: kapali_havuz_havalandirma(1e308, 1e308),
+        ):
+            with self.assertRaises(ValueError):
+                function()
+
     def test_hacim(self):
         self.assertAlmostEqual(havuz_hacim(25, 10, 1.5), 375.0)
 
