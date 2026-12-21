@@ -8,18 +8,25 @@ from mekanik_hesap.iklim_verisi import (
     tasarim_sicakligi,
     yaz_tasarim,
 )
+from yardimci_veri import _veri
 
 
 class TestIklimVerisi(unittest.TestCase):
-    def test_sehirler(self):
+    def test_sehirler_81_il_icerir(self):
         liste = sehirler()
-        self.assertTrue({"istanbul", "ankara", "izmir"} <= set(liste))
+        self.assertEqual(len(liste), 81)
+        self.assertEqual(len(set(liste)), 81)
+        self.assertEqual(set(liste), set(_veri.yukle("sehir_koord")))
 
     def test_degerler_isaretli(self):
         for sehir in sehirler():
             kis, yaz, not_ = tasarim_sicakligi(sehir)
-            self.assertTrue(kis < yaz)
+            self.assertLess(kis, yaz)
             self.assertIn("SEHIR-TEYIT", not_)
+
+    def test_turkce_il_adi_ve_ascii_anahtar(self):
+        self.assertEqual(tasarim_sicakligi("Şanlıurfa"), tasarim_sicakligi("sanliurfa"))
+        self.assertEqual(tasarim_sicakligi("İstanbul"), tasarim_sicakligi("istanbul"))
 
     def test_fonksiyonlar(self):
         self.assertTrue(kis_tasarim("ankara") < kis_tasarim("izmir"))
