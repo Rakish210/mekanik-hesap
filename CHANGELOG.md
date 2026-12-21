@@ -2,6 +2,10 @@
 
 ## Henüz yayımlanmamış
 
+- Paket yapısı: Kullanımdan kalkmış `mekanik_hesap/gas/` klasörü tamamen kaldırıldı; doğalgaz hesaplarının tek modülü `mekanik_hesap/gaz/` olarak kaldı.
+- Elektrik hesapları `mekanik_hesap/elektrik_hesap/` klasörüne taşındı. Dışa aktarılan API yolu `mekanik_hesap.elektrik_hesap`; eski `mekanik_hesap.elektrik` paketi kaldırıldı.
+
+
 - Yol haritası adım 8b: Gaz basınç kaybı hesabı, çıkış basıncı pozitif kalmazsa ValueError verir (önceden imkânsız sonuç dönüyordu); yaklaşımın hatası ortalama yoğunluk çözümüne göre ölçüldü (%0,05-0,35). `fan_guc_duzeyi` birimi belgelendi (m3/h ve m3/s eşdeğeri). Doğrulama belgelerindeki sayılar ve yollar 86 benzersiz fonksiyona göre düzeltildi; fiziksel değişmezlik testleri eklendi.
 - Yol haritası adım 8a: 86 kayıtlı fonksiyon için elle türetilmiş formül referans testleri (`tests/test_matematik_referans.py`) ve `docs/MATEMATIK-DOGRULAMA.md`. Fiziksel kontroller (Colebrook, su özellikleri, doyma basıncı, mesafe) bağımsız olarak yapıldı; kodda formül hatası bulunmadı. Katsayı/tablo kaynak teyidi açık bırakıldı.
 - Standart erişim kaydı `docs/STANDART-ERISIM.md`: TBDY 2018 Tablo 6.2 (20/20 satır) kopya metinle birebir eşleşti; ASHRAE 62.1-2025 Addendum a etkisiz (kodda kullanılmayan süpermarket satırı); ücretli/erişilemeyen standartlar açıkça listelendi. Standart teyidi yapılmadı.
@@ -9,7 +13,7 @@
 - Yol haritası adım 7d: Sabit tablolar koddan `mekanik_hesap/veri/*.json` dosyalarına taşındı (`NC_HEDEF`, `ASKI_MESAFE`, `TBDY_TABLO_6_2`, `_TRAFO`, `_KESIT_AKIM`, `_ANMA`, `CIHAZ_DEBI`, `_RHO`, `YAKIT_KATSAYI`, `FAKTOR_METAVERISI`, `SEHIR_KOORD`, `SINIF_KATSAYI`). Yükleyici `mekanik_hesap/_veri.py`; değerler, tipleri dâhil, birebir aynı (doğrulandı). `units.py` dönüşüm sabitleri kodda kaldı. `veri/*.json` paket verisi olarak wheel'e eklendi.
 - Yol haritası adım 7c: `elektrik/__init__.py` (703 satır) konu bazlı alt modüllere bölündü: `kablo.py`, `koruma.py`, `guc.py`. Tüm 27 public fonksiyon `mekanik_hesap.elektrik` altından hâlâ erişilebilir; davranış değişmedi. Birim taban dosya yolları güncellendi (29 kayıt taşındı, yeni ihlal yok).
 
-- Yol haritası adım 7b: `mekanik_hesap.gas` kullanımdan kaldırıldı. Paket artık `gas`'i yüklemez (`mekanik_hesap.gas` alanı ve `__all__` girdisi kaldırıldı); `import mekanik_hesap.gas` DeprecationWarning üretir ve 0.3'te silinecektir. Kullanım `mekanik_hesap.gaz` olmalıdır.
+- Yol haritası adım 7b: `mekanik_hesap.gas` için kullanımdan kaldırma uyarısı eklendi; sonraki paket temizliğinde uyumluluk klasörü tamamen kaldırıldı. Doğalgaz API'si `mekanik_hesap.gaz` olarak kalır.
 
 - Yol haritası adım 7a: Ruff kural seti `E, F, W, B, I, SIM, UP` olarak genişletildi; ihlaller düzeltildi (yüzde biçimleme f-string'e, kullanılmayan importlar kaldırıldı). Mesajlar değişmedi.
 
