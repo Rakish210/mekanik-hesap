@@ -1116,127 +1116,69 @@ Aşağıdaki iki yardımcı fonksiyon katalogdaki 88 fonksiyonluk teyit listesin
 
 ### mekanik_hesap/yangin/__init__.py
 
-**Modülün beyan ettiği kaynak/dayanak (aday kaynak; henüz doğrulanmadı):** Yangin tesisati hesaplari (KATALOG.md 7. baslik, 10 hesap). Dayanak: TS EN 12845 (sprinkler), TS EN 671 (yangin dolabi), TS EN 14384 (hidrant), TS EN 15004 (gazli sondurme), BYKHY m.95 (hidrant alani). Hidrolik kayip Hazen-Williams ile hesaplanir; C katsayisi ve diger pratik kabuller ayrica isaretlidir. Bu modul on hesap/egitim amaclidir: sprinkler zon debisi ve adet tahmini hidrolik ag hesabinin; pompa ve depo fonksiyonlari da onayli yangin pompasi seciminin yerine gecmez. Gazli sondurme hesaplari nozul, irtifa/sicaklik, sizdirmazlik ve tahliye/personel guvenligi tasarimini kapsamaz. Yetkin yangin tesisati muhendisi ve guncel mevzuatla teyit edilmeden uygulama/imalat icin kullanilamaz. Katsayisi bilinmeyen basliga [STANDART-TEYIT: TS EN 12845, TS EN 671] yazilir, standart uydurulmaz.
+**Modül kapsamı:** 10 public hesap giriş noktası ve özel yardımcı `_gazli_miktar`. Resmî mevzuat hükümleri aşağıda kodla karşılaştırılmıştır; TS EN/ISO normatif teknik metinleri ücretli veya erişilemez olduğundan yangın sistemi tasarımı tamamlanmış sayılmaz.
+
+**Birincil mevzuat kaynağı:** Binaların Yangından Korunması Hakkında Yönetmelik (BYKHY), Mevzuat Bilgi Sistemi'ndeki konsolide metin; [resmî konsolide metin](https://mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatNo=200712937&MevzuatTertip=5&MevzuatTur=21). Kontrol edilen hükümler Madde 90–98, özellikle 92–96'dır. Yönetmelik, söndürme sistemlerinin ilgili yönetmelik/standartlara göre tasarlanmasını ve yetkili merci tarafından kontrol/onayını ayrıca zorunlu kılar (Madde 90).
+
+#### `hazen_williams_kayip`
+
+- **Kod:** Mevcut. Kullanılan denklem: `h_f = 10.67·L·Q^1.852/(C^1.852·D^4.871)`; Q m³/s, D m, L m. Sonuç mSS.
+- **Kabuller:** `C=120` çelik boru varsayımıdır; malzeme, yaş, iç yüzey ve proje koşuluna göre teyit edilmelidir.
+- **Kaynak/sonuç:** Hazen–Williams ampirik bağıntısı için bu kayıt kapsamında TS EN/ulusal norm maddesi veya boru pürüzlülük tablosu doğrulanmadı. Testteki sayısal örnek, kodun kendi C kabulü ile cebirsel regresyondur; standart doğrulaması değildir.
+- **Sonuç:** Kodlanmış = evet; cebirsel regresyon = evet; C katsayısı/standart maddesi = açık; proje onayı = yok.
+
+#### `sprinkler_debi`
+
+- **Kod:** Mevcut. `q = K·√p`; K, L/dk/bar^0.5; p bar; sonuç L/dk.
+- **Kaynak/kapsam:** Bu, K-faktörlü sprinkler başlığının debi-basınç bağıntısıdır. Kullanılan K değerlerinin ürün sertifikası/başlık verisi, çalışma basıncı ve TS EN 12845 tasarım kriterleri bu fonksiyonda seçilmez. TS EN 12845'in tam normatif metni ve Türkiye'deki geçerli TS EN baskısı bu kayıtta okunmadı.
+- **Sonuç:** Bağıntının kod içindeki sayısal uygulaması testlidir; K-faktör/başlık uygunluğu ve standart doğrulaması = açık; proje onayı = yok.
 
 #### `sprinkler_zon`
 
-- **Kod:** Mevcut. İmza: `def sprinkler_zon( zon_alani_m2: Union[int, float], yogunluk_mm_dk: Union[int, float], k_faktor: Union[int, float] = 80.0, basinc_bar: Union[int, float] = 1.0, ) -> tuple[float, int]:`
-- **Regresyon testi:** `tests/test_yangin.py` içinde `sprinkler_zon` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
-- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Islak/kuru boru zon hesabi: (zon_debi_Ldk, sprinkler_sayisi). Debi = alan * tasarim yogunlugu; sprinkler sayisi debi / tekil debiye yuvarlanir. Bu yalnizca toplam debi ve kaba adet gostergesidir; hidrolik tasarim alani, tehlike sinifi, sprinkler yerlesimi ve en elverissiz alan borulama hesabini yapmaz. [STANDART-TEYIT: TS EN 12845, TS EN 671].
-- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
-- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
-- **Madde/tablo/ek:** Doğrulanmadı.
-- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
-- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
-- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+- **Kod:** Mevcut. Açıkça girilen tasarım alanı × tasarım yoğunluğu ile toplam debi; alan / başlık kapsama alanı ile geometrik kaba adet hesaplanır.
+- **Mevzuat:** BYKHY Madde 96(5), sprinkler tasarımının TS EN 12845'e göre yapılmasını; düşük tehlike ve Orta Tehlike-1 alanlarında standart bir başlığın en çok 21 m² alanı koruyacak biçimde yerleştirilebileceğini söyler. Bu 21 m² koşulu yalnız ilgili tehlike sınıfları içindir; tüm projelere genellenemez.
+- **Kapsam boşluğu:** Fonksiyon tehlike sınıfı, Madde 96(5)'teki kullanım alanı şartı, tasarım alanı/yoğunluk tabloları, başlık aralığı/engeller, en elverişsiz hidrolik alan, boru şebekesi veya pompa eğrisini hesaplamaz. Başlık kapsama alanı proje girdisidir; kod otomatik olarak 21 m² sınırını uygulamaz.
+- **Sonuç:** Geometrik/aritmetik ön hesap = evet; TS EN 12845 tasarım doğrulaması = hayır; proje onayı = yok.
 
 #### `dolap_debi`
 
-- **Kod:** Mevcut. İmza: `def dolap_debi( dolap_adet: int, birim_debi_ldk: float = 100.0, es_zaman: int = 2 ) -> float:`
-- **Regresyon testi:** `tests/test_yangin.py` içinde `dolap_debi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
-- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Yangin dolabi debisi, L/dk. TS EN 671 esasli pratik. Birim debi ve es zamanli dolap sayisi pratik kabul [STANDART-TEYIT: TS EN 12845, TS EN 671]; hortum boyu TS EN 671-1 (20/25/30 m) projede secilir.
-- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
-- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
-- **Madde/tablo/ek:** Doğrulanmadı.
-- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
-- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
-- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+- **Kod:** Mevcut. `min(dolap_adet, es_zaman) × birim_debi`; sonuç L/dk. `birim_debi_ldk=100) ve `es_zaman=2) varsayımları belirtilmezse RuntimeWarning ile kullanılır.
+- **Mevzuat:** BYKHY Madde 94(5), itfaiye su alma ağzı olmayan, yuvarlak yarı-sert hortumlu ve eğitilmiş söndürme personeli bulunmayan yapılardaki dolap için 100 L/dk tasarım debisi ve 400 kPa tasarım basıncı ister. Madde 94(6), eğitilmiş yangın söndürme görevlisi bulundurulması zorunlu yapılardaki yassı hortumlu dolap için 400 L/dk ve en az 400 kPa tasarım basıncı ister.
+- **Kapsam boşluğu:** Fonksiyon hortum tipi, personel durumu, itfaiye su alma ağzı, 400 kPa basınç, lüle basıncı veya TS EN 671 ürün/kurulum koşulunu almaz/denetlemez. `es_zaman=2) BYKHY'nin bu maddelerinden çıkarılmış evrensel bir eşzamanlılık şartı değildir; proje varsayımı olarak açık girilmelidir.
+- **Sonuç:** Kodlanmış = evet; 100 L/dk yalnız Madde 94(5)'teki koşullu senaryoyla eşleşir; Madde 94(6) senaryosu ve basınç/kurulum kontrolleri kapsam dışıdır; standart/proje onayı = yok.
 
 #### `hidrant_hatti`
 
-- **Kod:** Mevcut. İmza: `def hidrant_hatti( hidrant_adet: int, birim_debi_ldk: float = 1900.0 / 12, uzunluk_m: Union[int, float] = 100.0, cap_mm: Union[int, float] = 100.0, statik_mss: float = 10.0, artik_mss: float = 70.0, ) -> tuple[float, float]:`
-- **Regresyon testi:** `tests/test_yangin.py` içinde `hidrant_hatti` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
-- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Hidrant hatti: (toplam_debi_Ldk, pompa_basinci_mSS). Birim debi ve artik basinc BYKHY m.95 esasli pratik kabul [STANDART-TEYIT: TS EN 12845, TS EN 671]; kayip Hazen-Williams ile bulunur.
-- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
-- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
-- **Madde/tablo/ek:** Doğrulanmadı.
-- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
-- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
-- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+- **Kod:** Mevcut. Tek-hat ön tahmini: toplam debi, Hazen–Williams hat kaybı, statik kot ve çıkış artık basıncı birleştirilerek mSS cinsinden gerekli basınç döndürülür.
+- **Mevzuat:** BYKHY Madde 95(2), hidrant sistemi tasarım debisinin en az 1900 L/dk olmasını ve hidrant çıkışında 700 kPa basınç bulunmasını şart koşar; debi tehlike sınıfına göre artırılır. Madde 95(5), ring sistemi bulunmayan hidrant besleme borusunda en düşük çapın 100 mm olmasını ve hidrolik hesapla belirlenmesini şart koşar.
+- **Kod değişikliği:** Fonksiyon artık 1900 L/dk altı debiyi, 700 kPa altı hidrant artık basıncını ve ring olmayan tek-hat ön kabulinde 100 mm altı çapı reddeder. 700 kPa, su için mSS'ye `p/(ρg)) ile dönüştürülür. Bu hükümler `tests/test_yangin.py::test_hidrant` içinde alt sınır testleriyle güvenceye alındı.
+- **Kapsam boşluğu:** Fonksiyon ring şebeke, çoklu hidrant dağılımı, hidrolik ağ, boru iç çapı çizelgesi, fittings, kot/akış senaryoları veya pompa eğrisi çözmez. 100 mm alt sınır yalnızca bu fonksiyonun temsil ettiği ring olmayan hat senaryosudur; ring sistem tasarımına uygulanamaz. 100 m hat uzunluğu, 10 mSS statik kot ve C=120 varsayılanları hâlâ proje girdisi/ön kabuldür.
+- **Sonuç:** BYKHY Madde 95(2) ve 95(5)'in bu basit ön hesapta uygulanabilir alt sınırları kodlanmış/testlenmiştir; tam hidrant ağı ve TS EN/ürün/proje tasarımı = açık.
 
 #### `pompa_secimi`
 
-- **Kod:** Mevcut. İmza: `def pompa_secimi( debi_m3h: Union[int, float], basinc_mss: Union[int, float], jokey_oran: float = 0.01 ) -> tuple[float, float, float]:`
-- **Regresyon testi:** `tests/test_yangin.py` içinde `pompa_secimi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
-- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Yangin pompasi: (ana_debi_m3h, ana_basinc_mSS, jokey_debi_m3h). Ana pompa debi+basinci verilen degerlerden aktarilir; jokey pompa debisi yalnizca girilen orandan tahmin edilir. Pompa egrisi, test debileri, yedeklilik, motor gucu ve kontrol ekipmani secimi yapilmaz. Pratik kabul [STANDART-TEYIT: TS EN 12845, TS EN 671]; nihai secim projeye aittir.
-- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
-- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
-- **Madde/tablo/ek:** Doğrulanmadı.
-- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
-- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
-- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+- **Kod:** Mevcut. Ana pompa debi ve basıncını girdi olarak geçirir; varsayılan jokey oranı %1 ise uyarı verir.
+- **Mevzuat:** BYKHY Madde 93(1), kapalı vana basma yüksekliğinin anma yüksekliğinin en çok %140'ı olmasını, %150 debideki basma yüksekliğinin anma yüksekliğinin en az %65'i olmasını ve istenen basınç korunmak şartıyla anma debisinin %130'una kadar kullanılabilmesini ister. Madde 93(2), tek pompa varsa aynı kapasitede yedek pompa; birden çok pompa varsa toplam kapasitenin en az %50'sinin yedeklenmesini ister.
+- **Kapsam boşluğu:** Fonksiyon pompa eğrisini, bu üç performans noktasını, yedekliliği, tahrik/enerji beslemesini, kontrol panosu ve pompa odası koşullarını hesaplamaz. Bu nedenle fonksiyona girilen Q/H değerleri pompa seçimi/onayı değildir.
+- **Sonuç:** Yalnız veri aktarımı ve jokey debisi ön hesabı = evet; BYKHY Madde 93 pompa uygunluğu = açık; proje onayı = yok.
 
 #### `su_deposu`
 
-- **Kod:** Mevcut. İmza: `def su_deposu(debi_m3h: Union[int, float], sure_dk: float = 60.0) -> float:`
-- **Regresyon testi:** `tests/test_yangin.py` içinde `su_deposu` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
-- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Yangın su deposu (rezerv) hacmi, m³. V = Q*t. Süre kabulü projeye/BYKHY'ye göre seçilir [STANDART-TEYIT: TS EN 12845, TS EN 671].
-- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
-- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
-- **Madde/tablo/ek:** Doğrulanmadı.
-- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
-- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
-- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+- **Kod:** Mevcut. `V = Q·t); Q m³/h, t dakika, çıktı m³. Süre girilmezse 60 dk ön kabulü RuntimeWarning ile kullanılır.
+- **Mevzuat:** BYKHY Madde 92(3), sulu söndürme deposu hesabında düşük tehlike için 30 dk, orta tehlike için 60 dk ve yüksek tehlike için 90 dk esas alınmasını söyler. Madde 92(7), yalnız çevre hidrant sistemi bulunan yapıda en az 1900 L/dk × 90 dk; Madde 7(12) kapsamındaki alanların dış hidrant sisteminde en az 5700 L/dk × 60 dk kapasitesini ister.
+- **Test:** `tests/test_yangin.py::test_pompa_depo), 1900 L/dk × 90 dk = 171 m³ ve 5700 L/dk × 60 dk = 342 m³ dönüşümlerini sayısal olarak test eder.
+- **Kapsam boşluğu:** Fonksiyon tehlike sınıfı veya sistem türünü seçmez; 60 dk varsayılanı her yapı için geçerli değildir. BYKHY Madde 92(4)-(5) uyarınca birden fazla su sisteminin birlikte beslendiği senaryoda yağmurlama/dolap/hidrant debileri, hidrolik hesap veya Ek-8 tabloları ile birlikte ele alınmalıdır. Basit Q×t fonksiyonu bunu çözmez.
+- **Sonuç:** Q×t aritmetiği ve belirtilen mevzuat örnek dönüşümleri testli; sistem/tehlike seçimi ve tam depo boyutlandırması = açık.
 
-#### `_gazli_miktar`
+#### `_gazli_miktar`, `fm200`, `co2_miktar`, `novec1230`, `kopuk_konsantresi`
 
-- **Kod:** Mevcut. İmza: `def _gazli_miktar( hacim_m3: Union[int, float], konsantrasyon: Union[int, float], ozgul_hacim: Union[int, float], ) -> float:`
-- **Regresyon testi:** `tests/test_yangin.py` içinde `_gazli_miktar` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
-- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Genel toplam basma gazlı söndürme bağıntısı, kg. W = V*C / (S*(100-C)). Konsantrasyon ve özgül hacim gaz tipine göre kaynak metninden seçilmelidir. Bu bağıntı oda sızdırmazlığı, yükseklik/sıcaklık düzeltmeleri, boşalma süresi, nozul hidroliği veya personel maruziyet güvenliğini hesaplamaz. [STANDART-TEYIT: TS EN 15004 ilgili bolum].
-- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
-- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
-- **Madde/tablo/ek:** Doğrulanmadı.
-- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
-- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
-- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+- **Kod:** Mevcut; genel `W=V·C/[S·(100−C)]) kütle bağıntısı veya girilen katsayılarla hacim×faktör ön hesabı uygular. FM-200 ve FK-5-1-12 için bazı varsayılanlar uyarıyla bildirilir; CO₂ faktörü açıkça girilmek zorundadır.
+- **Mevzuat ve standart:** BYKHY Madde 98, gazlı/köpüklü sabit sistemlerin uygun, güncel, sertifikalı ve ilgili standartlara göre tasarlanmasını ister. ISO katalog metaverisinde genel gazlı sistemler için ISO 14520-1:2023, HFC-227ea için ISO 14520-9:2019, FK-5-1-12 için ISO 14520-5:2024 ve CO₂ için ayrı ISO 6183:2022 bulunur. Bu yayınların tam normatif metinleri ve Türkiye'deki TS EN/TSE ulusal kabulü bu incelemede okunmamıştır.
+- **Kapsam boşluğu:** Fonksiyonlar tasarım konsantrasyonunun tehlike sınıfı/sınırlayıcı yakıt/yanma riskiyle seçimini, sıcaklık ve irtifa düzeltmelerini, sızıntı telafisini/hold-time, boşalma süresi, nozul ve boru hidroliğini, basınç tahliye hesabını veya personel maruziyet/güvenlik hesabını yapmaz. Köpük yoğunluğu, süre ve karışım oranı da uygulama sınıfı/ürün onayından seçilmelidir.
+- **Sonuç:** Kütle çarpımının kod içi aritmetiği testlidir; sistem tasarımı, normatif konsantrasyon/ajan özellikleri, ürün onayı ve personel güvenliği doğrulanmamıştır.
 
-#### `fm200`
+**Yangın modülü genel sonucu:** BYKHY'nin 92(3), 92(7), 93(1)-(2), 94(5)-(6), 95(2), 95(5), 96(5) ve 98. madde hükümleri ilgili kod parçalarıyla karşılaştırıldı. Hidrant alt sınırları artık kodda reddedici kontrollerdir; su deposu süreleri uyarı/proje girdisi olarak belgelenmiştir. Pompa eğrisi/yedeklilik, sprinkler hidrolik tasarımı, dolap basınç/hortum sınıfı ve gazlı/köpüklü ajan sistem tasarımı hâlâ kapsam dışıdır. TS EN/ISO tam metinlerinin, TSE ulusal benimsemelerinin ve projeye özel onayın tamamlandığı söylenemez; `DOGRULAMA_DURUMU` açık kalır.
 
-- **Kod:** Mevcut. İmza: `def fm200( hacim_m3: Union[int, float], konsantrasyon: float = 8.7, ozgul_hacim: float = 0.1373, nozul_kapsama_m2: float = 30.0, alan_m2: float = 0.0, ) -> tuple[float, int]:`
-- **Regresyon testi:** `tests/test_yangin.py` içinde `fm200` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
-- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** FM200 (HFC-227ea) miktarı: (kg, nozul_adet). TS EN 15004-5. Konsantrasyon ve nozul kapsama alanı proje/CPD değeridir [STANDART-TEYIT: TS EN 12845, TS EN 671]; alan verilmezse nozul 1 döner.
-- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
-- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
-- **Madde/tablo/ek:** Doğrulanmadı.
-- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
-- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
-- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
-
-#### `co2_miktar`
-
-- **Kod:** Mevcut. İmza: `def co2_miktar(hacim_m3: Union[int, float], faktor_kg_m3: float = 1.2) -> float:`
-- **Regresyon testi:** `tests/test_yangin.py` içinde `co2_miktar` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
-- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** CO₂ söndürme miktarı, kg. Toplam basma için pratik faktör [STANDART-TEYIT: TS EN 12845, TS EN 671]; yüksek/alçak basınç seçimi projeye aittir.
-- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
-- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
-- **Madde/tablo/ek:** Doğrulanmadı.
-- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
-- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
-- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
-
-#### `novec1230`
-
-- **Kod:** Mevcut. İmza: `def novec1230( hacim_m3: Union[int, float], konsantrasyon: float = 5.6, ozgul_hacim: float = 0.0733 ) -> float:`
-- **Regresyon testi:** `tests/test_yangin.py` içinde `novec1230` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
-- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Novec 1230 (FK-5-1-12) miktarı, kg. TS EN 15004-2. Konsantrasyon proje/CPD değeridir [STANDART-TEYIT: TS EN 12845, TS EN 671].
-- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
-- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
-- **Madde/tablo/ek:** Doğrulanmadı.
-- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
-- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
-- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
-
-#### `kopuk_konsantresi`
-
-- **Kod:** Mevcut. İmza: `def kopuk_konsantresi( alan_m2: Union[int, float], uygulama_ldk_m2: float = 6.5, sure_dk: float = 15.0, oran: float = 0.03, ) -> float:`
-- **Regresyon testi:** `tests/test_yangin.py` içinde `kopuk_konsantresi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
-- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Köpük konsantresi miktarı, L. V = A*q*t*oran. Uygulama yoğunluğu, süre ve karışım oranı tehlike sınıfına göre seçilir [STANDART-TEYIT: TS EN 12845, TS EN 671].
-- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
-- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
-- **Madde/tablo/ek:** Doğrulanmadı.
-- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
-- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
-- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
 
 ---
 
