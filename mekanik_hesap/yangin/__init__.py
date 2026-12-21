@@ -87,7 +87,7 @@ def sprinkler_zon(
     yogunluk_mm_dk: int | float,
     baslik_kapsama_alani_m2: int | float,
 ) -> tuple[float, int]:
-    """Ön sprinkler alan/debi gostergesi: (tasarım_debisi_Ldk, kaba_başlık_adedi).
+    """Ön sprinkler alan/debi gostergesi: (tasarim_debisi_Ldk, kaba_baslik_adedi).
 
     Debi = açıkça verilen tasarım alanı * tasarım yoğunluğu
     (1 mm/dk = 1 L/dk/m2). Başlık adedi, tasarım alaninin açıkça verilen
