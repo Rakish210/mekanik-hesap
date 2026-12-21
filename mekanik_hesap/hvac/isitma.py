@@ -21,7 +21,6 @@ _HAVA_OMZGUL = 0.34  # Wh/m3K: havalandirma isisi icin (TS EN 12831)
 
 _STANDART_CAP = (15, 20, 25, 32, 40, 50, 65, 80, 100, 125, 150, 200)
 
-
 def isi_kaybi_mahal(
     ua_list: list[tuple[int | float, int | float]],
     hacim_m3: int | float,
@@ -127,9 +126,7 @@ def kazan_kapasitesi(
     total_load = pozitif(q_toplam_kw, "q_toplam_kw")
     margin = negatif_olmayan(artirim, "artirim")
     cylinder_load = negatif_olmayan(boyler_kw, "boyler_kw")
-    return sonuc_sonlu(
-        total_load * (1.0 + margin) + cylinder_load, "kazan kapasitesi"
-    )
+    return sonuc_sonlu(total_load * (1.0 + margin) + cylinder_load, "kazan kapasitesi")
 def baca_cekisi(
     yukseklik_m: int | float,
     t_dis_c: int | float,
@@ -234,9 +231,7 @@ def yalitim_kalinligi(
     required_resistance = 1.0 / target_u - other_resistance
     if required_resistance <= 0:
         raise ValueError("hedef U, mevcut katmanlarla saglaniyor")
-    return sonuc_sonlu(
-        conductivity * required_resistance, "yalitim kalinligi"
-    )
+    return sonuc_sonlu(conductivity * required_resistance, "yalitim kalinligi")
 def zon_debi_dagilimi(
     q_zon_list: list[int | float], dt_k: float = 8.0
 ) -> tuple[float, list[float], list[float]]:
