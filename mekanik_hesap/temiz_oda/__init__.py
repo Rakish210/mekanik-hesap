@@ -173,7 +173,7 @@ def ornek_nokta(alan_m2: int | float) -> int:
 
 
 def basinc_kacak_debi(
-    aciklik_m2: int | float,
+    açıklık_m2: int | float,
     dp_pa: float = 12.5,
     rho: float = RHO_HAVA,
     cd: float = 0.65,
@@ -183,7 +183,7 @@ def basinc_kacak_debi(
     Basınç kademesi ve Cd pratik kabullerdir; açıklık etkili sızıntı alanidir.
     Kapılar/derzler, birden çok sızıntı yolu ve basınç kontrolü ayrı modellenir.
     """
-    area = pozitif(aciklik_m2, "aciklik_m2")
+    area = pozitif(açıklık_m2, "açıklık_m2")
     pressure = pozitif(dp_pa, "dp_pa")
     density = pozitif(rho, "rho")
     discharge = sonlu_sayi(cd, "cd")
@@ -196,7 +196,7 @@ def basinc_kacak_debi(
 def hepa_sayisi(debi_m3h: int | float, birim_m3h: float = 1000.0) -> int:
     """HEPA filtre adedi. Adet = tavan(debi/birim).
 
-    Birim kapasite katalog degeridir [STANDART-TEYIT: ISO 14644-1/2/4].
+    Birim kapasite katalog değeridir [STANDART-TEYIT: ISO 14644-1/2/4].
     """
     flow = pozitif(debi_m3h, "debi_m3h")
     unit_capacity = pozitif(birim_m3h, "birim_m3h")
