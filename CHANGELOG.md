@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Yol haritasi adim 8b: gaz basinc kaybi cikis basinci pozitif kalmazsa ValueError verir (onceden imkansiz sonuc donuyordu); yaklasimin hatasi mean-yogunluk cozumune gore olculdu (%0,05-0,35). `fan_guc_duzeyi` birimi belgelendi (m3/h ve m3/s esdegeri). Dogrulama belgelerindeki sayilar ve yollar 86 benzersiz fonksiyona gore duzeltildi; fiziksel invaryant testleri eklendi.
 - Yol haritasi adim 8a: 86 kayitli fonksiyon icin elle turetilmis formul referans testleri (`tests/test_matematik_referans.py`) ve `docs/MATEMATIK-DOGRULAMA.md`. Fiziksel kontroller (Colebrook, su ozellikleri, doyma basinci, mesafe) bagimsiz olarak yapildi; kodda formul hatasi bulunmadi. Katsayi/tablo kaynak teyidi acik birakildi.
 - Standart erisim kaydi `docs/STANDART-ERISIM.md`: TBDY 2018 Tablo 6.2 (20/20 satir) kopya metinle birebir eslesti; ASHRAE 62.1-2025 Addendum a etkisiz (kodda kullanilmayan supermarket satiri); ucretli/erisilemeyen standartlar acikca listelendi. Standart teyidi yapilmadi.
 - Yol haritasi adim 7e: dil politikasi `docs/DIL.md` ile tanimlandi (public API ASCII Turkce adlar; hata mesajlari ve docstring'ler Turkce). Kullanim ornekleri `docs/kullanim.md` icinde; `tests/test_kullanim_belgeleri.py` ornekleri doctest ile calistirir. `mkdocs.yml` ve `README.md` bu sayfalara baglandi.

@@ -51,8 +51,7 @@
 
 | Olcut | Durum |
 |---|---:|
-| Tekil hedef kayıt | 88 / 88 |
-| Kodda mevcut | 88 / 88 |
-| Testlerde doğrudan fonksiyon çağrısı bulunan | 88 / 88 |
-| Madde/baskı bazında standart doğrulaması | 0 / 88 |
-| Projeye özel kullanım onayı | 0 / 88 |
+| Kodda mevcut | 86 / 86 |
+| Testlerde doğrudan fonksiyon çağrısı bulunan | 86 / 86 |
+| Madde/baskı bazında standart doğrulaması | 0 / 86 |
+| Projeye özel kullanım onayı | 0 / 86 |

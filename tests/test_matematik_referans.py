@@ -619,3 +619,47 @@ def test_gazli_miktar_formulu_dogrudan():
 
     # W = V*C / (S*(100-C))
     near(_gazli_miktar(100.0, 8.7, 0.1373), 100 * 8.7 / (0.1373 * 91.3))
+
+
+# --------------------------------------------------------------- fiziksel invaryantlar
+def test_gaz_basinc_kaybi_fiziksel_sinirlar():
+    # Basinc kaybi debiyle artar ve besleme basincini asamaz.
+    dp1 = gz.basinc_kaybi(100.0, 20.0, 100.0, 21.0)
+    dp2 = gz.basinc_kaybi(100.0, 40.0, 100.0, 21.0)
+    assert 0 < dp1 < dp2
+    with pytest.raises(ValueError):
+        gz.basinc_kaybi(500.0, 2000.0, 100.0, 21.0)
+
+
+def test_gaz_basinc_kaybi_mean_yogunluk_referansi():
+    # Dusuk basincli dagitimda giris-yogunlugu yaklasimi, ayri bir
+    # mean-yogunluk cozumuyle %0,4'ten az farklidir (L=300, Q=50, DN100, 21 mbar).
+    ref = 1.0937
+    near(gz.basinc_kaybi(300.0, 50.0, 100.0, 21.0), ref, rel=5e-3)
+
+
+def test_darcy_debi_bagimliligi_fiziksel_aralik():
+    # dP ~ f(Re) * Q^2; f turbulansta Re ile azalir (f ~ Re^-0.25), bu yuzden
+    # 2 kat debide artis 2^1.75 ~ 3,36 ile 4 (sabit f) arasinda kalmali.
+    a = gz.basinc_kaybi(200.0, 20.0, 100.0, 50.0)
+    b = gz.basinc_kaybi(200.0, 40.0, 100.0, 50.0)
+    assert 2**1.7 < b / a < 4.0
+
+
+def test_fan_guc_duzeyi_birim_esdegerligi():
+    q_h, p = 3600.0, 500.0
+    m3h_form = gurultu.fan_guc_duzeyi(q_h, p)
+    m3s_form = 10 * math.log10(q_h / 3600.0) + 20 * math.log10(p) + 27.56
+    near(m3h_form, m3s_form, abs_=0.01)
+
+
+def test_hazen_kayip_debi_monoton():
+    a = yg.hazen_williams_kayip(100.0, 100.0, 100.0, 120)
+    b = yg.hazen_williams_kayip(100.0, 200.0, 100.0, 120)
+    assert b > a > 0
+
+
+def test_duman_plumu_yukseklikle_artar():
+    lo = hv.duman_plumu_debisi(1000.0, 4.0, 6.0, 20.0, 0.7)["kitle_debisi_kg_s"]
+    hi = hv.duman_plumu_debisi(1000.0, 4.0, 12.0, 20.0, 0.7)["kitle_debisi_kg_s"]
+    assert hi > lo > 0

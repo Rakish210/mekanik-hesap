@@ -15,7 +15,9 @@ NC_HEDEF = _veri.yukle("nc_hedef")
 def fan_guc_duzeyi(debi_m3h: int | float, basinc_pa: int | float) -> float:
     """Fan ses guc duzeyi kestirimi, dBA.
 
-    LwA = 10*log10(Q) + 20*log10(P) - 8 (Q: m3/h, P: Pa).
+    LwA = 10*log10(Q) + 20*log10(P) - 8, Q m3/h, P Pa.
+    Esdeger olarak Q m3/s ile: LwA = 10*log10(Q_m3s) + 20*log10(P) + 27,56.
+    Sabit ampirik kabuldur; kaynak katalog teyidi acik kalmistir.
     Ampirik [STANDART-TEYIT: TS ISO 3744, ASHRAE Handbook]; ayni sinif fanlar icin kiyaslama.
     """
     q, p = float(debi_m3h), float(basinc_pa)

@@ -1,6 +1,6 @@
 # STANDART-TEYIT — Fonksiyon bazlı mühendislik doğrulama kaydı
 
-> **Durum: AÇIK / TAMAMLANMADI.** Kapsamdaki 88 fonksiyon kodda mevcuttur; bu, matematiksel veya standart doğrulaması değildir.
+> **Durum: AÇIK / TAMAMLANMADI.** Kayıt listesi 89 satırdır (86 benzersiz fonksiyon adı; `elektrik` paketi alt modüllere bölünmüştür). Kod varlığı, matematiksel referans testi ve standart doğrulaması ayrı ölçütlerdir.
 
 ## Durum sınıfları
 
@@ -13,14 +13,14 @@
 
 | Ölçüt | Durum |
 |---|---:|
-| Tekil hedef kayıt | 88 / 88 |
-| Kodda mevcut | 88 / 88 |
-| Testlerde doğrudan fonksiyon çağrısı bulunan | 88 / 88 |
+| Tekil hedef kayıt | 89 satır / 86 benzersiz ad |
+| Kodda mevcut | 86 / 86 |
+| Testlerde doğrudan fonksiyon çağrısı bulunan | 86 / 86 |
 | Bağımsız matematiksel doğrulama (test örneklerinden ayrı kaynak/elle referans karşılaştırması) | 86 / 86 (elle türetilmiş formül referansı; kaynak-metin teyidi değildir, bkz. MATEMATIK-DOGRULAMA.md) |
-| Madde/baskı bazında standart doğrulaması | 0 / 88 |
-| Projeye özel kullanım onayı | 0 / 88 |
+| Madde/baskı bazında standart doğrulaması | 0 / 86 |
+| Projeye özel kullanım onayı | 0 / 86 |
 
-**P0 mühendislik doğrulaması tamamlanmış değildir.** Test takımında 88 fonksiyonun tamamı doğrudan çağrılmaktadır. Asansör modülündeki `tasiyabilirlik` fonksiyonunun beş dakikalık kapasite bağıntısı ISO 8100-32:2020 Ek D örneğiyle; basınçlı hava modülündeki `tank_hacmi` fonksiyonunun bağıntısı CAGI Compressed Air & Gas Handbook 7. baskı, Bölüm 4, Şekil 4.28 örneğiyle; `boru_capi` fonksiyonunun serbest hava debisi dönüşümü ideal gaz bağıntısıyla; `basinc_kaybi` fonksiyonunun tam izotermal sıkıştırılabilir akış bağıntısı `fluids` teknik dokümantasyonuyla; elektrik modülündeki `gerilim_dusumu` fonksiyonunun normal servis sıcaklığı direnci ve reaktanslı gerilim düşümü bağıntısı IEC 60364-5-52:2009 Ek G ve Schneider Electrical Installation Guide formülüyle; `ups_secimi` fonksiyonunun akü kapasitesi ideal enerji dengesiyle; HVAC modülündeki `uc_yollu_kvs` fonksiyonunun su için Kv kapasitesi ve vana otoritesi IEC 60534-1:2023 ile üretici otorite tanımı üzerinden bağımsız sayısal olarak karşılaştırılmıştır. Bu nedenle matematiksel doğrulama sayısı 7/88'dir. UPS karşılaştırması yalnızca sabit güç/nominal DC gerilim/verim varsayımı altındaki `Ah=P*t/(V*η)` aritmetiğini doğrular; deşarj eğrisi, son gerilim, yaşlanma, sıcaklık ve üretici seçimi dahil gerçek akü boyutlandırmasını doğrulamaz. Vana kontrolü yalnızca su (SG≈1), türbülanslı akış ve tek kontrol edilen akış yolu içindir; üç yollu vananın her port/akış yolu için üretici karakteristiği ayrıca incelenmelidir. Bu kayıtlar yalnızca belirtilen formül ve örnek girdilerinin matematiksel karşılaştırmasını ifade eder; fonksiyonların tüm tasarım kabullerinin/standart uygunluğunun doğrulandığı anlamına gelmez. Kayıtlı 86 fonksiyonun tamamı için elle türetilmiş formül referansı `tests/test_matematik_referans.py` ile karşılaştırılmıştır; ayrıntı ve açık katsayı kararları `docs/MATEMATIK-DOGRULAMA.md` dosyasındadır. Bu, kaynak metin teyidi değildir. Madde/baskı bazında Türkiye'deki ulusal kabul ve proje uygunluğu tamamlanmadığından standart doğrulaması ve proje onayı 0/88 olarak kalır.
+**P0 mühendislik doğrulaması tamamlanmış değildir.** Test takımında 86 benzersiz fonksiyon adının tamamı doğrudan çağrılmaktadır. Asansör modülündeki `tasiyabilirlik` fonksiyonunun beş dakikalık kapasite bağıntısı ISO 8100-32:2020 Ek D örneğiyle; basınçlı hava modülündeki `tank_hacmi` fonksiyonunun bağıntısı CAGI Compressed Air & Gas Handbook 7. baskı, Bölüm 4, Şekil 4.28 örneğiyle; `boru_capi` fonksiyonunun serbest hava debisi dönüşümü ideal gaz bağıntısıyla; `basinc_kaybi` fonksiyonunun tam izotermal sıkıştırılabilir akış bağıntısı `fluids` teknik dokümantasyonuyla; elektrik modülündeki `gerilim_dusumu` fonksiyonunun normal servis sıcaklığı direnci ve reaktanslı gerilim düşümü bağıntısı IEC 60364-5-52:2009 Ek G ve Schneider Electrical Installation Guide formülüyle; `ups_secimi` fonksiyonunun akü kapasitesi ideal enerji dengesiyle; HVAC modülündeki `uc_yollu_kvs` fonksiyonunun su için Kv kapasitesi ve vana otoritesi IEC 60534-1:2023 ile üretici otorite tanımı üzerinden bağımsız sayısal olarak karşılaştırılmıştır. Bu nedenle matematiksel doğrulama sayısı 7/88'dir. UPS karşılaştırması yalnızca sabit güç/nominal DC gerilim/verim varsayımı altındaki `Ah=P*t/(V*η)` aritmetiğini doğrular; deşarj eğrisi, son gerilim, yaşlanma, sıcaklık ve üretici seçimi dahil gerçek akü boyutlandırmasını doğrulamaz. Vana kontrolü yalnızca su (SG≈1), türbülanslı akış ve tek kontrol edilen akış yolu içindir; üç yollu vananın her port/akış yolu için üretici karakteristiği ayrıca incelenmelidir. Bu kayıtlar yalnızca belirtilen formül ve örnek girdilerinin matematiksel karşılaştırmasını ifade eder; fonksiyonların tüm tasarım kabullerinin/standart uygunluğunun doğrulandığı anlamına gelmez. Kayıtlı 86 fonksiyonun tamamı için elle türetilmiş formül referansı `tests/test_matematik_referans.py` ile karşılaştırılmıştır; ayrıntı ve açık katsayı kararları `docs/MATEMATIK-DOGRULAMA.md` dosyasındadır. Bu, kaynak metin teyidi değildir. Madde/baskı bazında Türkiye'deki ulusal kabul ve proje uygunluğu tamamlanmadığından standart doğrulaması ve proje onayı 0/88 olarak kalır.
 
 ## Erişim kaydı
 
@@ -255,7 +255,7 @@ Aşağıdaki iki yardımcı fonksiyon katalogdaki 88 fonksiyonluk teyit listesin
 - **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
 
 
-### mekanik_hesap/elektrik/__init__.py
+### mekanik_hesap/elektrik (guc.py, kablo.py, koruma.py ve alt modüller)
 
 **Modülün beyan ettiği kaynak/dayanak (aday kaynak; henüz doğrulanmadı):** Elektrik tesisat arayuz hesaplari (KATALOG.md 14. baslik, 20 hesap). Dayanak: IEC 60364 (alcak gerilim tesisleri: 4-41 koruma, 4-43 asiri akim, 5-52 kablo, 5-54 topraklama), IEC 62305 (paratoner/YKS), TS EN 12464-1 (ic aydinlatma), EN 54-14 (yangin algilama tasarim), EN 1838 (acil aydinlatma), EN 50173 (data kablolama), IEC 60831 (kompanzasyon kondansatoru), IEC 61537 (kablo tasiyi sistemi). Tasima akimi tablolari, eszamanlilik katsayilari, aydinlatma duzey secimi ve pratik kabuller projeye aittir. Bu fonksiyonlarin cogu yalnizca tekil on hesap yapar; kisa devre dayanimi, acma suresi, selektivite, kablo koruma koordinasyonu, doseme/ortam duzeltmeleri ve topraklama olcumleri tam koruma tasarimi olarak kapsanmaz. Yetkin elektrik muhendisi ve guncel mevzuatla teyit edilmeden uygulamaya esas alinmamali; degeri bilinmeyen baslik [STANDART-TEYIT: TS HD 60364, IEC 60364] ile isaretlidir.
 

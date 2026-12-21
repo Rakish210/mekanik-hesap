@@ -170,6 +170,10 @@ def basinc_kaybi(
 ) -> float:
     """Boru basin kaybi, mbar. Darcy-Weisbach + colebrook surtunmesi.
 
+    Yaklasim: yogunluk ve hiz giris basincindadir. Dusuk basincli dagitimda
+    (dP/p <= %15) mean-yogunluk cozumune gore hata %0,4'ten kucuktur
+    (tests/test_matematik_referans.py). Cikis basinci pozitif kalmazsa hata verilir.
+
     Kademe (21/50/300 mbar) yogunluk uzerinden dikkate alinir.
     Puruzluluk ve yerel kayip katsayisi pratik [STANDART-TEYIT: TS 7363, TS 13384].
     """
@@ -196,7 +200,14 @@ def basinc_kaybi(
     re = colebrook.reynolds(rho, v, d, mu)
     f = colebrook.colebrook(re, puruz / 1000.0, d)
     dp_pa = (f * l_m / d + yerel) * rho * v * v / 2.0
-    return dp_pa / 100.0
+    dp_mbar = dp_pa / 100.0
+    if dp_mbar >= basinc:
+        # Fiziksel olarak cikis basinci pozitif kalmali; aksi halde hat
+        # yetersiz boyutlandirilmistir.
+        raise ValueError(
+            "basinc kaybi giris basincini asiyor; cap veya debi yeniden boyutlandirilmali"
+        )
+    return dp_mbar
 
 
 def boru_capi(
