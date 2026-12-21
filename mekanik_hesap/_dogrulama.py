@@ -27,6 +27,8 @@ def sonlu_hepsi(*degerler: Any) -> bool:
     Hata firlatmaz: cagiran kendi baglamina uygun ValueError mesajini verir.
     """
     for deger in degerler:
+        if isinstance(deger, bool):
+            return False
         try:
             sayi = float(deger)
         except (TypeError, ValueError, OverflowError):
@@ -82,7 +84,9 @@ def pozitif_tam_sayi(deger: Any, ad: str = "girdi") -> int:
 
 
 def sonuc_sonlu(deger: Any, ad: str = "hesap sonucu") -> float:
-    """Hesap sonucunun float'a donusebildigini ve sonlu oldugunu dogrular."""
+    """Bool dahil sayisal olmayan, NaN ve sonsuz hesap sonuclarini reddeder."""
+    if isinstance(deger, bool):
+        raise ValueError(f"{ad} bool olamaz")
     try:
         sonuc = float(deger)
     except (TypeError, ValueError, OverflowError) as exc:
