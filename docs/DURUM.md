@@ -52,7 +52,12 @@
 
 | Ölçüt | Durum |
 |---|---:|
-| Kodda mevcut | 86 / 86 |
-| Testlerde doğrudan fonksiyon çağrısı bulunan | 86 / 86 |
-| Madde/baskı bazında standart doğrulaması | 0 / 86 |
-| Projeye özel kullanım onayı | 0 / 86 |
+| Kayıt başlığı (kamuya açık hedefler + özel yardımcı) | 89 / 89 |
+| Kamuya açık hedef fonksiyon giriş noktası | 88 / 88 |
+| Özel yardımcı fonksiyon kaydı | 1 / 1 |
+| Benzersiz kısa fonksiyon adı | 86 / 86 |
+| Kodda mevcut kamuya açık hedef giriş noktası | 88 / 88 |
+| Testlerde doğrudan çağrısı bulunan benzersiz kısa ad | 86 / 86 |
+| Yayımlı kaynakta sayısal örnekle ayrıca karşılaştırılan hedef | 7 / 88 |
+| Madde/baskı bazında standart doğrulaması | 0 / 88 |
+| Projeye özel kullanım onayı | 0 / 88 |
