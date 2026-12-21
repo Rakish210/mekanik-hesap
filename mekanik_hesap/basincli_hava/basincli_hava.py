@@ -19,7 +19,7 @@ from mekanik_hesap._dogrulama import (
 )
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
-# Standart madde/baskı teyidi ve proje onayı tamamlanmadi; uretim veya
+# Standart madde/baskı teyidi ve proje onayı tamamlanmadı; üretim veya
 # uygulama kararlarında kullanılmamalıdır (bkz. docs/STANDART-TEYIT.md).
 
 
@@ -117,7 +117,7 @@ def basinc_kaybi(
     """İzotermal sıkıştırılabilir akışta düz boru basınç kaybı, bar.
 
     debi_m3h, 20 °C ve 1,01325 bar(a) referans koşullarındaki serbest hava
-    debisidir. p_mutlak_bar giriş mutlak basıncı, katsayi sabit Darcy
+    debisidir. p_mutlak_bar giriş mutlak basıncı, katsayı sabit Darcy
     sürtünme faktörüdür. İdeal gaz, sabit sıcaklık, yatay/düz boru ve sabit
     Darcy faktörü varsayılır.
 
@@ -135,15 +135,15 @@ def basinc_kaybi(
     absolute_pressure_bar = pozitif(p_mutlak_bar, "p_mutlak_bar")
     friction_factor = sonlu_sayi(katsayi, "katsayi")
     if not (0 < friction_factor < 1):
-        raise ValueError("Darcy katsayisi (0,1) araliginda olmalı")
+        raise ValueError("Darcy katsayısı (0,1) aralığında olmalı")
     if length == 0:
         return 0.0
 
     diameter_m = sonuc_sonlu(diameter_mm / 1000.0, "boru çapı metre")
     if diameter_m <= 0:
-        raise ValueError("boru capi sayısal hassasiyet araliginda sifira dustu")
+        raise ValueError("boru çapı sayısal hassasiyet aralığında sıfıra düştü")
     inlet_pressure = sonuc_sonlu(
-        absolute_pressure_bar * 100000.0, "giriş mutlak basinci Pa"
+        absolute_pressure_bar * 100000.0, "giriş mutlak basıncı Pa"
     )
     if inlet_pressure <= 0:
         raise ValueError("giriş mutlak basinci pozitif olmalı")
@@ -153,7 +153,7 @@ def basinc_kaybi(
     gas_constant = 287.05
     rho_ref = sonuc_sonlu(
         reference_pressure_pa / (gas_constant * temperature_k),
-        "referans hava yogunlugu",
+        "referans hava yoğunluğu",
     )
     mass_flow = sonuc_sonlu(rho_ref * free_flow / 3600.0, "kütlesel debi")
     area = sonuc_sonlu(math.pi * diameter_m**2 / 4.0, "boru kesit alanı")
