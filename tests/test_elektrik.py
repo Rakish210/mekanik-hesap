@@ -3,7 +3,7 @@
 import math
 import unittest
 
-from mekanik_hesap.elektrik import (
+from mekanik_hesap.elektrik_hesap import (
     acil_aydinlatma,
     aydinlatma_armatur,
     bakir_agirlik,
