@@ -5,7 +5,7 @@ Q = A*i/3600 (L/s). Yagis siddeti MGM/yerel idareden secilir
 [STANDART-TEYIT: TS EN 12056-3]. Cap tablosu pratik [STANDART-TEYIT: TS EN 12056-3].
 """
 
-from mekanik_hesap._dogrulama import sonlu_hepsi
+from mekanik_hesap._dogrulama import pozitif, sonuc_sonlu
 
 # Debi aralığı -> ön seçim çapı, mm. Bu ampirik tablo yalnızca
 # 25 L/s değerine kadar kullanılabilir; üstü için DIN/TS EN 12056-3
@@ -15,10 +15,9 @@ CAP_TABLOSU = ((2.0, 75.0), (5.0, 110.0), (9.0, 125.0), (14.0, 160.0), (25.0, 20
 
 def cati_debisi(alan_m2: int | float, yagis_mm_h: float = 150.0) -> float:
     """Cati debisi, L/s. Q = A*i/3600."""
-    alan, yagis = float(alan_m2), float(yagis_mm_h)
-    if not sonlu_hepsi(alan) or not sonlu_hepsi(yagis) or alan <= 0 or yagis <= 0:
-        raise ValueError("alan ve yagis sonlu ve pozitif olmali")
-    return alan * yagis / 3600.0
+    alan = pozitif(alan_m2, "alan_m2")
+    yagis = pozitif(yagis_mm_h, "yagis_mm_h")
+    return sonuc_sonlu(alan * yagis / 3600.0, "cati yagmur suyu debisi")
 
 
 def suzgec_dagilimi(
@@ -29,11 +28,13 @@ def suzgec_dagilimi(
     Her suzgec kendi toplama alanini drene eder; esit dagilim
     kabulu yapilmaz.
     """
-    dag = []
-    for alan in alanlar_m2:
-        dag.append((float(alan), cati_debisi(alan, yagis_mm_h)))
-    if not dag:
+    if not alanlar_m2:
         raise ValueError("suzgec listesi bos olamaz")
+    dag = []
+    for sira, alan in enumerate(alanlar_m2, start=1):
+        area = pozitif(alan, f"{sira}. suzgec alan_m2")
+        flow = cati_debisi(area, yagis_mm_h)
+        dag.append((area, flow))
     return dag
 
 
@@ -44,12 +45,10 @@ def yagmur_boru_capi(debi_ls: int | float) -> float:
     makul görünen sabit bir çap döndürülmez; ayrıntılı hidrolik tasarım
     gerekir. Tablo değerleri TS EN 12056-3 uygunluğu olarak yorumlanmamalıdır.
     """
-    debi = float(debi_ls)
-    if not sonlu_hepsi(debi) or debi <= 0:
-        raise ValueError("debi sonlu ve pozitif olmali")
+    debi = pozitif(debi_ls, "debi_ls")
     for sinir, cap in CAP_TABLOSU:
         if debi <= sinir:
-            return cap
+            return float(cap)
     raise ValueError(
         f"debi {CAP_TABLOSU[-1][0]:g} L/s tablo sinirini asiyor; "
         "daha kapsamli hidrolik boyutlandirma gereklidir"
@@ -64,7 +63,9 @@ def ag_hesabi(alanlar_m2: list[int | float], yagis_mm_h: float = 150.0) -> dict:
     dallar uygun olsa bile tablo dışı ana kol çapı uydurulmaz.
     """
     dag = suzgec_dagilimi(alanlar_m2, yagis_mm_h)
-    toplam = sum(debi for _, debi in dag)
+    toplam = sonuc_sonlu(
+        sum(debi for _, debi in dag), "yagmur ana kol toplam debisi"
+    )
     return {
         "branslar": [
             {"alan_m2": a, "debi_Ls": q, "cap": yagmur_boru_capi(q)} for a, q in dag
