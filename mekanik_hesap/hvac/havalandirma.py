@@ -185,7 +185,9 @@ def merdiven_basinc_senaryosu(
     closed_count = tam_sayi(kapali_kapi_adet, "kapali_kapi_adet")
     if open_count < 0 or closed_count < 0 or open_count + closed_count == 0:
         raise ValueError(
-            "Kapi adetleri negatif olmayan tam sayilar olmali; en az biri pozitif olmali"
+            (
+                "Kapi adetleri negatif olmayan tam sayilar olmali; en az biri pozitif olmali"
+            )
         )
 
     open_width = sonlu_sayi(acik_kapi_genislik_m, "acik_kapi_genislik_m")
