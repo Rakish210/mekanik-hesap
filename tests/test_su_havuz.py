@@ -16,10 +16,10 @@ class TestHavuz(unittest.TestCase):
     def test_nonfinite_and_boolean_inputs_are_rejected(self):
         invalid = (math.nan, math.inf, -math.inf, True)
         checks = (
-            ("havuz_hacim", havuz_hacim),
+            ("havuz_hacim", lambda x: havuz_hacim(x, 1.0, 1.0)),
             ("devir_debisi", devir_debisi),
             ("filtre_pompa", filtre_pompa),
-            ("havuz_isitma", havuz_isitma),
+            ("havuz_isitma", lambda x: havuz_isitma(x, 1.0)),
             ("kapali_havuz_havalandirma", kapali_havuz_havalandirma),
         )
         for value in invalid:
