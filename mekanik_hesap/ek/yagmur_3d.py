@@ -63,9 +63,7 @@ def ag_hesabi(alanlar_m2: list[int | float], yagis_mm_h: float = 150.0) -> dict:
     dallar uygun olsa bile tablo dışı ana kol çapı uydurulmaz.
     """
     dag = suzgec_dagilimi(alanlar_m2, yagis_mm_h)
-    toplam = sonuc_sonlu(
-        sum(debi for _, debi in dag), "yagmur ana kol toplam debisi"
-    )
+    toplam = sonuc_sonlu(sum(debi for _, debi in dag), "yagmur ana kol toplam debisi")
     return {
         "branslar": [
             {"alan_m2": a, "debi_Ls": q, "cap": yagmur_boru_capi(q)} for a, q in dag
