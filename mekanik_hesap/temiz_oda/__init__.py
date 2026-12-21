@@ -1,12 +1,12 @@
 """Temiz oda hesapları (docs/KATALOG.md 12. başlık, 4 hesap).
 
 Dayanak: ISO 14644-1 (sınıflandırma), ISO 14644-2 (izleme),
-ISO 14644-4 (tasarim). ISO parçacık konsantrasyon limitleri ve örnekleme
+ISO 14644-4 (tasarım). ISO parçacık konsantrasyon limitleri ve örnekleme
 noktası sayısı yardımcı hesapları ISO 14644-1:2015 Tablo 1, Tablo A.1,
 Ek A Formül A.1 ve Ek E Tablo E.1/Formül E.1 ile karşılaştırılmıştır.
 ACH tablosu, basınç kademesi, HEPA birim debisi ve iç yük kabulleri pratik olup
-[STANDART-TEYIT: ISO 14644-1/2/4] ile işaretlidir; GMP/urun sinifi gereksinimi projede teyit edilir. ACH tablosu ISO sinifini tek basina belirlemez ve ISO 14644-1 evrensel bir ACH degeri tanimlamaz; partikül olcumleri, filtre son direnci, hava dagilimi, geri kazanım süresi ve proses kaynaklari ayrica tasarlanmalidir. Bu modul yalnizca ön boyutlandirma/hesap destegidir; GMP/urun ve proses gereksinimleri, kontaminasyon kontrol stratejisi, HEPA seçim ve sizdirmazlik testi, basınç kademeleri, HVAC kontrol senaryolari ve kalifikasyon/validasyon tamamlanmadan tasarim veya imalat onayi vermez. ISO katalog metaverisinde ISO 14644-1:2015 yayımlanmış ve 2021 tarihli gözden geçirmede teyit edilmiş baskıdır; bu tarihte yeni bir baskı yayımlanmamıştır.
-MACO (izin verilen azami tasima) farmasötik temizlik validasyonu ve toksikolojik risk değerlendirmesi konusudur; ISO 14644 temiz oda sınıflandırma standardi MACO kabulünü belirlemez. Güvenlik faktörü HBEL/PDE, önceki/sonraki urun, ekipman paylasimi ve validasyon protokolu uzerinden yetkin kalite/toksikoloji ekibince secilmelidir.
+[STANDART-TEYIT: ISO 14644-1/2/4] ile işaretlidir; GMP/urun sınıfı gereksinimi projede teyit edilir. ACH tablosu ISO sinifini tek basina belirlemez ve ISO 14644-1 evrensel bir ACH değeri tanimlamaz; partikül olcumleri, filtre son direnci, hava dagilimi, geri kazanım süresi ve proses kaynaklari ayrıca tasarlanmalidir. Bu modul yalnızca ön boyutlandırma/hesap destegidir; GMP/urun ve proses gereksinimleri, kontaminasyon kontrol stratejisi, HEPA seçim ve sizdirmazlik testi, basınç kademeleri, HVAC kontrol senaryolari ve kalifikasyon/validasyon tamamlanmadan tasarım veya imalat onayı vermez. ISO katalog metaverisinde ISO 14644-1:2015 yayımlanmış ve 2021 tarihli gözden geçirmede teyit edilmiş baskıdır; bu tarihte yeni bir baskı yayımlanmamıştır.
+MACO (izin verilen azami taşıma) farmasötik temizlik validasyonu ve toksikolojik risk değerlendirmesi konusudur; ISO 14644 temiz oda sınıflandırma standardi MACO kabulünü belirlemez. Güvenlik faktörü HBEL/PDE, önceki/sonraki urun, ekipman paylasimi ve validasyon protokolu uzerinden yetkin kalite/toksikoloji ekibince secilmelidir.
 """
 
 import math
@@ -20,11 +20,11 @@ from mekanik_hesap._dogrulama import (
 )
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
-# Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
-# uygulama kararlarinda kullanilmamalidir (bkz. docs/STANDART-TEYIT.md).
+# Standart madde/baski teyidi ve proje onayı tamamlanmadi; üretim veya
+# uygulama kararlarinda kullanılmamalıdır (bkz. docs/STANDART-TEYIT.md).
 
 # Sınıfa göre tipik hava değişim sayısı, 1/h.
-# Pratik aralık [STANDART-TEYIT: ISO 14644-1/2/4]; ISO 14644 sinif + geri kazanım
+# Pratik aralık [STANDART-TEYIT: ISO 14644-1/2/4]; ISO 14644 sınıf + geri kazanım
 # süresine göre teyit edilir.
 ACH_TABLOSU = {
     "ISO5": 300.0,
@@ -48,7 +48,7 @@ def sinif_debisi(hacim_m3: int | float, iso_sinif: str = "ISO7") -> float:
     """Sınıfa göre besleme debisi, m3/h. ACH tablosu pratik
     [STANDART-TEYIT: ISO 14644-1/2/4]."""
     if iso_sinif not in ACH_TABLOSU:
-        raise ValueError("iso_sinif ISO5/ISO6/ISO7/ISO8 olmali")
+        raise ValueError("iso_sinif ISO5/ISO6/ISO7/ISO8 olmalı")
     return ach_debi(hacim_m3, ACH_TABLOSU[iso_sinif])
 
 
@@ -97,10 +97,10 @@ def iso_ust_limit(
     n = sonlu_sayi(sinif_n, "sinif_n")
     d = pozitif(partikul_um, "partikul_um")
     if not (1 <= n <= 9) or not (0.1 <= d <= 5.0):
-        raise ValueError("sinif 1-9, çap 0.1-5 um olmali")
+        raise ValueError("sınıf 1-9, çap 0.1-5 um olmalı")
     if n == 8.5 and str(durum).strip().lower() != "operasyon":
         raise ValueError(
-            "ISO Class 8.5 yalnizca operasyon durumunda uygulanir; durum='operasyon' belirtin"
+            "ISO Class 8.5 yalnızca operasyon durumunda uygulanır; durum='operasyon' belirtin"
         )
     size_key = round(d * 10)
     listed_size = abs(d - size_key / 10.0) < 1e-9 and size_key in {1, 2, 3, 5, 10, 50}
@@ -111,18 +111,18 @@ def iso_ust_limit(
             limit = _ISO_HALF_CLASS_LIMITS[n].get(size_key)
         else:
             raise ValueError(
-                "ISO sinifi tam sayı veya 0.5 artisli Table E.1 sinifi olmali"
+                "ISO sınıfı tam sayı veya 0.5 artisli Table E.1 sınıfı olmalı"
             )
         if limit is None:
             raise ValueError(
-                "ISO 14644-1 bu sinif/parcacik boyutu icin limit tanımlamıyor"
+                "ISO 14644-1 bu sınıf/parcacik boyutu icin limit tanımlamıyor"
             )
         return sonuc_sonlu(limit, "ISO partikül konsantrasyon limiti")
     if n.is_integer() or n in _ISO_HALF_CLASS_LIMITS:
         concentration = (10.0**n) * ((0.1 / d) ** 2.08)
         rounded = _round_three_significant(concentration)
         return sonuc_sonlu(rounded, "ISO partikül konsantrasyon limiti")
-    raise ValueError("ISO sinifi tam sayı veya 0.5 artisli olmali")
+    raise ValueError("ISO sınıfı tam sayı veya 0.5 artisli olmalı")
 
 
 # ISO 14644-1:2015 Annex A, A.4.1/Table A.1.
@@ -181,16 +181,16 @@ def basinc_kacak_debi(
     """Fark basincta kaçış debisi, m3/h. Q = Cd*A*kok(2 dp/rho).
 
     Basınç kademesi ve Cd pratik kabullerdir; açıklık etkili sızıntı alanidir.
-    Kapılar/derzler, birden cok sızıntı yolu ve basınç kontrolü ayrı modellenir.
+    Kapılar/derzler, birden çok sızıntı yolu ve basınç kontrolü ayrı modellenir.
     """
     area = pozitif(aciklik_m2, "aciklik_m2")
     pressure = pozitif(dp_pa, "dp_pa")
     density = pozitif(rho, "rho")
     discharge = sonlu_sayi(cd, "cd")
     if not (0 < discharge <= 1.0):
-        raise ValueError("cd (0,1] araliginda olmali")
+        raise ValueError("cd (0,1] aralığında olmalı")
     volume_flow = discharge * area * math.sqrt(2.0 * pressure / density) * 3600.0
-    return sonuc_sonlu(volume_flow, "basınç kacak debisi")
+    return sonuc_sonlu(volume_flow, "basınç kaçak debisi")
 
 
 def hepa_sayisi(debi_m3h: int | float, birim_m3h: float = 1000.0) -> int:
@@ -210,7 +210,7 @@ def isi_nem_yuku(
     """Sıcaklık ve nem kontrol yükü: (duyulur_kW, gizli_kW).
 
     Duyulur = rho*cp*Q*dT/3600; gizli = rho*Q*dn*h_fg/3600,
-    h_fg = 2500 kJ/kg. dT ve nem farki proje kabuludur
+    h_fg = 2500 kJ/kg. dT ve nem farkı proje kabuludur
     [STANDART-TEYIT: ISO 14644-1/2/4].
     """
     flow = pozitif(debi_m3h, "debi_m3h")
@@ -219,8 +219,8 @@ def isi_nem_yuku(
     sensible = RHO_HAVA * CP_HAVA * (flow / 3600.0) * delta_t
     latent = RHO_HAVA * (flow / 3600.0) * (delta_humidity / 1000.0) * 2500.0
     return (
-        sonuc_sonlu(sensible, "duyulur isi yükü"),
-        sonuc_sonlu(latent, "gizli isi yükü"),
+        sonuc_sonlu(sensible, "duyulur ısı yükü"),
+        sonuc_sonlu(latent, "gizli ısı yükü"),
     )
 
 
@@ -252,7 +252,7 @@ def maco(
     safety = pozitif(guvenlik, "guvenlik")
     denominator = sonuc_sonlu(safety * next_dose, "MACO paydasi")
     if denominator <= 0:
-        raise ValueError("MACO paydasi sifirdan buyuk olmali")
+        raise ValueError("MACO paydasi sıfırdan büyük olmalı")
     numerator = sonuc_sonlu(previous_dose * (batch_mass * 1000000.0), "MACO payi")
     if paylasilan_alan_m2 is not None:
         pozitif(paylasilan_alan_m2, "paylasilan_alan_m2")
