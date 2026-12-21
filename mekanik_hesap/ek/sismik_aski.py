@@ -5,7 +5,7 @@ Eski sismik_kuvvet() bağıntısı yalnızca kaba taramadır. TBDY 2018
 Bölüm 6 kapsamındaki donanım eşdeğer deprem yükü için yeni
 tbdy_donanım_yükü() fonksiyonu kullanılabilir; bina analizinden Aie,
 yerel SDS ve bina önem katsayısı girilmelidir. Bu hesap ankraj/askı
-detayını veya göreli yer değiştirme tahkikini yapmaz. Bu modül yalnızca kaba ön inceleme/eğitim aracıdır; yatay kuvvet bağıntısı ve DN'ye göre askı mesafesi TBDY uygunlugunun kaniti degildir. Yerel deprem parametreleri, bina/eleman davranisi, ekipman onem ve performans kategorisi, bağlantı/ankraj kapasitesi, tasiyici altlik, bracing geometrisi, boru doluluk ve ağırlıkları, katlar arasi göreli yer değiştirme, yuk birlesimleri ve uretici/ankraj onaylari projeye ozel hesaplanmalidir. Bagimsiz yetkin muhendis incelemesi olmadan imalat icin kullanilamaz.
+detayını veya göreli yer değiştirme tahkikini yapmaz. Bu modül yalnızca kaba ön inceleme/eğitim aracıdır; yatay kuvvet bağıntısı ve DN'ye göre askı mesafesi TBDY uygunluğunun kanıtı değildir. Yerel deprem parametreleri, bina/eleman davranışı, ekipman önem ve performans kategorisi, bağlantı/ankraj kapasitesi, taşıyıcı altlık, bracing geometrisi, boru doluluk ve ağırlıkları, katlar arası göreli yer değiştirme, yük birleşimleri ve uretici/ankraj onaylari projeye özel hesaplanmalıdır. Bağımsız yetkin mühendis incelemesi olmadan imalat için kullanılamaz.
 """
 
 import math
