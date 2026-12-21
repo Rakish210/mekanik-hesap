@@ -1,9 +1,9 @@
 """Baca cekisi ve yogusma kontrolu (docs/KATALOG.md Ek, 2. hesap).
 
-Dayanak: TS 13384 (baca tasarimi; cekis ve kesit hesabi).
+Dayanak: TS 13384 (baca tasarımı; çekiş ve kesit hesabı).
 Cekis: dp = p/R * (1/Tdis - 1/Tbaca) * g * H.
-Yogusma esikleri pratik kabul [STANDART-TEYIT: TS 13384, TS 7363]; uretici ve
-TS 13384 sartlari esastir.
+Yoğuşma eşikleri pratik kabul [STANDART-TEYIT: TS 13384, TS 7363]; üretici ve
+TS 13384 şartları esastir.
 """
 
 import math
@@ -29,8 +29,8 @@ def cekis(
     flue_temp_c = sonlu_sayi(t_baca_c, "t_baca_c")
     outside_temp_c = sonlu_sayi(t_dis_c, "t_dis_c")
     pressure = pozitif(p_pa, "p_pa")
-    flue_kelvin = sonuc_sonlu(flue_temp_c + 273.15, "baca mutlak sicakligi")
-    outside_kelvin = sonuc_sonlu(outside_temp_c + 273.15, "dis hava mutlak sicakligi")
+    flue_kelvin = sonuc_sonlu(flue_temp_c + 273.15, "baca mutlak sıcaklığı")
+    outside_kelvin = sonuc_sonlu(outside_temp_c + 273.15, "dış hava mutlak sıcaklığı")
     if flue_kelvin <= 0 or outside_kelvin <= 0:
         raise ValueError("mutlak sicakliklar pozitif olmalı")
     if flue_kelvin <= outside_kelvin:
@@ -38,14 +38,14 @@ def cekis(
     result = (
         pressure / _R_HAVA * (1.0 / outside_kelvin - 1.0 / flue_kelvin) * _G * height
     )
-    return sonuc_sonlu(result, "baca cekisi")
+    return sonuc_sonlu(result, "baca çekişi")
 
 
 def yogusma_kontrol(t_baca_c: int | float, yakit: str = "dogalgaz") -> tuple[bool, str]:
-    """Yogusma riski -> (risk: bool, aciklama).
+    """Yoğuşma riski -> (risk: bool, aciklama).
 
-    Esikler yalnizca yaklasik tarama degeridir; gercek su/asit ciy noktasi,
-    yakit bilesimi ve kazan/baca uretici verileriyle belirlenmelidir.
+    Eşikler yalnızca yaklaşık tarama değeridir; gerçek su/asit çiy noktası,
+    yakıt bileşimi ve kazan/baca üretici verileriyle belirlenmelidir.
     """
     temperature = sonlu_sayi(t_baca_c, "t_baca_c")
     if temperature <= -273.15:
@@ -62,12 +62,12 @@ def yogusma_kontrol(t_baca_c: int | float, yakit: str = "dogalgaz") -> tuple[boo
     if fuel not in thresholds:
         raise ValueError(f"bilinmeyen yakit: {yakit!r}")
     if temperature >= thresholds[fuel]:
-        return False, "yogusma riski dusuk"
-    return True, "baca gazi esik altinda: yogusmali baca gerekir"
+        return False, "yoğuşma riski düşük"
+    return True, "baca gazı eşik altında: yoğuşmalı baca gerekir"
 
 
 def baca_capi(debi_m3h: int | float, hiz_ms: float = 4.0) -> float:
-    """Baca ic capi, mm; bir ust 10 mm'ye yuvarlanir.
+    """Baca iç çapı, mm; bir üst 10 mm'ye yuvarlanir.
 
     Hız kabulu pratik [STANDART-TEYIT: TS 13384, TS 7363]; TS 13384 basin kaybi
     sarti saglanmalidir.
