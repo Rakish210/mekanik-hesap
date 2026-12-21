@@ -39,12 +39,12 @@ def tuketim_toplam(
             tuk, adet = kalem
         except (TypeError, ValueError) as exc:
             raise ValueError(f"{sira}. kalem (tüketim, adet) ikilisi olmalı") from exc
-        tuketim = negatif_olmayan(tuk, f"{sira}. kalem tuketimi")
+        tuketim = negatif_olmayan(tuk, f"{sira}. kalem tüketimi")
         sayi = tam_sayi(adet, f"{sira}. kalem adedi")
         if sayi < 0:
             raise ValueError("adet negatif olamaz")
         satir = sonuc_sonlu(tuketim * sayi, "hava tüketim kalemi")
-        top = sonuc_sonlu(top + satir, "toplam hava tuketimi")
+        top = sonuc_sonlu(top + satir, "toplam hava tüketimi")
     esz = sonlu_sayi(eszamanlilik, "eszamanlilik")
     kac = negatif_olmayan(kacak_pay, "kacak_pay")
     if not (0 < esz <= 1.0):
@@ -53,10 +53,10 @@ def tuketim_toplam(
 
 
 def kompresor_secimi(ihtiyac_nm3h: float, yedek_pay: float = 0.1) -> float:
-    """Kompresor kapasitesi, Nm3/h. Kapasite = ihtiyac*(1+yedek)."""
+    """Kompresör kapasitesi, Nm3/h. Kapasite = ihtiyaç*(1+yedek)."""
     ihtiyac = pozitif(ihtiyac_nm3h, "ihtiyac_nm3h")
     yedek = negatif_olmayan(yedek_pay, "yedek_pay")
-    return sonuc_sonlu(ihtiyac * (1.0 + yedek), "kompresor kapasitesi")
+    return sonuc_sonlu(ihtiyac * (1.0 + yedek), "kompresör kapasitesi")
 
 
 def tank_hacmi(
@@ -100,11 +100,11 @@ def boru_capi(
     if line_flow <= 0:
         raise ValueError("hat hava debisi sayısal hassasiyet araliginda sifira dustu")
     diameter_area = sonuc_sonlu(
-        4.0 * line_flow / math.pi / velocity, "boru capi alan terimi"
+        4.0 * line_flow / math.pi / velocity, "boru çapı alan terimi"
     )
     if diameter_area <= 0:
-        raise ValueError("boru capi alan terimi pozitif olmalı")
-    return sonuc_sonlu(math.sqrt(diameter_area) * 1000.0, "basincli hava boru capi")
+        raise ValueError("boru çapı alan terimi pozitif olmalı")
+    return sonuc_sonlu(math.sqrt(diameter_area) * 1000.0, "basınçlı hava boru çapı")
 
 
 def basinc_kaybi(
@@ -139,7 +139,7 @@ def basinc_kaybi(
     if length == 0:
         return 0.0
 
-    diameter_m = sonuc_sonlu(diameter_mm / 1000.0, "boru capi metre")
+    diameter_m = sonuc_sonlu(diameter_mm / 1000.0, "boru çapı metre")
     if diameter_m <= 0:
         raise ValueError("boru capi sayısal hassasiyet araliginda sifira dustu")
     inlet_pressure = sonuc_sonlu(
@@ -155,10 +155,10 @@ def basinc_kaybi(
         reference_pressure_pa / (gas_constant * temperature_k),
         "referans hava yogunlugu",
     )
-    mass_flow = sonuc_sonlu(rho_ref * free_flow / 3600.0, "kutlesel debi")
-    area = sonuc_sonlu(math.pi * diameter_m**2 / 4.0, "boru kesit alani")
+    mass_flow = sonuc_sonlu(rho_ref * free_flow / 3600.0, "kütlesel debi")
+    area = sonuc_sonlu(math.pi * diameter_m**2 / 4.0, "boru kesit alanı")
     if area <= 0:
-        raise ValueError("boru kesit alani sayısal hassasiyet araliginda sifira dustu")
+        raise ValueError("boru kesit alanı sayısal hassasiyet araliginda sifira dustu")
     mass_flux = sonuc_sonlu(mass_flow / area, "kutlesel akis")
     friction_length = sonuc_sonlu(
         friction_factor * length / diameter_m, "sur tunme boyutsuz uzunlugu"
