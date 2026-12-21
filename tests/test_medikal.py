@@ -50,28 +50,21 @@ class TestMedikal(unittest.TestCase):
 
     def test_nan_ve_sonsuz_girdiler_reddedilir(self):
         gecersiz = (math.nan, math.inf, -math.inf, True, "gecersiz")
+        kontroller = (
+            ("oksijen_debi", lambda x: oksijen_debi([(x, 1)])),
+            ("oksijen_debi_adet", lambda x: oksijen_debi([(1, x)])),
+            ("manifold", manifold_ihtiyaci),
+            ("vakum", vakum_kapasitesi),
+            ("medikal_hava", medikal_hava_debisi),
+            ("boru", medikal_boru_capi),
+            ("zon", zon_vana),
+        )
         for deger in gecersiz:
-            with self.subTest(fonksiyon="oksijen_debi", deger=deger):
-                with self.assertRaises(ValueError):
-                    oksijen_debi([(deger, 1)])
-            with self.subTest(fonksiyon="oksijen_debi_adet", deger=deger):
-                with self.assertRaises(ValueError):
-                    oksijen_debi([(1, deger)])
-            with self.subTest(fonksiyon="manifold", deger=deger):
-                with self.assertRaises(ValueError):
-                    manifold_ihtiyaci(deger)
-            with self.subTest(fonksiyon="vakum", deger=deger):
-                with self.assertRaises(ValueError):
-                    vakum_kapasitesi(deger)
-            with self.subTest(fonksiyon="medikal_hava", deger=deger):
-                with self.assertRaises(ValueError):
-                    medikal_hava_debisi(deger)
-            with self.subTest(fonksiyon="boru", deger=deger):
-                with self.assertRaises(ValueError):
-                    medikal_boru_capi(deger)
-            with self.subTest(fonksiyon="zon", deger=deger):
-                with self.assertRaises(ValueError):
-                    zon_vana(deger)
+            for ad, fonksiyon in kontroller:
+                with self.subTest(fonksiyon=ad, deger=deger), self.assertRaises(
+                    ValueError
+                ):
+                    fonksiyon(deger)
 
     def test_eszamanlilik_sinirlari(self):
         for fn in (
