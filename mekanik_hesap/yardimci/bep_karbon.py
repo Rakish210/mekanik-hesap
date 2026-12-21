@@ -1,8 +1,8 @@
 """Yardımcı 7/7: BEP birincil enerji ve karbon ön hesabı.
 
 Dayanak: [STANDART-TEYIT]. Bağıntılar basit ve seffaftir:
-birincil_enerji = tüketim_kWh * çevrim_katsayı;
-emisyon_kgCO2 = tüketim_kWh * emisyon_faktoru.
+birincil_enerji = tuketim_kWh * cevrim_katsayi;
+emisyon_kgCO2 = tuketim_kWh * emisyon_faktoru.
 Katsayı ve faktörler pratik kabuldur; BEP hesabı ve ulusal
 katsayılar ile TEYIT EDILMEDEN belgelendirmede kullanılmaz.
 Standart uydurulmaz.
@@ -42,7 +42,7 @@ def birincil_enerji(
     yakit: str = "dogalgaz",
     cevrim: int | float | None = None,
 ) -> float:
-    """Birincil enerji, kWh. tüketim * çevrim_katsayı.
+    """Birincil enerji, kWh. tüketim * cevrim_katsayi.
 
     çevrim verilirse tablo yerine kullanılır.
     """
