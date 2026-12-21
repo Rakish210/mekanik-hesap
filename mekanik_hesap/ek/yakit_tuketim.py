@@ -44,11 +44,15 @@ def saatlik_tuketim(
         unit = "m3/h" if fuel == "dogalgaz" else "kg/h"
     result = power / efficiency / heating_value
     return sonuc_sonlu(result, "saatlik yakit tuketimi"), unit
+
+
 def gunluk_tuketim(saatlik: int | float, calisma_saat: int | float) -> float:
     """Gunluk tuketim = saatlik * calisma saati."""
     hourly = negatif_olmayan(saatlik, "saatlik")
     hours = pozitif(calisma_saat, "calisma_saat")
     return sonuc_sonlu(hourly * hours, "gunluk yakit tuketimi")
+
+
 def sezonluk_tuketim(
     gunluk: int | float, gun: int | float, es_zaman: float = 1.0
 ) -> float:
