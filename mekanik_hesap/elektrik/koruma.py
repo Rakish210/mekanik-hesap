@@ -88,7 +88,7 @@ def topraklama_cubugu(
     d = sonlu_sayi(cap_mm) / 1000.0
     if rho <= 0 or l_m <= 0 or d <= 0 or d >= l_m:
         raise ValueError(
-            "ozdirenc/uzunluk pozitif olmalı ve 0<çap<boy kosulu saglanmali"
+            "özdirenç/uzunluk pozitif olmalı ve 0<çap<boy koşulu sağlanmalı"
         )
     # Tek dikey cubuk için yaygın Dwight yaklaşımı:
     # R = rho/(2*pi*L) * [ln(8L/d) - 1], d çubuk çapıdır.
@@ -113,7 +113,7 @@ def topraklama_elektrot(tek_direnc_ohm: float, hedef_ohm: float = 10.0) -> int:
     return int(math.ceil(r / hedef))
 
 
-def paratoner_yaricap(yukseklik_m: float, kure_m: float = 45.0) -> float:
+def paratoner_yaricap(yükseklik_m: float, kure_m: float = 45.0) -> float:
     """Paratoner (yuvarlanan kure) koruma yarıçapı, m.
 
     Rp=kok(2Rh-h2). Kure yaricapi koruma sınıfına göre seçilir
@@ -121,7 +121,7 @@ def paratoner_yaricap(yukseklik_m: float, kure_m: float = 45.0) -> float:
     geometri ve ulusal benimseme/madde uygunluğu ayrıca teyit edilmelidir
     [STANDART-TEYIT].
     """
-    h = sonlu_sayi(yukseklik_m)
+    h = sonlu_sayi(yükseklik_m)
     r = sonlu_sayi(kure_m)
     if h <= 0 or r <= 0 or h > r:
         raise ValueError("0 < h <= küre yarıçapı olmalı")
@@ -129,7 +129,7 @@ def paratoner_yaricap(yukseklik_m: float, kure_m: float = 45.0) -> float:
 
 
 def es_potansiyel(ana_kesit_mm2: float) -> float:
-    """Eş potansiyel baglanti kesiti, mm2. S/2, en az 6 mm2.
+    """Eş potansiyel baglanti kesiti, mm². S/2, en az 6 mm2.
 
     IEC 60364-5-54 esaslı pratik; ana topraklama barası projede
     teyit edilir [STANDART-TEYIT: TS HD 60364, IEC 60364].
@@ -143,7 +143,7 @@ def es_potansiyel(ana_kesit_mm2: float) -> float:
 def dedektor_sayisi(alan_m2: float, tip: str = "duman") -> int:
     """Dedektor adedi için kaba alan ön tahmini.
 
-    60/30 m2 degerleri yalnızca degistirilebilir yazilim kabulleridir;
+    60/30 m² değerleri yalnızca değiştirilebilir yazılım kabulleridir;
     EN 54-14'te tüm projelere uygulanabilen sabit dedektor kapsama alanlari
     olarak yorumlanamaz. Tavan yüksekliği/geometrisi, kirişler, hava akışı,
     engeller, dedektör tipi ve ulusal uygulama kurallarıyla yerleşim yapılmalıdır.
