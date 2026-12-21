@@ -2,7 +2,7 @@
 
 **İnceleme tarihi:** 20.12.2026  
 **İncelenen dal:** `main`  
-**İncelenen kapsam:** `mekanik_hesap/elektrik_hesap/__init__.py`, `tests/test_elektrik.py`  
+**İncelenen kapsam:** `elektrik_hesap/__init__.py`, `tests/test_elektrik.py`  
 **Kapsam notu:** Katalogda 20 başlık vardır; kaynak modülde bunları oluşturan **27 public fonksiyon** bulunur. Bu kayıt yazılım ve formül incelemesidir; ulusal standart uygunluk veya projeye özel mühendislik onayı değildir.
 
 ## 1. Kapsam
