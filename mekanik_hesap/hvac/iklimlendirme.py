@@ -17,7 +17,6 @@ from mekanik_hesap._dogrulama import (
 _HAVA_HACIMSEL = 1.2 * 1.005 / 3600.0  # kW per (m3/h*K): ~0.000335
 _SU_KATSAYI = 1.161  # kW per (m3/h*K), su
 
-
 def sogutma_yuku(bilesenler_w: list[int | float], emniyet: float = 0.10) -> float:
     """Sogutma yuku, W. ASHRAE bilesen toplami + emniyet."""
     if not bilesenler_w:
