@@ -1,4 +1,4 @@
-"""Gürültü ve NC karsilastirmasi (docs/KATALOG.md Ek, 4. hesap).
+"""Gürültü ve NC karşılaştırması (docs/KATALOG.md Ek, 4. hesap).
 
 Fan ses gücü ampirik kestirimdir [STANDART-TEYIT: TS ISO 3744, ASHRAE Handbook]; uretici
 oktaiv bant verisi esastir. NC hedefleri pratik [STANDART-TEYIT: TS ISO 3744, ASHRAE Handbook].
@@ -14,7 +14,7 @@ NC_HEDEF = _veri.yukle("nc_hedef")
 
 
 def fan_guc_duzeyi(debi_m3h: int | float, basinc_pa: int | float) -> float:
-    """Fan ses guc düzeyi kestirimi, dBA.
+    """Fan ses güç düzeyi kestirimi, dBA.
 
     LwA = 10*log10(Q) + 20*log10(P) - 8, Q m3/h, P Pa.
     Eşdeğer olarak Q m3/s ile: LwA = 10*log10(Q_m3s) + 20*log10(P) + 27,56.
@@ -24,7 +24,7 @@ def fan_guc_duzeyi(debi_m3h: int | float, basinc_pa: int | float) -> float:
     flow = pozitif(debi_m3h, "debi_m3h")
     pressure = pozitif(basinc_pa, "basinc_pa")
     result = 10.0 * math.log10(flow) + 20.0 * math.log10(pressure) - 8.0
-    return sonuc_sonlu(result, "fan ses guc düzeyi")
+    return sonuc_sonlu(result, "fan ses güç düzeyi")
 
 
 def kanal_degerlendirme(hiz_ms: int | float) -> tuple[str, str]:
@@ -34,10 +34,10 @@ def kanal_degerlendirme(hiz_ms: int | float) -> tuple[str, str]:
     """
     speed = pozitif(hiz_ms, "hiz_ms")
     if speed <= 3.0:
-        return "sessiz", "düşük hiz: gürültü riski düşük"
+        return "sessiz", "düşük hız: gürültü riski düşük"
     if speed <= 5.0:
         return "kabul", "normal hız: menfez seçimine dikkat"
-    return "gurultulu", "yüksek hiz: kesit büyüt veya susturucu"
+    return "gurultulu", "yüksek hız: kesit büyüt veya susturucu"
 
 
 def nc_karsilastir(
@@ -56,4 +56,4 @@ def nc_karsilastir(
     nc = sonuc_sonlu(dba - 7.0, "NC kestirimi")
     if nc <= hedef:
         return hedef, True, "sağlanıyor"
-    return hedef, False, "aşılıyor: susturucu/hiz dusurme gerekir"
+    return hedef, False, "aşılıyor: susturucu/hız düşürme gerekir"
