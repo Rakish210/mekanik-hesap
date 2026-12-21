@@ -1,7 +1,7 @@
 """Yardımcı 4/7: bilimsel hesap makinesi fonksiyonları.
 
 Dayanak: temel matematik tanımları [STANDART-TEYIT]. Bağıntılar
-şeffaf ve birimsizdir; aci fonksiyonları derece alir. Dış
+şeffaf ve birimsizdir; açı fonksiyonları derece alir. Dış
 kaynak ve site içeriği yoktur.
 """
 
@@ -9,7 +9,7 @@ import math
 
 
 def us_al(taban: int | float, us: int | float) -> float:
-    """Ust alma: taban**us."""
+    """Üst alma: taban**us."""
     return float(taban) ** float(us)
 
 
@@ -30,7 +30,7 @@ def log10(deger: int | float) -> float:
 
 
 def ln(deger: int | float) -> float:
-    """Dogal logaritma. değer > 0 olmalı."""
+    """Doğal logaritma. değer > 0 olmalı."""
     x = float(deger)
     if x <= 0:
         raise ValueError("değer pozitif olmalı")
@@ -43,17 +43,17 @@ def exp(deger: int | float) -> float:
 
 
 def sin_deg(aci_deg: int | float) -> float:
-    """Sinus, aci derece."""
+    """Sinüs, açı derece."""
     return math.sin(math.radians(float(aci_deg)))
 
 
 def cos_deg(aci_deg: int | float) -> float:
-    """Kosinus, aci derece."""
+    """Kosinüs, açı derece."""
     return math.cos(math.radians(float(aci_deg)))
 
 
 def tan_deg(aci_deg: int | float) -> float:
-    """Tanjant, aci derece."""
+    """Tanjant, açı derece."""
     return math.tan(math.radians(float(aci_deg)))
 
 
@@ -66,10 +66,10 @@ def faktoriyel(n: int | float) -> float:
 
 
 def yuzde(parca: int | float, butun: int | float) -> float:
-    """Yuzde: parca/butun*100. butun sifir olamaz."""
+    """Yüzde: parça/bütün*100. bütün sıfır olamaz."""
     p, b = float(parca), float(butun)
     if b == 0:
-        raise ValueError("butun sifir olamaz")
+        raise ValueError("bütün sıfır olamaz")
     return p / b * 100.0
 
 
@@ -79,10 +79,10 @@ def hipotenus(a: int | float, b: int | float) -> float:
 
 
 def deg_to_rad(aci_deg: int | float) -> float:
-    """Dereceyi radyana cevirir."""
+    """Dereceyi radyana çevirir."""
     return math.radians(float(aci_deg))
 
 
 def rad_to_deg(aci_rad: int | float) -> float:
-    """Radyani dereceye cevirir."""
+    """Radyanı dereceye çevirir."""
     return math.degrees(float(aci_rad))
