@@ -77,7 +77,7 @@ def isaretli_moduller() -> list[str]:
     """DOGRULAMA_DURUMU = 'dogrulanmamis' işaretli dosyaları döndürür."""
     return sorted(
         str(yol.relative_to(ROOT))
-        for yol in PAKET.rglob("*.py")
+        for yol in (y for paket in PAKETLER for y in paket.rglob("*.py"))
         if _DURUM.search(yol.read_text(encoding="utf-8"))
     )
 
