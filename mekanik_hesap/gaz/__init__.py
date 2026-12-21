@@ -105,7 +105,10 @@ def konsol_pmax(
     length = pozitif(L_m, "L_m")
     safety_factor = pozitif(EF, "EF")
     denominator = sonuc_sonlu(length * safety_factor, "konsol paydasi")
-    return sonuc_sonlu(885.0 * area * diameter / denominator, "konsol tasima kapasitesi")
+    if denominator <= 0:
+        raise ValueError("konsol paydasi sayisal hassasiyet araliginda sifira dustu")
+    numerator = sonuc_sonlu(885.0 * area * diameter, "konsol tasima payi")
+    return sonuc_sonlu(numerator / denominator, "konsol tasima kapasitesi")
 def konsol_guvenli_mi(F: int | float, Pmax: int | float) -> bool:
     """Tasiyici yuk guvenlik taramasi; bu bir yapi tasarim kontrolu degildir."""
     load = negatif_olmayan(F, "F")
