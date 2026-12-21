@@ -42,7 +42,8 @@ class TestDogrulama(unittest.TestCase):
 
     def test_sonlu_hepsi(self):
         self.assertTrue(sonlu_hepsi())
-        self.assertTrue(sonlu_hepsi(1, 2.5, True))
+        self.assertTrue(sonlu_hepsi(1, 2.5))
+        self.assertFalse(sonlu_hepsi(1, True))
         self.assertFalse(sonlu_hepsi(1, math.nan))
         self.assertFalse(sonlu_hepsi("abc"))
         self.assertFalse(sonlu_hepsi(None, 1))
@@ -59,6 +60,8 @@ class TestDogrulama(unittest.TestCase):
             sonuc_sonlu(math.nan, "debi")
         with self.assertRaises(ValueError):
             sonuc_sonlu("x", "debi")
+        with self.assertRaises(ValueError):
+            sonuc_sonlu(True, "debi")
 
     def test_sonuc_kontrol_tuple_ve_tekil(self):
         self.assertEqual(sonuc_kontrol((1.0, 2.0)), (1.0, 2.0))
