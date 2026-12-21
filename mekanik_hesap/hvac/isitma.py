@@ -35,21 +35,25 @@ def isi_kaybi_mahal(
     ti_c: ic sicaklik C; td_c: dis tasarim sicakligi C.
     Donus: (toplam_W, iletim_W, havalandirma_W).
     """
-    ti = sonlu_sayi(ti_c, "ti_c")
-    td = sonlu_sayi(td_c, "td_c")
-    dt = ti - td
-    if dt <= 0:
+    indoor_temp = sonlu_sayi(ti_c, "ti_c")
+    outdoor_temp = sonlu_sayi(td_c, "td_c")
+    delta_t = sonuc_sonlu(indoor_temp - outdoor_temp, "sicaklik farki")
+    if delta_t <= 0:
         raise ValueError("ic sicaklik dis sicakliktan buyuk olmali")
-    iletim = 0.0
-    for u, a in ua_list:
-        iletim += negatif_olmayan(u, "U") * negatif_olmayan(a, "alan")
-    iletim *= dt
-    hacim = negatif_olmayan(hacim_m3, "hacim_m3")
-    degisim = negatif_olmayan(hava_degisim, "hava_degisim")
-    hav = _HAVA_OMZGUL * hacim * degisim * dt
-    return iletim + hav, iletim, hav
-
-
+    transmission = 0.0
+    for u_value, area in ua_list:
+        u = negatif_olmayan(u_value, "U")
+        a = negatif_olmayan(area, "alan")
+        transmission = sonuc_sonlu(transmission + u * a, "iletim katsayisi toplami")
+    transmission = sonuc_sonlu(transmission * delta_t, "iletim isi kaybi")
+    volume = negatif_olmayan(hacim_m3, "hacim_m3")
+    air_changes = negatif_olmayan(hava_degisim, "hava_degisim")
+    ventilation = sonuc_sonlu(
+        _HAVA_OMZGUL * volume * air_changes * delta_t,
+        "havalandirma isi kaybi",
+    )
+    total = sonuc_sonlu(transmission + ventilation, "toplam mahal isi kaybi")
+    return total, transmission, ventilation
 def radyator_secimi(
     q_mahal_w: int | float, q_dilim_w: int | float, artirim: float = 1.15
 ) -> int:
