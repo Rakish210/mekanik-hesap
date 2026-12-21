@@ -25,8 +25,9 @@ class TestSismik(unittest.TestCase):
                     sds=0.8,
                 ),
             ):
-                with self.subTest(value=value, function=function), self.assertRaises(
-                    ValueError
+                with (
+                    self.subTest(value=value, function=function),
+                    self.assertRaises(ValueError),
                 ):
                     function(value)
 
