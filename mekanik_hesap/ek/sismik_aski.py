@@ -1,11 +1,11 @@
-"""Sismik aski hesabi (docs/KATALOG.md Ek, 3. hesap).
+"""Sismik askı hesabı (docs/KATALOG.md Ek, 3. hesap).
 
-Dayanak: TBDY (bina disi/mekanik donanim esdeger sismik yuk).
-Eski sismik_kuvvet() bagintisi yalnizca kaba taramadir. TBDY 2018
-Bolum 6 kapsamindaki donanim esdeger deprem yuku icin yeni
-tbdy_donanim_yuku() fonksiyonu kullanilabilir; bina analizinden Aie,
+Dayanak: TBDY (bina disi/mekanik donanım eşdeğer sismik yuk).
+Eski sismik_kuvvet() bagintisi yalnızca kaba taramadir. TBDY 2018
+Bölüm 6 kapsamındaki donanım eşdeğer deprem yükü icin yeni
+tbdy_donanım_yükü() fonksiyonu kullanılabilir; bina analizinden Aie,
 yerel SDS ve bina onem katsayisi girilmelidir. Bu hesap ankraj/askı
-detayini veya goreli yerdegistirme tahkikini yapmaz. Bu modul yalnizca kaba on inceleme/egitim aracidir; yatay kuvvet bagintisi ve DN'ye gore aski mesafesi TBDY uygunlugunun kaniti degildir. Yerel deprem parametreleri, bina/eleman davranisi, ekipman onem ve performans kategorisi, baglanti/ankraj kapasitesi, tasiyici altlik, bracing geometrisi, boru doluluk ve agirliklari, katlar arasi goreli yerdegistirme, yuk birlesimleri ve uretici/ankraj onaylari projeye ozel hesaplanmalidir. Bagimsiz yetkin muhendis incelemesi olmadan imalat icin kullanilamaz.
+detayini veya göreli yer değiştirme tahkikini yapmaz. Bu modul yalnızca kaba ön inceleme/egitim aracidir; yatay kuvvet bagintisi ve DN'ye göre askı mesafesi TBDY uygunlugunun kaniti degildir. Yerel deprem parametreleri, bina/eleman davranisi, ekipman onem ve performans kategorisi, bağlantı/ankraj kapasitesi, tasiyici altlik, bracing geometrisi, boru doluluk ve ağırlıkları, katlar arasi göreli yer değiştirme, yuk birlesimleri ve uretici/ankraj onaylari projeye ozel hesaplanmalidir. Bagimsiz yetkin muhendis incelemesi olmadan imalat icin kullanilamaz.
 """
 
 import math
@@ -19,10 +19,10 @@ from mekanik_hesap._dogrulama import (
 )
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
-# Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
-# uygulama kararlarinda kullanilmamalidir (bkz. docs/STANDART-TEYIT.md).
+# Standart madde/baskı teyidi ve proje onayı tamamlanmadı; üretim veya
+# uygulama kararlarında kullanılmamalıdır (bkz. docs/STANDART-TEYIT.md).
 
-# DN'ye gore pratik max aski araligi, m [STANDART-TEYIT: TS 498, Eurocode 8]
+# DN'ye göre pratik max askı araligi, m [STANDART-TEYIT: TS 498, Eurocode 8]
 ASKI_MESAFE = _veri.yukle("aski_mesafe")
 
 
@@ -57,8 +57,8 @@ def tbdy_donanim_yuku(
     1.4*W büyüklüğündeki yatay ve düşey yükler kullanılır; bu durumda
     A_ie, S_DS ve Be/Re kullanılmaz.
 
-    Dönüş anahtarları: yatay_hesap_N, yatay_alt_sinir_N, yatay_tasarim_N,
-    dusey_yuk_mutlak_N, Be, Re, agirlik_N. Bu, bağlantı tasarımı değildir:
+    Dönüş anahtarları: yatay_hesap_N, yatay_alt_sınır_N, yatay_tasarim_N,
+    düşey_yuk_mutlak_N, Be, Re, ağırlık_N. Bu, bağlantı tasarımı değildir:
     ankraj/bulon/kaynak/taşıyıcı kapasitesi, yük kombinasyonu, bağlantı
     noktalarına dağıtım, göreli yer değiştirme (6.3) ve tesisatın
     esnek bağlantı/boşluk detayları ayrıca kontrol edilmelidir.
@@ -69,10 +69,10 @@ def tbdy_donanim_yuku(
     mass = pozitif(agirlik_kg, "agirlik_kg")
     importance = pozitif(bina_onem, "bina_onem")
 
-    weight_n = sonuc_sonlu(mass * 9.80665, "donanim agirligi")
+    weight_n = sonuc_sonlu(mass * 9.80665, "donanım agirligi")
     connection = str(baglanti_tipi).strip().lower()
     if connection == "aski":
-        hanging_load = sonuc_sonlu(1.4 * weight_n, "aski yatay/dusey yuku")
+        hanging_load = sonuc_sonlu(1.4 * weight_n, "askı yatay/düşey yükü")
         return {
             "yatay_hesap_N": hanging_load,
             "yatay_alt_sinir_N": hanging_load,
@@ -83,9 +83,9 @@ def tbdy_donanim_yuku(
             "agirlik_N": weight_n,
         }
     if connection != "sabit":
-        raise ValueError("baglanti_tipi 'sabit' veya 'aski' olmalıdır")
+        raise ValueError("bağlantı_tipi 'sabit' veya 'askı' olmalıdır")
     if donanim_tipi not in TBDY_TABLO_6_2:
-        raise ValueError("donanim_tipi TBDY_TABLO_6_2 anahtarlarından biri olmalıdır")
+        raise ValueError("donanım_tipi TBDY_TABLO_6_2 anahtarlarından biri olmalıdır")
     if kat_ivmesi_ms2 is None or sds is None:
         raise ValueError("Sabit bağlantıda kat_ivmesi_ms2 ve sds zorunludur")
 
@@ -96,11 +96,11 @@ def tbdy_donanim_yuku(
     be = pozitif(be_raw, "Be")
     re = pozitif(re_raw, "Re")
     force_calculated = sonuc_sonlu(
-        mass * a_ie * be / re, "hesaplanan yatay deprem yuku"
+        mass * a_ie * be / re, "hesaplanan yatay deprem yükü"
     )
     force_minimum = sonuc_sonlu(
         0.3 * mass * importance * s_ds * 9.80665,
-        "yatay deprem yuku alt siniri",
+        "yatay deprem yükü alt sınırı",
     )
     force_design = max(force_calculated, force_minimum)
     vertical = force_minimum
@@ -125,7 +125,7 @@ def sismik_kuvvet(
 
     TBDY Bölüm 6 için bina analizinden alınan Aie ve Tablo 6.2 Be/Re
     katsayıları gerekir. Bu eski arayüz bunları içermediğinden yalnızca
-    karşılaştırma/eğitim amaçlıdır; yeni hesap için tbdy_donanim_yuku() kullanın.
+    karşılaştırma/eğitim amaçlıdır; yeni hesap için tbdy_donanım_yükü() kullanın.
     """
     w = pozitif(agirlik_kg, "agirlik_kg")
     s = pozitif(sds, "sds")
@@ -143,19 +143,19 @@ def aski_tasarim_yuku(
     onem: int | float = 1.0,
     rp: int | float = 2.5,
 ) -> tuple[float, float, float]:
-    """Aski tasarim yuku -> (dusey_N, yatay_N, bileske_N).
+    """Askı tasarim yükü -> (düşey_N, yatay_N, bileske_N).
 
-    Dusey = agirlik; yatay = sismik kuvvet; bileske vektorel.
+    Düşey = ağırlık; yatay = sismik kuvvet; bileske vektorel.
     """
     weight = pozitif(agirlik_kg, "agirlik_kg")
-    vertical = sonuc_sonlu(weight * 9.81, "aski dusey yuku")
+    vertical = sonuc_sonlu(weight * 9.81, "askı düşey yükü")
     horizontal = sismik_kuvvet(agirlik_kg, sds, onem, rp)
-    resultant = sonuc_sonlu(math.hypot(vertical, horizontal), "aski bileske yuku")
+    resultant = sonuc_sonlu(math.hypot(vertical, horizontal), "askı bileske yükü")
     return vertical, horizontal, resultant
 
 
 def max_aski_mesafe(dn: int) -> float:
-    """DN'ye gore max aski araligi, m [STANDART-TEYIT: TS 498, Eurocode 8]."""
+    """DN'ye göre max askı araligi, m [STANDART-TEYIT: TS 498, Eurocode 8]."""
     d = pozitif_tam_sayi(dn, "dn")
     if d not in ASKI_MESAFE:
         raise ValueError(f"tabloda yok DN: {dn!r}")
