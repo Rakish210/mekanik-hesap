@@ -21,8 +21,8 @@ from mekanik_hesap._dogrulama import (
 )
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
-# Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
-# uygulama kararlarinda kullanilmamalidir (bkz. docs/STANDART-TEYIT.md).
+# Standart madde/baskı teyidi ve proje onayı tamamlanmadı; üretim veya
+# uygulama kararlarında kullanılmamalıdır (bkz. docs/STANDART-TEYIT.md).
 
 
 def oksijen_debi(
@@ -129,11 +129,11 @@ def medikal_boru_capi(debi_l_dk: int | float, hiz_ms: float = 8.0) -> float:
     hiz = pozitif(hiz_ms, "hiz_ms")
     q = debi / 1000.0 / 60.0
     cap_mm = math.sqrt(4.0 * q / math.pi / hiz) * 1000.0
-    return sonuc_sonlu(cap_mm, "medikal gaz boru capi")
+    return sonuc_sonlu(cap_mm, "medikal gaz boru çapı")
 
 
 def zon_vana(priz_adet: int, zon_max_priz: int = 20) -> tuple[int, int]:
-    """Priz ve zon vana yerlesimi: (priz_adet, zon_vana_adet).
+    """Priz ve zon vana yerleşimi: (priz_adet, zon_vana_adet).
 
     Zon basina azami priz pratik kabul [STANDART-TEYIT: HTM 02-01, ISO 7396-1];
     HTM 02-01 zon vana/alan alarm yerlesimine göre teyit edilir.
