@@ -73,7 +73,7 @@ def hidrofor(
     kayip_mss: int | float,
     p_min_bar: float = 2.0,
 ) -> tuple[float, float, float]:
-    """Hidrofor seçimi: (debi_m3h, basınç_mSS, basınç_bar).
+    """Hidrofor seçimi: (debi_m3h, basinc_mSS, basinc_bar).
 
     H = Hgeo + kayıp + p_min dönüşümü. TS EN 806 basınç
     gereksinimi esasli; bina kayıp katsayısı pratik.
