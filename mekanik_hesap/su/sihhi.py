@@ -1,9 +1,9 @@
-"""Sihhi tesisat hesaplari (docs/KATALOG.md 4. baslik, 13 hesap).
+"""Sihhi tesisat hesapları (docs/KATALOG.md 4. başlık, 13 hesap).
 
-Dayanak: TS EN 806 (bina ici temiz su tesisati), DIN 1988
-(boru capi tayini ve hiz sinirlari), TS EN 12056 (pis su ve
-yagmur suyu drenaji). Mahal tuketim ve cihaz birim debi
-katalog degerleri projeye gore secilir [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056];
+Dayanak: TS EN 806 (bina ici temiz su tesisatı), DIN 1988
+(boru capi tayini ve hiz sınırları), TS EN 12056 (pis su ve
+yağmur suyu drenajı). Mahal tüketim ve cihaz birim debi
+katalog değerleri projeye göre seçilir [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056];
 standart uydurulmaz.
 """
 
@@ -53,7 +53,7 @@ def temiz_su_boru_capi(debi_ls: int | float, hiz_ms: float = 1.5) -> float:
     """Temiz su boru capi, mm; bir ust standart capa yuvarlanir.
 
     Q = A*v bagintisi. Hiz siniri DIN 1988 esasli pratik
-    (dagitimda ~1.0-2.0 m/s); secim projeye aittir [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056].
+    (dağıtımda ~1.0-2.0 m/s); seçim projeye aittir [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056].
     """
     debi = pozitif(debi_ls, "debi_ls")
     hiz = pozitif(hiz_ms, "hiz_ms")
@@ -73,24 +73,24 @@ def hidrofor(
     kayip_mss: int | float,
     p_min_bar: float = 2.0,
 ) -> tuple[float, float, float]:
-    """Hidrofor secimi: (debi_m3h, basinc_mSS, basinc_bar).
+    """Hidrofor secimi: (debi_m3h, basınç_mSS, basınç_bar).
 
-    H = Hgeo + kayip + p_min donusumu. TS EN 806 basinc
+    H = Hgeo + kayip + p_min dönüşümü. TS EN 806 basınç
     gereksinimi esasli; bina kayip katsayisi pratik.
     """
     q = pozitif(debi_m3h, "debi_m3h")
     hg = negatif_olmayan(h_geo_m, "h_geo_m")
     hk = negatif_olmayan(kayip_mss, "kayip_mss")
     pmin = pozitif(p_min_bar, "p_min_bar")
-    h_mss = sonuc_sonlu(hg + hk + pmin * 10.2, "hidrofor basma yuksekligi")
-    basinc_bar = sonuc_sonlu(h_mss / 10.2, "hidrofor basinci")
+    h_mss = sonuc_sonlu(hg + hk + pmin * 10.2, "hidrofor basma yüksekliği")
+    basinc_bar = sonuc_sonlu(h_mss / 10.2, "hidrofor basıncı")
     return q, h_mss, basinc_bar
 
 
 def su_deposu(
     kisi: int | float, tuketim_l_gun: float = 150.0, gun: float = 1.0
 ) -> float:
-    """Su deposu hacmi, L. V = n*q*t. Tuketim kabulu pratik."""
+    """Su deposu hacmi, L. V = n*q*t. Tüketim kabulü pratik."""
     n = pozitif_tam_sayi(kisi, "kisi")
     q = pozitif(tuketim_l_gun, "tuketim_l_gun")
     t = pozitif(gun, "gun")
@@ -98,10 +98,10 @@ def su_deposu(
 
 
 def pis_su_boru_cap(debi_ls: int | float, egim_oran: float = 0.02) -> float:
-    """Pis su boru capi, mm. TS EN 12056 esasli pratik secim.
+    """Pis su boru capi, mm. TS EN 12056 esasli pratik seçim.
 
-    [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056]: parsel ici minimum cap ve egim tablosu
-    icin; burada debi araligina gore cap onerilir.
+    [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056]: parsel ici minimum çap ve egim tablosu
+    icin; burada debi araligina göre çap onerilir.
     """
     debi = pozitif(debi_ls, "debi_ls")
     pozitif(egim_oran, "egim_oran")
@@ -115,18 +115,18 @@ def pis_su_boru_cap(debi_ls: int | float, egim_oran: float = 0.02) -> float:
 
 
 def yagmur_suyu(alan_m2: int | float, yagis_mm_h: float = 150.0) -> float:
-    """Yagmur suyu debisi, L/s. Q = A*i/3600. TS EN 12056.
+    """Yağmur suyu debisi, L/s. Q = A*i/3600. TS EN 12056.
 
-    Yagis siddeti yerel idare/MGM verisinden secilir
+    Yagis siddeti yerel idare/MGM verisinden seçilir
     [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056]; varsayilan pratiktir.
     """
     alan = pozitif(alan_m2, "alan_m2")
     yagis = pozitif(yagis_mm_h, "yagis_mm_h")
-    return sonuc_sonlu(alan * yagis / 3600.0, "yagmur suyu debisi")
+    return sonuc_sonlu(alan * yagis / 3600.0, "yağmur suyu debisi")
 
 
 def yag_tutucu(debi_ls: int | float, bekleme_dk: float = 3.0) -> float:
-    """Yag tutucu hacmi, L. V = Q*t (bekleme suresi pratik)."""
+    """Yag tutucu hacmi, L. V = Q*t (bekleme süresi pratik)."""
     debi = pozitif(debi_ls, "debi_ls")
     bekleme = pozitif(bekleme_dk, "bekleme_dk")
     return sonuc_sonlu(debi * bekleme * 60.0, "yag tutucu hacmi")
@@ -157,10 +157,10 @@ def dalgic_pompa(
 
 
 def sicak_su_sirkulasyon(q_kayip_kw: int | float, dt_k: float = 5.0) -> float:
-    """Sicak su sirkulasyon debisi, m3/h. Q = P/(1.161*dT)."""
+    """Sıcak su sirkülasyon debisi, m3/h. Q = P/(1.161*dT)."""
     loss = pozitif(q_kayip_kw, "q_kayip_kw")
     delta_t = pozitif(dt_k, "dt_k")
-    return sonuc_sonlu(loss / (1.161 * delta_t), "sicak su sirkulasyon debisi")
+    return sonuc_sonlu(loss / (1.161 * delta_t), "sıcak su sirkülasyon debisi")
 
 
 def boyler(
@@ -171,16 +171,16 @@ def boyler(
     isitma_saati: float = 2.0,
 ) -> tuple[float, float]:
     """Boyler: (hacim_L, isitici_kW). Hacim kisi basina pratik;
-    guc Q = m*c*dT/t.
+    güç Q = m*c*dT/t.
     """
     n = pozitif_tam_sayi(kisi, "kisi")
     per_person = pozitif(kisi_basi_l, "kisi_basi_l")
     cold_temp = sonlu_sayi(t_soguk, "t_soguk")
     hot_temp = sonlu_sayi(t_sicak, "t_sicak")
-    delta_t = sonuc_sonlu(hot_temp - cold_temp, "sicaklik farki")
+    delta_t = sonuc_sonlu(hot_temp - cold_temp, "sıcaklık farki")
     duration = pozitif(isitma_saati, "isitma_saati")
     if delta_t <= 0:
-        raise ValueError("sicak su sicakligi soguk su sicakligindan buyuk olmali")
+        raise ValueError("sıcak su sicakligi soguk su sicakligindan buyuk olmali")
     volume = sonuc_sonlu(n * per_person, "boyler hacmi")
     power = sonuc_sonlu(volume * 1.161 * delta_t / 1000.0 / duration, "boyler gucu")
     return volume, power
@@ -193,10 +193,10 @@ def yumusatma(
     calisma_saat: float = 8.0,
     recine_kapasite_m3fr: float = 50.0,
 ) -> float:
-    """Su yumusatma: gunluk tuz yukune gore recine hacmi, L.
+    """Su yumuşatma: gunluk tuz yukune göre recine hacmi, L.
 
     Yuzeyel hesap: tutulan sertlik = Q*t*(gin-gout); recine_L =
-    tutulan / kapasite * 1000. Katalog degerleri pratik
+    tutulan / kapasite * 1000. Katalog değerleri pratik
     [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056].
     """
     q = pozitif(debi_m3h, "debi_m3h")
@@ -207,7 +207,7 @@ def yumusatma(
     delta_hardness = incoming - outgoing
     if delta_hardness <= 0:
         raise ValueError("giris sertligi cikis sertliginden buyuk olmali")
-    retained = sonuc_sonlu(q * duration * delta_hardness, "tutulan sertlik yuku")
+    retained = sonuc_sonlu(q * duration * delta_hardness, "tutulan sertlik yükü")
     return sonuc_sonlu(retained / capacity * 1000.0, "recine hacmi")
 
 
@@ -216,7 +216,7 @@ def basinc_dusurucu_kademe(
     p_cikis_bar: int | float,
     kademe_oran: float = 2.5,
 ) -> int:
-    """Basinc dusurucu kademe sayisi. Tek kademe orani sinirli
+    """Basınç dusurucu kademe sayısı. Tek kademe orani sinirli
     pratik kabul [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056]; donus int kademe."""
     p_in = pozitif(p_giris_bar, "p_giris_bar")
     p_out = pozitif(p_cikis_bar, "p_cikis_bar")
@@ -225,7 +225,7 @@ def basinc_dusurucu_kademe(
         raise ValueError("kademe_oran 1'den buyuk olmali")
     if p_out >= p_in:
         return 1
-    pressure_ratio = sonuc_sonlu(p_in / p_out, "basinc orani")
+    pressure_ratio = sonuc_sonlu(p_in / p_out, "basınç orani")
     stages = sonuc_sonlu(math.log(pressure_ratio) / math.log(ratio), "kademe orani")
     return math.ceil(stages)
 
@@ -236,9 +236,9 @@ def bahce_sulama(
     sulama_saat: float = 2.0,
     zon_sayisi: int = 1,
 ) -> tuple[float, float, float]:
-    """Bahce sulama: (gunluk_m3, debi_m3h, zon_debi_m3h).
+    """Bahçe sulama: (gunluk_m3, debi_m3h, zon_debi_m3h).
 
-    Gunluk su = alan * sulama yuksekligi; debi sulama suresine
+    Gunluk su = alan * sulama yüksekliği; debi sulama süresine
     bolunur. Sulama normu iklimsel pratik [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056].
     """
     area = pozitif(alan_m2, "alan_m2")
