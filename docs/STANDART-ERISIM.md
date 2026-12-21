@@ -14,7 +14,7 @@ Kural: Ücretli ya da erişilemeyen metinler "doğrulandı" olarak işaretlenmez
 | BS EN 12845 (sprinkler) | Yalnızca katalog metaverisi | BS EN 12845:2015+A2:2026; 30.09.2026 yayımı | Ücretli; Birleşik Krallık baskısıdır, Türkiye'deki TS EN ulusal benimsemesini kanıtlamaz. |
 | DIN 1988-300 (boru çapı) | Yalnızca satış sayfası | — | Ücretli; metin okunamadı. |
 | TS 13384, TS EN 671, TS EN 806, TS EN 12056, TS 7363, TS 11899, TS 2164, TS 498, TS 825, TS EN 13779, TS EN 12464-1, TS EN 12975, TS EN 15316 vb. | Erişilemedi | — | Ücretli TSE/CEN standartları; arama yalnızca satış ve üçüncü taraf kopyalara çıktı. Bunlar kullanılmadı. |
-| ISO 14644-1/2/4 (temiz oda) | Yalnızca katalog metaverisi | ISO 14644-1:2015, ISO 14644-2:2015, ISO 14644-4:2022 | Tam metinler okunmadı; sınıflandırma, izleme ve tasarım kapsamları birbirinin yerine kullanılamaz. |
+| ISO 14644-1/2/4 (temiz oda) | ISO yayıncı kataloğu; tam normatif metin ücretli | ISO 14644-1:2015, ISO 14644-2:2015, ISO 14644-4:2022 | ISO 14644-1:2015 sayfası Published/current gösteriyor; 2026 incelemesi 03.12.2026'da kapanmış ve yaşam döngüsü 90.92 (to be revised) ile 90.93 (confirmed) olaylarını birlikte listeliyor. Yeni baskı yayımlanmış değil; durum izlenmeli. |
 | NFPA 13 (sprinkler) | Belirsiz | — | Eski "free access" programı arşivlenmiş; güncel ücretsiz okuma durumu doğrulanamadı. |
 | IEC 60364-5-52:2009+A1:2024, IEC 60364-5-54:2011+A1:2021, IEC 62305 serisi, ISO 8100-1:2026, ISO 8100-32:2020, ASHRAE 62.1-2025, HTM 02-01:2026 ve diğer IEC/EN/ISO/DIN kaynakları | Kısmi/katalog metaverisi | İlgili resmî yayıncı kataloglarında baskı/yıl bilgileri | Tam normatif metinler bu kontrolde okunmadı; ilgili fonksiyon/madde eşleştirmesi ayrıca yapılmalıdır. |
 | Binalarda Enerji Performansı Yönetmeliği | Ücretsiz (Mevzuat) | Bu kontrolde konsolide metin maddeleri incelenmedi | Erişilebilir; ayrı kontrol bekliyor. |
@@ -47,6 +47,13 @@ Kural: Ücretli ya da erişilemeyen metinler "doğrulandı" olarak işaretlenmez
 - ISO katalog kaydı: 3. baskı ISO 7396-1:2016 ve Amd 1:2017. 4. baskı ISO 7396-1:2027, 21.12.2026 itibarıyla "under publication" aşamasında ve beklenen yayım tarihi 2027-01; henüz yayımlanmış değil. Tam normatif metin ücretlidir ve okunmadı.
 - NHS England'ın HTM 02-01 Part A (tasarım, kurulum, validasyon ve doğrulama) ve Part B (işletme yönetimi) bölümleri 19.08.2026'da yayımlanmıştır. Bu İngiltere rehberidir; Türkiye'deki TSE/TS EN ulusal benimsemesini kanıtlamaz.
 - `medikal/__init__.py` içindeki birim priz debileri, eşzamanlılık, otonomi, boru hızı ve zon varsayımları proje girdisi olarak kalır; ISO/HTM tam metni ve TSE kabulü incelenmeden teyit edilmiş sayılmaz.
+
+### Temiz odalar — ISO 14644 serisi
+
+- ISO 14644-1:2015, 2. baskı, ISO ürün sayfasında yayımlı/current olarak listelenir. Sayfa kapsamı, 0,1–5 µm eşik parçacık boyutlarında havada asılı parçacık konsantrasyonu ile temiz oda/temiz bölge sınıflandırmasıdır. Parçacıkların fiziksel, kimyasal, radyolojik veya canlı/viable niteliklerini sınıflandırmaz.
+- ISO yaşam döngüsü sayfası 2026-07-15'te sistematik incelemenin başladığını ve 2026-12-03'te kapandığını gösterir; ardından hem 90.92 "International Standard to be revised" hem 90.93 "International Standard confirmed" olay kayıtlarını listeler. Sayfanın üst özeti hâlâ Published/current der; bu iki yaşam döngüsü olayının sonucu belirsiz göründüğünden ISO katalog durumu tekrar kontrol edilmelidir. 21.12.2026 itibarıyla yeni baskı yayımlanmış değildir.
+- ISO 14644-1 sınıflandırma standardı ACH, HEPA debisi, basınç kademesi, HVAC tasarımı, GMP sınıfı veya MACO/HBEL kararını tek başına vermez. ISO 14644-2 izleme, ISO 14644-4 tasarım kapsamındadır; tam metinleri bu incelemede okunmadı.
+- `temiz_oda/__init__.py` içindeki ISO partikül konsantrasyonu ve örnekleme noktası hesapları Tablo 1, Tablo A.1, Ek A Formül A.1 ve Ek E Tablo E.1/Formül E.1 ile kod düzeyinde karşılaştırılmıştır. ACH, kaçak debisi, HEPA birim kapasitesi, ısı/nem farkı ve MACO güvenlik faktörü proje kabulleridir ve artık parametre atlandığında RuntimeWarning üretir.
 
 ### Sprinkler — BS EN 12845
 
@@ -92,6 +99,7 @@ Aşağıdakiler bu oturumda açılamadı veya ücretli bulundu. Bunların madde 
 - [Lexpera TBDY](https://www.lexpera.com.tr/mevzuat/yonetmelikler/turkiye-bina-deprem-yonetmeligi-1) (yalnızca 6 madde)
 - [AFAD – TBDY 2018 resmî PDF](https://www.afad.gov.tr/kurumlar/afad.gov.tr/2309/files/TBDY_2018.pdf) (Bölüm 6, basılı sayfa 103–107 incelendi)
 - [Mevzuat Bilgi Sistemi – BYKHY konsolide metin](https://mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatNo=200712937&MevzuatTertip=5&MevzuatTur=21) (Madde 90–98 incelendi)
+- [ISO 14644-1:2015, resmî ürün ve yaşam döngüsü kaydı](https://www.iso.org/standard/14644-1) (kapsam, güncel yayın ve 2026 inceleme olayları)
 - [ASHRAE 62.1-2025 Addendum a](https://www.ashrae.org/file%20library/technical%20resources/standards%20and%20guidelines/standards%20addenda/62_1_2025_a_20260630.pdf)
 - [ISO 7396-1:2016](https://www.iso.org/standard/60061.html) · [ISO 7396-1:2027 yaşam döngüsü](https://www.iso.org/standard/87169.html) · [NHS England HTM 02-01 (19.08.2026)](https://www.england.nhs.uk/publication/health-technical-memorandum-02-01-medical-gas-pipeline-systems/)
 - [BS EN 12845:2015+A2:2026 (BSI)](https://knowledge.bsigroup.com/products/fixed-firefighting-systems-automatic-sprinkler-systems-design-installation-and-maintenance-4)
