@@ -28,7 +28,7 @@ Bu sayfadaki örnekler `tests/test_kullanim_belgeleri.py` tarafından
 ## Kablo kesiti
 
 ```python
->>> from mekanik_hesap.elektrik import kablo
+>>> from elektrik_hesap import kablo
 >>> kablo.kablo_kesit(40)
 10.0
 
