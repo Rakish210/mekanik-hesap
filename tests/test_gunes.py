@@ -22,7 +22,7 @@ class TestGunes(unittest.TestCase):
             ("gunes_boyler", gunes_boyler),
             ("solar_pompa", solar_pompa),
             ("solar_genlesme", solar_genlesme),
-            ("geri_odeme", geri_odeme),
+            ("geri_odeme", lambda x: geri_odeme(x, 1.0, 1.0)),
         )
         for value in invalid:
             for name, function in checks:
