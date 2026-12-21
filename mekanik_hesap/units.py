@@ -19,6 +19,8 @@ _ENERGY = {"j": 1.0, "kj": 1000.0, "kwh": 3.6e6, "kcal": 4184.0}
 
 _TABLES = (_LENGTH, _PRESSURE, _FLOW, _POWER, _ENERGY)
 
+from mekanik_hesap._dogrulama import pozitif, sonuc_sonlu, sonlu_sayi
+
 
 def convert(value: int | float, from_unit: str, to_unit: str) -> float:
     """Degeri from_unit biriminden to_unit birimine cevirir.
@@ -27,19 +29,26 @@ def convert(value: int | float, from_unit: str, to_unit: str) -> float:
     Sicaklik birimleri burada yoktur; c_to_k / k_to_c kullanin.
     Bilinmeyen veya farkli tablolardan birimler ValueError verir.
     """
-    fu = str(from_unit).lower()
-    tu = str(to_unit).lower()
+    sayi = sonlu_sayi(value, "value")
+    fu = str(from_unit).strip().lower()
+    tu = str(to_unit).strip().lower()
     for tab in _TABLES:
         if fu in tab and tu in tab:
-            return float(value) * tab[fu] / tab[tu]
+            converted = sayi * tab[fu] / tab[tu]
+            return sonuc_sonlu(converted, "birim donusum sonucu")
     raise ValueError(f"cevrim yok: {from_unit!r} -> {to_unit!r}")
 
 
 def c_to_k(t_c: int | float) -> float:
-    """Santigradi kelvine cevirir."""
-    return float(t_c) + 273.15
+    """Santigradi kelvine cevirir; mutlak sifirin alti gecerli degildir."""
+    celsius = sonlu_sayi(t_c, "t_c")
+    kelvin = sonuc_sonlu(celsius + 273.15, "mutlak sicaklik")
+    if kelvin <= 0:
+        raise ValueError("Santigrat sicakligi mutlak sifirin altinda olamaz")
+    return kelvin
 
 
 def k_to_c(t_k: int | float) -> float:
-    """Kelvini santigrada cevirir."""
-    return float(t_k) - 273.15
+    """Kelvini santigrada cevirir; Kelvin mutlak sicaklik olmalidir."""
+    kelvin = pozitif(t_k, "t_k")
+    return sonuc_sonlu(kelvin - 273.15, "Santigrat sicakligi")
