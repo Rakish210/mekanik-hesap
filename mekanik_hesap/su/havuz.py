@@ -2,8 +2,8 @@
 
 Dayanak: TS EN 15288 (yüzme havuzlari güvenlik),
 TS EN 13451 (havuz donanımı). Devir süresi, filtrasyon hızı
-ve ısıtma kabulleri tip seçimidir [STANDART-TEYIT: DIN 19643, TS 11899]; isletme
-sartnamesi ile netlestirilir.
+ve ısıtma kabulleri tip seçimidir [STANDART-TEYIT: DIN 19643, TS 11899]; işletme
+şartnamesi ile netlestirilir.
 """
 
 from mekanik_hesap._dogrulama import pozitif, sonuc_sonlu
