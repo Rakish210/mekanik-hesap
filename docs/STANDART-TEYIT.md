@@ -1160,7 +1160,7 @@ Aşağıdaki iki yardımcı fonksiyon katalogdaki 88 fonksiyonluk teyit listesin
 
 - **Kod:** Mevcut. İmza: `def su_deposu(debi_m3h: Union[int, float], sure_dk: float = 60.0) -> float:`
 - **Regresyon testi:** `tests/test_yangin.py` içinde `su_deposu` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
-- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Yangin su deposu (rezerv) hacmi, m3. V = Q*t. Sure kabulu projeye/BYKHY'a gore secilir [STANDART-TEYIT: TS EN 12845, TS EN 671].
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Yangın su deposu (rezerv) hacmi, m³. V = Q*t. Süre kabulü projeye/BYKHY'ye göre seçilir [STANDART-TEYIT: TS EN 12845, TS EN 671].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
 - **Madde/tablo/ek:** Doğrulanmadı.
@@ -1172,7 +1172,7 @@ Aşağıdaki iki yardımcı fonksiyon katalogdaki 88 fonksiyonluk teyit listesin
 
 - **Kod:** Mevcut. İmza: `def _gazli_miktar( hacim_m3: Union[int, float], konsantrasyon: Union[int, float], ozgul_hacim: Union[int, float], ) -> float:`
 - **Regresyon testi:** `tests/test_yangin.py` içinde `_gazli_miktar` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
-- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Genel toplam basma gazli sondurme bagintisi, kg. W = V*C / (S*(100-C)). Konsantrasyon ve ozgul hacim gaz tipine gore kaynak metninden secilmelidir. Bu baginti oda sizdirmazligi, yukseklik/sicaklik duzeltmeleri, bosalma suresi, nozul hidroligi veya personel maruziyet guvenligini hesaplamaz. [STANDART-TEYIT: TS EN 15004 ilgili bolum].
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Genel toplam basma gazlı söndürme bağıntısı, kg. W = V*C / (S*(100-C)). Konsantrasyon ve özgül hacim gaz tipine göre kaynak metninden seçilmelidir. Bu bağıntı oda sızdırmazlığı, yükseklik/sıcaklık düzeltmeleri, boşalma süresi, nozul hidroliği veya personel maruziyet güvenliğini hesaplamaz. [STANDART-TEYIT: TS EN 15004 ilgili bolum].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
 - **Madde/tablo/ek:** Doğrulanmadı.
@@ -1184,7 +1184,7 @@ Aşağıdaki iki yardımcı fonksiyon katalogdaki 88 fonksiyonluk teyit listesin
 
 - **Kod:** Mevcut. İmza: `def fm200( hacim_m3: Union[int, float], konsantrasyon: float = 8.7, ozgul_hacim: float = 0.1373, nozul_kapsama_m2: float = 30.0, alan_m2: float = 0.0, ) -> tuple[float, int]:`
 - **Regresyon testi:** `tests/test_yangin.py` içinde `fm200` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
-- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** FM200 (HFC-227ea) miktari: (kg, nozul_adet). TS EN 15004-5. Konsantrasyon ve nozul kapsama alani proje/CPD degeridir [STANDART-TEYIT: TS EN 12845, TS EN 671]; alan verilmezse nozul 1 doner.
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** FM200 (HFC-227ea) miktarı: (kg, nozul_adet). TS EN 15004-5. Konsantrasyon ve nozul kapsama alanı proje/CPD değeridir [STANDART-TEYIT: TS EN 12845, TS EN 671]; alan verilmezse nozul 1 döner.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
 - **Madde/tablo/ek:** Doğrulanmadı.
@@ -1196,7 +1196,7 @@ Aşağıdaki iki yardımcı fonksiyon katalogdaki 88 fonksiyonluk teyit listesin
 
 - **Kod:** Mevcut. İmza: `def co2_miktar(hacim_m3: Union[int, float], faktor_kg_m3: float = 1.2) -> float:`
 - **Regresyon testi:** `tests/test_yangin.py` içinde `co2_miktar` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
-- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** CO2 sondurme miktari, kg. Toplam basma pratik faktor [STANDART-TEYIT: TS EN 12845, TS EN 671]; yuksek/alcak basinc secimi projeye aittir.
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** CO₂ söndürme miktarı, kg. Toplam basma için pratik faktör [STANDART-TEYIT: TS EN 12845, TS EN 671]; yüksek/alçak basınç seçimi projeye aittir.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
 - **Madde/tablo/ek:** Doğrulanmadı.
@@ -1208,7 +1208,7 @@ Aşağıdaki iki yardımcı fonksiyon katalogdaki 88 fonksiyonluk teyit listesin
 
 - **Kod:** Mevcut. İmza: `def novec1230( hacim_m3: Union[int, float], konsantrasyon: float = 5.6, ozgul_hacim: float = 0.0733 ) -> float:`
 - **Regresyon testi:** `tests/test_yangin.py` içinde `novec1230` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
-- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Novec 1230 (FK-5-1-12) miktari, kg. TS EN 15004-2. Konsantrasyon proje/CPD degeridir [STANDART-TEYIT: TS EN 12845, TS EN 671].
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Novec 1230 (FK-5-1-12) miktarı, kg. TS EN 15004-2. Konsantrasyon proje/CPD değeridir [STANDART-TEYIT: TS EN 12845, TS EN 671].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
 - **Madde/tablo/ek:** Doğrulanmadı.
@@ -1220,7 +1220,7 @@ Aşağıdaki iki yardımcı fonksiyon katalogdaki 88 fonksiyonluk teyit listesin
 
 - **Kod:** Mevcut. İmza: `def kopuk_konsantresi( alan_m2: Union[int, float], uygulama_ldk_m2: float = 6.5, sure_dk: float = 15.0, oran: float = 0.03, ) -> float:`
 - **Regresyon testi:** `tests/test_yangin.py` içinde `kopuk_konsantresi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
-- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Kopuk konsantresi miktari, L. V = A*q*t*oran. Uygulama yogunlugu, sure ve karisim orani tehlike sinifina gore secilir [STANDART-TEYIT: TS EN 12845, TS EN 671].
+- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Köpük konsantresi miktarı, L. V = A*q*t*oran. Uygulama yoğunluğu, süre ve karışım oranı tehlike sınıfına göre seçilir [STANDART-TEYIT: TS EN 12845, TS EN 671].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
 - **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
 - **Madde/tablo/ek:** Doğrulanmadı.
