@@ -22,8 +22,9 @@ class TestYagmur(unittest.TestCase):
                 yagmur_boru_capi,
                 lambda x: ag_hesabi([x], 150.0),
             ):
-                with self.subTest(value=value, function=function), self.assertRaises(
-                    ValueError
+                with (
+                    self.subTest(value=value, function=function),
+                    self.assertRaises(ValueError),
                 ):
                     function(value)
 
