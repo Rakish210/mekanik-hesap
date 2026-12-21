@@ -9,6 +9,8 @@ DOGRULAMA_DURUMU = "dogrulanmamis"
 # Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
 # uygulama kararlarinda kullanilmamalidir (bkz. docs/STANDART-TEYIT.md).
 
+from mekanik_hesap._dogrulama import negatif_olmayan, sonlu_sayi, sonuc_sonlu
+
 # Skor -> seviye esikleri [STANDART-TEYIT]
 SEVIYE = ((34, "dusuk"), (66, "orta"), (100, "yuksek"))
 
@@ -23,9 +25,9 @@ def risk_skoru(
     Sicaklik: 25-45 C yuksek risk; <20 veya >60 dusuk.
     Bekleme >7 gun ve dead-leg >2 m skoru artirir.
     """
-    t, bek, dl = (float(sicaklik_c), float(bekleme_gun), float(dead_leg_m))
-    if bek < 0 or dl < 0:
-        raise ValueError("bekleme ve dead-leg negatif olamaz")
+    t = sonlu_sayi(sicaklik_c, "sicaklik_c")
+    bek = negatif_olmayan(bekleme_gun, "bekleme_gun")
+    dl = negatif_olmayan(dead_leg_m, "dead_leg_m")
     if 25.0 <= t <= 45.0:
         skor = 40.0
     elif (20.0 <= t < 25.0) or (45.0 < t <= 50.0):
@@ -42,7 +44,7 @@ def risk_skoru(
         skor += 30.0
     elif dl > 1.0:
         skor += 15.0
-    skor = min(100.0, skor)
+    skor = sonuc_sonlu(min(100.0, skor), "lejyonella risk skoru")
     for esik, ad in SEVIYE:
         if skor <= esik:
             return skor, ad
@@ -51,15 +53,16 @@ def risk_skoru(
 
 def onlem_listesi(seviye: str) -> list[str]:
     """Seviyeye gore onlem listesi (HTM 04-01 prensipleri)."""
-    if str(seviye) not in ("dusuk", "orta", "yuksek"):
+    level = str(seviye).strip().lower()
+    if level not in ("dusuk", "orta", "yuksek"):
         raise ValueError(f"bilinmeyen seviye: {seviye!r}")
     onlem = ["sicak su >=60 C, dagitim >=55 C tut", "dead-legleri kaldir veya kisalt"]
-    if seviye in ("orta", "yuksek"):
+    if level in ("orta", "yuksek"):
         onlem += [
             "haftalik dusuk kullanimli uclari purge et",
             "soguk su <20 C tut, izolasyonu kontrol et",
         ]
-    if seviye == "yuksek":
+    if level == "yuksek":
         onlem += [
             "termal dezenfeksiyon uygula ve numune al",
             "su guvenlik planini gozden gecir",
