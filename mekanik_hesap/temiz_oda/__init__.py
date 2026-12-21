@@ -42,6 +42,8 @@ def ach_debi(hacim_m3: int | float, ach: int | float) -> float:
     volume = pozitif(hacim_m3, "hacim_m3")
     air_changes = pozitif(ach, "ach")
     return sonuc_sonlu(volume * air_changes, "temiz oda besleme debisi")
+
+
 def sinif_debisi(hacim_m3: int | float, iso_sinif: str = "ISO7") -> float:
     """Sinifa gore besleme debisi, m3/h. ACH tablosu pratik
     [STANDART-TEYIT: ISO 14644-1/2/4]."""
@@ -166,6 +168,8 @@ def ornek_nokta(alan_m2: int | float) -> int:
             return locations
     estimate = sonuc_sonlu(27.0 * area / 1000.0, "ornekleme noktasi sayisi")
     return math.ceil(estimate)
+
+
 def basinc_kacak_debi(
     aciklik_m2: int | float,
     dp_pa: float = 12.5,
@@ -185,6 +189,8 @@ def basinc_kacak_debi(
         raise ValueError("cd (0,1] araliginda olmali")
     volume_flow = discharge * area * math.sqrt(2.0 * pressure / density) * 3600.0
     return sonuc_sonlu(volume_flow, "basinc kacak debisi")
+
+
 def hepa_sayisi(debi_m3h: int | float, birim_m3h: float = 1000.0) -> int:
     """HEPA filtre adedi. Adet = tavan(debi/birim).
 
@@ -194,6 +200,8 @@ def hepa_sayisi(debi_m3h: int | float, birim_m3h: float = 1000.0) -> int:
     unit_capacity = pozitif(birim_m3h, "birim_m3h")
     count = sonuc_sonlu(flow / unit_capacity, "HEPA adet orani")
     return math.ceil(count)
+
+
 def isi_nem_yuku(
     debi_m3h: int | float, dt_k: float = 5.0, dn_g_kg: float = 2.0
 ) -> tuple[float, float]:
@@ -212,6 +220,8 @@ def isi_nem_yuku(
         sonuc_sonlu(sensible, "duyulur isi yuku"),
         sonuc_sonlu(latent, "gizli isi yuku"),
     )
+
+
 def maco(
     onceki_gunluk_doz_mg: int | float,
     sonraki_gunluk_doz_mg: int | float,
@@ -251,6 +261,8 @@ def maco(
             stacklevel=2,
         )
     return sonuc_sonlu(numerator / denominator, "MACO kütlesi")
+
+
 def maco_yuzey_limiti(
     onceki_gunluk_doz_mg: int | float,
     sonraki_gunluk_doz_mg: int | float,
