@@ -6,7 +6,7 @@ Mekanik tesisat hesap kütüphanesi: TTT/HBK/ML/keşif hesap motoru ve testler.
 
 - Isıtma, iklimlendirme, havalandırma, sıhhi tesisat, güneş enerjisi, havuz tesisatı, yangın tesisatı, doğalgaz, asansör, basınçlı hava, medikal gaz, temiz oda, yardımcı hesaplar ve elektrik tesisatı arayüz hesapları.
 - Tam hesap listesi: `docs/KATALOG.md`.
-- Kullanim ornekleri: `docs/kullanim.md`. Dil politikasi: `docs/DIL.md`.
+- Kullanım örnekleri: `docs/kullanim.md`. Dil politikası: `docs/DIL.md`.
 - Doğalgaz hesap modülü: `mekanik_hesap/gaz/`. Bu modüldeki hesapların standart teyit durumu `docs/STANDART-TEYIT.md` dosyasında izlenir.
 
 ## Mühendislik güvenliği ve kullanım sınırları
@@ -70,5 +70,5 @@ MIT. Ayrıntılar için `LICENSE` dosyasına bakın.
 
 1. Her modül, dayandığı standardı dosya başında belirtir (örnek: `TS EN 12831`, `TS 7363`). Bilinmeyen standart uydurulmaz; `[STANDART-TEYIT]` ifadesi kullanılır.
 2. Site içeriği veya site kodu depoya kopyalanmaz. Harici sitelerden metin, tablo ya da formül bloğu alınmaz. Yalnızca hesap adı listelenir; formül bağımsız bir kaynaktan (standart veya kaynak kitap) yeniden yazılır.
-3. Birimli parametreler birim soneki tasir (`docs/BIRIM-SISTEMI.md`).
+3. Birimli parametreler birim soneki taşır (`docs/BIRIM-SISTEMI.md`).
 4. Her hesap fonksiyonunda açıklama metni (docstring), birim bilgisi, en az bir test ve bağımsız referans örneği bulunmalıdır.
