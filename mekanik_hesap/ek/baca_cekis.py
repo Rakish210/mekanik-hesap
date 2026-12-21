@@ -35,8 +35,12 @@ def cekis(
         raise ValueError("mutlak sicakliklar pozitif olmali")
     if flue_kelvin <= outside_kelvin:
         raise ValueError("baca gazi dis havadan sicak olmali")
-    result = pressure / _R_HAVA * (1.0 / outside_kelvin - 1.0 / flue_kelvin) * _G * height
+    result = (
+        pressure / _R_HAVA * (1.0 / outside_kelvin - 1.0 / flue_kelvin) * _G * height
+    )
     return sonuc_sonlu(result, "baca cekisi")
+
+
 def yogusma_kontrol(t_baca_c: int | float, yakit: str = "dogalgaz") -> tuple[bool, str]:
     """Yogusma riski -> (risk: bool, aciklama).
 
@@ -60,6 +64,8 @@ def yogusma_kontrol(t_baca_c: int | float, yakit: str = "dogalgaz") -> tuple[boo
     if temperature >= thresholds[fuel]:
         return False, "yogusma riski dusuk"
     return True, "baca gazi esik altinda: yogusmali baca gerekir"
+
+
 def baca_capi(debi_m3h: int | float, hiz_ms: float = 4.0) -> float:
     """Baca ic capi, mm; bir ust 10 mm'ye yuvarlanir.
 
