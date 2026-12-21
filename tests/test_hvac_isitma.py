@@ -1,11 +1,51 @@
 """Isitma modulu testleri: 14 hesap + hata yollari."""
 
+import math
 import unittest
 
 from mekanik_hesap.hvac import isitma as I
 
 
 class TestIsitma(unittest.TestCase):
+    def test_nonfinite_and_boolean_inputs_are_rejected(self):
+        invalid = (math.nan, math.inf, -math.inf, True)
+        checks = (
+            ("radyator_secimi", lambda x: I.radyator_secimi(x, 100.0)),
+            ("yerden_isitma_hatve", I.yerden_isitma_hatve),
+            ("devre_debisi", I.devre_debisi),
+            ("boru_capi", lambda x: I.boru_capi(x, 1.0)),
+            ("pompa_isitma", I.pompa_isitma),
+            ("genlesme_tanki", I.genlesme_tanki),
+            ("kazan_kapasitesi", I.kazan_kapasitesi),
+            ("baca_cekisi", lambda x: I.baca_cekisi(x, 0.0, 150.0)),
+            ("balans_kv", lambda x: I.balans_kv(x, 0.1)),
+            ("esanjor_kapasite", lambda x: I.esanjor_kapasite(x, 80.0, 60.0)),
+            ("lmtd", lambda x: I.lmtd(x, 60.0, 50.0, 40.0)),
+            ("yakit_tuketimi", lambda x: I.yakit_tuketimi(x, 34500.0)),
+            ("yalitim_kalinligi", lambda x: I.yalitim_kalinligi(x, 0.04)),
+            ("zon_debi_dagilimi", lambda x: I.zon_debi_dagilimi([x], 8.0)),
+            (
+                "isi_kaybi_mahal",
+                lambda x: I.isi_kaybi_mahal([(x, 1.0)], 10.0, 1.0, 20.0, 5.0),
+            ),
+        )
+        for value in invalid:
+            for name, function in checks:
+                with self.subTest(function=name, value=value), self.assertRaises(
+                    ValueError
+                ):
+                    function(value)
+
+    def test_overflow_results_are_rejected(self):
+        with self.assertRaises(ValueError):
+            I.radyator_secimi(1e308, 100.0, 1e308)
+        with self.assertRaises(ValueError):
+            I.isi_kaybi_mahal([(1e308, 1e308)], 1.0, 1.0, 20.0, 5.0)
+        with self.assertRaises(ValueError):
+            I.yakit_tuketimi(1e308, 1.0, saat=1e308)
+        with self.assertRaises(ValueError):
+            I.zon_debi_dagilimi([1e308, 1e308], 1.0)
+
     def test_isi_kaybi(self):
         top, ilet, hav = I.isi_kaybi_mahal(
             [(0.5, 40.0), (2.5, 6.0)], 100.0, 0.5, 22.0, -3.0
