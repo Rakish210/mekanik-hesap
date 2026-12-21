@@ -1,8 +1,8 @@
-"""Yardimci 4/7: bilimsel hesap makinesi fonksiyonlari.
+"""Yardımcı 4/7: bilimsel hesap makinesi fonksiyonları.
 
-Dayanak: temel matematik tanimlari [STANDART-TEYIT]. Bagintilar
-seffaf ve birimsizdir; aci fonksiyonlari derece alir. Dis
-kaynak ve site icerigi yoktur.
+Dayanak: temel matematik tanımları [STANDART-TEYIT]. Bağıntılar
+şeffaf ve birimsizdir; aci fonksiyonları derece alir. Dış
+kaynak ve site içeriği yoktur.
 """
 
 import math
@@ -14,31 +14,31 @@ def us_al(taban: int | float, us: int | float) -> float:
 
 
 def kok(deger: int | float, derece: int | float = 2.0) -> float:
-    """n. dereceden kok. deger >= 0, derece > 0 olmali."""
+    """n. dereceden kök. değer >= 0, derece > 0 olmalı."""
     x, n = float(deger), float(derece)
     if x < 0 or n <= 0:
-        raise ValueError("deger >= 0, derece > 0 olmali")
+        raise ValueError("değer >= 0, derece > 0 olmalı")
     return x ** (1.0 / n)
 
 
 def log10(deger: int | float) -> float:
-    """10 tabaninda logaritma. deger > 0 olmali."""
+    """10 tabaninda logaritma. değer > 0 olmalı."""
     x = float(deger)
     if x <= 0:
-        raise ValueError("deger pozitif olmali")
+        raise ValueError("değer pozitif olmalı")
     return math.log10(x)
 
 
 def ln(deger: int | float) -> float:
-    """Dogal logaritma. deger > 0 olmali."""
+    """Dogal logaritma. değer > 0 olmalı."""
     x = float(deger)
     if x <= 0:
-        raise ValueError("deger pozitif olmali")
+        raise ValueError("değer pozitif olmalı")
     return math.log(x)
 
 
 def exp(deger: int | float) -> float:
-    """Ustel fonksiyon: e**deger."""
+    """Ustel fonksiyon: e**değer."""
     return math.exp(float(deger))
 
 
@@ -58,10 +58,10 @@ def tan_deg(aci_deg: int | float) -> float:
 
 
 def faktoriyel(n: int | float) -> float:
-    """Faktoriyel. n negatif olmayan tamsayi olmali."""
+    """Faktoriyel. n negatif olmayan tam sayı olmalı."""
     k = int(n)
     if k != float(n) or k < 0:
-        raise ValueError("n negatif olmayan tamsayi olmali")
+        raise ValueError("n negatif olmayan tam sayı olmalı")
     return float(math.factorial(k))
 
 
@@ -74,7 +74,7 @@ def yuzde(parca: int | float, butun: int | float) -> float:
 
 
 def hipotenus(a: int | float, b: int | float) -> float:
-    """Dik kenarlardan hipotenus: kok(a2+b2)."""
+    """Dik kenarlardan hipotenus: kök(a2+b2)."""
     return math.hypot(float(a), float(b))
 
 
