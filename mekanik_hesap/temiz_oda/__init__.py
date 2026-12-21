@@ -23,6 +23,19 @@ DOGRULAMA_DURUMU = "dogrulanmamis"
 # Standart madde/baskı teyidi ve proje onayı tamamlanmadi; üretim veya
 # uygulama kararlarinda kullanılmamalıdır (bkz. docs/STANDART-TEYIT.md).
 
+
+def _varsayim_uyarisi(fonksiyon: str, varsayilanlar: list[str]) -> None:
+    """ISO standardından türemeyen proje kabullerini çağrı anında bildirir."""
+    if varsayilanlar:
+        warnings.warn(
+            f"{fonksiyon} ön hesap varsayımı kullanılıyor: "
+            + ", ".join(varsayilanlar)
+            + ". GMP/ürün sınıfı, kontaminasyon kontrol stratejisi ve "
+            "proje koşullarıyla yetkin ekip tarafından doğrulayın.",
+            RuntimeWarning,
+            stacklevel=3,
+        )
+
 # Sınıfa göre tipik hava değişim sayısı, 1/h.
 # Pratik aralık [STANDART-TEYIT: ISO 14644-1/2/4]; ISO 14644 sınıf + geri kazanım
 # süresine göre teyit edilir.
@@ -44,9 +57,15 @@ def ach_debi(hacim_m3: int | float, ach: int | float) -> float:
     return sonuc_sonlu(volume * air_changes, "temiz oda besleme debisi")
 
 
-def sinif_debisi(hacim_m3: int | float, iso_sinif: str = "ISO7") -> float:
+def sinif_debisi(hacim_m3: int | float, iso_sinif: str | None = None) -> float:
     """Sınıfa göre besleme debisi, m3/h. ACH tablosu pratik
     [STANDART-TEYIT: ISO 14644-1/2/4]."""
+    if iso_sinif is None:
+        iso_sinif = "ISO7"
+        _varsayim_uyarisi(
+            "sinif_debisi",
+            ["ISO7 sınıf etiketi ve ACH=60 1/h pratik ön kabulü"],
+        )
     if iso_sinif not in ACH_TABLOSU:
         raise ValueError("iso_sinif ISO5/ISO6/ISO7/ISO8 olmalı")
     return ach_debi(hacim_m3, ACH_TABLOSU[iso_sinif])
@@ -174,9 +193,9 @@ def ornek_nokta(alan_m2: int | float) -> int:
 
 def basinc_kacak_debi(
     aciklik_m2: int | float,
-    dp_pa: float = 12.5,
-    rho: float = RHO_HAVA,
-    cd: float = 0.65,
+    dp_pa: float | None = None,
+    rho: float | None = None,
+    cd: float | None = None,
 ) -> float:
     """Fark basincta kaçış debisi, m3/h. Q = Cd*A*kok(2 dp/rho).
 
@@ -184,6 +203,17 @@ def basinc_kacak_debi(
     Kapılar/derzler, birden çok sızıntı yolu ve basınç kontrolü ayrı modellenir.
     """
     area = pozitif(aciklik_m2, "aciklik_m2")
+    varsayilanlar = []
+    if dp_pa is None:
+        dp_pa = 12.5
+        varsayilanlar.append("basınç farkı=12.5 Pa")
+    if rho is None:
+        rho = RHO_HAVA
+        varsayilanlar.append("hava yoğunluğu=1.2 kg/m³")
+    if cd is None:
+        cd = 0.65
+        varsayilanlar.append("deşarj katsayısı=0.65")
+    _varsayim_uyarisi("basinc_kacak_debi", varsayilanlar)
     pressure = pozitif(dp_pa, "dp_pa")
     density = pozitif(rho, "rho")
     discharge = sonlu_sayi(cd, "cd")
@@ -193,19 +223,24 @@ def basinc_kacak_debi(
     return sonuc_sonlu(volume_flow, "basınç kaçak debisi")
 
 
-def hepa_sayisi(debi_m3h: int | float, birim_m3h: float = 1000.0) -> int:
+def hepa_sayisi(debi_m3h: int | float, birim_m3h: float | None = None) -> int:
     """HEPA filtre adedi. Adet = tavan(debi/birim).
 
     Birim kapasite katalog değeridir [STANDART-TEYIT: ISO 14644-1/2/4].
     """
     flow = pozitif(debi_m3h, "debi_m3h")
+    if birim_m3h is None:
+        birim_m3h = 1000.0
+        _varsayim_uyarisi("hepa_sayisi", ["filtre birim kapasitesi=1000 m³/h"])
     unit_capacity = pozitif(birim_m3h, "birim_m3h")
     count = sonuc_sonlu(flow / unit_capacity, "HEPA adet orani")
     return math.ceil(count)
 
 
 def isi_nem_yuku(
-    debi_m3h: int | float, dt_k: float = 5.0, dn_g_kg: float = 2.0
+    debi_m3h: int | float,
+    dt_k: float | None = None,
+    dn_g_kg: float | None = None,
 ) -> tuple[float, float]:
     """Sıcaklık ve nem kontrol yükü: (duyulur_kW, gizli_kW).
 
@@ -214,6 +249,14 @@ def isi_nem_yuku(
     [STANDART-TEYIT: ISO 14644-1/2/4].
     """
     flow = pozitif(debi_m3h, "debi_m3h")
+    varsayilanlar = []
+    if dt_k is None:
+        dt_k = 5.0
+        varsayilanlar.append("sıcaklık farkı=5 K")
+    if dn_g_kg is None:
+        dn_g_kg = 2.0
+        varsayilanlar.append("nem farkı=2 g/kg")
+    _varsayim_uyarisi("isi_nem_yuku", varsayilanlar)
     delta_t = negatif_olmayan(dt_k, "dt_k")
     delta_humidity = negatif_olmayan(dn_g_kg, "dn_g_kg")
     sensible = RHO_HAVA * CP_HAVA * (flow / 3600.0) * delta_t
@@ -229,7 +272,7 @@ def maco(
     sonraki_gunluk_doz_mg: int | float,
     parti_buyuklugu_kg: int | float,
     paylasilan_alan_m2: int | float | None = None,
-    guvenlik: float = 1000.0,
+    guvenlik: float | None = None,
     sonraki_parti_kg: int | float | None = None,
 ) -> float:
     """MACO kütlesi, mg: TDDa*MBS / (SF*TDDb).
@@ -249,6 +292,12 @@ def maco(
         parti_buyuklugu_kg if sonraki_parti_kg is None else sonraki_parti_kg,
         "sonraki_parti_kg",
     )
+    if guvenlik is None:
+        guvenlik = 1000.0
+        _varsayim_uyarisi(
+            "maco",
+            ["güvenlik faktörü=1000 pratik ön kabulü; HBEL/PDE ile doğrulanmadı"],
+        )
     safety = pozitif(guvenlik, "guvenlik")
     denominator = sonuc_sonlu(safety * next_dose, "MACO paydasi")
     if denominator <= 0:
@@ -270,7 +319,7 @@ def maco_yuzey_limiti(
     sonraki_gunluk_doz_mg: int | float,
     parti_buyuklugu_kg: int | float,
     paylasilan_alan_m2: int | float,
-    guvenlik: float = 1000.0,
+    guvenlik: float | None = None,
     sonraki_parti_kg: int | float | None = None,
 ) -> float:
     """Paylaşılan yüzey için ortalama MACO sınırı, mg/m²."""
