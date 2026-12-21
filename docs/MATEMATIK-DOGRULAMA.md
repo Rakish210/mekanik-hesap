@@ -30,6 +30,20 @@ Bu bölüm, `mekanik_hesap/medikal/__init__.py` içindeki altı hesap girişinin
 
 **Sonuç:** Altı fonksiyonun basit aritmetik/formül uygulaması örnek girdilerinde tutarlıdır. Bu, yayımlı normatif bir örnekle bağımsız doğrulama değildir; HTM 02-01:2026 Part A, ISO 7396-1'in geçerli baskısı/değişiklikleri ve Türkiye'deki TS/TS EN benimsemesi madde/tablo bazında henüz incelenmemiştir. Ayrıntılı varsayım ve standart sınırları için `STANDART-TEYIT.md` içindeki medikal gaz kaydına bakın.
 
+## Yangın mevzuatı sayısal dönüşümleri — BYKHY
+
+Bu karşılaştırma, resmî konsolide BYKHY hükümlerinin ön hesapta kullanılan birim dönüşümlerini kontrol eder; TS EN 12845/671 ürün ve sistem tasarımını doğrulamaz.
+
+| Kaynak hükmü | Bağımsız dönüşüm | Kod karşılığı |
+|---|---|---|
+| Madde 95(2): en az 1900 L/dk | 1900 × 60 / 1000 = 114 m³/h | `hidrant_hatti` varsayılan tasarım debisi 1900 L/dk; daha düşük değer reddedilir |
+| Madde 95(2): hidrant çıkışında 700 kPa | 700000 / (1000 × 9,80665) = 71,3801349 mSS | `_HIDRANT_ARTIK_MIN_MSS`; daha düşük artık basınç girdisi reddedilir |
+| Madde 95(5): ring olmayan boru en az 100 mm | Asgari çap doğrudan 100 mm | Tek-hat/ring olmayan ön hesapta daha küçük çap reddedilir; ring sistem hesabı kapsam dışıdır |
+| Madde 92(7): yalnız çevre hidrant sistemi 1900 L/dk × 90 dk | 114 m³/h × 1,5 h = 171 m³ | `su_deposu(114, 90)` |
+| Madde 7(12) kapsamındaki dış hidrant: 5700 L/dk × 60 dk | 342 m³/h × 1 h = 342 m³ | `su_deposu(342, 60)` |
+
+**Sınırlar:** BYKHY Madde 92(3) depo süresini tehlike sınıfına göre 30/60/90 dakika belirler; fonksiyon bu sınıfı seçmez. Madde 92(4)-(5) çoklu sulu sistemlerin birlikte debi ve hidrolik hesapla değerlendirilmesini ister; basit `Q×t` fonksiyonu sistemlerin debilerini birleştirmez. Madde 93'teki pompa eğrisi ve yedeklilik koşulları, Madde 94'teki hortum tipine göre yangın dolabı basınç/debileri, Madde 96(5)'teki TS EN 12845 tasarım şartı da bu aritmetik testlerin kapsamı değildir. Bu nedenle sayısal dönüşümün doğrulanması tüm yangın sisteminin mevzuata uygun olduğu anlamına gelmez. Kaynak ve madde açıklamaları `STANDART-TEYIT.md` içindedir.
+
 ## Fiziksel temel kontrolleri (bağımsız çözümlerle)
 
 | Büyüklük | Kod | Referans | Sonuç |
@@ -48,6 +62,7 @@ Bu maddelerde kod matematiksel olarak tutarlıdır ama **katsayının kaynağı 
 - `gaz.konsol_pmax`: `885*A*D/(L*EF)` sabiti (885) kaynağı teyit edilmemiş.
 - `elektrik.kablo_kesit` / `_KESIT_AKIM`: tablo değerleri (ör. 10 mm² → 46 A) IEC 60364-5-52 Tablo B.52.4 ile karşılaştırılmadı; erişilemediği için kaynak teyidi yapılmadı.
 - `ek.sismik_aski.tbdy_donanim_yuku`: AFAD'ın resmî TBDY 2018 PDF'i, Bölüm 6 basılı sayfa 104 ve 106–107 ile karşılaştırıldı. Denklem 6.1 `F_ie=m_e*A_ie*B_e/R_e`, Denklem 6.5 alt sınırı `0.3*m_e*I*S_DS*g`, Madde 6.2.4 düşey eşdeğer yük büyüklüğü ve Madde 6.2.5 askı tipi bağlantı için `1.4W` kuralı kodla eşleşir. Tablo 6.2'deki 20 `Be/Re` çifti JSON verisiyle birebir karşılaştırıldı ve testle sabitlendi. Ancak `A_ie` bina analizinden alınan girdidir; bağlantı/ankraj kapasitesi, yük yolu ve 6.3 göreli yerdeğiştirme tahkiki kodda yoktur. `bina_onem` ve donanım türünün açık seçilmesi gerekir; belirtilmezse kod artık varsayılan uyarısı verir. Bu nedenle formül/table match = tamamlandı; tüm modülün TBDY/uygulama uygunluğu = açık.
+- `yangin.hidrant_hatti` ve `yangin.su_deposu`: BYKHY Madde 92(3),(7) ve 95(2),(5)'teki debi/süre/basınç/çap hükümlerinin birim dönüşümleri kod ve testlerle karşılaştırıldı. Bu karşılaştırma hidrolik ağ, ring sistem, pompa eğrisi/yedekliliği, tehlike sınıfı veya sprinkler/dolap/ajan tasarımını doğrulamaz.
 - `yangin.duman_plumu_debisi`: Heskestad bağıntısı sabitleri ile aritmetik tutarlıdır; deneysel doğrulama yapılmamıştır.
 - `gaz.basinc_kaybi`: Darcy kaybı giriş yoğunluğu ile hesaplanır. Ölçüm: dP/p ≤ %15 durumunda ortalama-yoğunluk çözümüne göre hata %0,05–0,35. Çıkış basıncı pozitif kalmazsa (dP ≥ p_giris) artık ValueError verilir.
 - `elektrik.ups_secimi`: `Ah = VA*(t/60)/(V*n*η)` aritmetiği (VA ≈ W kabulü, 32 seri 12 V varsayılanı = 384 V DC). Deşarj eğrisi ve yaşlanma yoktur.
