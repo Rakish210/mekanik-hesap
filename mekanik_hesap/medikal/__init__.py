@@ -9,6 +9,7 @@ işaretlidir. Teyit edilmeden imalata esas alınmaz. Bu fonksiyonlar yalnızca i
 """
 
 import math
+import warnings
 from collections.abc import Iterable
 
 from mekanik_hesap._dogrulama import (
@@ -21,13 +22,26 @@ from mekanik_hesap._dogrulama import (
 )
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
+
+
+def _varsayim_uyarisi(fonksiyon: str, varsayilanlar: list[str]) -> None:
+    """Proje girdisi olması gereken varsayımları çağrı anında bildirir."""
+    if varsayilanlar:
+        warnings.warn(
+            f"{fonksiyon} ön hesap varsayımı kullanılıyor: "
+            + ", ".join(varsayilanlar)
+            + ". HTM 02-01, ISO 7396-1 ve uygulanacak ulusal kurallar ile "
+            "proje talep senaryosuna göre doğrulayın.",
+            RuntimeWarning,
+            stacklevel=3,
+        )
 # Standart madde/baskı teyidi ve proje onayı tamamlanmadı; üretim veya
 # uygulama kararlarında kullanılmamalıdır (bkz. docs/STANDART-TEYIT.md).
 
 
 def oksijen_debi(
     kalemler: list[tuple[int | float, int | float]],
-    eszamanlilik: float = 0.3,
+    eszamanlilik: float | None = None,
 ) -> float:
     """Oksijen toplamı, L/dk.
 
@@ -35,6 +49,9 @@ def oksijen_debi(
     toplam*eşzamanlılık. Birim debi (ör. servis 10 L/dk,
     yoğun bakım 20 L/dk) ve eşzamanlılık pratik kabul; HTM 02-01 Part A (2026), ISO 7396-1 ve uygulanacak ulusal düzenlemelere göre teyit edilmelidir.
     """
+    if eszamanlilik is None:
+        eszamanlilik = 0.3
+        _varsayim_uyarisi("oksijen_debi", ["eşzamanlılık=0.3"])
     if not isinstance(kalemler, Iterable):
         raise ValueError("kalemler yinelenebilir bir liste olmalı")
 
@@ -64,9 +81,9 @@ def oksijen_debi(
 
 def manifold_ihtiyaci(
     gunluk_m3: int | float,
-    otonomi_gun: float = 7.0,
-    tup_su_hacmi_l: float = 50.0,
-    dolum_bar: float = 200.0,
+    otonomi_gun: float | None = None,
+    tup_su_hacmi_l: float | None = None,
+    dolum_bar: float | None = None,
 ) -> tuple[float, int]:
     """Manifold: (toplam_m3, tup_adet).
 
@@ -75,6 +92,17 @@ def manifold_ihtiyaci(
     HTM 02-01 Part A (2026)'daki kaynak kapasitesi/yedeklilik hükümleri ve proje talep senaryosuna göre teyit edilir.
     """
     gun = pozitif(gunluk_m3, "günlük_m3")
+    varsayilanlar = []
+    if otonomi_gun is None:
+        otonomi_gun = 7.0
+        varsayilanlar.append("otonomi=7 gün")
+    if tup_su_hacmi_l is None:
+        tup_su_hacmi_l = 50.0
+        varsayilanlar.append("tüp su hacmi=50 L")
+    if dolum_bar is None:
+        dolum_bar = 200.0
+        varsayilanlar.append("dolum basıncı=200 bar")
+    _varsayim_uyarisi("manifold_ihtiyaci", varsayilanlar)
     oto = pozitif(otonomi_gun, "otonomi_gün")
     su_l = pozitif(tup_su_hacmi_l, "tüp_su_hacmi_l")
     bar = pozitif(dolum_bar, "dolum_bar")
@@ -86,7 +114,7 @@ def manifold_ihtiyaci(
 
 
 def vakum_kapasitesi(
-    priz_adet: int, birim_l_dk: float = 40.0, eszaman: float = 0.3
+    priz_adet: int, birim_l_dk: float | None = None, eszaman: float | None = None
 ) -> float:
     """Vakum pompası kapasitesi, L/dk (m3/h için *0.06).
 
@@ -94,6 +122,14 @@ def vakum_kapasitesi(
     HTM 02-01 Part A (2026), ISO 7396-1 ve uygulanacak ulusal düzenlemelere göre teyit edilir.
     """
     adet = pozitif_tam_sayi(priz_adet, "priz_adet")
+    varsayilanlar = []
+    if birim_l_dk is None:
+        birim_l_dk = 40.0
+        varsayilanlar.append("birim vakum debisi=40 L/dk/priz")
+    if eszaman is None:
+        eszaman = 0.3
+        varsayilanlar.append("eşzamanlılık=0.3")
+    _varsayim_uyarisi("vakum_kapasitesi", varsayilanlar)
     birim = pozitif(birim_l_dk, "birim_l_dk")
     esz = sonlu_sayi(eszaman, "eşzamanlılık")
     if not (0 < esz <= 1.0):
@@ -102,7 +138,7 @@ def vakum_kapasitesi(
 
 
 def medikal_hava_debisi(
-    priz_adet: int, birim_l_dk: float = 50.0, eszaman: float = 0.3
+    priz_adet: int, birim_l_dk: float | None = None, eszaman: float | None = None
 ) -> float:
     """Medikal basınçlı hava debisi, L/dk.
 
@@ -111,6 +147,14 @@ def medikal_hava_debisi(
     Kompresör seçiminde %10-20 yedek pay ayrıca eklenir.
     """
     adet = pozitif_tam_sayi(priz_adet, "priz_adet")
+    varsayilanlar = []
+    if birim_l_dk is None:
+        birim_l_dk = 50.0
+        varsayilanlar.append("birim medikal hava debisi=50 L/dk/priz")
+    if eszaman is None:
+        eszaman = 0.3
+        varsayilanlar.append("eşzamanlılık=0.3")
+    _varsayim_uyarisi("medikal_hava_debisi", varsayilanlar)
     birim = pozitif(birim_l_dk, "birim_l_dk")
     esz = sonlu_sayi(eszaman, "eszaman")
     if not (0 < esz <= 1.0):
@@ -118,23 +162,29 @@ def medikal_hava_debisi(
     return sonuc_sonlu(adet * birim * esz, "medikal hava debisi")
 
 
-def medikal_boru_capi(debi_l_dk: int | float, hiz_ms: float = 8.0) -> float:
+def medikal_boru_capi(debi_l_dk: int | float, hiz_ms: float | None = None) -> float:
     """Medikal gaz borusu için teorik iç çap, mm. d = √(4Q/(πv)); burada Q gerçek hat koşullarındaki hacimsel debidir.
 
     8 m/s varsayılanı doğrulanmış bir standart sınırı değildir. Uygulanacak HTM 02-01 Part A (2026), ISO 7396-1, ulusal kabul, gaz türü, basınç, debinin referans koşulu ve hat basınç kaybına göre mühendis tarafından belirlenmelidir.
     """
     debi = pozitif(debi_l_dk, "debi_l_dk")
+    if hiz_ms is None:
+        hiz_ms = 8.0
+        _varsayim_uyarisi("medikal_boru_capi", ["boru içi hız=8 m/s"])
     hiz = pozitif(hiz_ms, "hız_ms")
     q = debi / 1000.0 / 60.0
     cap_mm = math.sqrt(4.0 * q / math.pi / hiz) * 1000.0
     return sonuc_sonlu(cap_mm, "medikal gaz boru çapı")
 
 
-def zon_vana(priz_adet: int, zon_max_priz: int = 20) -> tuple[int, int]:
+def zon_vana(priz_adet: int, zon_max_priz: int | None = None) -> tuple[int, int]:
     """Priz ve zon vana yerleşimi: (priz_adet, zon_vana_adet).
 
     Zon başına azami priz sayısı proje girdisidir; mevcut 20 değeri yalnızca örnek varsayılandır. Zon vana ve alan alarmı yerleşimi, HTM 02-01 Part A (2026), ISO 7396-1, ilgili sağlık tesisi gereklilikleri ve proje zon planına göre belirlenir.
     """
     adet = pozitif_tam_sayi(priz_adet, "priz_adet")
+    if zon_max_priz is None:
+        zon_max_priz = 20
+        _varsayim_uyarisi("zon_vana", ["zon başına en çok 20 priz"])
     zmax = pozitif_tam_sayi(zon_max_priz, "zon_max_priz")
     return adet, math.ceil(adet / zmax)
