@@ -1,4 +1,4 @@
-"""4-100 C arasi su ozellikleri: yogunluk, viskozite, doyma basinci.
+"""4-100 C arasi su ozellikleri: yogunluk, viskozite, doyma basıncı.
 
 Kaynak: IAPWS-IF97 doymus su tablolari (NIST Chemistry WebBook su
 verileri). Ara sicakliklar tablodan enterpolasyonla bulunur
@@ -22,7 +22,7 @@ _MU = [  # mPa.s, dinamik viskozite
     0.315,
     0.282,
 ]
-_PSAT = [  # kPa, doyma basinci
+_PSAT = [  # kPa, doyma basıncı
     0.611,
     1.228,
     2.339,
@@ -42,7 +42,7 @@ _TMIN, _TMAX = 4.0, 100.0
 def _check(t_c: int | float) -> float:
     t = float(t_c)
     if not (_TMIN <= t <= _TMAX):
-        raise ValueError("sicaklik 4-100 C araliginda olmali")
+        raise ValueError("sıcaklık 4-100 C araliginda olmali")
     return t
 
 
@@ -71,7 +71,7 @@ def kin_viscosity(t_c: int | float) -> float:
 
 
 def sat_pressure(t_c: int | float) -> float:
-    """Doyma basinci, kPa (logaritmik enterpolasyon)."""
+    """Doyma basıncı, kPa (logaritmik enterpolasyon)."""
     t = _check(t_c)
     for i in range(len(_T) - 1):
         if _T[i] <= t <= _T[i + 1]:
