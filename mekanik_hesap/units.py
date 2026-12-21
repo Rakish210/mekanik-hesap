@@ -23,7 +23,7 @@ _TABLES = (_LENGTH, _PRESSURE, _FLOW, _POWER, _ENERGY)
 
 
 def convert(value: int | float, from_unit: str, to_unit: str) -> float:
-    """Degeri from_unit biriminden to_unit birimine cevirir.
+    """Değeri from_unit biriminden to_unit birimine çevirir.
 
     Örnek: convert(1000, "mm", "m") -> 1.0
     Sıcaklık birimleri burada yoktur; c_to_k / k_to_c kullanin.
@@ -35,20 +35,20 @@ def convert(value: int | float, from_unit: str, to_unit: str) -> float:
     for tab in _TABLES:
         if fu in tab and tu in tab:
             converted = sayi * tab[fu] / tab[tu]
-            return sonuc_sonlu(converted, "birim donusum sonucu")
-    raise ValueError(f"cevrim yok: {from_unit!r} -> {to_unit!r}")
+            return sonuc_sonlu(converted, "birim dönüşüm sonucu")
+    raise ValueError(f"çevrim yok: {from_unit!r} -> {to_unit!r}")
 
 
 def c_to_k(t_c: int | float) -> float:
-    """Santigradı Kelvin'e cevirir; mutlak sifirin alti geçerli degildir."""
+    """Santigradı Kelvin'e çevirir; mutlak sifirin alti geçerli degildir."""
     celsius = sonlu_sayi(t_c, "t_c")
     kelvin = sonuc_sonlu(celsius + 273.15, "mutlak sıcaklık")
     if kelvin <= 0:
-        raise ValueError("Santigrat sicakligi mutlak sifirin altında olamaz")
+        raise ValueError("Santigrat sıcaklığı mutlak sifirin altında olamaz")
     return kelvin
 
 
 def k_to_c(t_k: int | float) -> float:
-    """Kelvini santigrada cevirir; Kelvin mutlak sıcaklık olmalidir."""
+    """Kelvini santigrada çevirir; Kelvin mutlak sıcaklık olmalıdır."""
     kelvin = pozitif(t_k, "t_k")
-    return sonuc_sonlu(kelvin - 273.15, "Santigrat sicakligi")
+    return sonuc_sonlu(kelvin - 273.15, "Santigrat sıcaklığı")
