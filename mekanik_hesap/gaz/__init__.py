@@ -20,6 +20,10 @@ from mekanik_hesap._dogrulama import (
     tam_sayi,
 )
 
+# V = Q_act/A: Q m3/h -> m3/s; A = pi*D^2/4 with D in mm.
+# K0 = 4e6/(3600*pi), for P_abs in bar and D in mm.
+_K0_HIZ = 4e6 / (3600.0 * math.pi)
+
 DOGRULAMA_DURUMU = "dogrulanmamis"
 # Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
 # uygulama kararlarinda kullanilmamalidir (bkz. docs/STANDART-TEYIT.md).
@@ -64,6 +68,11 @@ def _hiz_katsayisi(
         raise ValueError("referans ve gaz mutlak sicakliklari pozitif olmali")
     ratio = sonuc_sonlu(gas_kelvin / reference_kelvin, "sicaklik orani")
     return sonuc_sonlu(_K0_HIZ * reference_pressure * ratio, "gaz hiz katsayisi")
+
+
+_KATSAYI_VARSAYILAN = _hiz_katsayisi()  # ~378,0
+
+
 def hbk_hiz(
     Q: int | float,
     P: int | float,
@@ -114,6 +123,12 @@ def konsol_guvenli_mi(F: int | float, Pmax: int | float) -> bool:
     load = negatif_olmayan(F, "F")
     capacity = pozitif(Pmax, "Pmax")
     return capacity > load
+# Kuru hava yogunlugu, kg/m3 (0 C, 101.325 kPa); dogalgaz bagil yogunlugu ~0.6.
+_RHO_HAVA = 1.293
+_GAZ_BAGIL = 0.6
+_G = 9.81
+
+
 def gaz_yogunlugu(basinc_mbar: int | float) -> float:
     """Isletme basincinda gaz yogunlugu, kg/m3 (izotermal ideal gaz)."""
     pressure = pozitif(basinc_mbar, "basinc_mbar")
@@ -191,6 +206,19 @@ def boru_capi(
         if nominal_diameter >= diameter:
             return float(nominal_diameter)
     return float(math.ceil(diameter))
+# Anma debisine gore sayac sinifi (m3/h), pratik secim.
+_SAYAC = (
+    ("G4", 6.0),
+    ("G6", 10.0),
+    ("G10", 16.0),
+    ("G16", 25.0),
+    ("G25", 40.0),
+    ("G40", 65.0),
+    ("G65", 100.0),
+    ("G100", 160.0),
+)
+
+
 def sayac_secimi(debi_m3h: int | float) -> str:
     """Sayac sinifi secimi. Debiyi karsilayan ilk G sinifi doner."""
     flow = pozitif(debi_m3h, "debi_m3h")
