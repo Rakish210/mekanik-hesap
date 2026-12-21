@@ -26,13 +26,13 @@ def saatlik_tuketim(
 ) -> tuple[float, str]:
     """Saatlik yakıt tüketimi -> (tüketim, birim).
 
-    guc_kw: faydali isi gücü; verim: 0-1; hu_kwh: ozel Hu
+    guc_kw: faydali isi gücü; verim: 0-1; hu_kwh: özel Hu
     verilirse tablo yerine kullanılır.
     """
     power = pozitif(guc_kw, "guc_kw")
     efficiency = sonlu_sayi(verim, "verim")
     if not (0 < efficiency <= 1.0):
-        raise ValueError("verim (0,1] araliginda olmalı")
+        raise ValueError("verim (0,1] aralığında olmalı")
     fuel = str(yakit).strip().lower()
     if hu_kwh is None:
         if fuel not in YAKIT_HU:
@@ -61,5 +61,5 @@ def sezonluk_tuketim(
     days = pozitif(gun, "gun")
     simultaneity = sonlu_sayi(es_zaman, "es_zaman")
     if not (0 < simultaneity <= 1.0):
-        raise ValueError("eş_zaman (0,1] araliginda olmalı")
+        raise ValueError("eş_zaman (0,1] aralığında olmalı")
     return sonuc_sonlu(daily * days * simultaneity, "sezonluk yakıt tüketimi")
