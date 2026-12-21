@@ -10,7 +10,7 @@ teyit edilir; sozlesme/guzergah karari icin kullanilmaz.
 import math
 
 from mekanik_hesap import _veri
-from mekanik_hesap._dogrulama import sonlu_hepsi
+from mekanik_hesap._dogrulama import negatif_olmayan, pozitif, sonuc_sonlu, sonlu_sayi
 
 _R = 6371.0  # yer yari capi, km.
 
@@ -32,19 +32,23 @@ def kus_ucusu_km(
     boylam2: int | float,
 ) -> float:
     """Iki koordinat arasi kus ucusu, km (Haversine)."""
-    la1, lo1 = math.radians(float(enlem1)), math.radians(float(boylam1))
-    la2, lo2 = math.radians(float(enlem2)), math.radians(float(boylam2))
-    for v in (la1, lo1, la2, lo2):
-        if not sonlu_hepsi(v):
-            raise ValueError("koordinatlar sayi olmali")
+    lat1 = sonlu_sayi(enlem1, "enlem1")
+    lon1 = sonlu_sayi(boylam1, "boylam1")
+    lat2 = sonlu_sayi(enlem2, "enlem2")
+    lon2 = sonlu_sayi(boylam2, "boylam2")
+    if not (-90.0 <= lat1 <= 90.0 and -90.0 <= lat2 <= 90.0):
+        raise ValueError("enlem -90 ile 90 derece arasinda olmali")
+    if not (-180.0 <= lon1 <= 180.0 and -180.0 <= lon2 <= 180.0):
+        raise ValueError("boylam -180 ile 180 derece arasinda olmali")
+    la1, lo1 = math.radians(lat1), math.radians(lon1)
+    la2, lo2 = math.radians(lat2), math.radians(lon2)
     dlat, dlon = la2 - la1, lo2 - lo1
     a = (
         math.sin(dlat / 2.0) ** 2
         + math.cos(la1) * math.cos(la2) * math.sin(dlon / 2.0) ** 2
     )
-    return 2.0 * _R * math.asin(math.sqrt(max(0.0, min(1.0, a))))
-
-
+    distance = 2.0 * _R * math.asin(math.sqrt(max(0.0, min(1.0, a))))
+    return sonuc_sonlu(distance, "kus ucusu mesafesi")
 def sehir_mesafesi(
     sehir1: str, sehir2: str, yol_katsayi: float = YOL_KATSAYI
 ) -> tuple[float, float]:
@@ -52,30 +56,23 @@ def sehir_mesafesi(
 
     Bilinmeyen sehir KeyError verir [SEHIR-TEYIT].
     """
-    k = float(yol_katsayi)
-    if k <= 0:
-        raise ValueError("yol katsayisi pozitif olmali")
+    factor = pozitif(yol_katsayi, "yol_katsayi")
     a = str(sehir1).strip().lower()
     b = str(sehir2).strip().lower()
     if a not in SEHIR_KOORD:
         raise KeyError(f"kayitli sehir degil [SEHIR-TEYIT]: {sehir1!r}")
     if b not in SEHIR_KOORD:
         raise KeyError(f"kayitli sehir degil [SEHIR-TEYIT]: {sehir2!r}")
-    kus = kus_ucusu_km(*SEHIR_KOORD[a], *SEHIR_KOORD[b])
-    return kus, kus * k
-
-
+    direct_distance = kus_ucusu_km(*SEHIR_KOORD[a], *SEHIR_KOORD[b])
+    road_distance = sonuc_sonlu(direct_distance * factor, "yol mesafesi")
+    return direct_distance, road_distance
 def yol_mesafesi(kus_km: int | float, yol_katsayi: float = YOL_KATSAYI) -> float:
     """Kus ucusundan yol mesafesi, km. yol = kus * katsayi."""
-    kus, k = float(kus_km), float(yol_katsayi)
-    if kus < 0 or k <= 0:
-        raise ValueError("girisler gecerli olmali")
-    return kus * k
-
-
+    direct_distance = negatif_olmayan(kus_km, "kus_km")
+    factor = pozitif(yol_katsayi, "yol_katsayi")
+    return sonuc_sonlu(direct_distance * factor, "yol mesafesi")
 def seyahat_suresi(mesafe_km: int | float, hiz_kmh: float = 90.0) -> float:
     """Seyahat suresi, saat. sure = mesafe / hiz."""
-    m, h = float(mesafe_km), float(hiz_kmh)
-    if m < 0 or h <= 0:
-        raise ValueError("mesafe ve hiz gecerli olmali")
-    return m / h
+    distance = negatif_olmayan(mesafe_km, "mesafe_km")
+    speed = pozitif(hiz_kmh, "hiz_kmh")
+    return sonuc_sonlu(distance / speed, "seyahat suresi")
