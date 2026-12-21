@@ -61,8 +61,9 @@ class TestMedikal(unittest.TestCase):
         )
         for deger in gecersiz:
             for ad, fonksiyon in kontroller:
-                with self.subTest(fonksiyon=ad, deger=deger), self.assertRaises(
-                    ValueError
+                with (
+                    self.subTest(fonksiyon=ad, deger=deger),
+                    self.assertRaises(ValueError),
                 ):
                     fonksiyon(deger)
 
