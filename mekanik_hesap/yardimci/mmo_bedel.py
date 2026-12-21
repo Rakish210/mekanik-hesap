@@ -9,14 +9,14 @@ kullanılmaz. Standart uydurulmaz.
 
 from mekanik_hesap import _veri
 
-# Yapi sinifi -> katsayı, pratik ön hesap [STANDART-TEYIT].
+# Yapı sınıfı -> katsayı, pratik ön hesap [STANDART-TEYIT].
 SINIF_KATSAYI = _veri.yukle("sinif_katsayi")
 
 KDV_ORAN = 0.20  # pratik kabul [STANDART-TEYIT], güncel oran teyit edilir.
 
 
 def siniflar() -> list[str]:
-    """Kayitli yapi sınıf adlari listesi."""
+    """Kayıtlı yapı sınıf adları listesi."""
     return sorted(SINIF_KATSAYI)
 
 
@@ -34,7 +34,7 @@ def proje_bedeli(
     alan = float(alan_m2)
     fiyat = float(birim_fiyat_tl_m2)
     if alan <= 0 or fiyat <= 0:
-        raise ValueError("alan ve birim fiyat pozitif olmali")
+        raise ValueError("alan ve birim fiyat pozitif olmalı")
     if katsayi is None:
         key = str(sinif).strip().lower()
         if key not in SINIF_KATSAYI:
@@ -43,7 +43,7 @@ def proje_bedeli(
     else:
         k = float(katsayi)
         if k <= 0:
-            raise ValueError("katsayı pozitif olmali")
+            raise ValueError("katsayı pozitif olmalı")
     return alan * fiyat * k
 
 
@@ -52,13 +52,13 @@ def kdv_dahil(bedel_tl: int | float, kdv_oran: float = KDV_ORAN) -> float:
     b = float(bedel_tl)
     oran = float(kdv_oran)
     if b < 0 or not (0 <= oran <= 1.0):
-        raise ValueError("bedel ve oran geçerli olmali")
+        raise ValueError("bedel ve oran geçerli olmalı")
     return b * (1.0 + oran)
 
 
 def birim_alana_bedel(bedel_tl: int | float, alan_m2: int | float) -> float:
-    """m2 basina bedel, TL/m2. bedel / alan."""
+    """m2 başına bedel, TL/m2. bedel / alan."""
     b, a = float(bedel_tl), float(alan_m2)
     if b < 0 or a <= 0:
-        raise ValueError("bedel ve alan geçerli olmali")
+        raise ValueError("bedel ve alan geçerli olmalı")
     return b / a
