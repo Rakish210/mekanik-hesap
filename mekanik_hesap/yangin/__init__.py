@@ -1,15 +1,15 @@
 """Yangın tesisatı hesapları (docs/KATALOG.md 7. başlık, 10 katalog hesabı ve 1 yardımcı fonksiyon).
 
-Dayanak: TS EN 12845 (sprinkler), TS EN 671 (yangın dolabi),
+Dayanak: TS EN 12845 (sprinkler), TS EN 671 (yangın dolabı),
 TS EN 14384 (hidrant), TS EN 15004 (gazlı söndürme),
-BYKHY m.95 (hidrant alani). Hidrolik kayip Hazen-Williams ile
-hesaplanır; C katsayısı ve diger pratik kabuller ayrica işaretlidir.
+BYKHY m.95 (hidrant alanı). Hidrolik kayıp Hazen-Williams ile
+hesaplanır; C katsayısı ve diğer pratik kabuller ayrıca işaretlidir.
 Bu modül ön hesap/eğitim amaçlıdır: sprinkler zon debisi ve adet tahmini
-hidrolik ağ hesabinin; pompa ve depo fonksiyonları da onaylı yangın
-pompasi seçiminin yerine geçmez. Gazlı söndürme hesapları nozul,
+hidrolik ağ hesabının; pompa ve depo fonksiyonları da onaylı yangın
+pompası seçiminin yerine geçmez. Gazlı söndürme hesapları nozul,
 irtifa/sıcaklık, sızdırmazlık ve tahliye/personel güvenliği tasarımını
 kapsamaz. Yetkin yangın tesisatı mühendisi ve güncel mevzuatla teyit
-edilmeden uygulama/imalat icin kullanılamaz. ISO katalog metaverisinde genel gazlı sistem kurallari ISO 14520-1:2023, HFC-227ea/FM-200 icin ISO 14520-9:2019, FK-5-1-12/Novec 1230 icin ISO 14520-5:2024 ve CO2 icin ayri ISO 6183:2022 olarak listelenir; ISO 14520-1 CO2'yi kapsamaz. Bu surum bilgileri TS EN/TSE ulusal baskisinin veya madde/formül uygunlugunun dogrulandigi anlamina gelmez. Genel W=V*C/[S*(100-C)] bagintisi tek basina gaz miktari, nozul, boru tasarimi ya da can güvenliği onayı degildir. Katsayısı bilinmeyen basliga
+edilmeden uygulama/imalat icin kullanılamaz. ISO katalog metaverisinde genel gazlı sistem kurallari ISO 14520-1:2023, HFC-227ea/FM-200 icin ISO 14520-9:2019, FK-5-1-12/Novec 1230 icin ISO 14520-5:2024 ve CO2 icin ayrı ISO 6183:2022 olarak listelenir; ISO 14520-1 CO2'yi kapsamaz. Bu sürüm bilgileri TS EN/TSE ulusal baskisinin veya madde/formül uygunlugunun dogrulandigi anlamina gelmez. Genel W=V*C/[S*(100-C)] bağıntısı tek basina gaz miktari, nozul, boru tasarımı ya da can güvenliği onayı degildir. Katsayısı bilinmeyen basliga
 [STANDART-TEYIT: TS EN 12845, TS EN 671] yazilir, standart uydurulmaz.
 """
 
@@ -39,7 +39,7 @@ def _varsayim_uyarisi(fonksiyon: str, varsayilanlar: list[str]) -> None:
             f"{fonksiyon} ön hesap varsayimi kullaniliyor: "
             + ", ".join(varsayilanlar)
             + ". Uygulanabilir mevzuat/standart, tehlike sınıfı ve proje "
-            "tasarım girdileriyle dogrulayin; gerekiyorsa degerleri acikca girin.",
+            "tasarım girdileriyle dogrulayin; gerekiyorsa değerleri açıkça girin.",
             RuntimeWarning,
             stacklevel=3,
         )
@@ -51,10 +51,10 @@ def hazen_williams_kayip(
     cap_mm: int | float,
     c: int | float | None = None,
 ) -> float:
-    """Hazen-Williams boru kaybi, mSS.
+    """Hazen-Williams boru kaybı, mSS.
 
     hf = 10.67*L*Q^1.852 / (C^1.852*D^4.871); Q m3/s, D m.
-    C verilmezse C=120 çelik boru pratik kabulü uyarıyla kullanilir.
+    C verilmezse C=120 çelik boru pratik kabulü uyarıyla kullanılır.
     """
     l_m = negatif_olmayan(uzunluk_m, "uzunluk_m")
     debi = negatif_olmayan(debi_m3h, "debi_m3h")
@@ -69,7 +69,7 @@ def hazen_williams_kayip(
         kayip = 10.67 * l_m * q**1.852 / (c**1.852 * d**4.871)
     except (OverflowError, ZeroDivisionError) as exc:
         raise ValueError("Hazen-Williams sonucu sayısal aralığı aştı") from exc
-    return sonuc_sonlu(kayip, "Hazen-Williams kaybi")
+    return sonuc_sonlu(kayip, "Hazen-Williams kaybı")
 
 
 def sprinkler_debi(k_faktor: int | float, basinc_bar: int | float) -> float:
@@ -89,13 +89,13 @@ def sprinkler_zon(
 ) -> tuple[float, int]:
     """Ön sprinkler alan/debi gostergesi: (tasarım_debisi_Ldk, kaba_başlık_adedi).
 
-    Debi = acikca verilen tasarım alani * tasarım yoğunluğu
-    (1 mm/dk = 1 L/dk/m2). Başlık adedi, tasarım alaninin acikca verilen
-    başlık kapsama alanina bolunup yukari yuvarlanmasidir. Bu değer yalnızca
+    Debi = açıkça verilen tasarım alanı * tasarım yoğunluğu
+    (1 mm/dk = 1 L/dk/m2). Başlık adedi, tasarım alaninin açıkça verilen
+    başlık kapsama alanina bolunup yukarı yuvarlanmasidir. Bu değer yalnızca
     geometrik ön tahmindir; yerleşim, engeller, başlık tipi/aralığı, tehlike
     sınıfı ve en elverişsiz alan hidrolik hesabini yapmaz. Tasarım alanini ve
     kapsama alanini proje/uygulanabilir standarttan seçin. [STANDART-TEYIT:
-    TS EN 12845; ulusal baskı ve madde teyidi ayrica gereklidir.]
+    TS EN 12845; ulusal baskı ve madde teyidi ayrıca gereklidir.]
     """
     alan = pozitif(tasarim_alani_m2, "tasarim_alani_m2")
     yog = pozitif(yogunluk_mm_dk, "yogunluk_mm_dk")
@@ -113,11 +113,11 @@ def dolap_debi(
     birim_debi_ldk: int | float | None = None,
     es_zaman: int | None = None,
 ) -> float:
-    """Yangın dolabi debisi, L/dk; yalnızca ön hesap.
+    """Yangın dolabı debisi, L/dk; yalnızca ön hesap.
 
-    Birim debi ve es zamanli dolap sayisi proje/tehlike sınıfı girdisidir.
-    Verilmezse 100 L/dk ve 2 dolap ön kabulleri RuntimeWarning ile kullanilir;
-    hortum boyu TS EN 671-1 (20/25/30 m) projede secilir.
+    Birim debi ve es zamanli dolap sayısı proje/tehlike sınıfı girdisidir.
+    Verilmezse 100 L/dk ve 2 dolap ön kabulleri RuntimeWarning ile kullanılır;
+    hortum boyu TS EN 671-1 (20/25/30 m) projede seçilir.
     """
     adet = pozitif_tam_sayi(dolap_adet, "dolap_adet")
     varsayilanlar = []
@@ -131,7 +131,7 @@ def dolap_debi(
     es_zamanli = pozitif_tam_sayi(es_zaman, "es_zaman")
     birim_debi = pozitif(birim_debi_ldk, "birim_debi_ldk")
     aktif = min(adet, es_zamanli)
-    return sonuc_sonlu(aktif * birim_debi, "yangın dolabi debisi")
+    return sonuc_sonlu(aktif * birim_debi, "yangın dolabı debisi")
 
 
 def hidrant_hatti(
@@ -146,15 +146,15 @@ def hidrant_hatti(
     """Hidrant hatti: (toplam_debi_Ldk, yaklaşık pompa basinci_mSS).
 
     BYKHY Madde 95(2) minimum toplam sistem tasarım debisini 1900 L/dk
-    ve hidrant cikis basincini 700 kPa olarak tanimlar. Hat uzunlugu,
-    boru capi ve statik yukseklik verilmezse 100 m, 100 mm ve 10 mSS
-    ön kabulleri; C_Hazen verilmezse C=120 kabulü RuntimeWarning ile kullanilir. Debi hidrant
+    ve hidrant çıkış basincini 700 kPa olarak tanimlar. Hat uzunlugu,
+    boru çapı ve statik yükseklik verilmezse 100 m, 100 mm ve 10 mSS
+    ön kabulleri; C_Hazen verilmezse C=120 kabulü RuntimeWarning ile kullanılır. Debi hidrant
     adediyle carpilmaz: hidrant_adet yalnızca pozitiflik kontroludur.
-    toplam_debi_ldk daha yuksek tehlike sınıfı/proje talebi icin acikca
-    artirilabilir. Basinc; statik kot + tek hat Hazen-Williams kaybi +
-    700 kPa cikis basincinin mSS karsiligidir. Bu basit tek-hat tahminidir;
-    ring/ağ hidroligi, eszamanli hidrant dagilimi, fittings ve gerçek
-    boru ic capi hesaplanmaz. Nihai tasarım degildir.
+    toplam_debi_ldk daha yüksek tehlike sınıfı/proje talebi icin açıkça
+    artirilabilir. Basınç; statik kot + tek hat Hazen-Williams kaybı +
+    700 kPa çıkış basincinin mSS karsiligidir. Bu basit tek-hat tahminidir;
+    ring/ağ hidroligi, eşzamanlı hidrant dagilimi, fittings ve gerçek
+    boru ic çapı hesaplanmaz. Nihai tasarım degildir.
     """
     adet = pozitif_tam_sayi(hidrant_adet, "hidrant_adet")
     varsayilanlar = []
@@ -166,10 +166,10 @@ def hidrant_hatti(
         varsayilanlar.append("hat uzunlugu=100 m")
     if cap_mm is None:
         cap_mm = 100.0
-        varsayilanlar.append("boru capi=100 mm")
+        varsayilanlar.append("boru çapı=100 mm")
     if statik_mss is None:
         statik_mss = 10.0
-        varsayilanlar.append("statik kot/basinc=10 mSS")
+        varsayilanlar.append("statik kot/basınç=10 mSS")
     if c_hazen is None:
         c_hazen = C_CELIK
         varsayilanlar.append("Hazen-Williams C=120 çelik boru kabulü")
@@ -178,9 +178,9 @@ def hidrant_hatti(
     statik = negatif_olmayan(statik_mss, "statik_mss")
     artik = negatif_olmayan(artik_mss, "artik_mss")
     if adet <= 0:
-        raise ValueError("hidrant_adet pozitif tam sayi olmalı")
+        raise ValueError("hidrant_adet pozitif tam sayı olmalı")
     kayip = hazen_williams_kayip(uzunluk_m, toplam * 0.06, cap_mm, c=c_hazen)
-    basinc = sonuc_sonlu(statik + kayip + artik, "hidrant hatti basinci")
+    basinc = sonuc_sonlu(statik + kayip + artik, "hidrant hatti basıncı")
     return toplam, basinc
 
 
@@ -189,13 +189,13 @@ def pompa_secimi(
     basinc_mss: int | float,
     jokey_oran: int | float | None = None,
 ) -> tuple[float, float, float]:
-    """Yangın pompasi: (ana_debi_m3h, ana_basinc_mSS, jokey_debi_m3h).
+    """Yangın pompası: (ana_debi_m3h, ana_basinc_mSS, jokey_debi_m3h).
 
-    Ana pompa debi+basinci verilen degerlerden aktarilir; jokey pompa debisi
+    Ana pompa debi+basıncı verilen degerlerden aktarilir; jokey pompa debisi
     yalnızca girilen orandan tahmin edilir. Pompa egrisi, test debileri, yedeklilik,
-    motor gucu ve kontrol ekipmani secimi yapilmaz. Jokey orani verilmezse
-    %1 yalnızca pratik ön kabul olarak RuntimeWarning ile kullanilir; bu oran
-    evrensel standart sartı degildir. Nihai secim projeye aittir.
+    motor gucu ve kontrol ekipmani seçimi yapilmaz. Jokey orani verilmezse
+    %1 yalnızca pratik ön kabul olarak RuntimeWarning ile kullanılır; bu oran
+    evrensel standart şartı degildir. Nihai seçim projeye aittir.
     """
     debi = pozitif(debi_m3h, "debi_m3h")
     basinc = pozitif(basinc_mss, "basinc_mss")
@@ -211,14 +211,14 @@ def pompa_secimi(
 def su_deposu(debi_m3h: int | float, sure_dk: int | float | None = None) -> float:
     """Yangın su deposu (rezerv) hacmi, m3. V = Q*t.
 
-    Süre kabulu projeye ve uygulanabilir yangın suyu sartlarina göre secilir;
+    Süre kabulu projeye ve uygulanabilir yangın suyu sartlarina göre seçilir;
     bu fonksiyon rezerv hacmini Q*t ile hesaplar.
-    Süre verilmezse 60 dk yalnızca ön kabul olarak uyarıyla kullanilir.
+    Süre verilmezse 60 dk yalnızca ön kabul olarak uyarıyla kullanılır.
     """
     debi = pozitif(debi_m3h, "debi_m3h")
     if sure_dk is None:
         sure_dk = 60.0
-        _varsayim_uyarisi("su_deposu", ["yangın suyu suresi=60 dk"])
+        _varsayim_uyarisi("su_deposu", ["yangın suyu süresi=60 dk"])
     sure = pozitif(sure_dk, "sure_dk")
     return sonuc_sonlu(debi * sure / 60.0, "yangın suyu rezerv hacmi")
 
@@ -228,18 +228,18 @@ def _gazli_miktar(
     konsantrasyon: int | float,
     ozgul_hacim: int | float,
 ) -> float:
-    """Genel toplam basma gazlı söndürme bagintisi, kg.
+    """Genel toplam basma gazlı söndürme bağıntısı, kg.
 
     W = V*C / (S*(100-C)). Konsantrasyon ve ozgul hacim gaz tipine göre kaynak
-    metninden secilmelidir. Bu bağıntı oda sizdirmazligi, yukseklik/sıcaklık
-    duzeltmeleri, bosalma suresi, nozul hidroligi veya personel maruziyet
+    metninden secilmelidir. Bu bağıntı oda sizdirmazligi, yükseklik/sıcaklık
+    duzeltmeleri, boşalma süresi, nozul hidroligi veya personel maruziyet
     guvenligini hesaplamaz. [STANDART-TEYIT: TS EN 15004 ilgili bölüm].
     """
     v = pozitif(hacim_m3, "hacim_m3")
     c = pozitif(konsantrasyon, "konsantrasyon")
     s = pozitif(ozgul_hacim, "ozgul_hacim")
     if c >= 100:
-        raise ValueError("konsantrasyon yuzde olarak 100'den kucuk olmalı")
+        raise ValueError("konsantrasyon yüzde olarak 100'den küçük olmalı")
     try:
         miktar = v * c / (s * (100.0 - c))
     except (OverflowError, ZeroDivisionError) as exc:
@@ -257,15 +257,15 @@ def fm200(
     """FM200 (HFC-227ea) miktari: (kg, nozul_adet), yalnızca ön hesap.
 
     Konsantrasyon verilmezse %8.7, ozgul_hacim verilmezse 0.1373 m3/kg
-    referans kabulu kullanilir ve RuntimeWarning uretilir. Bunlar evrensel
-    tasarım degerleri degildir; tehlike/yakit sınıfı, tasarım sicakligi,
+    referans kabulu kullanılır ve RuntimeWarning uretilir. Bunlar evrensel
+    tasarım değerleri degildir; tehlike/yakıt sınıfı, tasarım sıcaklığı,
     uygulanabilir standart ve ajan ureticisi verileriyle dogrulanmalidir.
     Degistirmek icin kendi belirlediginiz konsantrasyon ve ozgul_hacmi
-    acikca girin. Nozul kapsama alani ve alan da proje girdisidir.
+    açıkça girin. Nozul kapsama alanı ve alan da proje girdisidir.
 
     ISO 14520-9:2019 baskı metaverisi tek basina ulusal TS EN benimsemesini,
     tasarım konsantrasyonunu veya sistem uygunlugunu kanitlamaz. Sıcaklık/
-    irtifa duzeltmesi, bosalma suresi, nozul/boru hidroligi ve personel
+    irtifa duzeltmesi, boşalma süresi, nozul/boru hidroligi ve personel
     güvenliği bu fonksiyonda hesaplanmaz.
     """
     varsayilanlar = []
@@ -279,9 +279,9 @@ def fm200(
         warnings.warn(
             "FM-200 ön hesap varsayimi kullaniliyor: "
             + " ve ".join(varsayilanlar)
-            + ". Tasarım sicakligi, tehlike/yakit sınıfı, uygulanabilir "
-            "standart ve uretici verileriyle dogrulayin; gerekirse "
-            "konsantrasyon ve ozgul_hacmi acikca girin.",
+            + ". Tasarım sıcaklığı, tehlike/yakıt sınıfı, uygulanabilir "
+            "standart ve üretici verileriyle dogrulayin; gerekirse "
+            "konsantrasyon ve ozgul_hacmi açıkça girin.",
             RuntimeWarning,
             stacklevel=2,
         )
@@ -290,7 +290,7 @@ def fm200(
     if nozul_kapsama_m2 is None:
         nozul_kapsama_m2 = 30.0
         if alan > 0:
-            _varsayim_uyarisi("fm200", ["nozul kapsama alani=30 m2 geometrik kabulü"])
+            _varsayim_uyarisi("fm200", ["nozul kapsama alanı=30 m2 geometrik kabulü"])
     kapsama = pozitif(nozul_kapsama_m2, "nozul_kapsama_m2")
     if alan == 0:
         return miktar, 1  # Alan verilmediginde tarihsel ön hesap yer tutucusu.
@@ -302,20 +302,20 @@ def fm200(
 
 
 def co2_miktar(hacim_m3: int | float, faktor_kg_m3: int | float | None = None) -> float:
-    """Yalnızca acikca verilen faktorle CO2 kütle carpimi, kg.
+    """Yalnızca açıkça verilen faktorle CO2 kütle carpimi, kg.
 
-    Evrensel bir kg/m3 katsayısı yoktur; faktor varsayilani bilerek
-    kaldirilmistir. Faktor, uygulanabilir tasarım standardi (ISO 6183),
-    tehlike/yakit turu, korunan hacim ve yetkili tasarım girdileriyle
+    Evrensel bir kg/m3 katsayısı yoktur; faktör varsayilani bilerek
+    kaldirilmistir. Faktör, uygulanabilir tasarım standardi (ISO 6183),
+    tehlike/yakıt turu, korunan hacim ve yetkili tasarım girdileriyle
     belirlenmeden bu fonksiyon sistem miktari vermez. Bu fonksiyon
-    CO2 sistem tasarimi, konsantrasyon/hold-time, aciklik telafisi,
+    CO2 sistem tasarımı, konsantrasyon/hold-time, aciklik telafisi,
     nozul-boru hidroligi veya personel güvenliği hesabini yapmaz.
     """
     v = pozitif(hacim_m3, "hacim_m3")
     if faktor_kg_m3 is None:
         raise ValueError(
             "CO2 faktorunu varsaymayin; uygulanabilir standart ve proje "
-            "tasarım girdileriyle acikca belirtin"
+            "tasarım girdileriyle açıkça belirtin"
         )
     f = pozitif(faktor_kg_m3, "faktor_kg_m3")
     return sonuc_sonlu(v * f, "CO2 kutle carpimi")
@@ -329,11 +329,11 @@ def novec1230(
     """Novec 1230 (FK-5-1-12) miktari, kg; yalnızca ön hesap.
 
     Konsantrasyon verilmezse %5.6, ozgul_hacim verilmezse 0.0733 m3/kg
-    referans kabulu kullanilir ve RuntimeWarning uretilir. Bunlar evrensel
-    tasarım degerleri degildir; tehlike/yakit sınıfı, tasarım sicakligi,
+    referans kabulu kullanılır ve RuntimeWarning uretilir. Bunlar evrensel
+    tasarım değerleri degildir; tehlike/yakıt sınıfı, tasarım sıcaklığı,
     uygulanabilir standart ve ajan ureticisi verileriyle dogrulanmalidir.
     Degistirmek icin kendi belirlediginiz konsantrasyon ve ozgul_hacmi
-    acikca girin.
+    açıkça girin.
 
     ISO 14520-5:2024 baskı metaverisi tek basina ulusal TS EN benimsemesini,
     tasarım konsantrasyonunu veya sistem uygunlugunu kanitlamaz. Sıcaklık/
@@ -351,9 +351,9 @@ def novec1230(
         warnings.warn(
             "FK-5-1-12 ön hesap varsayimi kullaniliyor: "
             + " ve ".join(varsayilanlar)
-            + ". Tasarım sicakligi, tehlike/yakit sınıfı, uygulanabilir "
-            "standart ve uretici verileriyle dogrulayin; gerekirse "
-            "konsantrasyon ve ozgul_hacmi acikca girin.",
+            + ". Tasarım sıcaklığı, tehlike/yakıt sınıfı, uygulanabilir "
+            "standart ve üretici verileriyle dogrulayin; gerekirse "
+            "konsantrasyon ve ozgul_hacmi açıkça girin.",
             RuntimeWarning,
             stacklevel=2,
         )
@@ -366,11 +366,11 @@ def kopuk_konsantresi(
     sure_dk: int | float | None = None,
     oran: int | float | None = None,
 ) -> float:
-    """Kopuk konsantresi miktari, L. V = A*q*t*oran.
+    """Köpük konsantresi miktari, L. V = A*q*t*oran.
 
-    Uygulama yoğunluğu, süre ve karisim orani tehlike sinifina göre
-    secilir [STANDART-TEYIT: ilgili urun/uygulama standardi]. Parametreler
-    verilmezse 6.5 L/dk/m2, 15 dk ve %3 yalnızca ön kabul olarak uyarıyla kullanilir.
+    Uygulama yoğunluğu, süre ve karışım orani tehlike sınıfına göre
+    seçilir [STANDART-TEYIT: ilgili urun/uygulama standardi]. Parametreler
+    verilmezse 6.5 L/dk/m2, 15 dk ve %3 yalnızca ön kabul olarak uyarıyla kullanılır.
     """
     alan = pozitif(alan_m2, "alan_m2")
     varsayilanlar = []
@@ -379,7 +379,7 @@ def kopuk_konsantresi(
         varsayilanlar.append("uygulama yoğunluğu=6.5 L/dk/m2")
     if sure_dk is None:
         sure_dk = 15.0
-        varsayilanlar.append("uygulama suresi=15 dk")
+        varsayilanlar.append("uygulama süresi=15 dk")
     if oran is None:
         oran = 0.03
         varsayilanlar.append("konsantre orani=%3")
@@ -389,4 +389,4 @@ def kopuk_konsantresi(
     oran = pozitif(oran, "oran")
     if oran >= 1.0:
         raise ValueError("oran 0 ile 1 arasinda olmalı")
-    return sonuc_sonlu(alan * q * sure * oran, "kopuk konsantresi miktari")
+    return sonuc_sonlu(alan * q * sure * oran, "köpük konsantresi miktari")
