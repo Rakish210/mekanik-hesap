@@ -1,6 +1,6 @@
-"""Kullanimdan kaldirildi: mekanik_hesap.gaz kullanin.
+"""Kullanımdan kaldırıldı: mekanik_hesap.gaz kullanın.
 
-Bu paket 0.3 surumunde kaldirilacaktir. Import edildiginde DeprecationWarning uretir.
+Bu paket 0.3 sürümünde kaldırılacaktır. İçe aktarıldığında DeprecationWarning üretir.
 """
 
 import warnings
@@ -8,7 +8,7 @@ import warnings
 from mekanik_hesap.gaz import *  # noqa: F401,F403
 
 warnings.warn(
-    "mekanik_hesap.gas kullanimdan kaldirildi; mekanik_hesap.gaz kullanin",
+    "mekanik_hesap.gas kullanımdan kaldırıldı; mekanik_hesap.gaz kullanın",
     DeprecationWarning,
     stacklevel=2,
 )
