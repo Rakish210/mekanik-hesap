@@ -27,14 +27,14 @@ DOGRULAMA_DURUMU = "dogrulanmamis"
 # uygulama kararlarında kullanılmamalıdır (bkz. docs/STANDART-TEYIT.md).
 
 # Yaygın nominal eşleştirmelerden oluşan sınırlı ön seçim listesi; standartta zorunlu/tam liste değildir.
-# (kişi, nominal yük_kg). Nihai kabin ölçüsü ve kullanılabilir alan üretici kataloğundan doğrulanır.
+# (kisi, nominal yuk_kg). Nihai kabin ölçüsü ve kullanılabilir alan üretici kataloğundan doğrulanır.
 _TIP: list[tuple[int, int]] = [(4, 320), (6, 450), (8, 630), (10, 800), (13, 1000)]
 
 
 def tip_secimi(
     kisi: int | float | None = None, yuk_kg: int | float | None = None
 ) -> tuple[float, float]:
-    """Ön kabin kapasitesi seçimi: (kişi, nominal yük_kg).
+    """Ön kabin kapasitesi seçimi: (kisi, nominal yuk_kg).
 
     Yalnızca _TIP içindeki yaygın seçeneklerden üst kapasiteyi döndürür.
     Liste, ISO 8100-30:2019'un eksiksiz veya zorunlu tip tablosu değildir;
@@ -68,7 +68,7 @@ def sefer_suresi(
 ) -> float:
     """Basitleştirilmiş tek sefer süresi ön tahmini (s).
 
-    Bu fonksiyonun yaklaşık bağıntısı RTT ≈ 2*R/v + S*t_kapı biçimindedir:
+    Bu fonksiyonun yaklaşık bağıntısı RTT ≈ 2*R/v + S*t_kapi biçimindedir:
     R = kat*kat_arasi_m toplam modellenen yükselme, S = durak sayısıdır.
     Durak sayısı verilmezse S = 2*kat/3 kabul edilir.
 
@@ -104,10 +104,10 @@ def tasiyabilirlik(
     """Beş dakikalık yukarı yönlü taşıma kapasitesi ön tahmini (kişi/5 dk).
 
     C_h = 300*P_calc/RTT bağıntısı ISO 8100-32:2020 Madde 7, Formül (8)
-    ile uyumludur. Bu fonksiyon P_calc değerini kabin_kişi*doluluk olarak
+    ile uyumludur. Bu fonksiyon P_calc değerini kabin_kisi*doluluk olarak
     tahmin eder. Varsayılan 0,70 doluluk evrensel bir standart değeri değil,
     değiştirilebilir bir tasarım kabulüdür. RTT'nin doğru trafik modeliyle
-    hesaplanması gerekir; bu modüldeki sefer_süresi() çıktısı yalnızca kaba
+    hesaplanması gerekir; bu modüldeki sefer_suresi() çıktısı yalnızca kaba
     ön tahmindir. Karma trafik ve karmaşık sistemler için uygun trafik
     analizi/simülasyonu gerekir.
     """
