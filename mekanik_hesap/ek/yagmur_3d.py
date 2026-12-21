@@ -1,7 +1,7 @@
 """Yağmur suyu boru ağı hesabı (docs/KATALOG.md Ek, 6. hesap).
 
 Dayanak: TS EN 12056-3 (yağmur suyu drenaji).
-Q = A*i/3600 (L/s). Yağış şiddeti MGM/yerel idareden secilir
+Q = A*i/3600 (L/s). Yağış şiddeti MGM/yerel idareden seçilir
 [STANDART-TEYIT: TS EN 12056-3]. Çap tablosu pratik [STANDART-TEYIT: TS EN 12056-3].
 """
 
@@ -29,7 +29,7 @@ def suzgec_dagilimi(
     kabulü yapılmaz.
     """
     if not alanlar_m2:
-        raise ValueError("süzgeç listesi bos olamaz")
+        raise ValueError("süzgeç listesi boş olamaz")
     dag = []
     for sira, alan in enumerate(alanlar_m2, start=1):
         area = pozitif(alan, f"{sira}. süzgeç alan_m2")
