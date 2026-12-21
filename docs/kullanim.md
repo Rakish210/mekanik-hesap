@@ -1,11 +1,11 @@
-# Kullanim ornekleri
+# Kullanım örnekleri
 
-Bu sayfadaki ornekler `tests/test_kullanim_belgeleri.py` tarafindan
-calistirilir; ciktilar gercek kodla uyumludur. Sonuclar muhendislik
-on hesabidir; uretim karari icin dayanak dogrulamasi gerekir
+Bu sayfadaki örnekler `tests/test_kullanim_belgeleri.py` tarafından
+çalıştırılır; çıktılar gerçek kodla uyumludur. Sonuçlar mühendislik
+ön hesabıdır; üretim kararı için dayanak doğrulaması gerekir
 (bkz. `STANDART-TEYIT.md`).
 
-## Su ozellikleri
+## Su özellikleri
 
 ```python
 >>> from mekanik_hesap import water
@@ -16,7 +16,7 @@ on hesabidir; uretim karari icin dayanak dogrulamasi gerekir
 
 ```
 
-## Isitma devresi debisi
+## Isıtma devresi debisi
 
 ```python
 >>> from mekanik_hesap.hvac import isitma
@@ -34,7 +34,7 @@ on hesabidir; uretim karari icin dayanak dogrulamasi gerekir
 
 ```
 
-## Sehirler arasi mesafe (tablodan)
+## Şehirler arası mesafe (tablodan)
 
 ```python
 >>> from mekanik_hesap.yardimci import mesafe
@@ -47,9 +47,9 @@ True
 
 ```
 
-## Hata davranisi
+## Hata davranışı
 
-Gecersiz girdi `ValueError` ile reddedilir:
+Geçersiz girdi `ValueError` ile reddedilir:
 
 ```python
 >>> try:
