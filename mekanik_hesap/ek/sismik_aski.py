@@ -1,11 +1,11 @@
 """Sismik askı hesabı (docs/KATALOG.md Ek, 3. hesap).
 
-Dayanak: TBDY (bina disi/mekanik donanım eşdeğer sismik yuk).
+Dayanak: TBDY (bina dışı/mekanik donanım eşdeğer sismik yük).
 Eski sismik_kuvvet() bağıntısı yalnızca kaba taramadır. TBDY 2018
 Bölüm 6 kapsamındaki donanım eşdeğer deprem yükü için yeni
 tbdy_donanim_yuku() fonksiyonu kullanılabilir; bina analizinden Aie,
 yerel SDS ve bina önem katsayısı girilmelidir. Bu hesap ankraj/askı
-detayını veya göreli yer değiştirme tahkikini yapmaz. Bu modül yalnızca kaba ön inceleme/eğitim aracıdır; yatay kuvvet bağıntısı ve DN'ye göre askı mesafesi TBDY uygunluğunun kanıtı değildir. Yerel deprem parametreleri, bina/eleman davranışı, ekipman önem ve performans kategorisi, bağlantı/ankraj kapasitesi, taşıyıcı altlık, bracing geometrisi, boru doluluk ve ağırlıkları, katlar arası göreli yer değiştirme, yük birleşimleri ve uretici/ankraj onaylari projeye özel hesaplanmalıdır. Bağımsız yetkin mühendis incelemesi olmadan imalat için kullanılamaz.
+detayını veya göreli yer değiştirme tahkikini yapmaz. Bu modül yalnızca kaba ön inceleme/eğitim aracıdır; yatay kuvvet bağıntısı ve DN'ye göre askı mesafesi TBDY uygunluğunun kanıtı değildir. Yerel deprem parametreleri, bina/eleman davranışı, ekipman önem ve performans kategorisi, bağlantı/ankraj kapasitesi, taşıyıcı altlık, bracing geometrisi, boru doluluk ve ağırlıkları, katlar arası göreli yer değiştirme, yük birleşimleri ve üretici/ankraj onayları projeye özel hesaplanmalıdır. Bağımsız yetkin mühendis incelemesi olmadan imalat için kullanılamaz.
 """
 
 import math
