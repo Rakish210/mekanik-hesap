@@ -21,6 +21,7 @@ _HAVA_OMZGUL = 0.34  # Wh/m3K: havalandirma isisi icin (TS EN 12831)
 
 _STANDART_CAP = (15, 20, 25, 32, 40, 50, 65, 80, 100, 125, 150, 200)
 
+
 def isi_kaybi_mahal(
     ua_list: list[tuple[int | float, int | float]],
     hacim_m3: int | float,
@@ -53,6 +54,8 @@ def isi_kaybi_mahal(
     )
     total = sonuc_sonlu(transmission + ventilation, "toplam mahal isi kaybi")
     return total, transmission, ventilation
+
+
 def radyator_secimi(
     q_mahal_w: int | float, q_dilim_w: int | float, artirim: float = 1.15
 ) -> int:
@@ -63,6 +66,8 @@ def radyator_secimi(
     required_power = sonuc_sonlu(load * factor, "radyator tasarim yuku")
     count = sonuc_sonlu(required_power / section_power, "radyator dilim orani")
     return math.ceil(count)
+
+
 def yerden_isitma_hatve(q_m2: int | float) -> int:
     """Yerden isitma boru araligi, cm. TS EN 1264 esasli pratik secim."""
     heat_flux = pozitif(q_m2, "q_m2")
@@ -73,11 +78,15 @@ def yerden_isitma_hatve(q_m2: int | float) -> int:
     if heat_flux <= 100:
         return 15
     return 10
+
+
 def devre_debisi(q_w: int | float, dt_k: float = 8.0) -> float:
     """Yerden isitma / radyator devre debisi, m3/h. Q = m*c*dT (su)."""
     heat_load = pozitif(q_w, "q_w")
     delta_t = pozitif(dt_k, "dt_k")
     return sonuc_sonlu(heat_load / (1161.0 * delta_t), "devre debisi")
+
+
 def boru_capi(debi_m3h: int | float, hiz_ms: int | float) -> float:
     """Boru ic capi, mm; bir ust standart capa yuvarlanir. Pratik (TS 2164)."""
     flow = pozitif(debi_m3h, "debi_m3h")
@@ -90,6 +99,8 @@ def boru_capi(debi_m3h: int | float, hiz_ms: int | float) -> float:
         if nominal_diameter >= diameter_mm:
             return float(nominal_diameter)
     return sonuc_sonlu(math.ceil(diameter_mm), "boru ic capi")
+
+
 def pompa_isitma(
     q_kw: int | float, dt_k: float = 20.0, kayip_kpa: float = 30.0
 ) -> tuple[float, float]:
@@ -100,6 +111,8 @@ def pompa_isitma(
     flow = sonuc_sonlu(heat_load / (_SU_OMZGUL_ISI * delta_t), "pompa debisi")
     head = sonuc_sonlu(pressure_loss / 9.807, "pompa basma yuksekligi")
     return flow, head
+
+
 def genlesme_tanki(
     v_sistem_l: int | float,
     t_soguk: float = 10.0,
@@ -119,6 +132,8 @@ def genlesme_tanki(
     expansion_volume = sonuc_sonlu(volume * 0.00043 * delta_t, "genlesme suyu hacmi")
     result = expansion_volume * (max_pressure + 1.0) / (max_pressure - min_pressure)
     return sonuc_sonlu(result, "genlesme tanki hacmi")
+
+
 def kazan_kapasitesi(
     q_toplam_kw: int | float, artirim: float = 0.15, boyler_kw: float = 0.0
 ) -> float:
@@ -127,6 +142,8 @@ def kazan_kapasitesi(
     margin = negatif_olmayan(artirim, "artirim")
     cylinder_load = negatif_olmayan(boyler_kw, "boyler_kw")
     return sonuc_sonlu(total_load * (1.0 + margin) + cylinder_load, "kazan kapasitesi")
+
+
 def baca_cekisi(
     yukseklik_m: int | float,
     t_dis_c: int | float,
@@ -143,6 +160,8 @@ def baca_cekisi(
     rho_outside = 353.0 / outside_temp_k
     rho_flue = 353.0 / flue_temp_k
     return sonuc_sonlu(9.81 * height * (rho_outside - rho_flue), "baca cekisi")
+
+
 def balans_kv(debi_m3h: int | float, dp_bar: int | float) -> float:
     """Su için vana Kv değeri, m³/h.
 
@@ -154,6 +173,8 @@ def balans_kv(debi_m3h: int | float, dp_bar: int | float) -> float:
     flow = pozitif(debi_m3h, "debi_m3h")
     pressure_drop = pozitif(dp_bar, "dp_bar")
     return sonuc_sonlu(flow / math.sqrt(pressure_drop), "vana Kv")
+
+
 def uc_yollu_kvs(
     debi_m3h: int | float,
     dp_vana_bar: int | float,
@@ -172,6 +193,8 @@ def uc_yollu_kvs(
     kv = balans_kv(flow, valve_drop)
     authority = valve_drop / (valve_drop + other_drop)
     return sonuc_sonlu(kv, "vana Kv"), authority >= authority_min
+
+
 def esanjor_kapasite(
     debi_m3h: int | float, t_giris: int | float, t_cikis: int | float
 ) -> float:
@@ -183,6 +206,8 @@ def esanjor_kapasite(
     if delta_t <= 0:
         raise ValueError("giris ve cikis sicakliklari farkli olmali")
     return sonuc_sonlu(flow * _SU_OMZGUL_ISI * delta_t, "esanjor kapasitesi")
+
+
 def lmtd(
     t1_sicak: int | float,
     t1_soguk: int | float,
@@ -206,6 +231,8 @@ def lmtd(
     return sonuc_sonlu(
         (delta_1 - delta_2) / log_difference, "logaritmik ortalama sicaklik farki"
     )
+
+
 def yakit_tuketimi(
     q_kw: int | float,
     hu_kj_birim: int | float,
@@ -221,6 +248,8 @@ def yakit_tuketimi(
         raise ValueError("verim (0,1] araliginda olmali")
     result = heat_load * 3600.0 * duration / (heating_value * efficiency)
     return sonuc_sonlu(result, "yakit tuketimi")
+
+
 def yalitim_kalinligi(
     u_hedef: int | float, lamda: int | float, r_diger: float = 0.17
 ) -> float:
@@ -232,6 +261,8 @@ def yalitim_kalinligi(
     if required_resistance <= 0:
         raise ValueError("hedef U, mevcut katmanlarla saglaniyor")
     return sonuc_sonlu(conductivity * required_resistance, "yalitim kalinligi")
+
+
 def zon_debi_dagilimi(
     q_zon_list: list[int | float], dt_k: float = 8.0
 ) -> tuple[float, list[float], list[float]]:
