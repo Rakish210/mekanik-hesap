@@ -19,8 +19,9 @@ class TestGurultu(unittest.TestCase):
                 lambda x: kanal_degerlendirme(x),
                 lambda x: nc_karsilastir(x),
             ):
-                with self.subTest(value=value, function=function), self.assertRaises(
-                    ValueError
+                with (
+                    self.subTest(value=value, function=function),
+                    self.assertRaises(ValueError),
                 ):
                     function(value)
 
