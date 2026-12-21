@@ -30,7 +30,7 @@ jobs:
           fi
       - name: Run checks
         run: |
-          ruff check mekanik_hesap tests scripts
+          ruff check mekanik_hesap elektrik_hesap tests scripts
           mypy
           python scripts/durum_raporu.py --check
           python scripts/birim_denetimi.py
