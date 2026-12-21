@@ -2,6 +2,7 @@
 
 import math
 import unittest
+import warnings
 
 from mekanik_hesap.temiz_oda import (
     ach_debi,
@@ -82,8 +83,6 @@ class TestTemizOda(unittest.TestCase):
                 10.0, 20.0, 100.0, 50.0, guvenlik=1000.0
             ),
         )
-        import warnings
-
         with warnings.catch_warnings(record=True) as caught:
             warnings.simplefilter("always")
             for call in calls:
