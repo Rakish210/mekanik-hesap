@@ -39,7 +39,7 @@ def sonlu_hepsi(*degerler: Any) -> bool:
 
 
 def sonlu_sayi(deger: Any, ad: str = "girdi") -> float:
-    """Bool, donusturulemeyen, NaN ve sonsuz girdileri reddeder."""
+    """Bool, dönüştürülemeyen, NaN ve sonsuz girdileri reddeder."""
     if isinstance(deger, bool):
         raise ValueError(f"{ad} bool olamaz")
     try:
@@ -90,7 +90,7 @@ def sonuc_sonlu(deger: Any, ad: str = "hesap sonucu") -> float:
     try:
         sonuc = float(deger)
     except (TypeError, ValueError, OverflowError) as exc:
-        raise ValueError(f"{ad} sonlu olarak hesaplanamadi") from exc
+        raise ValueError(f"{ad} sonlu olarak hesaplanamadı") from exc
     if not math.isfinite(sonuc):
         raise ValueError(f"{ad} sonlu değil; girdileri ve birimleri kontrol edin")
     return sonuc
