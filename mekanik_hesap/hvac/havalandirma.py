@@ -37,11 +37,15 @@ def taze_hava(kisi: int | float, qp_m3h: float = 30.0) -> float:
     people = pozitif_tam_sayi(kisi, "kisi")
     unit_flow = pozitif(qp_m3h, "qp_m3h")
     return sonuc_sonlu(people * unit_flow, "taze hava debisi")
+
+
 def hava_degisim(hacim_m3: int | float, ach: int | float) -> float:
     """Hava degisim debisi, m3/h. V = hacim*ACH."""
     volume = pozitif(hacim_m3, "hacim_m3")
     rate = pozitif(ach, "ach")
     return sonuc_sonlu(volume * rate, "hava degisim debisi")
+
+
 def kanal_basinc_kaybi(
     uzunluk_m: int | float,
     cap_m: int | float,
@@ -58,9 +62,10 @@ def kanal_basinc_kaybi(
     friction = negatif_olmayan(lamda, "lamda")
     local_loss = negatif_olmayan(zeta, "zeta")
     result = (
-        friction * length / diameter + local_loss
-    ) * density * velocity**2 / 2.0
+(friction * length / diameter + local_loss) * density * velocity**2 / 2.0
     return sonuc_sonlu(result, "kanal basinc kaybi")
+
+
 def fan_gucu(debi_m3h: int | float, dp_pa: int | float, verim: float = 0.6) -> float:
     """Fan mil gucu, kW. P = V*dP/eta."""
     flow = pozitif(debi_m3h, "debi_m3h")
@@ -70,6 +75,8 @@ def fan_gucu(debi_m3h: int | float, dp_pa: int | float, verim: float = 0.6) -> f
         raise ValueError("verim (0,1] araliginda olmali")
     result = flow / 3600.0 * pressure / efficiency / 1000.0
     return sonuc_sonlu(result, "fan gucu")
+
+
 def duman_zonu(
     alan_m2: int | float, yukseklik_m: int | float, ach: float = 6.0
 ) -> float:
@@ -78,21 +85,29 @@ def duman_zonu(
     height = pozitif(yukseklik_m, "yukseklik_m")
     air_changes = pozitif(ach, "ach")
     return sonuc_sonlu(area * height * air_changes, "duman zonu debisi")
+
+
 def otopark_debi(arac_sayisi: int | float, q_arac_m3h: float = 300.0) -> float:
     """Otopark havalandirmasi icin kaba on debi, m3/h."""
     vehicles = pozitif_tam_sayi(arac_sayisi, "arac_sayisi")
     unit_flow = pozitif(q_arac_m3h, "q_arac_m3h")
     return sonuc_sonlu(vehicles * unit_flow, "otopark debisi")
+
+
 def davlumbaz_debi(uzunluk_m: int | float, q_birim: float = 1000.0) -> float:
     """Mutfak davlumbaz egzoz debisi, m3/h. VDI 2052 esasli pratik."""
     length = pozitif(uzunluk_m, "uzunluk_m")
     unit_flow = pozitif(q_birim, "q_birim")
     return sonuc_sonlu(length * unit_flow, "davlumbaz debisi")
+
+
 def siginak_debi(kisi: int | float, qp_m3h: float = 10.0) -> float:
     """Siginak icin kaba kisi-basi debi tahmini, m3/h."""
     people = pozitif_tam_sayi(kisi, "kisi")
     unit_flow = pozitif(qp_m3h, "qp_m3h")
     return sonuc_sonlu(people * unit_flow, "siginak debisi")
+
+
 def merdiven_basinc(
     kapi_adet: int | float, kapi_alan_m2: float = 2.0, hiz_ms: float = 1.0
 ) -> float:
@@ -101,6 +116,8 @@ def merdiven_basinc(
     area = pozitif(kapi_alan_m2, "kapi_alan_m2")
     velocity = pozitif(hiz_ms, "hiz_ms")
     return sonuc_sonlu(doors * area * velocity * 3600.0, "merdiven acik kapi debisi")
+
+
 def duman_plumu_debisi(
     yangin_gucu_kw: int | float,
     yangin_alani_m2: int | float,
@@ -149,6 +166,8 @@ def duman_plumu_debisi(
         "sanal_baslangic_m": sonuc_sonlu(virtual_origin, "sanal baslangic"),
         "duman_yogunlugu_kg_m3": sonuc_sonlu(smoke_density, "duman yogunlugu"),
     }
+
+
 def merdiven_basinc_senaryosu(
     acik_kapi_adet: int,
     acik_kapi_genislik_m: float,
@@ -180,9 +199,7 @@ def merdiven_basinc_senaryosu(
     density = pozitif(rho_kg_m3, "rho_kg_m3")
     margin = negatif_olmayan(yedek_payi, "yedek_payi")
 
-    if open_count and (
-        open_width <= 0 or open_height <= 0 or open_velocity <= 0
-    ):
+    if open_count and (open_width <= 0 or open_height <= 0 or open_velocity <= 0):
         raise ValueError("Acik kapi genisligi, yuksekligi ve hizi pozitif olmalidir")
     if closed_count and (leak_area <= 0 or door_area <= 0 or pressure <= 0):
         raise ValueError(
@@ -213,6 +230,8 @@ def merdiven_basinc_senaryosu(
         "hedef_basinc_pa": pressure,
     }
     return {key: sonuc_sonlu(value, key) for key, value in values.items()}
+
+
 def tuvalet_egzoz(
     klozet: int = 1, pisuvar: int = 0, q_klozet: float = 90.0, q_pisuvar: float = 50.0
 ) -> float:
@@ -225,11 +244,15 @@ def tuvalet_egzoz(
     urinal_flow = negatif_olmayan(q_pisuvar, "q_pisuvar")
     result = wc_count * wc_flow + urinal_count * urinal_flow
     return sonuc_sonlu(result, "tuvalet egzoz debisi")
+
+
 def endustriyel_egzoz(alan_m2: int | float, v_capture_ms: int | float) -> float:
     """Endustriyel egzoz debisi, m3/h. V = A*v_yakalama."""
     area = pozitif(alan_m2, "alan_m2")
     velocity = pozitif(v_capture_ms, "v_capture_ms")
     return sonuc_sonlu(area * velocity * 3600.0, "endustriyel egzoz debisi")
+
+
 def susturucu_kaybi(
     dp_katalog_pa: int | float,
     v_tasarim_ms: int | float,
