@@ -1,11 +1,11 @@
 """Sismik askı hesabı (docs/KATALOG.md Ek, 3. hesap).
 
 Dayanak: TBDY (bina disi/mekanik donanım eşdeğer sismik yuk).
-Eski sismik_kuvvet() bagintisi yalnızca kaba taramadir. TBDY 2018
-Bölüm 6 kapsamındaki donanım eşdeğer deprem yükü icin yeni
+Eski sismik_kuvvet() bağıntısı yalnızca kaba taramadır. TBDY 2018
+Bölüm 6 kapsamındaki donanım eşdeğer deprem yükü için yeni
 tbdy_donanım_yükü() fonksiyonu kullanılabilir; bina analizinden Aie,
-yerel SDS ve bina onem katsayisi girilmelidir. Bu hesap ankraj/askı
-detayini veya göreli yer değiştirme tahkikini yapmaz. Bu modul yalnızca kaba ön inceleme/egitim aracidir; yatay kuvvet bagintisi ve DN'ye göre askı mesafesi TBDY uygunlugunun kaniti degildir. Yerel deprem parametreleri, bina/eleman davranisi, ekipman onem ve performans kategorisi, bağlantı/ankraj kapasitesi, tasiyici altlik, bracing geometrisi, boru doluluk ve ağırlıkları, katlar arasi göreli yer değiştirme, yuk birlesimleri ve uretici/ankraj onaylari projeye ozel hesaplanmalidir. Bagimsiz yetkin muhendis incelemesi olmadan imalat icin kullanilamaz.
+yerel SDS ve bina önem katsayısı girilmelidir. Bu hesap ankraj/askı
+detayını veya göreli yer değiştirme tahkikini yapmaz. Bu modül yalnızca kaba ön inceleme/eğitim aracıdır; yatay kuvvet bağıntısı ve DN'ye göre askı mesafesi TBDY uygunlugunun kaniti degildir. Yerel deprem parametreleri, bina/eleman davranisi, ekipman onem ve performans kategorisi, bağlantı/ankraj kapasitesi, tasiyici altlik, bracing geometrisi, boru doluluk ve ağırlıkları, katlar arasi göreli yer değiştirme, yuk birlesimleri ve uretici/ankraj onaylari projeye ozel hesaplanmalidir. Bagimsiz yetkin muhendis incelemesi olmadan imalat icin kullanilamaz.
 """
 
 import math
@@ -69,7 +69,7 @@ def tbdy_donanim_yuku(
     mass = pozitif(agirlik_kg, "agirlik_kg")
     importance = pozitif(bina_onem, "bina_onem")
 
-    weight_n = sonuc_sonlu(mass * 9.80665, "donanım agirligi")
+    weight_n = sonuc_sonlu(mass * 9.80665, "donanım ağırlığı")
     connection = str(baglanti_tipi).strip().lower()
     if connection == "aski":
         hanging_load = sonuc_sonlu(1.4 * weight_n, "askı yatay/düşey yükü")
@@ -143,14 +143,14 @@ def aski_tasarim_yuku(
     onem: int | float = 1.0,
     rp: int | float = 2.5,
 ) -> tuple[float, float, float]:
-    """Askı tasarim yükü -> (düşey_N, yatay_N, bileske_N).
+    """Askı tasarım yükü -> (düşey_N, yatay_N, bileşke_N).
 
     Düşey = ağırlık; yatay = sismik kuvvet; bileske vektorel.
     """
     weight = pozitif(agirlik_kg, "agirlik_kg")
     vertical = sonuc_sonlu(weight * 9.81, "askı düşey yükü")
     horizontal = sismik_kuvvet(agirlik_kg, sds, onem, rp)
-    resultant = sonuc_sonlu(math.hypot(vertical, horizontal), "askı bileske yükü")
+    resultant = sonuc_sonlu(math.hypot(vertical, horizontal), "askı bileşke yükü")
     return vertical, horizontal, resultant
 
 
