@@ -1,7 +1,7 @@
-"""Boru surtunme faktoru: Colebrook-White + Haaland açık formu.
+"""Boru sürtünme faktörü: Colebrook-White + Haaland açık formu.
 
-Kaynak: Colebrook (1939) deneysel bağıntı; Haaland (1983) açık yaklasim.
-p: pürüzlülük (m), D: ic cap (m), Re: Reynolds sayısı.
+Kaynak: Colebrook (1939) deneysel bağıntı; Haaland (1983) açık yaklaşım.
+p: pürüzlülük (m), D: iç çap (m), Re: Reynolds sayısı.
 """
 
 import math
@@ -18,7 +18,7 @@ def reynolds(
     """Reynolds sayısı: rho (kg/m3), V (m/s), D (m), mu (Pa.s)."""
     rho, V, D, mu = float(rho), float(V), float(D), float(mu)
     if not sonlu_hepsi(rho, V, D, mu):
-        raise ValueError("girisler sonlu sayilar olmalı")
+        raise ValueError("girişler sonlu sayılar olmalı")
     if rho <= 0 or V < 0 or D <= 0 or mu <= 0:
         raise ValueError("rho, D ve mu pozitif; V negatif olmayan değer olmalı")
     return rho * V * D / mu
