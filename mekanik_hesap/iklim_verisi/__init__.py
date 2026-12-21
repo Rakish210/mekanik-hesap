@@ -24,7 +24,7 @@ def tasarim_sicakligi(sehir: str) -> tuple[int | float, int | float, str]:
     """(kis_C, yaz_C, kaynak_not) döner. Bilinmeyen şehir KeyError."""
     ad = str(sehir).strip().lower()
     if ad not in SEHIRLER:
-        raise KeyError(f"kayitli şehir degil [SEHIR-TEYIT]: {şehir!r}")
+        raise KeyError(f"kayitli şehir degil [SEHIR-TEYIT]: {sehir!r}")
     return SEHIRLER[ad]
 
 
