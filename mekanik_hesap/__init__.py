@@ -1,4 +1,4 @@
-"""mekanik_hesap: mekanik tesisat hesap kutuphanesi."""
+"""mekanik_hesap: mekanik tesisat hesap kütüphanesi."""
 
 from mekanik_hesap import (  # noqa: F401
     colebrook,
