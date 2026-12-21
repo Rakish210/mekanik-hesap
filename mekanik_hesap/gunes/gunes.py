@@ -14,8 +14,8 @@ from mekanik_hesap._dogrulama import (
 )
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
-# Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
-# uygulama kararlarinda kullanilmamalidir (bkz. docs/STANDART-TEYIT.md).
+# Standart madde/baskı teyidi ve proje onayı tamamlanmadı; üretim veya
+# uygulama kararlarında kullanılmamalıdır (bkz. docs/STANDART-TEYIT.md).
 
 
 def kolektor_alan(
@@ -26,10 +26,10 @@ def kolektor_alan(
     irradiation = pozitif(isinim_kwh_m2gun, "isinim_kwh_m2gun")
     efficiency = sonlu_sayi(sistem_verim, "sistem_verim")
     if not (0 < efficiency <= 1.0):
-        raise ValueError("sistem_verim (0,1] araliginda olmali")
+        raise ValueError("sistem_verim (0,1] araliginda olmalı")
     denominator = sonuc_sonlu(irradiation * efficiency, "kolektor alan paydasi")
     if denominator <= 0:
-        raise ValueError("isinim ve sistem verimi carpimi pozitif aralikta olmali")
+        raise ValueError("isinim ve sistem verimi carpimi pozitif aralikta olmalı")
     return sonuc_sonlu(energy / denominator, "kolektor alani")
 
 
@@ -41,9 +41,9 @@ def gunluk_enerji(
     per_person = pozitif(kisi_basi_l, "kisi_basi_l")
     cold_temp = sonlu_sayi(t_soguk, "t_soguk")
     hot_temp = sonlu_sayi(t_sicak, "t_sicak")
-    delta_t = sonuc_sonlu(hot_temp - cold_temp, "sicaklik farki")
+    delta_t = sonuc_sonlu(hot_temp - cold_temp, "sıcaklık farki")
     if delta_t <= 0:
-        raise ValueError("sicak su sicakligi soguk su sicakligindan buyuk olmali")
+        raise ValueError("sicak su sıcaklığı soguk su sicakligindan buyuk olmalı")
     volume = sonuc_sonlu(people * per_person, "gunluk sicak su hacmi")
     return sonuc_sonlu(volume * 1.161 * delta_t / 1000.0, "gunluk enerji ihtiyaci")
 
@@ -54,7 +54,7 @@ def gunes_boyler(gunluk_l: float, gunes_karsilama: float = 0.6) -> float:
     daily_volume = pozitif(gunluk_l, "gunluk_l")
     solar_fraction = sonlu_sayi(gunes_karsilama, "gunes_karsilama")
     if not (0 < solar_fraction <= 1.0):
-        raise ValueError("gunes_karsilama (0,1] araliginda olmali")
+        raise ValueError("gunes_karsilama (0,1] araliginda olmalı")
     return sonuc_sonlu(daily_volume * solar_fraction, "gunes boyler hacmi")
 
 
@@ -74,25 +74,25 @@ def solar_genlesme(
     p_maks_bar: float = 3.0,
     antifriz_katsayi: float = 1.3,
 ) -> float:
-    """Solar genlesme kabi nominal hacmi, L. Su genlesmesi ve
+    """Solar genleşme kabi nominal hacmi, L. Su genlesmesi ve
     antifriz katsayisiyla pratik [STANDART-TEYIT: TS EN 12975, TS EN 15316-4-3]."""
     volume = pozitif(sistem_hacmi_l, "sistem_hacmi_l")
     cold_temp = sonlu_sayi(t_soguk, "t_soguk")
     hot_temp = sonlu_sayi(t_sicak, "t_sicak")
-    delta_t = sonuc_sonlu(hot_temp - cold_temp, "sicaklik farki")
+    delta_t = sonuc_sonlu(hot_temp - cold_temp, "sıcaklık farki")
     min_pressure = pozitif(p_min_bar, "p_min_bar")
     max_pressure = pozitif(p_maks_bar, "p_maks_bar")
     antifreeze_factor = pozitif(antifriz_katsayi, "antifriz_katsayi")
     if delta_t <= 0 or max_pressure <= min_pressure:
-        raise ValueError("sicaklik farki ve basinc araligi pozitif olmali")
+        raise ValueError("sıcaklık farki ve basınç araligi pozitif olmalı")
     expansion_volume = sonuc_sonlu(
         volume * 0.00043 * delta_t * antifreeze_factor,
-        "solar genlesme suyu hacmi",
+        "solar genleşme suyu hacmi",
     )
     if expansion_volume <= 0:
-        raise ValueError("solar genlesme suyu hacmi sifirdan buyuk olmali")
+        raise ValueError("solar genleşme suyu hacmi sifirdan buyuk olmalı")
     result = expansion_volume * (max_pressure + 1.0) / (max_pressure - min_pressure)
-    return sonuc_sonlu(result, "solar genlesme kabi hacmi")
+    return sonuc_sonlu(result, "solar genleşme kabi hacmi")
 
 
 def geri_odeme(
@@ -104,5 +104,5 @@ def geri_odeme(
     unit_price = pozitif(birim_fiyat_tl_kwh, "birim_fiyat_tl_kwh")
     annual_benefit = sonuc_sonlu(annual_saving * unit_price, "yillik ekonomik kazanc")
     if annual_benefit <= 0:
-        raise ValueError("yillik ekonomik kazanc pozitif aralikta olmali")
+        raise ValueError("yillik ekonomik kazanc pozitif aralikta olmalı")
     return sonuc_sonlu(investment / annual_benefit, "geri odeme suresi")
