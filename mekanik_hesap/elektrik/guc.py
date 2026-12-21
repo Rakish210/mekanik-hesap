@@ -89,7 +89,7 @@ def kompanzasyon(p_kw: float, cos_mevcut: float, cos_hedef: float = 0.95) -> flo
         raise ValueError("hedef cos mevcuttan büyük olmalı")
     t1 = math.sqrt(1.0 - c1 * c1) / c1
     t2 = math.sqrt(1.0 - c2 * c2) / c2
-    return sonuc_kontrol(p * (t1 - t2), "kompanzasyon gucu")
+    return sonuc_kontrol(p * (t1 - t2), "kompanzasyon gücü")
 
 
 def jenerator_gucu(
@@ -224,7 +224,7 @@ def pano_isi(
     Q=P/(rho cp dT)*3600; rho=1.2 kg/m3, cp=1.005 kJ/(kg K).
     debi_m3h verilirse mevcut fan debisi kabul edilir ve yetersizse hata
     verilir; bu parametre artık sessizce yok sayılmaz. Hava yogunlugu ve
-    sicaklik artisi tasarim kabulleridir; pano kayip dagilimi, IP derecesi,
+    sıcaklık artışı tasarım kabulleridir; pano kayıp dağılımı, IP derecesi,
     filtre kirlenmesi, rakim ve uretici isinma limitleri ayrıca kontrol edilir.
     """
     p = sonlu_sayi(kayip_w)
@@ -266,22 +266,22 @@ def talep_guc(
 
 
 def enerji_tuketim(guc_kw: float, sure_h: float, adet: float = 1) -> float:
-    """Enerji tuketimi, kWh. E=P t n (kesif/fatura onhesabi)."""
+    """Enerji tüketimi, kWh. E=P t n (kesif/fatura onhesabi)."""
     p = sonlu_sayi(guc_kw)
     t = sonlu_sayi(sure_h)
     n = sonlu_sayi(adet)
     if p < 0 or t < 0 or n <= 0:
         raise ValueError("girişler geçerli olmalı")
-    return sonuc_kontrol(p * t * n, "enerji tuketimi")
+    return sonuc_kontrol(p * t * n, "enerji tüketimi")
 
 
 def data_limit(protokol: str = "ethernet") -> float:
     """Data hattina iliskin kaba uzunluk kabulleri, m.
 
     Ethernet/RS-485/USB/HDMI/fiber/KNX degerleri ayni standarda ait değildir;
-    protokol surumu, hiz, kablo kategorisi, topoloji ve aktif cihazlar sonucu
+    protokol sürümü, hız, kablo kategorisi, topoloji ve aktif cihazlar sonucu
     degistirir. Ozellikle HDMI ve fiber için tek bir evrensel azami uzunluk yoktur.
-    Bu tablo uygunluk siniri veya standart garantisi olarak kullanilamaz.
+    Bu tablo uygunluk sınırı veya standart garantisi olarak kullanılamaz.
     """
     tablo = {
         "ethernet": 100.0,
