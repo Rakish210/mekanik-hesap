@@ -1,7 +1,7 @@
-"""HVAC hesap paketi: isitma, iklimlendirme, havalandırma.
+"""HVAC hesap paketi: ısıtma, iklimlendirme, havalandırma.
 
-docs/KATALOG.md 1-3. basliklar (38 hesap). Her modul Turkce docstring,
-birim ve dayanak yazar; dayanagi bilinmeyene [STANDART-TEYIT] koyar.
+docs/KATALOG.md 1-3. başlıklar (38 hesap). Her modül Türkçe docstring,
+birim ve dayanak yazar; dayanağı bilinmeyene [STANDART-TEYIT] koyar.
 """
 
 from mekanik_hesap.hvac import havalandirma, iklimlendirme, isitma  # noqa: F401
