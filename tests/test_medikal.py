@@ -2,6 +2,7 @@
 
 import math
 import unittest
+import warnings
 
 from mekanik_hesap.medikal import (
     manifold_ihtiyaci,
@@ -47,6 +48,34 @@ class TestMedikal(unittest.TestCase):
         ):
             with self.assertRaises(ValueError):
                 fn()
+
+    def test_proje_kabulu_olan_varsayilanlar_uyari_uretir(self):
+        calls = (
+            lambda: oksijen_debi([(10.0, 1)]),
+            lambda: manifold_ihtiyaci(1.0),
+            lambda: vakum_kapasitesi(1),
+            lambda: medikal_hava_debisi(1),
+            lambda: medikal_boru_capi(60.0),
+            lambda: zon_vana(10),
+        )
+        for call in calls:
+            with self.subTest(call=call), self.assertWarns(RuntimeWarning):
+                call()
+
+    def test_acik_proje_girdileri_uyari_uretmez(self):
+        calls = (
+            lambda: oksijen_debi([(10.0, 1)], 0.25),
+            lambda: manifold_ihtiyaci(1.0, 2.0, 50.0, 200.0),
+            lambda: vakum_kapasitesi(1, 40.0, 0.25),
+            lambda: medikal_hava_debisi(1, 50.0, 0.25),
+            lambda: medikal_boru_capi(60.0, 5.0),
+            lambda: zon_vana(10, 12),
+        )
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+            for call in calls:
+                call()
+        self.assertEqual(caught, [])
 
     def test_nan_ve_sonsuz_girdiler_reddedilir(self):
         gecersiz = (math.nan, math.inf, -math.inf, True, "gecersiz")
