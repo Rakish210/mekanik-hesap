@@ -86,7 +86,7 @@ def sefer_suresi(
     spacing = pozitif(kat_arasi_m, "kat_arasi_m")
     speed = pozitif(hiz_ms, "hiz_ms")
     door_time = negatif_olmayan(kapi_sure_s, "kapi_sure_s")
-    total_height = sonuc_sonlu(floors * spacing, "asansör yuksekligi")
+    total_height = sonuc_sonlu(floors * spacing, "asansör yüksekliği")
     if durak_sayisi is None:
         stops = 2.0 * floors / 3.0
     else:
