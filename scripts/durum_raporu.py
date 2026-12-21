@@ -73,7 +73,7 @@ def genel_fonksiyonlar() -> list[str]:
     return adlar
 
 
-def isaretli_modüller() -> list[str]:
+def isaretli_moduller() -> list[str]:
     """DOGRULAMA_DURUMU = 'dogrulanmamis' işaretli dosyaları döndürür."""
     return sorted(
         str(yol.relative_to(ROOT))
@@ -102,7 +102,7 @@ def standart_tablosu() -> list[tuple[str, str]]:
 def uret() -> tuple[str, list[str]]:
     kategoriler, hatalar = katalog_ozeti()
     fonksiyonlar = genel_fonksiyonlar()
-    isaretliler = isaretli_modüller()
+    isaretliler = isaretli_moduller()
     tablo = standart_tablosu()
 
     satirlar = [
