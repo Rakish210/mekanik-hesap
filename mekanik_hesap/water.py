@@ -1,4 +1,4 @@
-"""4-100 C arasi su ozellikleri: yogunluk, viskozite, doyma basıncı.
+"""4-100 C arasi su ozellikleri: yoğunluk, viskozite, doyma basıncı.
 
 Kaynak: IAPWS-IF97 doymus su tablolari (NIST Chemistry WebBook su
 verileri). Ara sicakliklar tablodan enterpolasyonla bulunur
@@ -42,7 +42,7 @@ _TMIN, _TMAX = 4.0, 100.0
 def _check(t_c: int | float) -> float:
     t = float(t_c)
     if not (_TMIN <= t <= _TMAX):
-        raise ValueError("sıcaklık 4-100 C araliginda olmali")
+        raise ValueError("sıcaklık 4-100 C aralığında olmalı")
     return t
 
 
@@ -55,7 +55,7 @@ def _lin(t: float, ys: list[float]) -> float:
 
 
 def density(t_c: int | float) -> float:
-    """Su yogunlugu, kg/m3."""
+    """Su yoğunluğu, kg/m3."""
     return _lin(_check(t_c), _RHO)
 
 
