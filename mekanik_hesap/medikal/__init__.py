@@ -5,7 +5,7 @@ işletme), ISO 7396-1 (Tıbbi gaz boru sistemleri).
 Priz birim debileri, eşzamanlılık katsayıları, boru hız sınırları
 ve manifold otonomi süreleri hastane tipine göre değişir; değer
 seçimi projeye aittir, pratik kabuller [STANDART-TEYIT: HTM 02-01, ISO 7396-1] ile
-işaretlidir. Teyit edilmeden imalata esas alınmaz. Bu fonksiyonlar yalnızca ihtiyaç/kapasite ön tahminidir; hastane gaz sistemi tasarımı değildir. Birim tüketim ve eşzamanlılık katsayıları, pik talep senaryoları, kaynak kapasitesi ve N+1 yedekliliği, depo/manifold otonomisi, gaz saflığı, basınç kaybı ve terminal priz basıncı, alarm/izleme, kaynak değiştirme, zon vana konumu, çap/hız, test ve devreye alma koşulları proje ve güncel ulusal standart metniyle ayrı ayrı doğrulanmalıdır. Yetkin medikal gaz tasarım incelemesi olmadan uygulama veya imalat kararı verilemez. ISO kataloğuna göre 21.12.2026 itibarıyla yayımlanmış metin ISO 7396-1:2016 (3. baskı) ve Amd 1:2017'dir; 4. baskı (ISO 7396-1:2027) 2027-01 yayın tarihiyle hâlen yayıma hazırlık aşamasındadır, henüz yayımlanmamıştır. NHS England'ın HTM 02-01 Part A ve Part B belgeleri 19.08.2026'da yayımlanmıştır. TSE ulusal benimsemesi ayrıca kontrol edilmelidir.
+işaretlidir. Teyit edilmeden imalata esas alınmaz. Bu fonksiyonlar yalnızca ihtiyaç/kapasite ön tahminidir; hastane gaz sistemi tasarımı değildir. Birim tüketim ve eşzamanlılık katsayıları, pik talep senaryoları, kaynak kapasitesi ve N+1 yedekliliği, depo/manifold otonomisi, gaz saflığı, basınç kaybı ve terminal priz basıncı, alarm/izleme, kaynak değiştirme, zon vana konumu, çap/hız, test ve devreye alma koşulları proje ve güncel ulusal standart metniyle ayrı ayrı doğrulanmalıdır. Yetkin medikal gaz tasarım incelemesi olmadan uygulama veya imalat kararı verilemez. ISO kataloğuna göre 21.12.2026 itibarıyla yürürlükteki yayımlı metin ISO 7396-1:2016 (3. baskı) ve Amd 1:2017'dir; 4. baskı (ISO 7396-1:2027) 2027-01 yayın tarihiyle hâlen yayıma hazırlık aşamasındadır, henüz yayımlanmamıştır. NHS England'ın HTM 02-01 Part A ve Part B belgeleri 19.08.2026'da yayımlanmıştır. TSE ulusal benimsemesi ayrıca kontrol edilmelidir.
 """
 
 import math
@@ -33,8 +33,7 @@ def oksijen_debi(
 
     kalemler: [(birim_debi_Ldk, adet), ...]; sonuç =
     toplam*eşzamanlılık. Birim debi (ör. servis 10 L/dk,
-    yoğun bakım 20 L/dk) ve eşzamanlılık pratik kabul
-    [STANDART-TEYIT: HTM 02-01, ISO 7396-1]; HTM 02-01'in geçerli baskısı ve ilgili bölümüne göre teyit edilir.
+    yoğun bakım 20 L/dk) ve eşzamanlılık pratik kabul; HTM 02-01 Part A (2026), ISO 7396-1 ve uygulanacak ulusal düzenlemelere göre teyit edilmelidir.
     """
     if not isinstance(kalemler, Iterable):
         raise ValueError("kalemler yinelenebilir bir liste olmalı")
@@ -73,7 +72,7 @@ def manifold_ihtiyaci(
 
     toplam = günlük*otonomi; tek tüp gaz m3 = su_hacmi_L/1000*bar.
     Otonomi süresi ve tüp verisi projedir [STANDART-TEYIT: HTM 02-01, ISO 7396-1];
-    HTM 02-01'in geçerli baskısındaki manifold yedekliliği hükümlerine göre teyit edilir.
+    HTM 02-01 Part A (2026)'daki kaynak kapasitesi/yedeklilik hükümleri ve proje talep senaryosuna göre teyit edilir.
     """
     gun = pozitif(gunluk_m3, "günlük_m3")
     oto = pozitif(otonomi_gun, "otonomi_gün")
@@ -92,7 +91,7 @@ def vakum_kapasitesi(
     """Vakum pompası kapasitesi, L/dk (m3/h için *0.06).
 
     Birim çekiş ve eşzaman pratik kabul [STANDART-TEYIT: HTM 02-01, ISO 7396-1];
-    HTM 02-01 / ISO 7396-1 vakum zon değerlerine göre teyit edilir.
+    HTM 02-01 Part A (2026), ISO 7396-1 ve uygulanacak ulusal düzenlemelere göre teyit edilir.
     """
     adet = pozitif_tam_sayi(priz_adet, "priz_adet")
     birim = pozitif(birim_l_dk, "birim_l_dk")
@@ -108,7 +107,7 @@ def medikal_hava_debisi(
     """Medikal basınçlı hava debisi, L/dk.
 
     Birim debi ve eşzaman pratik kabul [STANDART-TEYIT: HTM 02-01, ISO 7396-1];
-    HTM 02-01 / ISO 7396-1 hava zon değerlerine göre teyit edilir.
+    HTM 02-01 Part A (2026), ISO 7396-1 ve uygulanacak ulusal düzenlemelere göre teyit edilir.
     Kompresör seçiminde %10-20 yedek pay ayrıca eklenir.
     """
     adet = pozitif_tam_sayi(priz_adet, "priz_adet")
@@ -120,10 +119,9 @@ def medikal_hava_debisi(
 
 
 def medikal_boru_capi(debi_l_dk: int | float, hiz_ms: float = 8.0) -> float:
-    """Medikal gaz borusu ön iç çapı, mm. d = √(4Q/(πv)).
+    """Medikal gaz borusu için teorik iç çap, mm. d = √(4Q/(πv)); burada Q gerçek hat koşullarındaki hacimsel debidir.
 
-    Gaz hızı sınırı HTM 02-01 esaslı pratik kabul
-    [STANDART-TEYIT: HTM 02-01, ISO 7396-1]; hat basıncı ve gaz tipine göre teyit edilir.
+    8 m/s varsayılanı doğrulanmış bir standart sınırı değildir. Uygulanacak HTM 02-01 Part A (2026), ISO 7396-1, ulusal kabul, gaz türü, basınç, debinin referans koşulu ve hat basınç kaybına göre mühendis tarafından belirlenmelidir.
     """
     debi = pozitif(debi_l_dk, "debi_l_dk")
     hiz = pozitif(hiz_ms, "hız_ms")
@@ -135,7 +133,7 @@ def medikal_boru_capi(debi_l_dk: int | float, hiz_ms: float = 8.0) -> float:
 def zon_vana(priz_adet: int, zon_max_priz: int = 20) -> tuple[int, int]:
     """Priz ve zon vana yerleşimi: (priz_adet, zon_vana_adet).
 
-    Zon başına azami priz sayısı proje girdisidir; mevcut 20 değeri yalnızca örnek varsayılandır. Zon vana ve alan alarmı yerleşimi, HTM 02-01'in geçerli baskısına ve proje zon planına göre belirlenir.
+    Zon başına azami priz sayısı proje girdisidir; mevcut 20 değeri yalnızca örnek varsayılandır. Zon vana ve alan alarmı yerleşimi, HTM 02-01 Part A (2026), ISO 7396-1, ilgili sağlık tesisi gereklilikleri ve proje zon planına göre belirlenir.
     """
     adet = pozitif_tam_sayi(priz_adet, "priz_adet")
     zmax = pozitif_tam_sayi(zon_max_priz, "zon_max_priz")
