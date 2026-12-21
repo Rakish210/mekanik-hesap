@@ -42,7 +42,7 @@ def cekis(
 
 
 def yogusma_kontrol(t_baca_c: int | float, yakit: str = "dogalgaz") -> tuple[bool, str]:
-    """Yoğuşma riski -> (risk: bool, aciklama).
+    """Yoğuşma riski -> (risk: bool, açıklama).
 
     Eşikler yalnızca yaklaşık tarama değeridir; gerçek su/asit çiy noktası,
     yakıt bileşimi ve kazan/baca üretici verileriyle belirlenmelidir.
@@ -60,7 +60,7 @@ def yogusma_kontrol(t_baca_c: int | float, yakit: str = "dogalgaz") -> tuple[boo
         "pelet": 60.0,
     }
     if fuel not in thresholds:
-        raise ValueError(f"bilinmeyen yakit: {yakit!r}")
+        raise ValueError(f"bilinmeyen yakıt: {yakit!r}")
     if temperature >= thresholds[fuel]:
         return False, "yoğuşma riski düşük"
     return True, "baca gazı eşik altında: yoğuşmalı baca gerekir"
