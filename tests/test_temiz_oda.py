@@ -58,6 +58,38 @@ class TestTemizOda(unittest.TestCase):
             with self.assertRaises(ValueError):
                 function()
 
+    def test_proje_kabulu_olan_varsayilanlar_uyari_uretir(self):
+        calls = (
+            lambda: sinif_debisi(100.0),
+            lambda: basinc_kacak_debi(0.02),
+            lambda: hepa_sayisi(6000.0),
+            lambda: isi_nem_yuku(3600.0),
+            lambda: maco(10.0, 20.0, 100.0),
+            lambda: maco_yuzey_limiti(10.0, 20.0, 100.0, 50.0),
+        )
+        for call in calls:
+            with self.subTest(call=call), self.assertWarns(RuntimeWarning):
+                call()
+
+    def test_acik_proje_girdileri_uyari_uretmez(self):
+        calls = (
+            lambda: sinif_debisi(100.0, "ISO7"),
+            lambda: basinc_kacak_debi(0.02, 12.5, 1.2, 0.65),
+            lambda: hepa_sayisi(6000.0, 1000.0),
+            lambda: isi_nem_yuku(3600.0, 5.0, 2.0),
+            lambda: maco(10.0, 20.0, 100.0, guvenlik=1000.0),
+            lambda: maco_yuzey_limiti(
+                10.0, 20.0, 100.0, 50.0, guvenlik=1000.0
+            ),
+        )
+        import warnings
+
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+            for call in calls:
+                call()
+        self.assertEqual(caught, [])
+
     def test_ach(self):
         self.assertAlmostEqual(ach_debi(100.0, 60.0), 6000.0)
 
