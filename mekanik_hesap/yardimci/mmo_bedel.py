@@ -38,7 +38,7 @@ def proje_bedeli(
     if katsayi is None:
         key = str(sinif).strip().lower()
         if key not in SINIF_KATSAYI:
-            raise ValueError(f"bilinmeyen sınıf: {sınıf!r}")
+            raise ValueError(f"bilinmeyen sınıf: {sinif!r}")
         k = SINIF_KATSAYI[key]
     else:
         k = float(katsayi)
