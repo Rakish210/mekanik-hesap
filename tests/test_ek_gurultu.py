@@ -1,5 +1,6 @@
 """Ek: gurultu testleri."""
 
+import math
 import unittest
 
 from mekanik_hesap.ek.gurultu import (
@@ -10,6 +11,19 @@ from mekanik_hesap.ek.gurultu import (
 
 
 class TestGurultu(unittest.TestCase):
+    def test_nonfinite_and_boolean_inputs_are_rejected(self):
+        invalid = (math.nan, math.inf, -math.inf, True)
+        for value in invalid:
+            for function in (
+                lambda x: fan_guc_duzeyi(x, 100.0),
+                lambda x: kanal_degerlendirme(x),
+                lambda x: nc_karsilastir(x),
+            ):
+                with self.subTest(value=value, function=function), self.assertRaises(
+                    ValueError
+                ):
+                    function(value)
+
     def test_fan(self):
         lw = fan_guc_duzeyi(10000, 500)
         self.assertAlmostEqual(lw, 40.0 + 53.98 - 8.0, places=1)
