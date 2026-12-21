@@ -1,10 +1,10 @@
-"""Yardimci 7/7: BEP birincil enerji ve karbon onhesabi.
+"""Yardımcı 7/7: BEP birincil enerji ve karbon ön hesabı.
 
-Dayanak: [STANDART-TEYIT]. Bagintilar basit ve seffaftir:
-birincil_enerji = tuketim_kWh * cevrim_katsayi;
-emisyon_kgCO2 = tuketim_kWh * emisyon_faktoru.
-Katsayi ve faktorler pratik kabuldur; BEP hesabi ve ulusal
-katsayilar ile TEYIT EDILMEDEN belgelendirmede kullanilmaz.
+Dayanak: [STANDART-TEYIT]. Bağıntılar basit ve seffaftir:
+birincil_enerji = tüketim_kWh * çevrim_katsayı;
+emisyon_kgCO2 = tüketim_kWh * emisyon_faktoru.
+Katsayı ve faktörler pratik kabuldur; BEP hesabı ve ulusal
+katsayılar ile TEYIT EDILMEDEN belgelendirmede kullanılmaz.
 Standart uydurulmaz.
 """
 
@@ -42,9 +42,9 @@ def birincil_enerji(
     yakit: str = "dogalgaz",
     cevrim: int | float | None = None,
 ) -> float:
-    """Birincil enerji, kWh. tuketim * cevrim_katsayi.
+    """Birincil enerji, kWh. tüketim * çevrim_katsayı.
 
-    cevrim verilirse tablo yerine kullanilir.
+    çevrim verilirse tablo yerine kullanilir.
     """
     consumption = negatif_olmayan(tuketim_kwh, "tuketim_kwh")
     key = str(yakit).strip().lower()
@@ -55,9 +55,9 @@ def birincil_enerji(
         if factor is None:
             raise ValueError(
                 "Bu yakıt için birincil enerji katsayısı tanımlı değil; "
-                "cevrim= değeri girilmelidir"
+                "çevrim= değeri girilmelidir"
             )
-        factor = pozitif(factor, "tablo cevrim katsayisi")
+        factor = pozitif(factor, "tablo çevrim katsayısı")
     else:
         factor = pozitif(cevrim, "cevrim")
     return sonuc_sonlu(consumption * factor, "birincil enerji")
@@ -102,7 +102,7 @@ def toplam_emisyon(kalemler_kwh: list[tuple[str, int | float]]) -> float:
             yakit, tuketim = kalem
         except (TypeError, ValueError) as exc:
             raise ValueError(
-                f"{sira}. emisyon kalemi (yakit, tuketim) ikilisi olmali"
+                f"{sira}. emisyon kalemi (yakit, tüketim) ikilisi olmalı"
             ) from exc
         line_emission = karbon_emisyon(tuketim, yakit)
         toplam = sonuc_sonlu(toplam + line_emission, "toplam karbon emisyonu")
@@ -110,7 +110,7 @@ def toplam_emisyon(kalemler_kwh: list[tuple[str, int | float]]) -> float:
 
 
 def birim_alan_gosterge(deger: int | float, alan_m2: int | float) -> float:
-    """m2 basina gosterge: deger / alan (kWh/m2 veya kgCO2/m2)."""
+    """m2 basina gösterge: değer / alan (kWh/m2 veya kgCO2/m2)."""
     value = negatif_olmayan(deger, "deger")
     area = pozitif(alan_m2, "alan_m2")
     return sonuc_sonlu(value / area, "birim alan gostergesi")
