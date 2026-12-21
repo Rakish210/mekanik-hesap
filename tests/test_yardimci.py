@@ -222,7 +222,7 @@ class TestBepKarbon(unittest.TestCase):
             lambda: bep_karbon.birincil_enerji(1e308, cevrim=1e308),
             lambda: bep_karbon.birim_alan_gosterge(1e308, 1e-308),
             lambda: bep_karbon.toplam_emisyon(
-                [("dogalgaz", 1e308), ("dogalgaz", 1e308)]
+                [("dogalgaz", 1e308) for _ in range(100)]
             ),
         ):
             with self.assertRaises(ValueError):
