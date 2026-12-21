@@ -1,5 +1,6 @@
 """Temiz oda testleri (4 hesap + sinif/MACO)."""
 
+import math
 import unittest
 
 from mekanik_hesap.temiz_oda import (
@@ -16,6 +17,46 @@ from mekanik_hesap.temiz_oda import (
 
 
 class TestTemizOda(unittest.TestCase):
+    def test_nonfinite_and_boolean_inputs_are_rejected(self):
+        invalid = (math.nan, math.inf, -math.inf, True)
+        checks = (
+            ("ach_hacim", lambda x: ach_debi(x, 20.0)),
+            ("ach_degeri", lambda x: ach_debi(100.0, x)),
+            ("sinif_debisi_hacim", lambda x: sinif_debisi(x, "ISO7")),
+            ("iso_sinif", lambda x: iso_ust_limit(x, 0.5)),
+            ("iso_partikul", lambda x: iso_ust_limit(5.0, x)),
+            ("ornek_nokta", ornek_nokta),
+            ("kacak_alan", basinc_kacak_debi),
+            ("hepa_debi", hepa_sayisi),
+            ("hepa_birim", lambda x: hepa_sayisi(1000.0, x)),
+            ("isi_debi", isi_nem_yuku),
+            ("isi_dt", lambda x: isi_nem_yuku(1000.0, x, 2.0)),
+            ("isi_dn", lambda x: isi_nem_yuku(1000.0, 5.0, x)),
+            ("maco_onceki_doz", lambda x: maco(x, 1.0, 1.0)),
+            ("maco_sonraki_doz", lambda x: maco(1.0, x, 1.0)),
+            ("maco_parti", lambda x: maco(1.0, 1.0, x)),
+            ("maco_guvenlik", lambda x: maco(1.0, 1.0, 1.0, guvenlik=x)),
+            ("maco_yuzey", lambda x: maco_yuzey_limiti(1.0, 1.0, 1.0, x)),
+        )
+        for value in invalid:
+            for name, function in checks:
+                with self.subTest(function=name, value=value), self.assertRaises(
+                    ValueError
+                ):
+                    function(value)
+
+    def test_overflowing_intermediate_and_results_are_rejected(self):
+        for function in (
+            lambda: ach_debi(1e308, 1e308),
+            lambda: basinc_kacak_debi(1e308, dp_pa=1e308),
+            lambda: hepa_sayisi(1e308, 1e-308),
+            lambda: isi_nem_yuku(1e308, 1e308, 1e308),
+            lambda: maco(1e308, 1e-308, 1e308, guvenlik=1e-308),
+            lambda: maco_yuzey_limiti(1e308, 1e-308, 1e308, 1e-308, guvenlik=1e-308),
+        ):
+            with self.assertRaises(ValueError):
+                function()
+
     def test_ach(self):
         self.assertAlmostEqual(ach_debi(100.0, 60.0), 6000.0)
 
