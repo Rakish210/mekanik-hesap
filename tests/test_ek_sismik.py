@@ -5,11 +5,11 @@ import unittest
 import warnings
 
 from mekanik_hesap.ek.sismik_aski import (
+    TBDY_TABLO_6_2,
     aski_tasarim_yuku,
     max_aski_mesafe,
     sismik_kuvvet,
     tbdy_donanim_yuku,
-    TBDY_TABLO_6_2,
 )
 
 
