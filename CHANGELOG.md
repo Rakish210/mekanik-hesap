@@ -3,7 +3,7 @@
 ## Henüz yayımlanmamış
 
 - Paket yapısı: Kullanımdan kalkmış `mekanik_hesap/gas/` klasörü tamamen kaldırıldı; doğalgaz hesaplarının tek modülü `mekanik_hesap/gaz/` olarak kaldı.
-- Elektrik hesapları `mekanik_hesap/elektrik_hesap/` klasörüne taşındı. Dışa aktarılan API yolu `mekanik_hesap.elektrik_hesap`; eski `mekanik_hesap.elektrik` paketi kaldırıldı.
+- Elektrik hesapları `elektrik_hesap/` klasörüne, `mekanik_hesap/` ile aynı seviyeye taşındı. Dışa aktarılan API yolu `elektrik_hesap`; eski `mekanik_hesap.elektrik` paketi kaldırıldı.
 
 
 - Yol haritası adım 8b: Gaz basınç kaybı hesabı, çıkış basıncı pozitif kalmazsa ValueError verir (önceden imkânsız sonuç dönüyordu); yaklaşımın hatası ortalama yoğunluk çözümüne göre ölçüldü (%0,05-0,35). `fan_guc_duzeyi` birimi belgelendi (m3/h ve m3/s eşdeğeri). Doğrulama belgelerindeki sayılar ve yollar 86 benzersiz fonksiyona göre düzeltildi; fiziksel değişmezlik testleri eklendi.
@@ -11,7 +11,7 @@
 - Standart erişim kaydı `docs/STANDART-ERISIM.md`: TBDY 2018 Tablo 6.2 (20/20 satır) kopya metinle birebir eşleşti; ASHRAE 62.1-2025 Addendum a etkisiz (kodda kullanılmayan süpermarket satırı); ücretli/erişilemeyen standartlar açıkça listelendi. Standart teyidi yapılmadı.
 - Yol haritası adım 7e: Dil politikası `docs/DIL.md` ile tanımlandı (public API için ASCII Türkçe adlar; hata mesajları ve docstring'ler Türkçe). Kullanım örnekleri `docs/kullanim.md` içinde; `tests/test_kullanim_belgeleri.py` örnekleri doctest ile çalıştırır. `mkdocs.yml` ve `README.md` bu sayfalara bağlandı.
 - Yol haritası adım 7d: Sabit tablolar koddan `mekanik_hesap/veri/*.json` dosyalarına taşındı (`NC_HEDEF`, `ASKI_MESAFE`, `TBDY_TABLO_6_2`, `_TRAFO`, `_KESIT_AKIM`, `_ANMA`, `CIHAZ_DEBI`, `_RHO`, `YAKIT_KATSAYI`, `FAKTOR_METAVERISI`, `SEHIR_KOORD`, `SINIF_KATSAYI`). Yükleyici `mekanik_hesap/_veri.py`; değerler, tipleri dâhil, birebir aynı (doğrulandı). `units.py` dönüşüm sabitleri kodda kaldı. `veri/*.json` paket verisi olarak wheel'e eklendi.
-- Yol haritası adım 7c: `elektrik/__init__.py` (703 satır) konu bazlı alt modüllere bölündü: `kablo.py`, `koruma.py`, `guc.py`. Tüm 27 public fonksiyon `mekanik_hesap.elektrik` altından hâlâ erişilebilir; davranış değişmedi. Birim taban dosya yolları güncellendi (29 kayıt taşındı, yeni ihlal yok).
+- Yol haritası adım 7c: `elektrik/__init__.py` (703 satır) konu bazlı alt modüllere bölündü: `kablo.py`, `koruma.py`, `guc.py`. Tüm 27 public fonksiyon `elektrik_hesap` altından hâlâ erişilebilir; davranış değişmedi. Birim taban dosya yolları güncellendi (29 kayıt taşındı, yeni ihlal yok).
 
 - Yol haritası adım 7b: `mekanik_hesap.gas` için kullanımdan kaldırma uyarısı eklendi; sonraki paket temizliğinde uyumluluk klasörü tamamen kaldırıldı. Doğalgaz API'si `mekanik_hesap.gaz` olarak kalır.
 
