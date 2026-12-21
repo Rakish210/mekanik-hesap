@@ -8,7 +8,7 @@ degildir (bkz. docs/STANDART-TEYIT.md).
 import math
 import unittest
 
-from mekanik_hesap.elektrik_hesap import (
+from elektrik_hesap import (
     aydinlatma_armatur,
     bakir_agirlik,
     dedektor_sayisi,
