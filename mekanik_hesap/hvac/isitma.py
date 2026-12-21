@@ -56,7 +56,7 @@ def isi_kaybi_mahal(
     return total, transmission, ventilation
 
 
-def radyator_secimi(
+def radyatör_secimi(
     q_mahal_w: int | float, q_dilim_w: int | float, artirim: float = 1.15
 ) -> int:
     """Radyatör dilim sayısı. Pratik: secim artırım katsayılı (TS 2164)."""
@@ -64,7 +64,7 @@ def radyator_secimi(
     section_power = pozitif(q_dilim_w, "q_dilim_w")
     factor = pozitif(artirim, "artirim")
     required_power = sonuc_sonlu(load * factor, "radyatör tasarım yükü")
-    count = sonuc_sonlu(required_power / section_power, "radyatör dilim orani")
+    count = sonuc_sonlu(required_power / section_power, "radyatör dilim oranı")
     return math.ceil(count)
 
 
@@ -109,7 +109,7 @@ def pompa_isitma(
     delta_t = pozitif(dt_k, "dt_k")
     pressure_loss = negatif_olmayan(kayip_kpa, "kayip_kpa")
     flow = sonuc_sonlu(heat_load / (_SU_OMZGUL_ISI * delta_t), "pompa debisi")
-    head = sonuc_sonlu(pressure_loss / 9.807, "pompa basma yuksekligi")
+    head = sonuc_sonlu(pressure_loss / 9.807, "pompa basma yüksekliği")
     return flow, head
 
 
@@ -159,7 +159,7 @@ def baca_cekisi(
         raise ValueError("Mutlak sicakliklar sifirdan buyuk olmalı")
     rho_outside = 353.0 / outside_temp_k
     rho_flue = 353.0 / flue_temp_k
-    return sonuc_sonlu(9.81 * height * (rho_outside - rho_flue), "baca cekisi")
+    return sonuc_sonlu(9.81 * height * (rho_outside - rho_flue), "baca çekişi")
 
 
 def balans_kv(debi_m3h: int | float, dp_bar: int | float) -> float:
@@ -198,14 +198,14 @@ def uc_yollu_kvs(
 def esanjor_kapasite(
     debi_m3h: int | float, t_giris: int | float, t_cikis: int | float
 ) -> float:
-    """Plakali esanjor kapasitesi, kW. Q = m*c*dT (su, 1.161 katsayısı)."""
+    """Plakali eşanjör kapasitesi, kW. Q = m*c*dT (su, 1.161 katsayısı)."""
     flow = pozitif(debi_m3h, "debi_m3h")
     inlet_temp = sonlu_sayi(t_giris, "t_giris")
     outlet_temp = sonlu_sayi(t_cikis, "t_cikis")
     delta_t = abs(inlet_temp - outlet_temp)
     if delta_t <= 0:
         raise ValueError("giriş ve çıkış sıcaklıkları farkli olmalı")
-    return sonuc_sonlu(flow * _SU_OMZGUL_ISI * delta_t, "esanjor kapasitesi")
+    return sonuc_sonlu(flow * _SU_OMZGUL_ISI * delta_t, "eşanjör kapasitesi")
 
 
 def lmtd(
@@ -259,14 +259,14 @@ def yalitim_kalinligi(
     other_resistance = negatif_olmayan(r_diger, "r_diger")
     required_resistance = 1.0 / target_u - other_resistance
     if required_resistance <= 0:
-        raise ValueError("hedef U, mevcut katmanlarla saglaniyor")
+        raise ValueError("hedef U, mevcut katmanlarla sağlanıyor")
     return sonuc_sonlu(conductivity * required_resistance, "yalıtım kalinligi")
 
 
 def zon_debi_dagilimi(
     q_zon_list: list[int | float], dt_k: float = 8.0
 ) -> tuple[float, list[float], list[float]]:
-    """Kollektor zon dagilimi: (toplam_kW, [oran, ...], [debi_m3h, ...])."""
+    """Kollektör zon dağılımı: (toplam_kW, [oran, ...], [debi_m3h, ...])."""
     if not q_zon_list:
         raise ValueError("zon yük listesi boş olamaz")
     loads = [negatif_olmayan(value, "zon_yuku") for value in q_zon_list]
@@ -274,7 +274,7 @@ def zon_debi_dagilimi(
     total = sonuc_sonlu(sum(loads), "toplam zon yükü")
     if total <= 0:
         raise ValueError("toplam zon yükü pozitif olmalı")
-    shares = [sonuc_sonlu(value / total, "zon payi") for value in loads]
+    shares = [sonuc_sonlu(value / total, "zon payı") for value in loads]
     flows = [
         sonuc_sonlu(value * 1000.0 / (1161.0 * delta_t), "zon debisi")
         for value in loads
