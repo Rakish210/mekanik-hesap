@@ -134,6 +134,33 @@ class TestMesafe(unittest.TestCase):
         self.assertAlmostEqual(mesafe.yol_mesafesi(100), 130.0)
         self.assertAlmostEqual(mesafe.seyahat_suresi(180, 90), 2.0)
 
+    def test_nonfinite_boolean_and_out_of_range_coordinates(self):
+        invalid = (math.nan, math.inf, -math.inf, True)
+        for value in invalid:
+            for name, function in (
+                ("enlem1", lambda x: mesafe.kus_ucusu_km(x, 29.0, 39.9, 32.8)),
+                ("boylam1", lambda x: mesafe.kus_ucusu_km(41.0, x, 39.9, 32.8)),
+                ("enlem2", lambda x: mesafe.kus_ucusu_km(41.0, 29.0, x, 32.8)),
+                ("boylam2", lambda x: mesafe.kus_ucusu_km(41.0, 29.0, 39.9, x)),
+                ("yol_mesafesi", lambda x: mesafe.yol_mesafesi(x)),
+                ("seyahat_suresi", lambda x: mesafe.seyahat_suresi(x)),
+                ("yol_katsayi", lambda x: mesafe.sehir_mesafesi("istanbul", "ankara", x)),
+            ):
+                with (
+                    self.subTest(field=name, value=value),
+                    self.assertRaises(ValueError),
+                ):
+                    function(value)
+        for coordinates in ((91.0, 0.0, 0.0, 0.0), (0.0, 181.0, 0.0, 0.0)):
+            with self.assertRaises(ValueError):
+                mesafe.kus_ucusu_km(*coordinates)
+
+    def test_distance_overflow_is_rejected(self):
+        with self.assertRaises(ValueError):
+            mesafe.yol_mesafesi(1e308, 1e308)
+        with self.assertRaises(ValueError):
+            mesafe.seyahat_suresi(1e308, 1e-308)
+
     def test_hatalar(self):
         with self.assertRaises(KeyError):
             mesafe.sehir_mesafesi("istanbul", "bilinmez")
@@ -163,6 +190,37 @@ class TestBepKarbon(unittest.TestCase):
         self.assertEqual(meta["birincil_enerji"]["veri_yili"], 2020)
         with self.assertRaises(ValueError):
             bep_karbon.karbon_emisyon(1000, "pelet")
+
+    def test_nonfinite_boolean_inputs_and_overflow_are_rejected(self):
+        invalid = (math.nan, math.inf, -math.inf, True)
+        for value in invalid:
+            for name, function in (
+                ("karbon_emisyon_tuketim", lambda x: bep_karbon.karbon_emisyon(x)),
+                ("birincil_tuketim", lambda x: bep_karbon.birincil_enerji(x)),
+                ("birincil_katsayi", lambda x: bep_karbon.birincil_enerji(10.0, cevrim=x)),
+                ("emisyon_faktor", lambda x: bep_karbon.karbon_emisyon(10.0, faktor=x)),
+                ("gosterge_deger", lambda x: bep_karbon.birim_alan_gosterge(x, 10.0)),
+                ("gosterge_alan", lambda x: bep_karbon.birim_alan_gosterge(10.0, x)),
+                (
+                    "toplam_emisyon",
+                    lambda x: bep_karbon.toplam_emisyon([("dogalgaz", x)]),
+                ),
+            ):
+                with (
+                    self.subTest(field=name, value=value),
+                    self.assertRaises(ValueError),
+                ):
+                    function(value)
+        for function in (
+            lambda: bep_karbon.karbon_emisyon(1e308, faktor=1e308),
+            lambda: bep_karbon.birincil_enerji(1e308, cevrim=1e308),
+            lambda: bep_karbon.birim_alan_gosterge(1e308, 1e-308),
+            lambda: bep_karbon.toplam_emisyon(
+                [("dogalgaz", 1e308), ("dogalgaz", 1e308)]
+            ),
+        ):
+            with self.assertRaises(ValueError):
+                function()
 
     def test_hatalar(self):
         for fn in (
