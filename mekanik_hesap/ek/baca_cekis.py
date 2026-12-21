@@ -1,9 +1,9 @@
 """Baca çekişi ve yoğuşma kontrolü (docs/KATALOG.md Ek, 2. hesap).
 
 Dayanak: TS 13384 (baca tasarımı; çekiş ve kesit hesabı).
-Cekis: dp = p/R * (1/Tdis - 1/Tbaca) * g * H.
+Çekiş: dp = p/R * (1/Tdis - 1/Tbaca) * g * H.
 Yoğuşma eşikleri pratik kabul [STANDART-TEYIT: TS 13384, TS 7363]; üretici ve
-TS 13384 şartları esastir.
+TS 13384 şartları esastır.
 """
 
 import math
@@ -11,7 +11,7 @@ import math
 from mekanik_hesap._dogrulama import pozitif, sonlu_sayi, sonuc_sonlu
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
-# Standart madde/baskı teyidi ve proje onayı tamamlanmadi; uretim veya
+# Standart madde/baskı teyidi ve proje onayı tamamlanmadı; üretim veya
 # uygulama kararlarında kullanılmamalıdır (bkz. docs/STANDART-TEYIT.md).
 
 _R_HAVA = 287.0  # J/(kg.K)
@@ -24,7 +24,7 @@ def cekis(
     t_dis_c: int | float,
     p_pa: float = 101325.0,
 ) -> float:
-    """Baca çekişi, Pa. Tbaca > Tdis olmalidir."""
+    """Baca çekişi, Pa. Tbaca > Tdis olmalıdır."""
     height = pozitif(h_m, "h_m")
     flue_temp_c = sonlu_sayi(t_baca_c, "t_baca_c")
     outside_temp_c = sonlu_sayi(t_dis_c, "t_dis_c")
@@ -34,7 +34,7 @@ def cekis(
     if flue_kelvin <= 0 or outside_kelvin <= 0:
         raise ValueError("mutlak sıcaklıklar pozitif olmalı")
     if flue_kelvin <= outside_kelvin:
-        raise ValueError("baca gazi dis havadan sıcak olmalı")
+        raise ValueError("baca gazı dış havadan sıcak olmalı")
     result = (
         pressure / _R_HAVA * (1.0 / outside_kelvin - 1.0 / flue_kelvin) * _G * height
     )
@@ -67,7 +67,7 @@ def yogusma_kontrol(t_baca_c: int | float, yakit: str = "dogalgaz") -> tuple[boo
 
 
 def baca_capi(debi_m3h: int | float, hiz_ms: float = 4.0) -> float:
-    """Baca iç çapı, mm; bir üst 10 mm'ye yuvarlanir.
+    """Baca iç çapı, mm; bir üst 10 mm'ye yuvarlanır.
 
     Hız kabulü pratik [STANDART-TEYIT: TS 13384, TS 7363]; TS 13384 basınç kaybı
     şartı sağlanmalıdır.
