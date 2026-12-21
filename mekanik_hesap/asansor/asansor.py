@@ -23,7 +23,7 @@ from mekanik_hesap._dogrulama import (
 )
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
-# Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
+# Standart madde/baskı teyidi ve proje onayı tamamlanmadi; üretim veya
 # uygulama kararlarinda kullanilmamalidir (bkz. docs/STANDART-TEYIT.md).
 
 # Yaygın nominal eşleştirmelerden oluşan sınırlı ön seçim listesi; standartta zorunlu/tam liste değildir.
@@ -56,7 +56,7 @@ def tip_secimi(
             return float(people_capacity), float(nominal_load)
         if load is not None and load <= nominal_load:
             return float(people_capacity), float(nominal_load)
-    raise ValueError("kapasite tip dizisini asiyor")
+    raise ValueError("kapasite tip dizisini aşıyor")
 
 
 def sefer_suresi(
@@ -68,7 +68,7 @@ def sefer_suresi(
 ) -> float:
     """Basitleştirilmiş tek sefer süresi ön tahmini (s).
 
-    Bu fonksiyonun yaklaşık bağıntısı RTT ≈ 2*R/v + S*t_kapi biçimindedir:
+    Bu fonksiyonun yaklaşık bağıntısı RTT ≈ 2*R/v + S*t_kapı biçimindedir:
     R = kat*kat_arasi_m toplam modellenen yükselme, S = durak sayısıdır.
     Durak sayısı verilmezse S = 2*kat/3 kabul edilir.
 
@@ -82,20 +82,20 @@ def sefer_suresi(
     """
     floors = pozitif_tam_sayi(kat, "kat")
     if floors < 2:
-        raise ValueError("kat sayisi en az 2 olmali")
+        raise ValueError("kat sayısı en az 2 olmalı")
     spacing = pozitif(kat_arasi_m, "kat_arasi_m")
     speed = pozitif(hiz_ms, "hiz_ms")
     door_time = negatif_olmayan(kapi_sure_s, "kapi_sure_s")
-    total_height = sonuc_sonlu(floors * spacing, "asansor yuksekligi")
+    total_height = sonuc_sonlu(floors * spacing, "asansör yuksekligi")
     if durak_sayisi is None:
         stops = 2.0 * floors / 3.0
     else:
         stops = tam_sayi(durak_sayisi, "durak_sayisi")
         if stops < 1 or stops > floors:
-            raise ValueError("durak sayisi 1 ile kat sayisi arasinda olmali")
-    travel_time = sonuc_sonlu(2.0 * total_height / speed, "asansor seyahat suresi")
-    door_cycle_time = sonuc_sonlu(stops * door_time, "kapi cevrim suresi")
-    return sonuc_sonlu(travel_time + door_cycle_time, "asansor sefer suresi")
+            raise ValueError("durak sayısı 1 ile kat sayısı arasinda olmalı")
+    travel_time = sonuc_sonlu(2.0 * total_height / speed, "asansör seyahat süresi")
+    door_cycle_time = sonuc_sonlu(stops * door_time, "kapı çevrim süresi")
+    return sonuc_sonlu(travel_time + door_cycle_time, "asansör sefer süresi")
 
 
 def tasiyabilirlik(
@@ -104,10 +104,10 @@ def tasiyabilirlik(
     """Beş dakikalık yukarı yönlü taşıma kapasitesi ön tahmini (kişi/5 dk).
 
     C_h = 300*P_calc/RTT bağıntısı ISO 8100-32:2020 Madde 7, Formül (8)
-    ile uyumludur. Bu fonksiyon P_calc değerini kabin_kisi*doluluk olarak
+    ile uyumludur. Bu fonksiyon P_calc değerini kabin_kişi*doluluk olarak
     tahmin eder. Varsayılan 0,70 doluluk evrensel bir standart değeri değil,
     değiştirilebilir bir tasarım kabulüdür. RTT'nin doğru trafik modeliyle
-    hesaplanması gerekir; bu modüldeki sefer_suresi() çıktısı yalnızca kaba
+    hesaplanması gerekir; bu modüldeki sefer_süresi() çıktısı yalnızca kaba
     ön tahmindir. Karma trafik ve karmaşık sistemler için uygun trafik
     analizi/simülasyonu gerekir.
     """
@@ -115,9 +115,9 @@ def tasiyabilirlik(
     round_trip_time = pozitif(sefer_sure_s, "sefer_sure_s")
     occupancy = sonlu_sayi(doluluk, "doluluk")
     if not (0 < occupancy <= 1.0):
-        raise ValueError("doluluk (0,1] araliginda olmali")
+        raise ValueError("doluluk (0,1] aralığında olmalı")
     transported_passengers = sonuc_sonlu(passengers * occupancy, "hesaplanan yolcu")
     return sonuc_sonlu(
         transported_passengers * 300.0 / round_trip_time,
-        "bes dakikalik asansor tasima kapasitesi",
+        "bes dakikalik asansör taşıma kapasitesi",
     )
