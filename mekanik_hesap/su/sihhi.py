@@ -36,7 +36,7 @@ def cihaz_toplam_debi(cihazlar: list[tuple[str, int | float]]) -> float:
         try:
             ad, adet = kalem
         except (TypeError, ValueError) as exc:
-            raise ValueError(f"{sira}. cihaz (ad, adet) ikilisi olmali") from exc
+            raise ValueError(f"{sira}. cihaz (ad, adet) ikilisi olmalı") from exc
         isim = str(ad)
         if isim not in CIHAZ_DEBI:
             raise ValueError(f"bilinmeyen cihaz: {ad!r}")
@@ -50,7 +50,7 @@ def cihaz_toplam_debi(cihazlar: list[tuple[str, int | float]]) -> float:
 
 
 def temiz_su_boru_capi(debi_ls: int | float, hiz_ms: float = 1.5) -> float:
-    """Temiz su boru capi, mm; bir ust standart capa yuvarlanir.
+    """Temiz su boru çapı, mm; bir üst standart çapa yuvarlanır.
 
     Q = A*v bagintisi. Hiz siniri DIN 1988 esasli pratik
     (dağıtımda ~1.0-2.0 m/s); seçim projeye aittir [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056].
@@ -59,12 +59,12 @@ def temiz_su_boru_capi(debi_ls: int | float, hiz_ms: float = 1.5) -> float:
     hiz = pozitif(hiz_ms, "hiz_ms")
     cap_gerekli = sonuc_sonlu(
         math.sqrt(4.0 * (debi / 1000.0) / math.pi / hiz) * 1000.0,
-        "temiz su boru capi",
+        "temiz su boru çapı",
     )
     for cap in _STANDART_CAP:
         if cap >= cap_gerekli:
             return float(cap)
-    return sonuc_sonlu(math.ceil(cap_gerekli), "temiz su boru capi")
+    return sonuc_sonlu(math.ceil(cap_gerekli), "temiz su boru çapı")
 
 
 def hidrofor(
@@ -129,7 +129,7 @@ def yag_tutucu(debi_ls: int | float, bekleme_dk: float = 3.0) -> float:
     """Yag tutucu hacmi, L. V = Q*t (bekleme süresi pratik)."""
     debi = pozitif(debi_ls, "debi_ls")
     bekleme = pozitif(bekleme_dk, "bekleme_dk")
-    return sonuc_sonlu(debi * bekleme * 60.0, "yag tutucu hacmi")
+    return sonuc_sonlu(debi * bekleme * 60.0, "yağ tutucu hacmi")
 
 
 def fosseptik(kisi: int | float, gun: float = 1.0, kisi_basi_l: float = 120.0) -> float:
@@ -146,14 +146,14 @@ def fosseptik(kisi: int | float, gun: float = 1.0, kisi_basi_l: float = 120.0) -
 def dalgic_pompa(
     debi_m3h: int | float, yukseklik_m: int | float, verim: float = 0.6
 ) -> float:
-    """Pis su dalgic pompa mil gucu, kW. P = rho*g*Q*H/eta."""
+    """Pis su dalgıç pompa mil gücü, kW. P = rho*g*Q*H/eta."""
     q = pozitif(debi_m3h, "debi_m3h")
     h = pozitif(yukseklik_m, "yukseklik_m")
     eta = sonlu_sayi(verim, "verim")
     if not (0 < eta <= 1.0):
-        raise ValueError("verim (0,1] araliginda olmali")
+        raise ValueError("verim (0,1] aralığında olmalı")
     result = 1000.0 * 9.81 * (q / 3600.0) * h / eta / 1000.0
-    return sonuc_sonlu(result, "dalgic pompa gucu")
+    return sonuc_sonlu(result, "dalgıç pompa gücü")
 
 
 def sicak_su_sirkulasyon(q_kayip_kw: int | float, dt_k: float = 5.0) -> float:
@@ -170,7 +170,7 @@ def boyler(
     t_sicak: float = 60.0,
     isitma_saati: float = 2.0,
 ) -> tuple[float, float]:
-    """Boyler: (hacim_L, isitici_kW). Hacim kisi basina pratik;
+    """Boyler: (hacim_L, isitici_kW). Hacim kişi başına pratik;
     güç Q = m*c*dT/t.
     """
     n = pozitif_tam_sayi(kisi, "kisi")
@@ -182,7 +182,7 @@ def boyler(
     if delta_t <= 0:
         raise ValueError("sıcak su sicakligi soguk su sicakligindan buyuk olmali")
     volume = sonuc_sonlu(n * per_person, "boyler hacmi")
-    power = sonuc_sonlu(volume * 1.161 * delta_t / 1000.0 / duration, "boyler gucu")
+    power = sonuc_sonlu(volume * 1.161 * delta_t / 1000.0 / duration, "boyler gücü")
     return volume, power
 
 
@@ -193,7 +193,7 @@ def yumusatma(
     calisma_saat: float = 8.0,
     recine_kapasite_m3fr: float = 50.0,
 ) -> float:
-    """Su yumuşatma: gunluk tuz yukune göre recine hacmi, L.
+    """Su yumuşatma: gunluk tuz yukune göre reçine hacmi, L.
 
     Yuzeyel hesap: tutulan sertlik = Q*t*(gin-gout); recine_L =
     tutulan / kapasite * 1000. Katalog değerleri pratik
@@ -206,9 +206,9 @@ def yumusatma(
     capacity = pozitif(recine_kapasite_m3fr, "recine_kapasite_m3fr")
     delta_hardness = incoming - outgoing
     if delta_hardness <= 0:
-        raise ValueError("giris sertligi cikis sertliginden buyuk olmali")
+        raise ValueError("giriş sertliği çıkış sertliğinden büyük olmalı")
     retained = sonuc_sonlu(q * duration * delta_hardness, "tutulan sertlik yükü")
-    return sonuc_sonlu(retained / capacity * 1000.0, "recine hacmi")
+    return sonuc_sonlu(retained / capacity * 1000.0, "reçine hacmi")
 
 
 def basinc_dusurucu_kademe(
@@ -217,12 +217,12 @@ def basinc_dusurucu_kademe(
     kademe_oran: float = 2.5,
 ) -> int:
     """Basınç dusurucu kademe sayısı. Tek kademe orani sinirli
-    pratik kabul [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056]; donus int kademe."""
+    pratik kabul [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056]; dönüş int kademe."""
     p_in = pozitif(p_giris_bar, "p_giris_bar")
     p_out = pozitif(p_cikis_bar, "p_cikis_bar")
     ratio = sonlu_sayi(kademe_oran, "kademe_oran")
     if ratio <= 1.0:
-        raise ValueError("kademe_oran 1'den buyuk olmali")
+        raise ValueError("kademe_oran 1'den büyük olmalı")
     if p_out >= p_in:
         return 1
     pressure_ratio = sonuc_sonlu(p_in / p_out, "basınç orani")
