@@ -448,8 +448,9 @@ def test_medikal_debiler():
     assert adet == 7
     near(med.vakum_kapasitesi(10, 40.0, 0.3), 120.0)
     near(med.medikal_hava_debisi(10, 50.0, 0.3), 150.0)
-    d = math.sqrt(4 * (60 / 1000 / 60) / math.pi / 8.0) * 1000
-    near(med.medikal_boru_capi(60.0, 8.0), d)
+    # Bağımsız sayısal referans: 60 L/dk = 0,001 m³/s, v=8 m/s.
+    # d = sqrt(4Q/(pi*v)) = 12,6156626101 mm.
+    near(med.medikal_boru_capi(60.0, 8.0), 12.6156626101)
     assert med.zon_vana(45, 20) == (45, 3)
 
 
