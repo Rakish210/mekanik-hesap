@@ -42,7 +42,7 @@ def colebrook(
     tol: float = 1e-8,
     max_iter: int = 50,
 ) -> float:
-    """Colebrook-White cozumu (Haaland baslangicli iterasyon).
+    """Colebrook-White çözümü (Haaland başlangıçlı iterasyon).
 
     Re < 2300 icin laminer bağıntı (64/Re) doner.
     """
@@ -62,4 +62,4 @@ def colebrook(
         if abs(f_new - f) < tol:
             return f_new
         f = f_new
-    raise RuntimeError("Colebrook iterasyonu max_iter icinde yakinsamadi")
+    raise RuntimeError("Colebrook iterasyonu max_iter içinde yakınsamadı")
