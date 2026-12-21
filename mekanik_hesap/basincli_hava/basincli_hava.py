@@ -170,6 +170,8 @@ def basinc_kaybi(
     except (OverflowError, ZeroDivisionError) as exc:
         raise ValueError("akış parametresi sayısal aralığı aştı") from exc
     flow_parameter = sonuc_sonlu(flow_parameter_raw, "akış parametresi")
+    if flow_parameter <= 0:
+        raise ValueError("akış parametresi sayısal hassasiyet aralığında sıfıra düştü")
 
     # With x=ln(p1/p2), the complete isothermal equation becomes:
     # flow_parameter = (1-exp(-2*x)) / (f*L/D + 2*x).
@@ -218,10 +220,13 @@ def basinc_kaybi(
     outlet_pressure = sonuc_sonlu(
         inlet_pressure * math.exp(-x_out), "cikis mutlak basinci"
     )
-    return sonuc_sonlu(
+    pressure_drop_bar = sonuc_sonlu(
         (inlet_pressure - outlet_pressure) / 100000.0,
         "basinc kaybi",
     )
+    if pressure_drop_bar <= 0:
+        raise ValueError("basınç kaybı sayısal hassasiyet aralığında sıfıra düştü")
+    return pressure_drop_bar
 
 
 def kurutucu_secimi(debi_nm3h: float, artirim: float = 0.15) -> float:
