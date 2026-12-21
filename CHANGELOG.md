@@ -1,77 +1,77 @@
-# Changelog
+# Değişiklik günlüğü
 
-## Unreleased
+## Henüz yayımlanmamış
 
-- Yol haritasi adim 8b: gaz basinc kaybi cikis basinci pozitif kalmazsa ValueError verir (onceden imkansiz sonuc donuyordu); yaklasimin hatasi mean-yogunluk cozumune gore olculdu (%0,05-0,35). `fan_guc_duzeyi` birimi belgelendi (m3/h ve m3/s esdegeri). Dogrulama belgelerindeki sayilar ve yollar 86 benzersiz fonksiyona gore duzeltildi; fiziksel invaryant testleri eklendi.
-- Yol haritasi adim 8a: 86 kayitli fonksiyon icin elle turetilmis formul referans testleri (`tests/test_matematik_referans.py`) ve `docs/MATEMATIK-DOGRULAMA.md`. Fiziksel kontroller (Colebrook, su ozellikleri, doyma basinci, mesafe) bagimsiz olarak yapildi; kodda formul hatasi bulunmadi. Katsayi/tablo kaynak teyidi acik birakildi.
-- Standart erisim kaydi `docs/STANDART-ERISIM.md`: TBDY 2018 Tablo 6.2 (20/20 satir) kopya metinle birebir eslesti; ASHRAE 62.1-2025 Addendum a etkisiz (kodda kullanilmayan supermarket satiri); ucretli/erisilemeyen standartlar acikca listelendi. Standart teyidi yapilmadi.
-- Yol haritasi adim 7e: dil politikasi `docs/DIL.md` ile tanimlandi (public API ASCII Turkce adlar; hata mesajlari ve docstring'ler Turkce). Kullanim ornekleri `docs/kullanim.md` icinde; `tests/test_kullanim_belgeleri.py` ornekleri doctest ile calistirir. `mkdocs.yml` ve `README.md` bu sayfalara baglandi.
-- Yol haritasi adim 7d: sabit tablolar koddan `mekanik_hesap/veri/*.json` dosyalarina tasindi (`NC_HEDEF`, `ASKI_MESAFE`, `TBDY_TABLO_6_2`, `_TRAFO`, `_KESIT_AKIM`, `_ANMA`, `CIHAZ_DEBI`, `_RHO`, `YAKIT_KATSAYI`, `FAKTOR_METAVERISI`, `SEHIR_KOORD`, `SINIF_KATSAYI`). Yukleyici `mekanik_hesap/_veri.py`; degerler tipleri dahil birebir ayni (dogrulandi). `units.py` donusum sabitleri kodda kaldi. `veri/*.json` paket verisi olarak wheel'e eklendi.
-- Yol haritasi adim 7c: `elektrik/__init__.py` (703 satir) konu bazli alt modullere bolundu: `kablo.py`, `koruma.py`, `guc.py`. Tum 27 public fonksiyon `mekanik_hesap.elektrik` altindan hala erisilebilir; davranis degismedi. Birim taban dosya yollari guncellendi (29 kayit tasindi, yeni ihlal yok).
+- Yol haritası adım 8b: Gaz basınç kaybı hesabı, çıkış basıncı pozitif kalmazsa ValueError verir (önceden imkânsız sonuç dönüyordu); yaklaşımın hatası ortalama yoğunluk çözümüne göre ölçüldü (%0,05-0,35). `fan_guc_duzeyi` birimi belgelendi (m3/h ve m3/s eşdeğeri). Doğrulama belgelerindeki sayılar ve yollar 86 benzersiz fonksiyona göre düzeltildi; fiziksel değişmezlik testleri eklendi.
+- Yol haritası adım 8a: 86 kayıtlı fonksiyon için elle türetilmiş formül referans testleri (`tests/test_matematik_referans.py`) ve `docs/MATEMATIK-DOGRULAMA.md`. Fiziksel kontroller (Colebrook, su özellikleri, doyma basıncı, mesafe) bağımsız olarak yapıldı; kodda formül hatası bulunmadı. Katsayı/tablo kaynak teyidi açık bırakıldı.
+- Standart erişim kaydı `docs/STANDART-ERISIM.md`: TBDY 2018 Tablo 6.2 (20/20 satır) kopya metinle birebir eşleşti; ASHRAE 62.1-2025 Addendum a etkisiz (kodda kullanılmayan süpermarket satırı); ücretli/erişilemeyen standartlar açıkça listelendi. Standart teyidi yapılmadı.
+- Yol haritası adım 7e: Dil politikası `docs/DIL.md` ile tanımlandı (public API için ASCII Türkçe adlar; hata mesajları ve docstring'ler Türkçe). Kullanım örnekleri `docs/kullanim.md` içinde; `tests/test_kullanim_belgeleri.py` örnekleri doctest ile çalıştırır. `mkdocs.yml` ve `README.md` bu sayfalara bağlandı.
+- Yol haritası adım 7d: Sabit tablolar koddan `mekanik_hesap/veri/*.json` dosyalarına taşındı (`NC_HEDEF`, `ASKI_MESAFE`, `TBDY_TABLO_6_2`, `_TRAFO`, `_KESIT_AKIM`, `_ANMA`, `CIHAZ_DEBI`, `_RHO`, `YAKIT_KATSAYI`, `FAKTOR_METAVERISI`, `SEHIR_KOORD`, `SINIF_KATSAYI`). Yükleyici `mekanik_hesap/_veri.py`; değerler, tipleri dâhil, birebir aynı (doğrulandı). `units.py` dönüşüm sabitleri kodda kaldı. `veri/*.json` paket verisi olarak wheel'e eklendi.
+- Yol haritası adım 7c: `elektrik/__init__.py` (703 satır) konu bazlı alt modüllere bölündü: `kablo.py`, `koruma.py`, `guc.py`. Tüm 27 public fonksiyon `mekanik_hesap.elektrik` altından hâlâ erişilebilir; davranış değişmedi. Birim taban dosya yolları güncellendi (29 kayıt taşındı, yeni ihlal yok).
 
-- Yol haritasi adim 7b: `mekanik_hesap.gas` kullanimdan kaldirildi. Paket artik `gas`'i yuklemez (`mekanik_hesap.gas` alani ve `__all__` girdisi kaldirildi); `import mekanik_hesap.gas` DeprecationWarning uretir ve 0.3'te silinecektir. Kullanim `mekanik_hesap.gaz` olmalidir.
+- Yol haritası adım 7b: `mekanik_hesap.gas` kullanımdan kaldırıldı. Paket artık `gas`'i yüklemez (`mekanik_hesap.gas` alanı ve `__all__` girdisi kaldırıldı); `import mekanik_hesap.gas` DeprecationWarning üretir ve 0.3'te silinecektir. Kullanım `mekanik_hesap.gaz` olmalıdır.
 
-- Yol haritasi adim 7a: ruff kural seti `E, F, W, B, I, SIM, UP` olarak genisletildi; ihlaller duzeltildi (yuzde-bicimleme f-string'e, kullanilmayan importlar kaldirildi). Mesajlar degismedi.
+- Yol haritası adım 7a: Ruff kural seti `E, F, W, B, I, SIM, UP` olarak genişletildi; ihlaller düzeltildi (yüzde biçimleme f-string'e, kullanılmayan importlar kaldırıldı). Mesajlar değişmedi.
 
-- Kapsam (yarim kalan): hvac/isitma, ek/lejyonella, su/sihhi, water icin formul ve dogrulama testleri (tests/test_kalan_kapsam.py). Bu dort modul %91-99 kapsama ulasti; toplam kapsam %94.
-- Yarim kalan isaret tutarlilastirildi: can ve saglik guvenligiyle ilgili asansor, basincli hava, baca cekisi, lejyonella, havuz, sihhi tesisat ve duman kontrolu iceren hvac/havalandirma modulleri de `DOGRULAMA_DURUMU = "dogrulanmamis"` ile isaretlendi (toplam 13 modul).
+- Kapsam (yarım kalan): hvac/isitma, ek/lejyonella, su/sihhi, water için formül ve doğrulama testleri (`tests/test_kalan_kapsam.py`). Bu dört modül %91-99 kapsama ulaştı; toplam kapsam %94.
+- Yarım kalan işaret tutarlılaştırıldı: can ve sağlık güvenliğiyle ilgili asansör, basınçlı hava, baca çekişi, lejyonella, havuz, sıhhi tesisat ve duman kontrolü içeren hvac/havalandırma modülleri de `DOGRULAMA_DURUMU = "dogrulanmamis"` ile işaretlendi (toplam 13 modül).
 
-- Kapsam: `hvac/havalandirma` (%75 -> %95), `hvac/iklimlendirme` (%74 -> %90), `elektrik` (%81 -> %88) icin formul ve dogrulama dallari testleri eklendi (tests/test_hvac_kapsam.py, tests/test_elektrik_kapsam.py). Toplam kapsam %92.
-- Modul bazli coverage esigi %70'ten %80'e yukseltildi (en dusuk modul artik %83).
+- Kapsam: `hvac/havalandirma` (%75 -> %95), `hvac/iklimlendirme` (%74 -> %90), `elektrik` (%81 -> %88) için formül ve doğrulama dalları testleri eklendi (`tests/test_hvac_kapsam.py`, `tests/test_elektrik_kapsam.py`). Toplam kapsam %92.
+- Modül bazlı coverage eşiği %70'ten %80'e yükseltildi (en düşük modül artık %83).
 
 ## 0.2.0
 
-- Surum numarasi 1.0.0'dan 0.2.0'a cekildi: `1.0.0` kararli API ve dogrulanmis hesap garantisi ima ederdi; 88 fonksiyonun 0'i standart maddesiyle teyitli degil (bkz. docs/DURUM.md). Onceki 1.0.0 etiketi yayimlanmamis bir paket surumuydu ve geriye donuk olarak degistirilmedi.
-- `py.typed` isaretcisi eklendi; tip bilgisi kullanicilara iletilir.
-- Dokumantasyon: `mkdocs.yml` ile API referansi (mkdocstrings); CI'da `mkdocs build --strict`.
+- Sürüm numarası 1.0.0'dan 0.2.0'a çekildi: `1.0.0` kararlı API ve doğrulanmış hesap garantisi ima ederdi; 88 fonksiyonun 0'ı standart maddesiyle teyitli değil (bkz. `docs/DURUM.md`). Önceki 1.0.0 etiketi yayımlanmamış bir paket sürümüydü ve geriye dönük olarak değiştirilmedi.
+- `py.typed` işaretçisi eklendi; tip bilgisi kullanıcılara iletilir.
+- Dokümantasyon: `mkdocs.yml` ile API referansı (mkdocstrings); CI'da `mkdocs build --strict`.
 - `CONTRIBUTING.md` ve `SECURITY.md` eklendi.
-- `.github/workflows/release.yml`: `vX.Y.Z` etiketiyle surum dogrulamasi, kontroller, dagitim denetimi (`twine check`) ve GitHub release olusturma. PyPI yayimi bilincli olarak kapsam disinda birakildi.
-- `.gitignore` uretilen artefaktlari (coverage, dist, cache, site) kapsar.
-- Adim 1-5 (yol haritasi) ve yapilmayan P2 maddeleri tamamlandi.
+- `.github/workflows/release.yml`: `vX.Y.Z` etiketiyle sürüm doğrulaması, kontroller, dağıtım denetimi (`twine check`) ve GitHub release oluşturma. PyPI yayımı bilinçli olarak kapsam dışında bırakıldı.
+- `.gitignore` üretilen artefaktları (coverage, dist, cache, site) kapsar.
+- Adım 1-5 (yol haritası) ve yapılmayan P2 maddeleri tamamlandı.
 
-## Unreleased
+## Henüz yayımlanmamış
 
-- Yol haritasi adim 5: birim sistemi karari `docs/BIRIM-SISTEMI.md` ile kaydedildi (sonek konvansiyonu; pint reddedildi). `scripts/birim_denetimi.py` yeni birim soneksiz public parametreleri CI'da reddeder; eski ~230 kayit `docs/birim-taban.txt` ile dondurulmustur.
+- Yol haritası adım 5: Birim sistemi kararı `docs/BIRIM-SISTEMI.md` ile kaydedildi (sonek uzlaşımı; pint reddedildi). `scripts/birim_denetimi.py` yeni, birim soneki olmayan public parametreleri CI'da reddeder; eski yaklaşık 230 kayıt `docs/birim-taban.txt` ile dondurulmuştur.
 
-- Yol haritasi adim 4: dokumanlar `docs/` altina tasindi (KATALOG, STANDART-TEYIT, IZLENEBILIRLIK-MATRISI, *-INCELEME). Tum referanslar guncellendi.
-- `docs/DURUM.md` `scripts/durum_raporu.py` ile katalog, fonksiyon ve isaretli modul sayilarindan uretilir; katalog basligindaki sayilar madde sayisiyla dogrulanir. README'deki elle yazilmis sayilar kaldirildi (eski '211 fonksiyon' tahmini yerine olculen 213). CI `--check` ile guncelligi denetler.
+- Yol haritası adım 4: Dokümanlar `docs/` altına taşındı (KATALOG, STANDART-TEYIT, IZLENEBILIRLIK-MATRISI, *-INCELEME). Tüm referanslar güncellendi.
+- `docs/DURUM.md` `scripts/durum_raporu.py` ile katalog, fonksiyon ve işaretli modül sayılarından üretilir; katalog başlığındaki sayılar madde sayısıyla doğrulanır. README'deki elle yazılmış sayılar kaldırıldı (eski '211 fonksiyon' tahmini yerine ölçülen 213). CI `--check` ile güncelliği denetler.
 
-- Yol haritasi adim 3: dogrulama yardimcilari `mekanik_hesap/_dogrulama.py` icinde toplandi (sonlu_sayi, pozitif, negatif_olmayan, tam_sayi, pozitif_tam_sayi, sonuc_sonlu, sonuc_kontrol). yangin ve elektrik modullerindeki kopyalar kaldirildi; davranis korundu.
-- `hvac.isitma.isi_kaybi_mahal` artik sonluluk ve negatiflik kontrolu yapiyor (daha once NaN/negatif girdiyi sessizce kabul ediyordu).
-- Yol haritasi adim 3 (tamamlama): tum satir ici `math.isfinite` kontrolleri (14 modul, 64 yer) `_dogrulama.sonlu_hepsi` cagrisina tasindi. Mesajlar ilgili hesap baglamina gore korunmustur; hata tipi ValueError olarak kalmistir.
-- `ek/yakit_tuketim.py` icindeki kullanilmayan type-ignore yorumu kaldirildi.
+- Yol haritası adım 3: Doğrulama yardımcıları `mekanik_hesap/_dogrulama.py` içinde toplandı (`sonlu_sayi`, `pozitif`, `negatif_olmayan`, `tam_sayi`, `pozitif_tam_sayi`, `sonuc_sonlu`, `sonuc_kontrol`). yangın ve elektrik modüllerindeki kopyalar kaldırıldı; davranış korundu.
+- `hvac.isitma.isi_kaybi_mahal` artık sonluluk ve negatiflik kontrolü yapıyor (daha önce NaN/negatif girdiyi sessizce kabul ediyordu).
+- Yol haritası adım 3 (tamamlama): Tüm satır içi `math.isfinite` kontrolleri (14 modül, 64 yer) `_dogrulama.sonlu_hepsi` çağrısına taşındı. Mesajlar ilgili hesap bağlamına göre korunmuştur; hata tipi ValueError olarak kalmıştır.
+- `ek/yakit_tuketim.py` içindeki kullanılmayan type-ignore yorumu kaldırıldı.
 
-- Yol haritasi adim 1 (P0):
-  - Guvenlik-kritik modullere (yangin, medikal, elektrik, temiz_oda, ek/sismik_aski, gaz) `DOGRULAMA_DURUMU = "dogrulanmamis"` isareti eklendi.
-  - Dogalgaz hiz katsayisi (`gaz.hbk_hiz`, `boru_capi`) fiziksel turetmeyle hesaplanir hale getirildi: V = K0*(p_ref/P)*(T_gaz/T_ref)*Q/D^2. Varsayilan (p_ref=1,01325 bar, T_ref=0 C, T_gaz=15 C) muhafazakar 378,04 katsayisini verir; onceki davranis korunur. Q 15 C referansliysa `t_ref_c=15` (katsayi 358,36) kullanilir. Karar: hiz sinir kontrolunde muhafazakar taraf secildi.
-  - Varsayilan tasarim degerleri (ornek: yangin C_CELIK=120, jokey orani %1) API'yi bozmamak icin korundu; kullanimda RuntimeWarning uyarisi zaten verilir.
-  - `hvac/isitma.py` icindeki `_SU_OMZGUL_ISI` birim yorumu duzeltildi (kWh/m3K).
+- Yol haritası adım 1 (P0):
+  - Güvenlik açısından kritik modüllere (yangın, medikal, elektrik, temiz_oda, ek/sismik_aski, gaz) `DOGRULAMA_DURUMU = "dogrulanmamis"` işareti eklendi.
+  - Doğalgaz hız katsayısı (`gaz.hbk_hiz`, `boru_capi`) fiziksel türetmeyle hesaplanır hâle getirildi: V = K0*(p_ref/P)*(T_gaz/T_ref)*Q/D^2. Varsayılan (p_ref=1,01325 bar, T_ref=0 °C, T_gaz=15 °C) muhafazakâr 378,04 katsayısını verir; önceki davranış korunur. Q 15 °C referanslıysa `t_ref_c=15` (katsayı 358,36) kullanılır. Karar: hız sınırı kontrolünde muhafazakâr taraf seçildi.
+  - Varsayılan tasarım değerleri (örnek: yangın C_CELIK=120, jokey oranı %1) API'yi bozmamak için korundu; kullanımda RuntimeWarning uyarısı zaten verilir.
+  - `hvac/isitma.py` içindeki `_SU_OMZGUL_ISI` birim yorumu düzeltildi (kWh/m3K).
 
-- CI'a Ruff lint, %85 branch coverage esigi ve source/wheel paket derleme kontrolleri eklendi.
-- Geliştirme bagimliliklari ve test komutlari README/pyproject.toml ile eslestirildi.
-- README'deki dogalgaz modulu tanimi, standart teyit durumunu abartmayacak sekilde duzeltildi.
+- CI'ye Ruff lint, %85 branch coverage eşiği ve source/wheel paket derleme kontrolleri eklendi.
+- Geliştirme bağımlılıkları ve test komutları README/pyproject.toml ile eşleştirildi.
+- README'deki doğalgaz modülü tanımı, standart teyit durumunu abartmayacak şekilde düzeltildi.
 
-- Yagmur suyu boru capi tablosu ust siniri asildiginda varsayilan DN 250 sonucu
-  uretmek yerine acik hata verir; tablo siniri testlerle guvenceye alindi.
-- Colebrook/Reynolds fonksiyonlarinda gecersiz fiziksel girdiler ve sonlu olmayan
-  sayilar reddedilir; iterasyon siniri asildiginda yakinsamama hatasi bildirilir.
-- Dogalgaz hizi ve basin kaybi hesaplarinda basinc, puruzluluk ve yerel kayip
-  katsayilarinin dogrulamasi sikilastirildi.
-- Baca cekisi hesabina mutlak sicaklik ve sonlu giris kontrolleri eklendi.
-- README, katalog durumu ve standart teyit belgesi muhendislik kullanim sinirlarini
-  daha acik ifade edecek sekilde guncellendi.
+- Yağmur suyu boru çapı tablosu üst sınırı aşıldığında varsayılan DN 250 sonucu
+  üretmek yerine açık hata verir; tablo sınırı testlerle güvenceye alındı.
+- Colebrook/Reynolds fonksiyonlarında geçersiz fiziksel girdiler ve sonlu olmayan
+  sayılar reddedilir; iterasyon sınırı aşıldığında yakınsamama hatası bildirilir.
+- Doğalgaz hızı ve basınç kaybı hesaplarında basınç, pürüzlülük ve yerel kayıp
+  katsayılarının doğrulaması sıkılaştırıldı.
+- Baca çekişi hesabına mutlak sıcaklık ve sonlu giriş kontrolleri eklendi.
+- README, katalog durumu ve standart teyit belgesi mühendislik kullanım sınırlarını
+  daha açık ifade edecek şekilde güncellendi.
 
 ## 1.0.0
 
-- gas/gaz modulleri birlestirildi: tek kaynak `mekanik_hesap/gaz/`.
+- gas/gaz modülleri birleştirildi: tek kaynak `mekanik_hesap/gaz/`.
   `mekanik_hesap.gas` geriye uyumluluk shim olarak korundu.
-- KATALOG.md: Dogalgaz satiri tek modul olarak guncellendi.
-- README.md: Ilk kanitli modul referansi `gaz/` olarak duzeltildi.
-- CI/CD: GitHub Actions test workflow eklendi (.github/workflows/tests.yml).
-- Versiyon 0.1.0 -> 1.0.0.
+- KATALOG.md: Doğalgaz satırı tek modül olarak güncellendi.
+- README.md: İlk kanıtlı modül referansı `gaz/` olarak düzeltildi.
+- CI/CD: GitHub Actions test workflow eklendi (`.github/workflows/tests.yml`).
+- Sürüm 0.1.0 -> 1.0.0.
 
 ## 0.1.0
 
 - 126 hesap, 15 kategori (`KATALOG.md`).
-- 196 test (`tests/`, `unittest discover` ile yesil).
-- Paket dagitimi: `pyproject.toml` (setuptools), `pip install -e .`.
+- 196 test (`tests/`, `unittest discover` ile başarılı).
+- Paket dağıtımı: `pyproject.toml` (setuptools), `pip install -e .`.
