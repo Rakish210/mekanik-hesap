@@ -17,7 +17,8 @@ Kural: Ücretli ya da erişilemeyen metinler "doğrulandı" olarak işaretlenmez
 | ISO 14644-1/2/4 (temiz oda) | Yalnızca katalog metaverisi | ISO 14644-1:2015, ISO 14644-2:2015, ISO 14644-4:2022 | Tam metinler okunmadı; sınıflandırma, izleme ve tasarım kapsamları birbirinin yerine kullanılamaz. |
 | NFPA 13 (sprinkler) | Belirsiz | — | Eski "free access" programı arşivlenmiş; güncel ücretsiz okuma durumu doğrulanamadı. |
 | IEC 60364-5-52:2009+A1:2024, IEC 60364-5-54:2011+A1:2021, IEC 62305 serisi, ISO 8100-1:2026, ISO 8100-32:2020, ASHRAE 62.1-2025, HTM 02-01:2026 ve diğer IEC/EN/ISO/DIN kaynakları | Kısmi/katalog metaverisi | İlgili resmî yayıncı kataloglarında baskı/yıl bilgileri | Tam normatif metinler bu kontrolde okunmadı; ilgili fonksiyon/madde eşleştirmesi ayrıca yapılmalıdır. |
-| Binalarda Enerji Performansı Yönetmeliği, Binaların Yangından Korunması Hakkında Yönetmelik | Ücretsiz (Mevzuat) | Konsolide metin kontrol edilmedi | Erişilebilir; sonraki adımda kontrol edilebilir. |
+| Binalarda Enerji Performansı Yönetmeliği | Ücretsiz (Mevzuat) | Bu kontrolde konsolide metin maddeleri incelenmedi | Erişilebilir; ayrı kontrol bekliyor. |
+| Binaların Yangından Korunması Hakkında Yönetmelik (BYKHY) | Ücretsiz, resmî Mevzuat Bilgi Sistemi konsolide metni | Madde 90–98; özellikle 92(3),(7), 93(1)-(2), 94(5)-(6), 95(2),(5), 96(5), 98 | Hidrant/depo/dolap/pompa/sprinkler hükümleri okundu; ilgili ön hesapların kapsam sınırları ve eksik kontroller kayda geçirildi. |
 
 ## Ayrıntılar
 
@@ -51,6 +52,20 @@ Kural: Ücretli ya da erişilemeyen metinler "doğrulandı" olarak işaretlenmez
 
 - BSI katalog kaydında BS EN 12845:2015+A2:2026, 30.09.2026 yayım tarihiyle güncel Birleşik Krallık baskısı olarak listelenir. Tam metin ücretlidir ve burada okunmadı. Bu kayıt Türkiye'deki TS EN baskısının aynı değişiklikleri içerdiğini kanıtlamaz. `mekanik_hesap/yangin/__init__.py` içindeki sprinkler debisi bağıntısı K√p formunda ön hesaptır; başlık yerleşimi, tehlike sınıfı, tasarım alanı/yoğunluk, en elverişsiz hidrolik ağ, boru ve pompa hesabı ayrı doğrulanmalıdır.
 
+### Binaların Yangından Korunması Hakkında Yönetmelik (BYKHY)
+
+- **Birincil kaynak:** Mevzuat Bilgi Sistemi'ndeki [resmî konsolide yönetmelik metni](https://mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatNo=200712937&MevzuatTertip=5&MevzuatTur=21). Kontrol edilen hükümler Madde 90–98'dir; sayfa yürürlükteki konsolide metni gösterir.
+- **Madde 90:** Sabit söndürme sistemleri ilgili mevzuat/standartlara göre tasarlanmalı, tesis edilmeli ve işletilmeli; yetkili merci tarafından kontrol edilip onaylanmalıdır.
+- **Madde 92(3):** Depo süreleri düşük/orta/yüksek tehlike sınıfları için sırasıyla 30/60/90 dakikadır. Madde 92(4)-(5), çoklu sulu söndürme sistemlerinde hidrolik hesap veya Ek-8 tablolarıyla toplam debi/süre ilişkisinin kullanılmasını öngörür.
+- **Madde 92(7):** Yalnız çevre hidrant sistemi varsa en az 1900 L/dk debi 90 dakika sağlanmalıdır. Madde 7(12) kapsamındaki alanlarda dış hidrant sistemi için en az 5700 L/dk debi 60 dakika depolanmalıdır.
+- **Madde 93(1)-(2):** Yangın pompalarında kapalı vana yüksekliği, %150 debi noktasındaki basma yüksekliği ve %130 anma debisi koşulları; pompa yedekliliği ile ilgili hükümler bulunur. Bu koşullar bir tek debi/basınç sayısı ile doğrulanamaz.
+- **Madde 94(5)-(6):** İtfaiye su alma ağzı olmayan, yarı-sert yuvarlak hortumlu dolap senaryosunda 100 L/dk ve 400 kPa; yassı hortumlu dolap senaryosunda 400 L/dk ve en az 400 kPa tasarım koşulları bulunur. Hortum sınıfı, personel ve sistem düzeni önemlidir.
+- **Madde 95(2),(5):** Hidrant tasarım debisi en az 1900 L/dk ve çıkış basıncı 700 kPa'dır; debi tehlike sınıfına göre artırılır. Ring olmayan hidrant su besleme hattında en düşük boru çapı 100 mm olmalı ve hidrolik hesapla belirlenmelidir.
+- **Madde 96(5):** Sprinkler tasarımı TS EN 12845'e göre yapılır. Düşük ve Orta Tehlike-1 alanlarında standart başlık en çok 21 m² alanı koruyacak şekilde yerleştirilebilir; bu sınır diğer tehlike sınıflarına otomatik genellenemez.
+- **Madde 98:** Köpüklü ve gazlı sabit söndürme sistemleri uygun, güncel, sertifikalı ve ilgili standartlara göre tasarlanmalıdır.
+
+**Bu kontrolden doğan kod değişikliği:** `hidrant_hatti`, tek-hat/ring olmayan ön hesap kapsamı için Madde 95(2),(5)'teki 1900 L/dk, 700 kPa ve 100 mm alt sınırlarını artık reddedici girdi kontrolleri olarak uygular. `su_deposu` genel Q×t hesabıdır; tehlike/sistem tipini otomatik seçmez ve 60 dakika varsayılanı uyarıyla kullanılır. Testler 1900×90 ve 5700×60 dakika örnek hacimlerini doğrular. Tam pompa eğrisi/yedekliliği, ring hidrolik ağı, sprinkler tasarımı, dolap hortum/basınç senaryoları ve gazlı/köpüklü ajan sistem tasarımı kapsam dışıdır.
+
 ### Ücretli ve erişilemeyen metinler
 
 Aşağıdakiler bu oturumda açılamadı veya ücretli bulundu. Bunların madde ve tablo teyidi için **proje sahibinin ya da yetkin bir mühendisin** standart nüshasına erişmesi gerekir:
@@ -76,6 +91,7 @@ Aşağıdakiler bu oturumda açılamadı veya ücretli bulundu. Bunların madde 
 - [Aile Bakanlığı TBDY sayfası](https://www.aile.gov.tr/eyhgm/mevzuat/ulusal-mevzuat/yonetmelikler/turkiye-bina-deprem-yonetmeligi/) (yalnızca 6 madde)
 - [Lexpera TBDY](https://www.lexpera.com.tr/mevzuat/yonetmelikler/turkiye-bina-deprem-yonetmeligi-1) (yalnızca 6 madde)
 - [AFAD – TBDY 2018 resmî PDF](https://www.afad.gov.tr/kurumlar/afad.gov.tr/2309/files/TBDY_2018.pdf) (Bölüm 6, basılı sayfa 103–107 incelendi)
+- [Mevzuat Bilgi Sistemi – BYKHY konsolide metin](https://mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatNo=200712937&MevzuatTertip=5&MevzuatTur=21) (Madde 90–98 incelendi)
 - [ASHRAE 62.1-2025 Addendum a](https://www.ashrae.org/file%20library/technical%20resources/standards%20and%20guidelines/standards%20addenda/62_1_2025_a_20260630.pdf)
 - [ISO 7396-1:2016](https://www.iso.org/standard/60061.html) · [ISO 7396-1:2027 yaşam döngüsü](https://www.iso.org/standard/87169.html) · [NHS England HTM 02-01 (19.08.2026)](https://www.england.nhs.uk/publication/health-technical-memorandum-02-01-medical-gas-pipeline-systems/)
 - [BS EN 12845:2015+A2:2026 (BSI)](https://knowledge.bsigroup.com/products/fixed-firefighting-systems-automatic-sprinkler-systems-design-installation-and-maintenance-4)
