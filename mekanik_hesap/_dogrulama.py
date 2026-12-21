@@ -1,6 +1,6 @@
 """Ortak girdi ve sonuç doğrulama yardimcilari.
 
-Tüm hesap modulleri girdilerini bu modul uzerinden dogrular. Hata tipi her
+Tüm hesap modulleri girdilerini bu modul uzerinden doğrular. Hata tipi her
 zaman ValueError'dir; mesajlar kullanıcı girdisinin adini icerir.
 
 - sonlu_hepsi: birden fazla değerin sonlu olup olmadığını bool döndürür.
@@ -9,8 +9,8 @@ zaman ValueError'dir; mesajlar kullanıcı girdisinin adini icerir.
 - negatif_olmayan: sonlu ve >= 0 olmalı.
 - tam_sayi: sonlu ve tam sayi olmalı; int döndürür.
 - pozitif_tam_sayi: tam sayi ve > 0 olmalı.
-- sonuç_sonlu: hesap sonucunu float olarak döndürür ve sonluluguna bakar.
-- sonuç_kontrol: tuple veya tekil sayısal sonucu degistirmeden dogrular.
+- sonuc_sonlu: hesap sonucunu float olarak döndürür ve sonluluğuna bakar.
+- sonuc_kontrol: tuple veya tekil sayısal sonucu degistirmeden doğrular.
 """
 
 from __future__ import annotations
@@ -21,12 +21,12 @@ from typing import Any, TypeVar
 _T = TypeVar("_T")
 
 
-def sonlu_hepsi(*degerler: Any) -> bool:
-    """Tüm degerler float'a dönüşüp sonluysa True; aksi halde False.
+def sonlu_hepsi(*değerler: Any) -> bool:
+    """Tüm değerler float'a dönüşüp sonluysa True; aksi halde False.
 
     Hata firlatmaz: cagiran kendi baglamina uygun ValueError mesajini verir.
     """
-    for deger in degerler:
+    for deger in değerler:
         if isinstance(deger, bool):
             return False
         try:
@@ -84,7 +84,7 @@ def pozitif_tam_sayi(deger: Any, ad: str = "girdi") -> int:
 
 
 def sonuc_sonlu(deger: Any, ad: str = "hesap sonucu") -> float:
-    """Bool dâhil sayısal olmayan, NaN ve sonsuz hesap sonuclarini reddeder."""
+    """Bool dâhil sayısal olmayan, NaN ve sonsuz hesap sonuçlarıni reddeder."""
     if isinstance(deger, bool):
         raise ValueError(f"{ad} bool olamaz")
     try:
@@ -97,9 +97,9 @@ def sonuc_sonlu(deger: Any, ad: str = "hesap sonucu") -> float:
 
 
 def sonuc_kontrol(deger: _T, ad: str = "hesap sonucu") -> _T:
-    """Tekil veya tuple sayısal sonuclarda NaN/sonsuz değeri engeller."""
-    degerler = deger if isinstance(deger, tuple) else (deger,)
-    for oge in degerler:
+    """Tekil veya tuple sayısal sonuçlarda NaN/sonsuz değeri engeller."""
+    değerler = deger if isinstance(deger, tuple) else (deger,)
+    for oge in değerler:
         if (
             isinstance(oge, int | float)
             and not isinstance(oge, bool)
