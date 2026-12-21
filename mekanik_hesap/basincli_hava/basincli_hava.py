@@ -30,7 +30,7 @@ def tuketim_toplam(
 ) -> float:
     """Toplam hava ihtiyacı, Nm3/h.
 
-    kalemler: [(tüketim_Nm3h, adet), ...]; sonuç =
+    kalemler: [(tuketim_Nm3h, adet), ...]; sonuç =
     toplam*eşzamanlılık*(1+kaçak).
     """
     top = 0.0
