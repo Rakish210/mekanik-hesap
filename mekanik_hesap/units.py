@@ -1,7 +1,7 @@
-"""Birim ceviriciler: uzunluk, basinc, debi, guc, enerji, sicaklik.
+"""Birim ceviriciler: uzunluk, basınç, debi, güç, enerji, sıcaklık.
 
-Dayanak: SI birim sistemi. Sicaklik donusumu ayri fonksiyondadir
-(fark ve mutlak deger karisikligini onlemek icin convert disinda).
+Dayanak: SI birim sistemi. Sıcaklık dönüşümü ayrı fonksiyondadir
+(fark ve mutlak değer karisikligini önlemek icin convert dışında).
 """
 
 from mekanik_hesap._dogrulama import pozitif, sonlu_sayi, sonuc_sonlu
@@ -25,9 +25,9 @@ _TABLES = (_LENGTH, _PRESSURE, _FLOW, _POWER, _ENERGY)
 def convert(value: int | float, from_unit: str, to_unit: str) -> float:
     """Degeri from_unit biriminden to_unit birimine cevirir.
 
-    Ornek: convert(1000, "mm", "m") -> 1.0
-    Sicaklik birimleri burada yoktur; c_to_k / k_to_c kullanin.
-    Bilinmeyen veya farkli tablolardan birimler ValueError verir.
+    Örnek: convert(1000, "mm", "m") -> 1.0
+    Sıcaklık birimleri burada yoktur; c_to_k / k_to_c kullanin.
+    Bilinmeyen veya farklı tablolardan birimler ValueError verir.
     """
     sayi = sonlu_sayi(value, "value")
     fu = str(from_unit).strip().lower()
@@ -40,15 +40,15 @@ def convert(value: int | float, from_unit: str, to_unit: str) -> float:
 
 
 def c_to_k(t_c: int | float) -> float:
-    """Santigradi kelvine cevirir; mutlak sifirin alti gecerli degildir."""
+    """Santigradı Kelvin'e cevirir; mutlak sifirin alti geçerli degildir."""
     celsius = sonlu_sayi(t_c, "t_c")
-    kelvin = sonuc_sonlu(celsius + 273.15, "mutlak sicaklik")
+    kelvin = sonuc_sonlu(celsius + 273.15, "mutlak sıcaklık")
     if kelvin <= 0:
-        raise ValueError("Santigrat sicakligi mutlak sifirin altinda olamaz")
+        raise ValueError("Santigrat sicakligi mutlak sifirin altında olamaz")
     return kelvin
 
 
 def k_to_c(t_k: int | float) -> float:
-    """Kelvini santigrada cevirir; Kelvin mutlak sicaklik olmalidir."""
+    """Kelvini santigrada cevirir; Kelvin mutlak sıcaklık olmalidir."""
     kelvin = pozitif(t_k, "t_k")
     return sonuc_sonlu(kelvin - 273.15, "Santigrat sicakligi")
