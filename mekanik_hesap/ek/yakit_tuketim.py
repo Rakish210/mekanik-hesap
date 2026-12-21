@@ -1,8 +1,8 @@
 """Yakıt tüketimi hesabı (docs/KATALOG.md Ek, 1. hesap).
 
 B = P / (eta * Hu). Hu alt isil değerdir; yakıt tablosu
-pratik katalog degeridir [STANDART-TEYIT], fatura/sartname
-Hu degeri esastir.
+pratik katalog değeridir [STANDART-TEYIT], fatura/sartname
+Hu değeri esastır.
 """
 
 # Hu: kWh birimi başına (m3 veya kg). [STANDART-TEYIT]
