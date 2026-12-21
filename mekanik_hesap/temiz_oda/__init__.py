@@ -121,6 +121,39 @@ def iso_ust_limit(
         rounded = _round_three_significant(concentration)
         return sonuc_sonlu(rounded, "ISO partikül konsantrasyon limiti")
     raise ValueError("ISO sinifi tam sayi veya 0.5 artisli olmali")
+# ISO 14644-1:2015 Annex A, A.4.1/Table A.1.
+# For areas > 1,000 m2, A.4.3/Formula A.1 applies.
+_SAMPLE_LOCATIONS = (
+    (2.0, 1),
+    (4.0, 2),
+    (6.0, 3),
+    (8.0, 4),
+    (10.0, 5),
+    (24.0, 6),
+    (28.0, 7),
+    (32.0, 8),
+    (36.0, 9),
+    (52.0, 10),
+    (56.0, 11),
+    (64.0, 12),
+    (68.0, 13),
+    (72.0, 14),
+    (76.0, 15),
+    (104.0, 16),
+    (108.0, 17),
+    (116.0, 18),
+    (148.0, 19),
+    (156.0, 20),
+    (192.0, 21),
+    (232.0, 22),
+    (276.0, 23),
+    (352.0, 24),
+    (436.0, 25),
+    (636.0, 26),
+    (1000.0, 27),
+)
+
+
 def ornek_nokta(alan_m2: int | float) -> int:
     """ISO 14644-1:2015 minimum sample locations, count.
 
