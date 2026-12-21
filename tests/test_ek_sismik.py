@@ -12,6 +12,34 @@ from mekanik_hesap.ek.sismik_aski import (
 
 
 class TestSismik(unittest.TestCase):
+    def test_nonfinite_and_boolean_inputs_are_rejected(self):
+        invalid = (math.nan, math.inf, -math.inf, True)
+        for value in invalid:
+            for function in (
+                lambda x: sismik_kuvvet(x, 1.0),
+                lambda x: aski_tasarim_yuku(x, 1.0),
+                lambda x: tbdy_donanim_yuku(x, baglanti_tipi="aski"),
+                lambda x: tbdy_donanim_yuku(
+                    100.0,
+                    kat_ivmesi_ms2=x,
+                    sds=0.8,
+                ),
+            ):
+                with self.subTest(value=value, function=function), self.assertRaises(
+                    ValueError
+                ):
+                    function(value)
+
+    def test_fractional_nominal_diameter_is_rejected(self):
+        with self.assertRaises(ValueError):
+            max_aski_mesafe(100.5)
+
+    def test_overflow_results_are_rejected(self):
+        with self.assertRaises(ValueError):
+            tbdy_donanim_yuku(1e308, baglanti_tipi="aski")
+        with self.assertRaises(ValueError):
+            sismik_kuvvet(1e308, 1e308, 1e308, 1e-308)
+
     def test_kuvvet(self):
         f = sismik_kuvvet(100, 1.0)
         self.assertAlmostEqual(f, 100 * 9.81 / 2.5)
