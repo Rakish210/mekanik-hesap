@@ -7,7 +7,7 @@ değerler [SEHIR-TEYIT] işaretlidir. Emin olunmayan şehir
 Eklenmez; yeni şehir yalnızca dayanak notuyla eklenir.
 """
 
-# şehir -> (kış_tasarım_C, yaz_tasarım_C, kaynak_not) [SEHIR-TEYIT]
+# şehir -> (kis_tasarim_C, yaz_tasarim_C, kaynak_not) [SEHIR-TEYIT]
 SEHIRLER = {
     "istanbul": (-3.0, 33.0, "TS 825 2. bölge kabulu [SEHIR-TEYIT]"),
     "ankara": (-12.0, 33.0, "TS 825 3. bölge kabulu [SEHIR-TEYIT]"),
@@ -21,7 +21,7 @@ def sehirler() -> list[str]:
 
 
 def tasarim_sicakligi(sehir: str) -> tuple[int | float, int | float, str]:
-    """(kış_C, yaz_C, kaynak_not) döner. Bilinmeyen şehir KeyError."""
+    """(kis_C, yaz_C, kaynak_not) döner. Bilinmeyen şehir KeyError."""
     ad = str(sehir).strip().lower()
     if ad not in SEHIRLER:
         raise KeyError(f"kayitli şehir degil [SEHIR-TEYIT]: {şehir!r}")
