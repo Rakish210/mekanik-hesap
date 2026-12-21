@@ -15,8 +15,9 @@ class TestUnits(unittest.TestCase):
                 c_to_k,
                 k_to_c,
             ):
-                with self.subTest(value=value, function=function), self.assertRaises(
-                    ValueError
+                with (
+                    self.subTest(value=value, function=function),
+                    self.assertRaises(ValueError),
                 ):
                     function(value)
 
