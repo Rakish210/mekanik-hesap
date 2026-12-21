@@ -93,30 +93,30 @@ Bu sayfa `mekanik_hesap` public modüllerini `mkdocstrings` ile docstring'lerden
           show_root_heading: false
           show_source: false
 
-## `mekanik_hesap.elektrik_hesap`
+## `elektrik_hesap`
 
-::: mekanik_hesap.elektrik_hesap
+::: elektrik_hesap
         options:
           show_root_heading: false
           show_source: false
 
-## `mekanik_hesap.elektrik_hesap.guc`
+## `elektrik_hesap.guc`
 
-::: mekanik_hesap.elektrik_hesap.guc
+::: elektrik_hesap.guc
         options:
           show_root_heading: false
           show_source: false
 
-## `mekanik_hesap.elektrik_hesap.kablo`
+## `elektrik_hesap.kablo`
 
-::: mekanik_hesap.elektrik_hesap.kablo
+::: elektrik_hesap.kablo
         options:
           show_root_heading: false
           show_source: false
 
-## `mekanik_hesap.elektrik_hesap.koruma`
+## `elektrik_hesap.koruma`
 
-::: mekanik_hesap.elektrik_hesap.koruma
+::: elektrik_hesap.koruma
         options:
           show_root_heading: false
           show_source: false
