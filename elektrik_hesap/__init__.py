@@ -4,7 +4,7 @@ Hesaplar konu bazında alt modüllere ayrılmıştır: kablo, koruma, güç.
 Tüm fonksiyonlar bu paketten dışa açık kalır.
 """
 
-from mekanik_hesap.elektrik_hesap.guc import (  # noqa: F401
+from elektrik_hesap.guc import (  # noqa: F401
     aydinlatma_armatur,
     data_limit,
     enerji_tuketim,
@@ -17,7 +17,7 @@ from mekanik_hesap.elektrik_hesap.guc import (  # noqa: F401
     trafo_gucu,
     ups_secimi,
 )
-from mekanik_hesap.elektrik_hesap.kablo import (  # noqa: F401
+from elektrik_hesap.kablo import (  # noqa: F401
     bakir_agirlik,
     busbar_kesit,
     gerilim_dusumu,
@@ -25,7 +25,7 @@ from mekanik_hesap.elektrik_hesap.kablo import (  # noqa: F401
     tava_doluluk,
     yuk_akimi,
 )
-from mekanik_hesap.elektrik_hesap.koruma import (  # noqa: F401
+from elektrik_hesap.koruma import (  # noqa: F401
     acil_aydinlatma,
     dedektor_sayisi,
     es_potansiyel,
