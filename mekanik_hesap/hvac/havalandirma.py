@@ -32,7 +32,6 @@ DOGRULAMA_DURUMU = "dogrulanmamis"
 # Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
 # uygulama kararlarinda kullanilmamalidir (bkz. docs/STANDART-TEYIT.md).
 
-
 def taze_hava(kisi: int | float, qp_m3h: float = 30.0) -> float:
     """Taze hava debisi, m3/h. V = n*qp."""
     people = pozitif_tam_sayi(kisi, "kisi")
@@ -167,7 +166,9 @@ def merdiven_basinc_senaryosu(
     open_count = tam_sayi(acik_kapi_adet, "acik_kapi_adet")
     closed_count = tam_sayi(kapali_kapi_adet, "kapali_kapi_adet")
     if open_count < 0 or closed_count < 0 or open_count + closed_count == 0:
-        raise ValueError("Kapi adetleri negatif olmayan tam sayilar olmali; en az biri pozitif olmali")
+        raise ValueError(
+            "Kapi adetleri negatif olmayan tam sayilar olmali; en az biri pozitif olmali"
+        )
 
     open_width = sonlu_sayi(acik_kapi_genislik_m, "acik_kapi_genislik_m")
     open_height = sonlu_sayi(acik_kapi_yukseklik_m, "acik_kapi_yukseklik_m")
@@ -184,7 +185,9 @@ def merdiven_basinc_senaryosu(
     ):
         raise ValueError("Acik kapi genisligi, yuksekligi ve hizi pozitif olmalidir")
     if closed_count and (leak_area <= 0 or door_area <= 0 or pressure <= 0):
-        raise ValueError("Kapali kapi icin sizinti alani, kapi alani ve basinc pozitif olmalidir")
+        raise ValueError(
+            "Kapali kapi icin sizinti alani, kapi alani ve basinc pozitif olmalidir"
+        )
     if not (0 < discharge <= 1.0):
         raise ValueError("Cd (0,1] araliginda olmalidir")
 
