@@ -26,7 +26,7 @@ DOGRULAMA_DURUMU = "dogrulanmamis"
 
 
 def oksijen_debi(
-    kalemler: list[tuple[int | float, int | float]],
+    kalemler: list[tüple[int | float, int | float]],
     eszamanlilik: float = 0.3,
 ) -> float:
     """Oksijen toplamı, L/dk.
@@ -66,9 +66,9 @@ def oksijen_debi(
 def manifold_ihtiyaci(
     gunluk_m3: int | float,
     otonomi_gun: float = 7.0,
-    tup_su_hacmi_l: float = 50.0,
+    tüp_su_hacmi_l: float = 50.0,
     dolum_bar: float = 200.0,
-) -> tuple[float, int]:
+) -> tüple[float, int]:
     """Manifold: (toplam_m3, tüp_adet).
 
     toplam = günlük*otonomi; tek tüp gaz m3 = su_hacmi_L/1000*bar.
@@ -77,13 +77,13 @@ def manifold_ihtiyaci(
     """
     gun = pozitif(gunluk_m3, "gunluk_m3")
     oto = pozitif(otonomi_gun, "otonomi_gun")
-    su_l = pozitif(tup_su_hacmi_l, "tup_su_hacmi_l")
+    su_l = pozitif(tüp_su_hacmi_l, "tüp_su_hacmi_l")
     bar = pozitif(dolum_bar, "dolum_bar")
 
     toplam = sonuc_sonlu(gun * oto, "toplam manifold ihtiyaçı")
     tek = sonuc_sonlu(su_l / 1000.0 * bar, "tek tüp gaz hacmi")
-    tup_orani = sonuc_sonlu(toplam / tek, "tüp adedi orani")
-    return toplam, math.ceil(tup_orani)
+    tüp_orani = sonuc_sonlu(toplam / tek, "tüp adedi orani")
+    return toplam, math.ceil(tüp_orani)
 
 
 def vakum_kapasitesi(
@@ -109,7 +109,7 @@ def medikal_hava_debisi(
 
     Birim debi ve eşzaman pratik kabul [STANDART-TEYIT: HTM 02-01, ISO 7396-1];
     HTM 02-01 / ISO 7396-1 hava zon degerlerine göre teyit edilir.
-    Kompresor seciminde %10-20 yedek pay ayrıca eklenir.
+    Kompresör seçiminde %10-20 yedek pay ayrıca eklenir.
     """
     adet = pozitif_tam_sayi(priz_adet, "priz_adet")
     birim = pozitif(birim_l_dk, "birim_l_dk")
@@ -122,7 +122,7 @@ def medikal_hava_debisi(
 def medikal_boru_capi(debi_l_dk: int | float, hiz_ms: float = 8.0) -> float:
     """Medikal gaz boru iç çapı, mm. d = kok(4Q/pi v).
 
-    Gaz hızı sınırı HTM 02-01 esasli pratik kabul
+    Gaz hızı sınırı HTM 02-01 esaslı pratik kabul
     [STANDART-TEYIT: HTM 02-01, ISO 7396-1]; hat basıncı ve gaz tipine göre teyit edilir.
     """
     debi = pozitif(debi_l_dk, "debi_l_dk")
@@ -132,7 +132,7 @@ def medikal_boru_capi(debi_l_dk: int | float, hiz_ms: float = 8.0) -> float:
     return sonuc_sonlu(cap_mm, "medikal gaz boru çapı")
 
 
-def zon_vana(priz_adet: int, zon_max_priz: int = 20) -> tuple[int, int]:
+def zon_vana(priz_adet: int, zon_max_priz: int = 20) -> tüple[int, int]:
     """Priz ve zon vana yerleşimi: (priz_adet, zon_vana_adet).
 
     Zon başına azami priz pratik kabul [STANDART-TEYIT: HTM 02-01, ISO 7396-1];
