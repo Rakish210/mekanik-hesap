@@ -1,22 +1,22 @@
-"""Yardimci 5/7: MMO proje bedeli onhesabi.
+"""Yardimci 5/7: MMO proje bedeli ön hesabı.
 
-Dayanak: [STANDART-TEYIT]. Baginti basit ve seffaftir:
-bedel = alan_m2 * birim_fiyat_TL_m2 * sinif_katsayi.
-Sinif katsayilari ve birim fiyat pratik kabuldur; MMO guncel
-tarife ve sartnamesi ile TEYIT EDILMEDEN sozlesmede
-kullanilmaz. Standart uydurulmaz.
+Dayanak: [STANDART-TEYIT]. Bağıntı basit ve şeffaftır:
+bedel = alan_m2 * birim_fiyat_TL_m2 * sınıf_katsayı.
+Sınıf katsayilari ve birim fiyat pratik kabuldur; MMO güncel
+tarife ve şartnamesi ile TEYIT EDILMEDEN sözleşmede
+kullanılmaz. Standart uydurulmaz.
 """
 
 from mekanik_hesap import _veri
 
-# Yapi sinifi -> katsayi, pratik onhesap [STANDART-TEYIT].
+# Yapi sinifi -> katsayı, pratik ön hesap [STANDART-TEYIT].
 SINIF_KATSAYI = _veri.yukle("sinif_katsayi")
 
-KDV_ORAN = 0.20  # pratik kabul [STANDART-TEYIT], guncel oran teyit edilir.
+KDV_ORAN = 0.20  # pratik kabul [STANDART-TEYIT], güncel oran teyit edilir.
 
 
 def siniflar() -> list[str]:
-    """Kayitli yapi sinif adlari listesi."""
+    """Kayitli yapi sınıf adlari listesi."""
     return sorted(SINIF_KATSAYI)
 
 
@@ -26,10 +26,10 @@ def proje_bedeli(
     sinif: str = "konut",
     katsayi: int | float | None = None,
 ) -> float:
-    """Proje bedeli, TL. bedel = alan * birim_fiyat * katsayi.
+    """Proje bedeli, TL. bedel = alan * birim_fiyat * katsayı.
 
-    katsayi verilirse tablo yerine kullanilir; verilmezse sinif
-    tablosundan alinir. Bilinmeyen sinif ValueError verir.
+    katsayı verilirse tablo yerine kullanılır; verilmezse sınıf
+    tablosundan alinir. Bilinmeyen sınıf ValueError verir.
     """
     alan = float(alan_m2)
     fiyat = float(birim_fiyat_tl_m2)
@@ -38,21 +38,21 @@ def proje_bedeli(
     if katsayi is None:
         key = str(sinif).strip().lower()
         if key not in SINIF_KATSAYI:
-            raise ValueError(f"bilinmeyen sinif: {sinif!r}")
+            raise ValueError(f"bilinmeyen sınıf: {sınıf!r}")
         k = SINIF_KATSAYI[key]
     else:
         k = float(katsayi)
         if k <= 0:
-            raise ValueError("katsayi pozitif olmali")
+            raise ValueError("katsayı pozitif olmali")
     return alan * fiyat * k
 
 
 def kdv_dahil(bedel_tl: int | float, kdv_oran: float = KDV_ORAN) -> float:
-    """KDV dahil bedel, TL. dahil = bedel * (1 + oran)."""
+    """KDV dâhil bedel, TL. dâhil = bedel * (1 + oran)."""
     b = float(bedel_tl)
     oran = float(kdv_oran)
     if b < 0 or not (0 <= oran <= 1.0):
-        raise ValueError("bedel ve oran gecerli olmali")
+        raise ValueError("bedel ve oran geçerli olmali")
     return b * (1.0 + oran)
 
 
@@ -60,5 +60,5 @@ def birim_alana_bedel(bedel_tl: int | float, alan_m2: int | float) -> float:
     """m2 basina bedel, TL/m2. bedel / alan."""
     b, a = float(bedel_tl), float(alan_m2)
     if b < 0 or a <= 0:
-        raise ValueError("bedel ve alan gecerli olmali")
+        raise ValueError("bedel ve alan geçerli olmali")
     return b / a
