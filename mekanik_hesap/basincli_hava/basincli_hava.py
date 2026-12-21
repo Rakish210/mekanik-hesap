@@ -10,7 +10,13 @@ dayanır. Borulama ve nihai ekipman seçimi ayrıca mühendislik hesabı ister.
 
 import math
 
-from mekanik_hesap._dogrulama import sonlu_hepsi
+from mekanik_hesap._dogrulama import (
+    negatif_olmayan,
+    pozitif,
+    sonlu_sayi,
+    sonuc_sonlu,
+    tam_sayi,
+)
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
 # Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
@@ -28,30 +34,27 @@ def tuketim_toplam(
     toplam*eszamanlilik*(1+kacak).
     """
     top = 0.0
-    for tuk, adet in kalemler:
-        tuketim, sayi = float(tuk), float(adet)
-        if not sonlu_hepsi(tuketim, sayi):
-            raise ValueError("Tüketim ve adet sonlu sayılar olmalıdır")
-        if tuketim < 0 or sayi < 0:
-            raise ValueError("Tüketim ve adet negatif olamaz")
-        top += tuketim * sayi
-    esz = float(eszamanlilik)
-    kac = float(kacak_pay)
-    if not sonlu_hepsi(esz) or not sonlu_hepsi(kac) or not (0 < esz <= 1.0) or kac < 0:
-        raise ValueError(
-            "Eşzamanlılık (0,1] aralığında; kaçak payı sonlu ve >=0 olmalıdır"
-        )
-    return top * esz * (1.0 + kac)
-
-
+    for sira, kalem in enumerate(kalemler, start=1):
+        try:
+            tuk, adet = kalem
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"{sira}. kalem (tuketim, adet) ikilisi olmali") from exc
+        tuketim = negatif_olmayan(tuk, f"{sira}. kalem tuketimi")
+        sayi = tam_sayi(adet, f"{sira}. kalem adedi")
+        if sayi < 0:
+            raise ValueError("adet negatif olamaz")
+        satir = sonuc_sonlu(tuketim * sayi, "hava tuketim kalemi")
+        top = sonuc_sonlu(top + satir, "toplam hava tuketimi")
+    esz = sonlu_sayi(eszamanlilik, "eszamanlilik")
+    kac = negatif_olmayan(kacak_pay, "kacak_pay")
+    if not (0 < esz <= 1.0):
+        raise ValueError("eszamanlilik (0,1] araliginda olmali")
+    return sonuc_sonlu(top * esz * (1.0 + kac), "toplam hava ihtiyaci")
 def kompresor_secimi(ihtiyac_nm3h: float, yedek_pay: float = 0.1) -> float:
     """Kompresor kapasitesi, Nm3/h. Kapasite = ihtiyac*(1+yedek)."""
-    iht, yed = float(ihtiyac_nm3h), float(yedek_pay)
-    if not sonlu_hepsi(iht) or not sonlu_hepsi(yed) or iht <= 0 or yed < 0:
-        raise ValueError("İhtiyaç sonlu ve pozitif; yedek payı sonlu ve >=0 olmalıdır")
-    return iht * (1.0 + yed)
-
-
+    ihtiyac = pozitif(ihtiyac_nm3h, "ihtiyac_nm3h")
+    yedek = negatif_olmayan(yedek_pay, "yedek_pay")
+    return sonuc_sonlu(ihtiyac * (1.0 + yedek), "kompresor kapasitesi")
 def tank_hacmi(
     debi_m3min: float,
     dp_bar: float = 1.0,
@@ -60,63 +63,44 @@ def tank_hacmi(
 ) -> float:
     """Kesintili hava tüketimi için tank hacmi ön tahmini, L.
 
-    V = Q_free * t * P_atm / ΔP * 1000
-
-    debi_m3min serbest hava tüketimidir [m³/min]; dp_bar tankın izin
-    verilen basınç farkıdır (P1-P2) [bar]; bos_sure_dk [min];
-    p_atm_bar mutlak atmosfer/referans basıncıdır [bar(a)].
-    Varsayılan 1,0 bar yaklaşık kabuldür; rakım ve gerçek referans
-    koşulları için p_atm_bar açıkça verilmelidir.
-
-    İdeal gaz ve yaklaşık sabit sıcaklık varsayılır; boşalma süresince
-    kompresörden tanka hava beslenmediği kabul edilir. Kompresör aynı
-    anda besleme yapıyorsa talep debisi ile besleme debisinin net açığı
-    kullanılmalıdır. Bu hesap basınçlı kap tasarımı, çevrim sıklığı veya
-    basınçlı kap mevzuat uygunluğu değildir.
-
-    Kaynak: CAGI Compressed Air & Gas Handbook, 7. baskı (2021),
-    Bölüm 4, Şekil 4.27 ve Şekil 4.28 örneği.
+    V = Q_free * t * P_atm / ΔP * 1000.
+    Girdi ve basınç tanımları için fonksiyonun özgün açıklamasındaki
+    CAGI Handbook referansı ve uygulama sınırlamaları geçerlidir.
     """
-    q_m3m = float(debi_m3min)
-    dp = float(dp_bar)
-    t_dk = float(bos_sure_dk)
-    p_atm = float(p_atm_bar)
-    if not sonlu_hepsi(q_m3m, dp, t_dk, p_atm):
-        raise ValueError("Girişler sonlu sayılar olmalıdır")
-    if q_m3m <= 0 or dp <= 0 or t_dk <= 0 or p_atm <= 0:
-        raise ValueError(
-            "Debi, basınç farkı, süre ve mutlak atmosfer basıncı pozitif olmalıdır"
-        )
-    return q_m3m * 1000.0 * t_dk * p_atm / dp
-
-
+    flow = pozitif(debi_m3min, "debi_m3min")
+    pressure_drop = pozitif(dp_bar, "dp_bar")
+    duration = pozitif(bos_sure_dk, "bos_sure_dk")
+    atmospheric_pressure = pozitif(p_atm_bar, "p_atm_bar")
+    numerator = sonuc_sonlu(
+        flow * 1000.0 * duration * atmospheric_pressure,
+        "tank hacmi payi",
+    )
+    return sonuc_sonlu(numerator / pressure_drop, "tank hacmi")
 def boru_capi(
     debi_m3h: float, hiz_ms: float = 10.0, p_mutlak_bar: float = 8.0
 ) -> float:
     """Basınçlı hava borusu iç çapı ön hesabı, mm.
 
-    debi_m3h, 20 °C ve 1,01325 bar(a) referans koşullarındaki serbest
-    hava debisidir. Hat havasının da 20 °C olduğu kabulüyle:
-        Q_hat = Q_serbest * P_ref / P_hat
-        d = sqrt(4*Q_hat/(pi*v))
-
-    Sonuç yalnızca düzgün dairesel boruda ortalama hız ön boyutlandırmasıdır.
-    Sıcaklık farklılığı, nem, basınç kaybı, yerel kayıplar, ses hızı/boğulma
-    sınırı, gerçek gaz davranışı ve ticari boru iç çapı toleransları dahil
-    değildir; nihai boru çapı basınç kaybı ve ekipman koşullarıyla seçilmelidir.
+    Serbest hava debisi, 20 °C ve 1,01325 bar(a) referans koşullarından
+    hat basıncına ideal gaz bağıntısıyla dönüştürülür. Bu bir hız ön
+    boyutlandırmasıdır; basınç kaybı ve nihai boru seçimi değildir.
     """
-    debi, hiz = float(debi_m3h), float(hiz_ms)
-    pmut = float(p_mutlak_bar)
-    p_ref = 1.01325  # bar(a), 20 °C serbest hava referansı
-    if not sonlu_hepsi(debi, hiz, pmut):
-        raise ValueError("Girişler sonlu sayılar olmalıdır")
-    if debi <= 0 or hiz <= 0 or pmut <= 0:
-        raise ValueError("Debi, hız ve mutlak basınç pozitif olmalıdır")
-    q_serbest_m3s = debi / 3600.0
-    q_hat_m3s = q_serbest_m3s * p_ref / pmut
-    return math.sqrt(4.0 * q_hat_m3s / math.pi / hiz) * 1000.0
-
-
+    flow = pozitif(debi_m3h, "debi_m3h")
+    velocity = pozitif(hiz_ms, "hiz_ms")
+    absolute_pressure = pozitif(p_mutlak_bar, "p_mutlak_bar")
+    p_ref = 1.01325
+    free_flow = flow / 3600.0
+    line_flow = sonuc_sonlu(
+        free_flow * p_ref / absolute_pressure, "hat hava debisi"
+    )
+    if line_flow <= 0:
+        raise ValueError("hat hava debisi sayisal hassasiyet araliginda sifira dustu")
+    diameter_area = sonuc_sonlu(
+        4.0 * line_flow / math.pi / velocity, "boru capi alan terimi"
+    )
+    if diameter_area <= 0:
+        raise ValueError("boru capi alan terimi pozitif olmali")
+    return sonuc_sonlu(math.sqrt(diameter_area) * 1000.0, "basincli hava boru capi")
 def basinc_kaybi(
     uzunluk_m: float,
     cap_mm: float,
@@ -209,10 +193,7 @@ def basinc_kaybi(
 
 
 def kurutucu_secimi(debi_nm3h: float, artirim: float = 0.15) -> float:
-    """Kurutucu/filtre kapasitesi, Nm3/h. Kapasite =
-    debi*(1+artirim). Ciy noktasi sinifi projeye gore
-    secilir [STANDART-TEYIT: TS EN 13443, ISO 8573]."""
-    debi, pay = float(debi_nm3h), float(artirim)
-    if not sonlu_hepsi(debi) or not sonlu_hepsi(pay) or debi <= 0 or pay < 0:
-        raise ValueError("Debi sonlu ve pozitif; artırım sonlu ve >=0 olmalıdır")
-    return debi * (1.0 + pay)
+    """Kurutucu/filtre kapasitesi, Nm3/h. Kapasite = debi*(1+artirim)."""
+    flow = pozitif(debi_nm3h, "debi_nm3h")
+    margin = negatif_olmayan(artirim, "artirim")
+    return sonuc_sonlu(flow * (1.0 + margin), "kurutucu kapasitesi")
