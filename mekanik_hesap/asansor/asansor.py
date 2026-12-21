@@ -57,6 +57,8 @@ def tip_secimi(
         if load is not None and load <= nominal_load:
             return float(people_capacity), float(nominal_load)
     raise ValueError("kapasite tip dizisini asiyor")
+
+
 def sefer_suresi(
     kat: int,
     kat_arasi_m: float,
@@ -94,6 +96,8 @@ def sefer_suresi(
     travel_time = sonuc_sonlu(2.0 * total_height / speed, "asansor seyahat suresi")
     door_cycle_time = sonuc_sonlu(stops * door_time, "kapi cevrim suresi")
     return sonuc_sonlu(travel_time + door_cycle_time, "asansor sefer suresi")
+
+
 def tasiyabilirlik(
     kabin_kisi: float, sefer_sure_s: float, doluluk: float = 0.7
 ) -> float:
