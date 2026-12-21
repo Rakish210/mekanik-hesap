@@ -1,7 +1,7 @@
 """Yağmur suyu boru ağı hesabı (docs/KATALOG.md Ek, 6. hesap).
 
 Dayanak: TS EN 12056-3 (yağmur suyu drenaji).
-Q = A*i/3600 (L/s). Yagis siddeti MGM/yerel idareden secilir
+Q = A*i/3600 (L/s). Yağış şiddeti MGM/yerel idareden secilir
 [STANDART-TEYIT: TS EN 12056-3]. Çap tablosu pratik [STANDART-TEYIT: TS EN 12056-3].
 """
 
@@ -25,7 +25,7 @@ def suzgec_dagilimi(
 ) -> list[tuple[float, float]]:
     """Süzgeç başına düşen alan listesi -> [(alan, debi_Ls)].
 
-    Her süzgeç kendi toplama alanini drene eder; esit dagilim
+    Her süzgeç kendi toplama alanını drene eder; eşit dağılım
     kabulü yapılmaz.
     """
     if not alanlar_m2:
