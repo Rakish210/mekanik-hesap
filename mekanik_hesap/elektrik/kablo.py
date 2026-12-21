@@ -1,6 +1,6 @@
-"""Kablo ve bara hesaplari: akim, kesit, gerilim dusumu, bakir agirligi, kablo tavasi ve bara.
+"""Kablo ve bara hesapları: akım, kesit, gerilim düşümü, bakır agirligi, kablo tavasi ve bara.
 
-Dayanak: IEC 60364-5-52 (kablo), IEC 60364 (gerilim dusumu). Tum fonksiyonlar on hesaptir."""
+Dayanak: IEC 60364-5-52 (kablo), IEC 60364 (gerilim düşümü). Tüm fonksiyonlar ön hesaptir."""
 
 import math
 
@@ -8,19 +8,19 @@ from mekanik_hesap import _veri
 from mekanik_hesap._dogrulama import sonlu_hepsi, sonlu_sayi, sonuc_kontrol, tam_sayi
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
-# Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
-# uygulama kararlarinda kullanilmamalidir (bkz. docs/STANDART-TEYIT.md).
+# Standart madde/baskı teyidi ve proje onayı tamamlanmadı; üretim veya
+# uygulama kararlarında kullanılmamalıdır (bkz. docs/STANDART-TEYIT.md).
 
 
-# Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
-# uygulama kararlarinda kullanilmamalidir (bkz. docs/STANDART-TEYIT.md).
+# Standart madde/baskı teyidi ve proje onayı tamamlanmadı; üretim veya
+# uygulama kararlarında kullanılmamalıdır (bkz. docs/STANDART-TEYIT.md).
 
 
-# Bakir iletken tasima akimi, A: PVC, 3 yuklu damar, 70 C iletken,
-# 30 C hava / 20 C zemin referans kosullari. IEC 60364-5-52:2009+A1:2024
-# Tablo B.52.4, referans doseme yontemi B2 (duvarda boru icinde cok damarlı kablo).
-# Bu tek kolon yalnizca on secimdir; duzeltme katsayilari ve tesisat kosullari
-# 523 ve Ek B tablolarina gore ayrica uygulanmalidir.
+# Bakır iletken tasima akimi, A: PVC, 3 yüklü damar, 70 C iletken,
+# 30 C hava / 20 C zemin referans koşulları. IEC 60364-5-52:2009+A1:2024
+# Tablo B.52.4, referans döşeme yöntemi B2 (duvarda boru icinde cok damarlı kablo).
+# Bu tek kolon yalnızca ön secimdir; düzeltme katsayıları ve tesisat koşulları
+# 523 ve Ek B tablolarina göre ayrıca uygulanmalidir.
 _KESIT_AKIM = _veri.yukle("kesit_akim")
 
 
@@ -32,40 +32,40 @@ _BAKIR_RHO = (
 def yuk_akimi(
     guc_w: float, gerilim_v: float = 400.0, faz: int = 3, cosfi: float = 0.8
 ) -> float:
-    """Yuk akimi, A. 1 faz: I=P/(U cos); 3 faz: I=P/(kok3 U cos).
+    """Yük akimi, A. 1 faz: I=P/(U cos); 3 faz: I=P/(kok3 U cos).
 
-    Guc donusumleri ve akim-sigorta bagintisi IEC 60364 esaslidir.
+    Güç donusumleri ve akım-sigorta bagintisi IEC 60364 esaslidir.
     """
     p = sonlu_sayi(guc_w)
     u = sonlu_sayi(gerilim_v)
     cosf = sonlu_sayi(cosfi)
     if p < 0 or u <= 0 or not (0 < cosf <= 1.0):
-        raise ValueError("guc, gerilim ve cosfi gecerli olmali")
+        raise ValueError("güç, gerilim ve cosfi geçerli olmalı")
     phase = tam_sayi(faz, "faz")
     if phase == 1:
-        return sonuc_kontrol(p / (u * cosf), "yuk akimi")
+        return sonuc_kontrol(p / (u * cosf), "yük akimi")
     if phase == 3:
-        return sonuc_kontrol(p / (math.sqrt(3.0) * u * cosf), "yuk akimi")
-    raise ValueError("faz 1 veya 3 olmali")
+        return sonuc_kontrol(p / (math.sqrt(3.0) * u * cosf), "yük akimi")
+    raise ValueError("faz 1 veya 3 olmalı")
 
 
 def kablo_kesit(akim_a: float) -> float:
-    """Kablo kesit on secimi, mm2. Akimi karsilayan ilk B2 referans kesiti.
+    """Kablo kesit ön secimi, mm2. Akimi karsilayan ilk B2 referans kesiti.
 
     Tasima akimi dizisi IEC 60364-5-52:2009+A1:2024 Tablo B.52.4,
-    PVC/3 yüklü damar/B2 referans kosullariyla eslestirilir. Ortam sicakligi,
-    gruplanma, doseme, toprak termal ozdirenci, harmonikler ve diger duzeltme
-    katsayilari uygulanmadigindan bu tek basina kablo secimi degildir.
-    Bu sonuc tek basina kesin kablo secimi degildir; doseme yontemi, ortam sicakligi,
-    gruplanma, yalitim, gerilim dusumu ve kisa devre termik dayanimi ayrica kontrol edilir.
+    PVC/3 yüklü damar/B2 referans kosullariyla eslestirilir. Ortam sıcaklığı,
+    gruplanma, döşeme, toprak termal ozdirenci, harmonikler ve diğer düzeltme
+    katsayıları uygulanmadığından bu tek basina kablo secimi değildir.
+    Bu sonuç tek basina kesin kablo secimi değildir; döşeme yöntemi, ortam sıcaklığı,
+    gruplanma, yalıtım, gerilim düşümü ve kısa devre termik dayanımı ayrıca kontrol edilir.
     """
     i = sonlu_sayi(akim_a)
     if i <= 0:
-        raise ValueError("akim pozitif olmali")
+        raise ValueError("akım pozitif olmalı")
     for kesit, kapasite in _KESIT_AKIM:
         if i <= kapasite:
             return sonlu_sayi(kesit)
-    raise ValueError("akim tablo araligini asiyor")
+    raise ValueError("akım tablo araligini aşıyor")
 
 
 def gerilim_dusumu(
@@ -114,11 +114,11 @@ def gerilim_dusumu(
     impedance_term = _BAKIR_RHO * cosf / s + x_ohm_m * sin_phi
     phase_factor = 2.0 if int(phase_value) == 1 else math.sqrt(3.0)
     delta_u_v = phase_factor * i * l_m * impedance_term
-    return sonuc_kontrol(delta_u_v / u * 100.0, "gerilim dusumu")
+    return sonuc_kontrol(delta_u_v / u * 100.0, "gerilim düşümü")
 
 
 def bakir_agirlik(kesit_mm2: float, uzunluk_m: float, damar: int = 3) -> float:
-    """Kablo bakir agirligi, kg. m=kesit L damar 8.96/1000.
+    """Kablo bakır agirligi, kg. m=kesit L damar 8.96/1000.
 
     Kesif/metraj pratigidir [STANDART-TEYIT: TS HD 60364, IEC 60364].
     """
@@ -126,8 +126,8 @@ def bakir_agirlik(kesit_mm2: float, uzunluk_m: float, damar: int = 3) -> float:
     l_m = sonlu_sayi(uzunluk_m)
     n = tam_sayi(damar, "damar")
     if s <= 0 or l_m < 0 or n <= 0:
-        raise ValueError("girisler gecerli olmali")
-    return sonuc_kontrol(s * l_m * n * 8.96 / 1000.0, "bakir agirlik")
+        raise ValueError("girişler geçerli olmalı")
+    return sonuc_kontrol(s * l_m * n * 8.96 / 1000.0, "bakır ağırlık")
 
 
 def tava_doluluk(
@@ -138,35 +138,35 @@ def tava_doluluk(
 ) -> float:
     """Kablo tavasi doluluk orani, %.
 
-    sinir: izin verilen doluluk kesri (varsayilan %40). Bu sinir kod tarafinda
-    uygulanir; asil kablo gruplama, isi dagilimi, montaj ve IEC 61537 uygunlugu
-    proje/imalatci verileriyle ayrica kontrol edilmelidir.
-    [STANDART-TEYIT: IEC 61537; baski/madde teyidi bekliyor]
+    sınır: izin verilen doluluk kesri (varsayilan %40). Bu sınır kod tarafinda
+    uygulanır; asil kablo gruplama, isi dagilimi, montaj ve IEC 61537 uygunlugu
+    proje/imalatci verileriyle ayrıca kontrol edilmelidir.
+    [STANDART-TEYIT: IEC 61537; baskı/madde teyidi bekliyor]
     """
     caps = [sonlu_sayi(c) for c in kablo_caplar_mm]
     if not caps or any(c <= 0 for c in caps):
-        raise ValueError("cap listesi gecerli olmali")
+        raise ValueError("çap listesi geçerli olmalı")
     w = sonlu_sayi(tava_mm)
     h = sonlu_sayi(yukseklik_mm)
     lim = sonlu_sayi(sinir)
     if not sonlu_hepsi(w, h, lim, *caps) or w <= 0 or h <= 0 or not (0 < lim <= 1.0):
-        raise ValueError("tava olculeri ve sinir sonlu/gecerli olmali")
+        raise ValueError("tava ölçüleri ve sınır sonlu/geçerli olmalı")
     kablo_alan = sum(math.pi * (c / 2.0) ** 2 for c in caps)
     doluluk = kablo_alan / (w * h)
     if doluluk > lim + 1e-12:
         raise ValueError(
-            f"kablo tavasi dolulugu siniri asiyor: %{doluluk * 100.0:.2f} "
+            f"kablo tavasi dolulugu siniri aşıyor: %{doluluk * 100.0:.2f} "
             f"> %{lim * 100.0:.2f}"
         )
     return doluluk * 100.0
 
 
 def busbar_kesit(akim_a: float, yogunluk_a_mm2: float = 1.5) -> float:
-    """Busbar kesiti, mm2. S=I/J. Bakir bara akim yogunlugu pratik
-    kabul [STANDART-TEYIT: TS HD 60364, IEC 60364]; kisa devre dayanimi projede teyit edilir.
+    """Busbar kesiti, mm2. S=I/J. Bakır bara akım yogunlugu pratik
+    kabul [STANDART-TEYIT: TS HD 60364, IEC 60364]; kısa devre dayanımı projede teyit edilir.
     """
     i = sonlu_sayi(akim_a)
     j = sonlu_sayi(yogunluk_a_mm2)
     if i <= 0 or j <= 0:
-        raise ValueError("girisler pozitif olmali")
+        raise ValueError("girişler pozitif olmalı")
     return sonuc_kontrol(i / j, "bara kesiti")
