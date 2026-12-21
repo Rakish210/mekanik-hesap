@@ -30,7 +30,7 @@ def sigorta_secimi(yuk_akim_a: float, tasima_akim_a: float | None = None) -> flo
     for anma in _ANMA:
         if anma >= ib:
             if tasima_akim_a is not None and anma > sonlu_sayi(tasima_akim_a):
-                raise ValueError("In <= Iz saglanmiyor, kesit buyutulur")
+                raise ValueError("In <= Iz sağlanmıyor, kesit büyütülür")
             return sonlu_sayi(anma)
     raise ValueError("akım salter dizisini aşıyor")
 
@@ -38,7 +38,7 @@ def sigorta_secimi(yuk_akim_a: float, tasima_akim_a: float | None = None) -> flo
 def salter_ayari(trafo_kva: float, gerilim_v: float = 400.0) -> float:
     """Trafo AG ana salter akimi, A. In=tavan(S/(kok3 U)) standart dizi.
 
-    IEC 60364-4-43 esaslı pratik ön seçim; ayarlanabilir acma egrisi
+    IEC 60364-4-43 esaslı pratik ön seçim; ayarlanabilir açma eğrisi
     selektivite etüdünde teyit edilir [STANDART-TEYIT: TS HD 60364, IEC 60364].
     """
     s = sonlu_sayi(trafo_kva)
