@@ -173,7 +173,7 @@ def ornek_nokta(alan_m2: int | float) -> int:
 
 
 def basinc_kacak_debi(
-    açıklık_m2: int | float,
+    aciklik_m2: int | float,
     dp_pa: float = 12.5,
     rho: float = RHO_HAVA,
     cd: float = 0.65,
@@ -183,7 +183,7 @@ def basinc_kacak_debi(
     Basınç kademesi ve Cd pratik kabullerdir; açıklık etkili sızıntı alanidir.
     Kapılar/derzler, birden çok sızıntı yolu ve basınç kontrolü ayrı modellenir.
     """
-    area = pozitif(açıklık_m2, "açıklık_m2")
+    area = pozitif(aciklik_m2, "aciklik_m2")
     pressure = pozitif(dp_pa, "dp_pa")
     density = pozitif(rho, "rho")
     discharge = sonlu_sayi(cd, "cd")
