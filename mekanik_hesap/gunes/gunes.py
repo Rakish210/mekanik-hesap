@@ -27,7 +27,10 @@ def kolektor_alan(
     efficiency = sonlu_sayi(sistem_verim, "sistem_verim")
     if not (0 < efficiency <= 1.0):
         raise ValueError("sistem_verim (0,1] araliginda olmali")
-    return sonuc_sonlu(energy / (irradiation * efficiency), "kolektor alani")
+    denominator = sonuc_sonlu(irradiation * efficiency, "kolektor alan paydasi")
+    if denominator <= 0:
+        raise ValueError("isinim ve sistem verimi carpimi pozitif aralikta olmali")
+    return sonuc_sonlu(energy / denominator, "kolektor alani")
 
 
 def gunluk_enerji(
@@ -86,6 +89,8 @@ def solar_genlesme(
         volume * 0.00043 * delta_t * antifreeze_factor,
         "solar genlesme suyu hacmi",
     )
+    if expansion_volume <= 0:
+        raise ValueError("solar genlesme suyu hacmi sifirdan buyuk olmali")
     result = expansion_volume * (max_pressure + 1.0) / (max_pressure - min_pressure)
     return sonuc_sonlu(result, "solar genlesme kabi hacmi")
 
@@ -98,4 +103,6 @@ def geri_odeme(
     annual_saving = pozitif(yillik_kazanc_kwh, "yillik_kazanc_kwh")
     unit_price = pozitif(birim_fiyat_tl_kwh, "birim_fiyat_tl_kwh")
     annual_benefit = sonuc_sonlu(annual_saving * unit_price, "yillik ekonomik kazanc")
+    if annual_benefit <= 0:
+        raise ValueError("yillik ekonomik kazanc pozitif aralikta olmali")
     return sonuc_sonlu(investment / annual_benefit, "geri odeme suresi")
