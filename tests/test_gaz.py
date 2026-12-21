@@ -3,7 +3,7 @@
 import math
 import unittest
 
-from mekanik_hesap import gaz as gas
+from mekanik_hesap import gaz
 from mekanik_hesap.gaz import (
     alarm_zonu,
     baca_kesiti,
@@ -95,7 +95,7 @@ class TestGaz(unittest.TestCase):
 
     def test_boru_capi(self):
         self.assertEqual(boru_capi(10.0, 21.0), 25.0)
-        # Secilen cap hiz sinirini saglamali (gas.hbk_hiz ile tutarli)
+        # Secilen cap hiz sinirini saglamali (gaz.hbk_hiz ile tutarli)
         from mekanik_hesap.gaz import hbk_hiz
 
         cap = boru_capi(10.0, 21.0)
@@ -130,9 +130,9 @@ class TestGaz(unittest.TestCase):
             with self.assertRaises(ValueError):
                 alarm_zonu(*args)
 
-    def test_gas_reexport(self):
-        self.assertEqual(gas.sayac_secimi(4.0), "G4")
-        self.assertAlmostEqual(gas.havalandirma_menfezi(24.0), 72.0)
+    def test_gaz_reexport(self):
+        self.assertEqual(gaz.sayac_secimi(4.0), "G4")
+        self.assertAlmostEqual(gaz.havalandirma_menfezi(24.0), 72.0)
 
     def test_errors(self):
         for fn in (
