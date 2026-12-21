@@ -1,7 +1,7 @@
 """Yardimci 6/7: sehirlerarasi mesafe ön hesabı.
 
 Dayanak: [STANDART-TEYIT]. Kuş uçuşu Haversine bagintisidir
-(R = 6371 km); yol mesafesi = kuş_uçuşu * yol_katsayı (varsayilan
+(R = 6371 km); yol mesafesi = kus_ucusu * yol_katsayi (varsayilan
 1.3 pratik); süre = mesafe / hız. Koordinat tablosu yaklaşık
 WGS84 pratik değerlerdir [SEHIR-TEYIT], harita/güzergâh ile
 teyit edilir; sözleşme/güzergâh kararı için kullanılmaz.
@@ -59,7 +59,7 @@ def kus_ucusu_km(
 def sehir_mesafesi(
     sehir1: str, sehir2: str, yol_katsayi: float = YOL_KATSAYI
 ) -> tuple[float, float]:
-    """Iki kayıtlı şehir arasi: (kuş_uçuşu_km, yol_km).
+    """Iki kayıtlı şehir arasi: (kus_ucusu_km, yol_km).
 
     Bilinmeyen şehir KeyError verir [SEHIR-TEYIT].
     """
