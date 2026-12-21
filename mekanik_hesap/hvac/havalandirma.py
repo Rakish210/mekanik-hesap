@@ -186,7 +186,7 @@ def merdiven_basinc_senaryosu(
     if open_count < 0 or closed_count < 0 or open_count + closed_count == 0:
         raise ValueError(
             (
-                "Kapi adetleri negatif olmayan tam sayilar olmali; en az biri pozitif olmali"
+                "Kapi adetleri negatif olamaz ve toplam sifirdan buyuk olmali"
             )
         )
 
