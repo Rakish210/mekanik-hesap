@@ -1,6 +1,6 @@
 """Yağmur suyu boru ağı hesabı (docs/KATALOG.md Ek, 6. hesap).
 
-Dayanak: TS EN 12056-3 (yağmur suyu drenaji).
+Dayanak: TS EN 12056-3 (yağmur suyu drenajı).
 Q = A*i/3600 (L/s). Yağış şiddeti MGM/yerel idareden seçilir
 [STANDART-TEYIT: TS EN 12056-3]. Çap tablosu pratik [STANDART-TEYIT: TS EN 12056-3].
 """
@@ -13,15 +13,15 @@ from mekanik_hesap._dogrulama import pozitif, sonuc_sonlu
 CAP_TABLOSU = ((2.0, 75.0), (5.0, 110.0), (9.0, 125.0), (14.0, 160.0), (25.0, 200.0))
 
 
-def cati_debisi(alan_m2: int | float, yagis_mm_h: float = 150.0) -> float:
+def cati_debisi(alan_m2: int | float, yağış_mm_h: float = 150.0) -> float:
     """Çatı debisi, L/s. Q = A*i/3600."""
     alan = pozitif(alan_m2, "alan_m2")
-    yagis = pozitif(yagis_mm_h, "yagis_mm_h")
-    return sonuc_sonlu(alan * yagis / 3600.0, "çatı yağmur suyu debisi")
+    yağış = pozitif(yağış_mm_h, "yağış_mm_h")
+    return sonuc_sonlu(alan * yağış / 3600.0, "çatı yağmur suyu debisi")
 
 
-def suzgec_dagilimi(
-    alanlar_m2: list[int | float], yagis_mm_h: float = 150.0
+def süzgeç_dagilimi(
+    alanlar_m2: list[int | float], yağış_mm_h: float = 150.0
 ) -> list[tuple[float, float]]:
     """Süzgeç başına düşen alan listesi -> [(alan, debi_Ls)].
 
@@ -33,7 +33,7 @@ def suzgec_dagilimi(
     dag = []
     for sira, alan in enumerate(alanlar_m2, start=1):
         area = pozitif(alan, f"{sira}. süzgeç alan_m2")
-        flow = cati_debisi(area, yagis_mm_h)
+        flow = cati_debisi(area, yağış_mm_h)
         dag.append((area, flow))
     return dag
 
@@ -55,14 +55,14 @@ def yagmur_boru_capi(debi_ls: int | float) -> float:
     )
 
 
-def ag_hesabi(alanlar_m2: list[int | float], yagis_mm_h: float = 150.0) -> dict:
+def ag_hesabi(alanlar_m2: list[int | float], yağış_mm_h: float = 150.0) -> dict:
     """Boru ağı ön seçimi -> dallar, toplam debi ve ana kol çapı.
 
     Her dalın ve ana kolun debisi ayrı ayrı tablo sınırına tabi tutulur.
     Toplam debi 25 L/s değerini aşarsa ana kol için ValueError yükselir;
     dallar uygun olsa bile tablo dışı ana kol çapı uydurulmaz.
     """
-    dag = suzgec_dagilimi(alanlar_m2, yagis_mm_h)
+    dag = süzgeç_dagilimi(alanlar_m2, yağış_mm_h)
     toplam = sonuc_sonlu(sum(debi for _, debi in dag), "yağmur ana kol toplam debisi")
     return {
         "branslar": [
