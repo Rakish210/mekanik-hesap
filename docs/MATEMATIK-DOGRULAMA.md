@@ -13,6 +13,23 @@ Bu belge, kayıtlı fonksiyonların formüllerinin **koddan bağımsız olarak e
 - Kayıt listesi 89 bölüm başlığından oluşur: 88 herkese açık hesap giriş noktası ve 1 özel yardımcı (`_gazli_miktar`). Bunlar modül yolu ile ayrıldığında 88 hedef giriş noktası vardır; kısa fonksiyon adları tekrar edebildiği için 86 benzersiz kısa ad bulunur. Her benzersiz kısa ad için en az bir elle türetilmiş referans testi vardır.
 - Testler, bağıntıyı koddan bağımsız olarak yeniden yazar (ör. `Q_hat = Q*P_ref/P`, `V = Q/(pi D^2/4)`, `R = Heskestad`) ve karşılaştırır.
 
+## Medikal gaz hesapları — elle türetilmiş referanslar
+
+Bu bölüm, `mekanik_hesap/medikal/__init__.py` içindeki altı hesap girişinin yalnızca kodda uygulanan basit bağıntılarını matematiksel açıdan kontrol eder. Referanslar yayımlı HTM/ISO sayısal örneği değildir; tasarım kabullerini veya mevzuat uygunluğunu doğrulamaz.
+
+| Fonksiyon | Girdi örneği | Elle türetilmiş sonuç | Kontrol |
+|---|---|---|---|
+| `oksijen_debi` | `[(10, 2), (20, 1)], f=0,3` | `(10×2 + 20×1)×0,3 = 12 L/dk` | Aritmetik uyumlu |
+| `manifold_ihtiyaci` | `10 m³/gün, 7 gün, 50 L, 200 bar` | `V=70 m³; V_tüp≈0,05×200=10 m³; ceil(70/10)=7 tüp` | İdeal gaz / 1 bar referanslı kaba hacim kabulüyle uyumlu |
+| `vakum_kapasitesi` | `10 priz, 40 L/dk/priz, f=0,3` | `10×40×0,3 = 120 L/dk` | Aritmetik uyumlu |
+| `medikal_hava_debisi` | `10 priz, 50 L/dk/priz, f=0,3` | `10×50×0,3 = 150 L/dk` | Aritmetik uyumlu |
+| `medikal_boru_capi` | `Q=60 L/dk=0,001 m³/s, v=8 m/s` | `d=√(4×0,001/(π×8))=12,6156626101 mm` | Sabit sayısal referansla uyumlu |
+| `zon_vana` | `45 priz, azami 20 priz/zon` | `ceil(45/20)=3 zon` | Tamsayı paketleme hesabı uyumlu |
+
+**Fiziksel uygulama sınırı:** Manifold hesabı gerçek gaz sıkıştırılabilirliği (`Z`), dolum sıcaklığı, mutlak/gösterge basınç ayrımı ve kullanılabilir artık basıncı içermez. Boru çapı bağıntısı, debinin gerçek hat basıncı/sıcaklığı koşullarına ait hacimsel debi olduğunu varsayar; normal koşullarda verilen debiyi hatta dönüştürmez ve basınç kaybı hesaplamaz. Diğer debi fonksiyonlarında birim priz debileri ile `f=0,3` katsayısı salt giriş varsayımlarıdır.
+
+**Sonuç:** Altı fonksiyonun basit aritmetik/formül uygulaması örnek girdilerinde tutarlıdır. Bu, yayımlı normatif bir örnekle bağımsız doğrulama değildir; HTM 02-01:2026 Part A, ISO 7396-1'in geçerli baskısı/değişiklikleri ve Türkiye'deki TS/TS EN benimsemesi madde/tablo bazında henüz incelenmemiştir. Ayrıntılı varsayım ve standart sınırları için `STANDART-TEYIT.md` içindeki medikal gaz kaydına bakın.
+
 ## Fiziksel temel kontrolleri (bağımsız çözümlerle)
 
 | Büyüklük | Kod | Referans | Sonuç |
