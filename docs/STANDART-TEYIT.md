@@ -232,39 +232,39 @@ Aşağıdaki iki yardımcı fonksiyon katalogdaki 88 fonksiyonluk teyit listesin
 
 ### mekanik_hesap/ek/sismik_aski.py
 
-**Modül kapsamı:** Dört public giriş: `tbdy_donanim_yuku`, `sismik_kuvvet`, `aski_tasarim_yuku`, `max_aski_mesafe`. Kaynak/dayanak ve işlevler aynı doğrulama seviyesinde değildir; aşağıda ayrılmıştır.
+**Modül kapsamı:** Dört public giriş: **tbdy_donanim_yuku**, **sismik_kuvvet**, **aski_tasarim_yuku**, **max_aski_mesafe**. Kaynak/dayanak ve işlevler aynı doğrulama seviyesinde değildir; aşağıda ayrılmıştır.
 
-#### `tbdy_donanim_yuku`
+#### tbdy_donanim_yuku
 
-- **Kod:** Mevcut. Sabit bağlantı ve askı tipi bağlantı ayrı ele alınır. İmza: `tbdy_donanim_yuku(agirlik_kg, baglanti_tipi, donanim_tipi, kat_ivmesi_ms2, sds, bina_onem)`.
+- **Kod:** Mevcut. Sabit bağlantı ve askı tipi bağlantı ayrı ele alınır.
 - **Birincil kaynak:** AFAD, Türkiye Bina Deprem Yönetmeliği (TBDY 2018), Bölüm 6; [resmî PDF](https://www.afad.gov.tr/kurumlar/afad.gov.tr/2309/files/TBDY_2018.pdf). Kontrol edilen basılı sayfalar 103–107'dir.
-- **Denklem 6.1 / Madde 6.2.1 (basılı s.104):** `F_ie = m_e · A_ie · B_e / R_e`. `m_e) donanımın çalışır durumdaki kütlesi; `A_ie) DD-2 altında donanımın döşemeye bağlandığı bölgeye etkiyen en büyük toplam ivme; `B_e) büyütme katsayısı ve `R_e) donanım davranış katsayısıdır. `B_e/R_e) mekanik/elektrik donanımları için Tablo 6.2'den seçilir. Denklem 6.1'in kendisinde `I) çarpanı yoktur; bina önem katsayısı Denklem 6.5 ve Madde 6.2.4'te kullanılır.
-- **Denklem 6.5 / Madde 6.2.3 (basılı s.106):** Denklem 6.1 kuvveti `0.3 · m_e · I · S_DS · g) alt sınırından küçük alınamaz. Kodda `max(F_6.1, F_6.5)` seçimi yapılır.
-- **Tablo 6.2 (basılı s.106):** Mekanik/elektrik donanım sınıflarının 20 adet `B_e/R_e) çifti resmî tabloyla karşılaştırıldı; `mekanik_hesap/veri/tbdy_tablo_6_2.json` içindeki 20/20 değer eşleşti. `tests/test_ek_sismik.py::test_tbdy_resmi_tablosundaki_20_katsayi_kaydi` karşılaştırmayı regresyon testiyle sabitler.
-- **Madde 6.2.4 (basılı s.106):** İki dik yatay deprem doğrultusu ayrı yük durumlarıdır. Donanımın sabit ve servis yükleri ile `±0.3 · m_e · I · S_DS · g) düşey eşdeğer deprem yükü birlikte uygulanır. Kod, düşey yük büyüklüğünü döndürür; yük kombinasyonlarını veya yön işaretli yük durumlarını oluşturmaz.
-- **Madde 6.2.5 (basılı s.106):** Zincir/kablo gibi askı tipi bağlantıda eşdeğer deprem yükleri yerine donanım ağırlığının `1.4) katı yatay ve düşey doğrultularda birlikte uygulanır. Kod her iki doğrultu için `1.4W) büyüklüğünü raporlar.
+- **Denklem 6.1 / Madde 6.2.1 (basılı s.104):** F_ie = m_e · A_ie · B_e / R_e. m_e donanımın çalışır durumdaki kütlesi; A_ie DD-2 altında donanımın döşemeye bağlandığı bölgeye etkiyen en büyük toplam ivme; B_e büyütme katsayısı ve R_e donanım davranış katsayısıdır. B_e/R_e mekanik/elektrik donanımları için Tablo 6.2'den seçilir. Denklem 6.1'in kendisinde I çarpanı yoktur; bina önem katsayısı Denklem 6.5 ve Madde 6.2.4'te kullanılır.
+- **Denklem 6.5 / Madde 6.2.3 (basılı s.106):** Denklem 6.1 kuvveti 0.3 · m_e · I · S_DS · g alt sınırından küçük alınamaz. Kodda max(F_6.1, F_6.5) seçimi yapılır.
+- **Tablo 6.2 (basılı s.106):** Mekanik/elektrik donanım sınıflarının 20 adet B_e/R_e çifti resmî tabloyla karşılaştırıldı; mekanik_hesap/veri/tbdy_tablo_6_2.json içindeki 20/20 değer eşleşti. tests/test_ek_sismik.py::test_tbdy_resmi_tablosundaki_20_katsayi_kaydi karşılaştırmayı regresyon testiyle sabitler.
+- **Madde 6.2.4 (basılı s.106):** İki dik yatay deprem doğrultusu ayrı yük durumlarıdır. Donanımın sabit ve servis yükleri ile ±0.3 · m_e · I · S_DS · g düşey eşdeğer deprem yükü birlikte uygulanır. Kod, düşey yük büyüklüğünü döndürür; yük kombinasyonlarını veya yön işaretli yük durumlarını oluşturmaz.
+- **Madde 6.2.5 (basılı s.106):** Zincir/kablo gibi askı tipi bağlantıda eşdeğer deprem yükleri yerine donanım ağırlığının 1.4 katı yatay ve düşey doğrultularda birlikte uygulanır. Kod her iki doğrultu için 1.4W büyüklüğünü raporlar.
 - **Madde 6.1.2 (basılı s.103) ve 6.3.1–6.3.2 (basılı s.107):** Bağlantı elemanları yükleri ve yerdeğiştirmeleri aktaracak kapasitede olmalı; farklı hareket edebilen bağlantı noktaları arasında göreli yerdeğiştirme etkileri hesaba katılmalıdır. Fonksiyon ankraj/bulon/dübel/kaynak kapasitesi, kesintisiz yük yolu, sürtünme katkısı, bağlantı detayları veya göreli yerdeğiştirme tahkiki yapmaz.
-- **Girdiler ve kabuller:** `A_ie) yapısal analizden alınan m/s² girdisidir; kod bina modeli veya kat ivmesi hesabı yapmaz. `S_DS) ve `I) proje/bina parametreleridir. Donanım sınıfı Tablo 6.2'ye göre açıkça seçilmelidir. `donanim_tipi) veya `bina_onem) girilmezse kod artık varsayılanı (`diger_mekanik_elektrik), `I=1.0)) RuntimeWarning ile bildirir; bu varsayılanlar tasarımcı seçiminin yerine geçmez.
-- **Test ve bağımsız kontrol:** `tests/test_ek_sismik.py::test_tbdy_sabit_baglanti` alt sınırın belirleyici olduğu durumu; `test_tbdy_eq_61_hesaplanan_yuk_alt_sinir_asar` Denklem 6.1'in belirleyici olduğu durumu; `test_tbdy_asili_baglanti` 1.4W durumunu denetler. 20 tablo çiftinin kaydı ayrıca karşılaştırılır.
-- **Sonuç:** Denklem 6.1, Denklem 6.5, Tablo 6.2, Madde 6.2.4 ve 6.2.5'in bu fonksiyonda kullanılan bağıntı/değerleri resmî metinle karşılaştırıldı ve testlendi. **Bu, Bölüm 6'nın tamamının veya projenin TBDY'ye uygun olduğunun doğrulaması değildir.** 6.1.2 bağlantı tasarımı ve 6.3 yerdeğiştirme tahkiki kapsam dışıdır; `DOGRULAMA_DURUMU` açık kalır, proje onayı yoktur.
+- **Girdiler ve kabuller:** A_ie yapısal analizden alınan m/s² girdisidir; kod bina modeli veya kat ivmesi hesabı yapmaz. S_DS ve I proje/bina parametreleridir. Donanım sınıfı Tablo 6.2'ye göre açıkça seçilmelidir. donanim_tipi veya bina_onem girilmezse kod artık varsayılanı (diger_mekanik_elektrik, I=1.0) RuntimeWarning ile bildirir; bu varsayılanlar tasarımcı seçiminin yerine geçmez.
+- **Test ve bağımsız kontrol:** tests/test_ek_sismik.py::test_tbdy_sabit_baglanti alt sınırın belirleyici olduğu durumu; test_tbdy_eq_61_hesaplanan_yuk_alt_siniri_asar Denklem 6.1'in belirleyici olduğu durumu; test_tbdy_asili_baglanti 1.4W durumunu denetler. 20 tablo çiftinin kaydı ayrıca karşılaştırılır.
+- **Sonuç:** Denklem 6.1, Denklem 6.5, Tablo 6.2, Madde 6.2.4 ve 6.2.5'in bu fonksiyonda kullanılan bağıntı/değerleri resmî metinle karşılaştırıldı ve testlendi. **Bu, Bölüm 6'nın tamamının veya projenin TBDY'ye uygun olduğunun doğrulaması değildir.** 6.1.2 bağlantı tasarımı ve 6.3 yerdeğiştirme tahkiki kapsam dışıdır; DOGRULAMA_DURUMU açık kalır, proje onayı yoktur.
 
-#### `sismik_kuvvet`
+#### sismik_kuvvet
 
 - **Kod:** Mevcut; eski sadeleştirilmiş arayüzdür.
-- **Kod bağıntısı:** `W · S_DS · I / R_p). Bu ifade TBDY 2018 Denklem 6.1'in yerine geçmez; denklemde gerekli `A_ie), Tablo 6.2 `B_e/R_e) çifti ve Denklem 6.5 alt sınırı bu fonksiyonun imzasında/uygulamasında bulunmaz.
+- **Kod bağıntısı:** W · S_DS · I / R_p. Bu ifade TBDY 2018 Denklem 6.1'in yerine geçmez; denklemde gerekli A_ie, Tablo 6.2 B_e/R_e çifti ve Denklem 6.5 alt sınırı bu fonksiyonun imzasında/uygulamasında bulunmaz.
 - **Sonuç:** Yalnızca kaba tarama/eğitim yaklaşımıdır; TBDY ile doğrulanmış tasarım kuvveti olarak kullanılmamalıdır.
 
-#### `aski_tasarim_yuku`
+#### aski_tasarim_yuku
 
-- **Kod:** Mevcut; `(W, sismik_kuvvet(...), vektörel bileşke)) döndürür.
-- **Sınır:** Bina analizinden `A_ie), ekipman sınıfına göre `B_e/R_e), TBDY alt sınırı ve bağlantı yön/yer değiştirme tahkikini yapmaz. Düşey yükü ağırlık, yatay yükü eski `sismik_kuvvet) yaklaşımından alır.
+- **Kod:** Mevcut; W, sismik_kuvvet(...) ve vektörel bileşkeyi döndürür.
+- **Sınır:** Bina analizinden A_ie, ekipman sınıfına göre B_e/R_e, TBDY alt sınırı ve bağlantı yön/yer değiştirme tahkikini yapmaz. Düşey yükü ağırlık, yatay yükü eski sismik_kuvvet yaklaşımından alır.
 - **Sonuç:** Geometrik/aritmetik ön hesap; TBDY 2018 Bölüm 6 tasarımı değildir.
 
-#### `max_aski_mesafe`
+#### max_aski_mesafe
 
-- **Kod:** Mevcut. DN anahtarına göre `mekanik_hesap/veri/aski_mesafe.json) tablosundan değer döndürür.
+- **Kod:** Mevcut. DN anahtarına göre mekanik_hesap/veri/aski_mesafe.json tablosundan değer döndürür.
 - **Kaynak:** Kod yorumu TS 498 ve Eurocode 8'e atıf yapar; ancak kullanılan her DN–mesafe değerini bağlayan güncel baskı/madde/tablo bu kontrolde bulunamadı. TBDY Tablo 6.2, bu DN askı aralığı tablosunun kaynağı değildir.
-- **Test:** `tests/test_ek_sismik.py::test_mesafe) örnek ve sınır girdilerini denetler; kaynak değer doğrulaması değildir.
+- **Test:** tests/test_ek_sismik.py::test_mesafe örnek ve sınır girdilerini denetler; kaynak değer doğrulaması değildir.
 - **Sonuç:** Kodlanmış = evet; matematiksel lookup = evet; kaynak/tablo doğrulaması = açık; proje onayı = yok.
 
 ### mekanik_hesap/ek/yagmur_3d.py
