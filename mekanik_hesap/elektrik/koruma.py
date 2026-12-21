@@ -113,7 +113,7 @@ def topraklama_elektrot(tek_direnc_ohm: float, hedef_ohm: float = 10.0) -> int:
     return int(math.ceil(r / hedef))
 
 
-def paratoner_yaricap(yükseklik_m: float, kure_m: float = 45.0) -> float:
+def paratoner_yaricap(yukseklik_m: float, kure_m: float = 45.0) -> float:
     """Paratoner (yuvarlanan kure) koruma yarıçapı, m.
 
     Rp=kok(2Rh-h2). Kure yaricapi koruma sınıfına göre seçilir
@@ -121,7 +121,7 @@ def paratoner_yaricap(yükseklik_m: float, kure_m: float = 45.0) -> float:
     geometri ve ulusal benimseme/madde uygunluğu ayrıca teyit edilmelidir
     [STANDART-TEYIT].
     """
-    h = sonlu_sayi(yükseklik_m)
+    h = sonlu_sayi(yukseklik_m)
     r = sonlu_sayi(kure_m)
     if h <= 0 or r <= 0 or h > r:
         raise ValueError("0 < h <= küre yarıçapı olmalı")
@@ -175,7 +175,7 @@ def yangin_zon(alan_m2: float, zon_max_m2: float = 2000.0) -> int:
 def acil_aydinlatma(
     alan_m2: float, lux: float = 1.0, armatur_lumen: float = 300.0, sure_h: float = 3.0
 ) -> tuple[int, float]:
-    """Acil aydınlatma: (armatur_adet, akü_süre_h).
+    """Acil aydınlatma: (armatur_adet, aku_sure_h).
 
     Aydınlık EN 1838 esaslı pratik (kaçış hattı 1 lx)
     [STANDART-TEYIT: EN 1838, EN 50172]; süre sınıfı (1/3 h) projede seçilir. Yalnızca alan/lumen oranından armatür yeri, kaçış yolu fotometrisi, üniformluk, engeller ve isaretleme tasarimi cikartilamaz.
