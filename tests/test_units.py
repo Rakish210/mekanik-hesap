@@ -1,11 +1,36 @@
 """units testleri."""
 
+import math
 import unittest
 
 from mekanik_hesap.units import c_to_k, convert, k_to_c
 
 
 class TestUnits(unittest.TestCase):
+    def test_nonfinite_boolean_and_text_inputs_are_rejected(self):
+        invalid = (math.nan, math.inf, -math.inf, True, "gecersiz")
+        for value in invalid:
+            for function in (
+                lambda x: convert(x, "mm", "m"),
+                c_to_k,
+                k_to_c,
+            ):
+                with self.subTest(value=value, function=function), self.assertRaises(
+                    ValueError
+                ):
+                    function(value)
+
+    def test_absolute_zero_is_enforced(self):
+        with self.assertRaises(ValueError):
+            c_to_k(-273.15)
+        with self.assertRaises(ValueError):
+            k_to_c(0.0)
+        self.assertAlmostEqual(c_to_k(-273.14), 0.01, places=8)
+
+    def test_overflowing_unit_conversion_is_rejected(self):
+        with self.assertRaises(ValueError):
+            convert(1e308, "km", "mm")
+
     def test_length(self):
         self.assertAlmostEqual(convert(1000, "mm", "m"), 1.0)
         self.assertAlmostEqual(convert(1, "m", "mm"), 1000.0)
