@@ -3,7 +3,6 @@
 from mekanik_hesap import (  # noqa: F401
     colebrook,
     ek,  # noqa: F401
-    elektrik_hesap,  # noqa: F401
     gaz,
     iklim_verisi,
     medikal,
@@ -36,7 +35,6 @@ __all__ = [
     "iklim_verisi",
     "medikal",
     "temiz_oda",
-    "elektrik_hesap",
     "ek",
     "yardimci",
 ]
