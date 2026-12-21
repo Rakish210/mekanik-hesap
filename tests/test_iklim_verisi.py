@@ -2,13 +2,13 @@
 
 import unittest
 
+from yardimci_veri import _veri
 from yardimci_veri.iklim_verisi import (
     kis_tasarim,
     sehirler,
     tasarim_sicakligi,
     yaz_tasarim,
 )
-from yardimci_veri import _veri
 
 
 class TestIklimVerisi(unittest.TestCase):
