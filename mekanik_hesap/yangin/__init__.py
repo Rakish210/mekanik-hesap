@@ -30,6 +30,9 @@ DOGRULAMA_DURUMU = "dogrulanmamis"
 # Hazen-Williams pürüzlülük katsayısı icin çelik boru ön kabulu.
 # Gerçek C değeri boru malzemesi, yasi ve durumuna göre proje verisidir.
 C_CELIK = 120.0
+_HIDRANT_MIN_DEBI_LDK = 1900.0
+_HIDRANT_MIN_CAPI_MM = 100.0  # ring olmayan hat için BYKHY Madde 95(5)
+_HIDRANT_ARTIK_MIN_MSS = 700000.0 / (1000.0 * 9.80665)  # BYKHY Madde 95(2)
 
 
 def _varsayim_uyarisi(fonksiyon: str, varsayilanlar: list[str]) -> None:
@@ -140,13 +143,16 @@ def hidrant_hatti(
     uzunluk_m: int | float | None = None,
     cap_mm: int | float | None = None,
     statik_mss: int | float | None = None,
-    artik_mss: float = 700000.0 / (1000.0 * 9.80665),
+    artik_mss: float = _HIDRANT_ARTIK_MIN_MSS,
     c_hazen: int | float | None = None,
 ) -> tuple[float, float]:
     """Hidrant hatti: (toplam_debi_Ldk, yaklaşık pompa basinci_mSS).
 
     BYKHY Madde 95(2) minimum toplam sistem tasarım debisini 1900 L/dk
-    ve hidrant çıkış basıncını 700 kPa olarak tanımlar. Hat uzunluğu,
+    ve hidrant çıkış basıncını 700 kPa olarak tanımlar. Bu fonksiyon ring
+    şebekeyi modellemediği için Madde 95(5)'teki ring olmayan hat için
+    100 mm asgari çapı uygular; ring şebeke tasarımı bu fonksiyonun dışındadır.
+    Daha düşük debi, çıkış basıncı veya çap girdileri reddedilir. Hat uzunluğu,
     boru çapı ve statik yükseklik verilmezse 100 m, 100 mm ve 10 mSS
     ön kabulleri; C_Hazen verilmezse C=120 kabulü RuntimeWarning ile kullanılır. Debi hidrant
     adediyle çarpılmaz: hidrant_adet yalnızca pozitiflik kontrolüdür.
@@ -177,9 +183,25 @@ def hidrant_hatti(
     toplam = pozitif(toplam_debi_ldk, "toplam_debi_ldk")
     statik = negatif_olmayan(statik_mss, "statik_mss")
     artik = negatif_olmayan(artik_mss, "artik_mss")
+    cap = pozitif(cap_mm, "cap_mm")
+    if toplam < _HIDRANT_MIN_DEBI_LDK:
+        raise ValueError(
+            "BYKHY Madde 95(2) gereği hidrant sistem tasarım debisi "
+            "en az 1900 L/dk olmalıdır"
+        )
+    if cap < _HIDRANT_MIN_CAPI_MM:
+        raise ValueError(
+            "Bu tek-hat ön hesabı ring sistemi modellemez; BYKHY Madde 95(5) "
+            "uyarınca ring olmayan hat için çap en az 100 mm olmalıdır"
+        )
+    if artik < _HIDRANT_ARTIK_MIN_MSS:
+        raise ValueError(
+            "BYKHY Madde 95(2) gereği hidrant çıkışında en az 700 kPa "
+            "artık basınç sağlanmalıdır"
+        )
     if adet <= 0:
         raise ValueError("hidrant_adet pozitif tam sayı olmalı")
-    kayip = hazen_williams_kayip(uzunluk_m, toplam * 0.06, cap_mm, c=c_hazen)
+    kayip = hazen_williams_kayip(uzunluk_m, toplam * 0.06, cap, c=c_hazen)
     basinc = sonuc_sonlu(statik + kayip + artik, "hidrant hatti basıncı")
     return toplam, basinc
 
