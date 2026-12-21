@@ -10,7 +10,7 @@ Bu belge, kayıtlı fonksiyonların formüllerinin **koddan bağımsız olarak e
 
 ## Kapsam
 
-- Kayıtlı (kayıt listesindeki) benzersiz fonksiyon adı: 86. Hepsi için en az bir referans testi vardır (`_gazli_miktar` dahil).
+- Kayıt listesi 89 bölüm başlığından oluşur: 88 herkese açık hesap giriş noktası ve 1 özel yardımcı (`_gazli_miktar`). Bunlar modül yolu ile ayrıldığında 88 hedef giriş noktası vardır; kısa fonksiyon adları tekrar edebildiği için 86 benzersiz kısa ad bulunur. Her benzersiz kısa ad için en az bir elle türetilmiş referans testi vardır.
 - Testler, bağıntıyı koddan bağımsız olarak yeniden yazar (ör. `Q_hat = Q*P_ref/P`, `V = Q/(pi D^2/4)`, `R = Heskestad`) ve karşılaştırır.
 
 ## Fiziksel temel kontrolleri (bağımsız çözümlerle)
@@ -45,5 +45,6 @@ Bu maddelerde kod matematiksel olarak tutarlıdır ama **katsayının kaynağı 
 
 ## Sonuç
 
-- Fiziksel formüller: kayıtlı 86 fonksiyonun tümü elle türetilmiş referansla karşılaştırıldı; kodda formül hatası bulunmadı.
+- Elle türetilmiş referans test kapsamı: 86 benzersiz kısa fonksiyon adının tümü karşılaştırıldı. Bu test kapsamı, 88 kamuya açık hedef giriş noktasının her birinin aynı standartta/sahada doğrulandığı veya 88 hedefin her biri için bağımsız yayımlanmış sayısal örnek bulunduğu anlamına gelmez.
+- Yayımlı/harici kaynakta sayısal örnekle ayrıca karşılaştırıldığı kayıtlı hedef sayısı `STANDART-TEYIT.md` içinde 7/88'dir. Standart madde/baskı teyidi 0/88'dir.
 - Katsayı/tablo kaynakları: yukarıdaki açık maddeler kaynak teyidi bekliyor. Bu maddeler proje sahibinin veya yetkin bir mühendisin kararıdır.
