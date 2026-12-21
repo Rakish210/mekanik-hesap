@@ -2,8 +2,8 @@
 
 Kaynaklar:
 - docs/KATALOG.md: kategori başlıkları (bildirilen sayı) ve madde listesi.
-- mekanik_hesap/**/*.py ve elektrik_hesap/**/*.py: genel (alt çizgisiz)
-  fonksiyonlar ve DOGRULAMA_DURUMU işaretli modüller.
+- mekanik_hesap/**/*.py, elektrik_hesap/**/*.py ve yardimci_veri/**/*.py:
+  genel (alt çizgisiz) fonksiyonlar ve DOGRULAMA_DURUMU işaretli modüller.
 - docs/STANDART-TEYIT.md: "Genel sonuç" tablosundaki doğrulama sayıları.
 
 Kullanim:
@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 KATALOG = ROOT / "docs" / "KATALOG.md"
 STANDART = ROOT / "docs" / "STANDART-TEYIT.md"
-PAKETLER = (ROOT / "mekanik_hesap", ROOT / "elektrik_hesap")
+PAKETLER = (ROOT / "mekanik_hesap", ROOT / "elektrik_hesap", ROOT / "yardimci_veri")
 CIKTI = ROOT / "docs" / "DURUM.md"
 
 _KATEGORI = re.compile(r"^## (\d+)\. (.+?) \((\d+)\)\s*$")
