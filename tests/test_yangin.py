@@ -116,6 +116,10 @@ class TestYangin(unittest.TestCase):
         debi, basinc, jokey = pompa_secimi(60.0, 80.0)
         self.assertAlmostEqual(jokey, 0.6)
         self.assertAlmostEqual(su_deposu(60.0, 60.0), 60.0)
+        # BYKHY m.92(7): yalnız çevre hidrant sistemi 1900 L/dk x 90 dk.
+        self.assertAlmostEqual(su_deposu(114.0, 90.0), 171.0)
+        # m.7(12) kapsamındaki özel alanlar: 5700 L/dk x 60 dk.
+        self.assertAlmostEqual(su_deposu(342.0, 60.0), 342.0)
         with self.assertRaises(ValueError):
             su_deposu(1e308, 1e308)
         for fn in (
