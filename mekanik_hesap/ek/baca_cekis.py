@@ -11,8 +11,8 @@ import math
 from mekanik_hesap._dogrulama import pozitif, sonlu_sayi, sonuc_sonlu
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
-# Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
-# uygulama kararlarinda kullanilmamalidir (bkz. docs/STANDART-TEYIT.md).
+# Standart madde/baskı teyidi ve proje onayı tamamlanmadi; uretim veya
+# uygulama kararlarında kullanılmamalıdır (bkz. docs/STANDART-TEYIT.md).
 
 _R_HAVA = 287.0  # J/(kg.K)
 _G = 9.81
@@ -32,9 +32,9 @@ def cekis(
     flue_kelvin = sonuc_sonlu(flue_temp_c + 273.15, "baca mutlak sicakligi")
     outside_kelvin = sonuc_sonlu(outside_temp_c + 273.15, "dis hava mutlak sicakligi")
     if flue_kelvin <= 0 or outside_kelvin <= 0:
-        raise ValueError("mutlak sicakliklar pozitif olmali")
+        raise ValueError("mutlak sicakliklar pozitif olmalı")
     if flue_kelvin <= outside_kelvin:
-        raise ValueError("baca gazi dis havadan sicak olmali")
+        raise ValueError("baca gazi dis havadan sıcak olmalı")
     result = (
         pressure / _R_HAVA * (1.0 / outside_kelvin - 1.0 / flue_kelvin) * _G * height
     )
@@ -49,7 +49,7 @@ def yogusma_kontrol(t_baca_c: int | float, yakit: str = "dogalgaz") -> tuple[boo
     """
     temperature = sonlu_sayi(t_baca_c, "t_baca_c")
     if temperature <= -273.15:
-        raise ValueError("baca sicakligi mutlak sifirin ustunde olmali")
+        raise ValueError("baca sicakligi mutlak sifirin ustunde olmalı")
     fuel = str(yakit).strip().lower()
     thresholds = {
         "dogalgaz": 55.0,
@@ -69,7 +69,7 @@ def yogusma_kontrol(t_baca_c: int | float, yakit: str = "dogalgaz") -> tuple[boo
 def baca_capi(debi_m3h: int | float, hiz_ms: float = 4.0) -> float:
     """Baca ic capi, mm; bir ust 10 mm'ye yuvarlanir.
 
-    Hiz kabulu pratik [STANDART-TEYIT: TS 13384, TS 7363]; TS 13384 basin kaybi
+    Hız kabulu pratik [STANDART-TEYIT: TS 13384, TS 7363]; TS 13384 basin kaybi
     sarti saglanmalidir.
     """
     flow = pozitif(debi_m3h, "debi_m3h")
