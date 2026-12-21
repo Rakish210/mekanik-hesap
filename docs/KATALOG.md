@@ -224,7 +224,7 @@ Bu tablodaki **kod mevcut** ifadesi yalnızca ilgili hesap/modül kodunun depoda
 | Medikal Gaz |5 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/medikal/ |
 | Temiz Oda |4 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/temiz_oda/ |
 | Yardımcı Hesaplar |7 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/yardimci/ |
-| Elektrik arayüzü |20 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/elektrik/ |
+| Elektrik arayüzü |20 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/elektrik_hesap/ |
 | Şehir iklim verisi |3 şehir | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/iklim_verisi/ |
 | Ek Hesaplar |6 | kod mevcut | teyit bekliyor; kayıt STANDART-TEYIT.md'de | madde/baskı teyidi yok | proje onayı yok | mekanik_hesap/ek/ |
 
