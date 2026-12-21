@@ -1,7 +1,7 @@
-"""Sabit tablolarin JSON veri dosyalarindan yuklenmesi.
+"""Sabit tabloların JSON veri dosyalarından yüklenmesi.
 
 Veri dosyaları ``mekanik_hesap/veri/<ad>.json`` konumundadir. Her dosya
-su alanlara sahiptir: ``ad``, ``açıklama``, ``kapsayici`` ("dict",
+şu alanlara sahiptir: ``ad``, ``açıklama``, ``kapsayici`` ("dict",
 "list" veya "tuple"), ``anahtar_tipi`` ("int", "str" veya null) ve
 ``veri``.
 """
@@ -24,7 +24,7 @@ def _tuple_yap(deger: Any) -> Any:
 
 
 def yukle(ad: str) -> Any:
-    """``veri/<ad>.json`` dosyasini yukleyip orijinal Python yapisina cevirir."""
+    """``veri/<ad>.json`` dosyasını yükleyip orijinal Python yapisina çevirir."""
     metin = (resources.files("mekanik_hesap") / "veri" / f"{ad}.json").read_text(
         encoding="utf-8"
     )
