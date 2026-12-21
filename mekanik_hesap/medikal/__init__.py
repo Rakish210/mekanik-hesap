@@ -26,7 +26,7 @@ DOGRULAMA_DURUMU = "dogrulanmamis"
 
 
 def oksijen_debi(
-    kalemler: list[tüple[int | float, int | float]],
+    kalemler: list[tuple[int | float, int | float]],
     eszamanlilik: float = 0.3,
 ) -> float:
     """Oksijen toplamı, L/dk.
@@ -66,9 +66,9 @@ def oksijen_debi(
 def manifold_ihtiyaci(
     gunluk_m3: int | float,
     otonomi_gun: float = 7.0,
-    tüp_su_hacmi_l: float = 50.0,
+    tup_su_hacmi_l: float = 50.0,
     dolum_bar: float = 200.0,
-) -> tüple[float, int]:
+) -> tuple[float, int]:
     """Manifold: (toplam_m3, tüp_adet).
 
     toplam = günlük*otonomi; tek tüp gaz m3 = su_hacmi_L/1000*bar.
@@ -77,7 +77,7 @@ def manifold_ihtiyaci(
     """
     gun = pozitif(gunluk_m3, "gunluk_m3")
     oto = pozitif(otonomi_gun, "otonomi_gun")
-    su_l = pozitif(tüp_su_hacmi_l, "tüp_su_hacmi_l")
+    su_l = pozitif(tup_su_hacmi_l, "tup_su_hacmi_l")
     bar = pozitif(dolum_bar, "dolum_bar")
 
     toplam = sonuc_sonlu(gun * oto, "toplam manifold ihtiyaçı")
@@ -132,7 +132,7 @@ def medikal_boru_capi(debi_l_dk: int | float, hiz_ms: float = 8.0) -> float:
     return sonuc_sonlu(cap_mm, "medikal gaz boru çapı")
 
 
-def zon_vana(priz_adet: int, zon_max_priz: int = 20) -> tüple[int, int]:
+def zon_vana(priz_adet: int, zon_max_priz: int = 20) -> tuple[int, int]:
     """Priz ve zon vana yerleşimi: (priz_adet, zon_vana_adet).
 
     Zon başına azami priz pratik kabul [STANDART-TEYIT: HTM 02-01, ISO 7396-1];
