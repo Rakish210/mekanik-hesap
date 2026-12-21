@@ -6,6 +6,8 @@ ve isitma kabulleri tip secimidir [STANDART-TEYIT: DIN 19643, TS 11899]; isletme
 sartnamesi ile netlestirilir.
 """
 
+from mekanik_hesap._dogrulama import pozitif, sonuc_sonlu
+
 DOGRULAMA_DURUMU = "dogrulanmamis"
 # Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
 # uygulama kararlarinda kullanilmamalidir (bkz. docs/STANDART-TEYIT.md).
@@ -13,19 +15,18 @@ DOGRULAMA_DURUMU = "dogrulanmamis"
 
 def havuz_hacim(uzunluk_m: float, genislik_m: float, derinlik_m: float) -> float:
     """Havuz su hacmi, m3. V = L*B*h_ort."""
-    l_m, b_m, h_m = (float(uzunluk_m), float(genislik_m), float(derinlik_m))
-    if l_m <= 0 or b_m <= 0 or h_m <= 0:
-        raise ValueError("olculer pozitif olmali")
-    return l_m * b_m * h_m
+    length = pozitif(uzunluk_m, "uzunluk_m")
+    width = pozitif(genislik_m, "genislik_m")
+    depth = pozitif(derinlik_m, "derinlik_m")
+    return sonuc_sonlu(length * width * depth, "havuz hacmi")
 
 
 def devir_debisi(hacim_m3: float, devir_saat: float = 6.0) -> float:
     """Havuz devir debisi, m3/h. Q = V/T. Devir suresi tip
     secimidir [STANDART-TEYIT: DIN 19643, TS 11899] (ozel/kamu havuzu farkli)."""
-    v_m3, t_h = float(hacim_m3), float(devir_saat)
-    if v_m3 <= 0 or t_h <= 0:
-        raise ValueError("hacim ve devir suresi pozitif olmali")
-    return v_m3 / t_h
+    volume = pozitif(hacim_m3, "hacim_m3")
+    turnover = pozitif(devir_saat, "devir_saat")
+    return sonuc_sonlu(volume / turnover, "havuz devir debisi")
 
 
 def filtre_pompa(
@@ -36,18 +37,18 @@ def filtre_pompa(
     A = Q/v_f. Filtrasyon hizi kum filtre pratigi
     [STANDART-TEYIT: DIN 19643, TS 11899]; katalog ile dogrulanir.
     """
-    q_m3h, vf = float(debir_m3h), float(filtrasyon_hizi)
-    if q_m3h <= 0 or vf <= 0:
-        raise ValueError("girisler pozitif olmali")
-    return q_m3h, q_m3h / vf
+    flow = pozitif(debir_m3h, "debir_m3h")
+    filter_velocity = pozitif(filtrasyon_hizi, "filtrasyon_hizi")
+    filter_area = sonuc_sonlu(flow / filter_velocity, "filtre alani")
+    return flow, filter_area
 
 
 def havuz_isitma(hacim_m3: float, dt_k: float, isitma_saati: float = 24.0) -> float:
     """Havuz suyu ilk isitma yuku, kW. Q = V*1.161*dT/t."""
-    v_m3, dt, t_h = float(hacim_m3), float(dt_k), float(isitma_saati)
-    if v_m3 <= 0 or dt <= 0 or t_h <= 0:
-        raise ValueError("girisler pozitif olmali")
-    return v_m3 * 1.161 * dt / t_h
+    volume = pozitif(hacim_m3, "hacim_m3")
+    delta_t = pozitif(dt_k, "dt_k")
+    duration = pozitif(isitma_saati, "isitma_saati")
+    return sonuc_sonlu(volume * 1.161 * delta_t / duration, "havuz isitma yuku")
 
 
 def kapali_havuz_havalandirma(
@@ -58,7 +59,6 @@ def kapali_havuz_havalandirma(
     Pratik birim debi ile on secim [STANDART-TEYIT: DIN 19643, TS 11899]; nem yuku
     buharlasma hesabiyla netlestirilir.
     """
-    alan, qb = float(havuz_alani_m2), float(q_birim_m3h_m2)
-    if alan <= 0 or qb <= 0:
-        raise ValueError("girisler pozitif olmali")
-    return alan * qb
+    area = pozitif(havuz_alani_m2, "havuz_alani_m2")
+    unit_flow = pozitif(q_birim_m3h_m2, "q_birim_m3h_m2")
+    return sonuc_sonlu(area * unit_flow, "kapali havuz havalandirma debisi")
