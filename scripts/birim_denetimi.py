@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PAKET = ROOT / "mekanik_hesap"
+PAKETLER = (ROOT / "mekanik_hesap", ROOT / "elektrik_hesap")
 TABAN = ROOT / "docs" / "birim-taban.txt"
 
 # Birim tokenleri: parametre adinin '_' ile ayrilmis parcalarindan biri olmali.
@@ -82,7 +82,7 @@ def _birim_var(ad: str) -> bool:
 def ihlaller() -> list[str]:
     """Birim soneki olmayan public parametrelerin 'dosya:fonksiyon:parametre' listesi."""
     sonuc: list[str] = []
-    for yol in sorted(PAKET.rglob("*.py")):
+    for yol in sorted(y for paket in PAKETLER for y in paket.rglob("*.py")):
         if yol.name.startswith("_") and yol.name != "__init__.py":
             continue
         agac = ast.parse(yol.read_text(encoding="utf-8"))
