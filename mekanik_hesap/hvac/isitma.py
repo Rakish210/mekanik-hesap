@@ -31,9 +31,9 @@ def isi_kaybi_mahal(
 ) -> tuple[float, float, float]:
     """Mahal ısı kaybı, W. TS EN 12831: iletim + havalandırma toplamı.
 
-    ua_list: [(U W/m2K, A m2), ...]; hacim_m3: m3; hava_değişim: 1/h;
+    ua_list: [(U W/m2K, A m2), ...]; hacim_m3: m3; hava_degisim: 1/h;
     ti_c: iç sıcaklık C; td_c: dış tasarım sıcaklığı C.
-    Dönüş: (toplam_W, iletim_W, havalandırma_W).
+    Dönüş: (toplam_W, iletim_W, havalandirma_W).
     """
     indoor_temp = sonlu_sayi(ti_c, "ti_c")
     outdoor_temp = sonlu_sayi(td_c, "td_c")
@@ -56,7 +56,7 @@ def isi_kaybi_mahal(
     return total, transmission, ventilation
 
 
-def radyatör_secimi(
+def radyator_secimi(
     q_mahal_w: int | float, q_dilim_w: int | float, artirim: float = 1.15
 ) -> int:
     """Radyatör dilim sayısı. Pratik: seçim artırım katsayılı (TS 2164)."""
@@ -149,7 +149,7 @@ def baca_cekisi(
     t_dis_c: int | float,
     t_baca_c: int | float,
 ) -> float:
-    """Baca çekişi (tabii çekiş), Pa. Fizik: dP = H*g*(rho_dış-rho_baca)."""
+    """Baca çekişi (tabii çekiş), Pa. Fizik: dP = H*g*(rho_dis-rho_baca)."""
     height = pozitif(yukseklik_m, "yukseklik_m")
     outside_temp = sonlu_sayi(t_dis_c, "t_dis_c")
     flue_temp = sonlu_sayi(t_baca_c, "t_baca_c")
