@@ -235,12 +235,21 @@ def su_deposu(debi_m3h: int | float, sure_dk: int | float | None = None) -> floa
 
     Süre kabulü projeye ve uygulanabilir yangın suyu şartlarına göre seçilir;
     bu fonksiyon rezerv hacmini Q*t ile hesaplar.
-    Süre verilmezse 60 dk yalnızca ön kabul olarak uyarıyla kullanılır.
+    Süre verilmezse 60 dk ön kabulü uyarıyla kullanılır. BYKHY Madde 92(3)
+    düşük/orta/yüksek tehlike için sırasıyla 30/60/90 dk öngörür; yalnız çevre
+    hidrantı olan yapılar için Madde 92(7) en az 1900 L/dk × 90 dk, belirtilen
+    özel alanlar için 5700 L/dk × 60 dk ister. Proje sınıfı ve sistem türü seçilmelidir.
     """
     debi = pozitif(debi_m3h, "debi_m3h")
     if sure_dk is None:
         sure_dk = 60.0
-        _varsayim_uyarisi("su_deposu", ["yangın suyu süresi=60 dk"])
+        _varsayim_uyarisi(
+            "su_deposu",
+            [
+                "yangın suyu süresi=60 dk ön kabulü",
+                "BYKHY Madde 92(3)/92(7) tehlike sınıfı ve yalnız-hidrant koşulu ayrıca seçilmeli",
+            ],
+        )
     sure = pozitif(sure_dk, "sure_dk")
     return sonuc_sonlu(debi * sure / 60.0, "yangın suyu rezerv hacmi")
 
