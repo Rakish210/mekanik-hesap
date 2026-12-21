@@ -85,21 +85,27 @@ class TestYangin(unittest.TestCase):
         self.assertAlmostEqual(hidrant_hatti(4)[0], 1900.0)
         self.assertAlmostEqual(hidrant_hatti(2, toplam_debi_ldk=2200.0)[0], 2200.0)
         # Basinc bilesenleri ve hat geometrisi sinir kontrolleri.
+        minimum_artik_mss = 700000.0 / (1000.0 * 9.80665)
+        tek_hat_basinc = hidrant_hatti(2, statik_mss=0.0)[1]
         self.assertAlmostEqual(
-            hidrant_hatti(2, statik_mss=0.0, artik_mss=0.0)[1],
+            tek_hat_basinc - minimum_artik_mss,
             hazen_williams_kayip(100.0, 1900.0 * 0.06, 100.0),
         )
+        self.assertGreaterEqual(tek_hat_basinc, minimum_artik_mss)
         for kwargs in (
             {"toplam_debi_ldk": 0.0},
+            {"toplam_debi_ldk": 1899.0},
             {"toplam_debi_ldk": -1.0},
             {"toplam_debi_ldk": float("inf")},
             {"toplam_debi_ldk": float("nan")},
             {"statik_mss": -0.1},
             {"statik_mss": float("nan")},
             {"artik_mss": -0.1},
+            {"artik_mss": 1.0},
             {"artik_mss": float("inf")},
             {"uzunluk_m": -1.0},
             {"cap_mm": 0.0},
+            {"cap_mm": 99.9},
         ):
             with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
                 hidrant_hatti(2, **kwargs)
