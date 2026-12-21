@@ -13,7 +13,14 @@ Bu modül ön tahmin içindir; üretici seçimi, trafik simülasyonu, mevzuat
 uygunluğu veya nihai asansör tasarımının yerine geçmez.
 """
 
-from mekanik_hesap._dogrulama import sonlu_hepsi
+from mekanik_hesap._dogrulama import (
+    negatif_olmayan,
+    pozitif,
+    pozitif_tam_sayi,
+    sonuc_sonlu,
+    sonlu_sayi,
+    tam_sayi,
+)
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
 # Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
@@ -38,24 +45,18 @@ def tip_secimi(
         raise ValueError("Kişi sayısı veya yük verilmelidir")
     if kisi is not None and yuk_kg is not None:
         raise ValueError("Kişi sayısı ve yük aynı anda verilemez")
-    people = 0.0
-    load = 0.0
     if kisi is not None:
-        people = float(kisi)
-        if not sonlu_hepsi(people) or people <= 0 or not people.is_integer():
-            raise ValueError("Kişi sayısı sonlu, pozitif ve tam sayı olmalıdır")
-    elif yuk_kg is not None:
-        load = float(yuk_kg)
-        if not sonlu_hepsi(load) or load <= 0:
-            raise ValueError("Yük sonlu ve pozitif olmalıdır")
-    for kisi_t, yuk_t in _TIP:
-        if kisi is not None and people <= kisi_t:
-            return float(kisi_t), float(yuk_t)
-        if kisi is None and yuk_kg is not None and load <= yuk_t:
-            return float(kisi_t), float(yuk_t)
+        people = pozitif_tam_sayi(kisi, "kisi")
+        load = None
+    else:
+        people = None
+        load = pozitif(yuk_kg, "yuk_kg")
+    for people_capacity, nominal_load in _TIP:
+        if people is not None and people <= people_capacity:
+            return float(people_capacity), float(nominal_load)
+        if load is not None and load <= nominal_load:
+            return float(people_capacity), float(nominal_load)
     raise ValueError("kapasite tip dizisini asiyor")
-
-
 def sefer_suresi(
     kat: int,
     kat_arasi_m: float,
@@ -77,40 +78,22 @@ def sefer_suresi(
     Yalnızca kaba ön tahmin olarak kullanılmalı; trafik tasarımı veya
     standart uygunluğu iddiası için kullanılmamalıdır.
     """
-    floors = float(kat)
-    spacing = float(kat_arasi_m)
-    speed = float(hiz_ms)
-    door_time = float(kapi_sure_s)
-    if (
-        not sonlu_hepsi(floors, spacing, speed, door_time)
-        or not floors.is_integer()
-        or floors < 2
-        or spacing <= 0
-        or speed <= 0
-        or door_time < 0
-    ):
-        raise ValueError(
-            "Kat sayısı tam sayı ve >=2; kat aralığı/hız pozitif; kapı süresi negatif olmayan ve tümü sonlu olmalıdır"
-        )
-    kat_n = int(floors)
-    h_m = kat_n * spacing
+    floors = pozitif_tam_sayi(kat, "kat")
+    if floors < 2:
+        raise ValueError("kat sayisi en az 2 olmali")
+    spacing = pozitif(kat_arasi_m, "kat_arasi_m")
+    speed = pozitif(hiz_ms, "hiz_ms")
+    door_time = negatif_olmayan(kapi_sure_s, "kapi_sure_s")
+    total_height = sonuc_sonlu(floors * spacing, "asansor yuksekligi")
     if durak_sayisi is None:
-        stops = 2.0 * kat_n / 3.0
+        stops = 2.0 * floors / 3.0
     else:
-        stops_value = float(durak_sayisi)
-        if (
-            not sonlu_hepsi(stops_value)
-            or not stops_value.is_integer()
-            or stops_value < 1
-            or stops_value > kat_n
-        ):
-            raise ValueError(
-                "Durak sayısı 1 ile kat sayısı arasında tam sayı olmalıdır"
-            )
-        stops = stops_value
-    return 2.0 * h_m / speed + stops * door_time
-
-
+        stops = tam_sayi(durak_sayisi, "durak_sayisi")
+        if stops < 1 or stops > floors:
+            raise ValueError("durak sayisi 1 ile kat sayisi arasinda olmali")
+    travel_time = sonuc_sonlu(2.0 * total_height / speed, "asansor seyahat suresi")
+    door_cycle_time = sonuc_sonlu(stops * door_time, "kapi cevrim suresi")
+    return sonuc_sonlu(travel_time + door_cycle_time, "asansor sefer suresi")
 def tasiyabilirlik(
     kabin_kisi: float, sefer_sure_s: float, doluluk: float = 0.7
 ) -> float:
@@ -124,17 +107,13 @@ def tasiyabilirlik(
     ön tahmindir. Karma trafik ve karmaşık sistemler için uygun trafik
     analizi/simülasyonu gerekir.
     """
-    kab = float(kabin_kisi)
-    rtt = float(sefer_sure_s)
-    dol = float(doluluk)
-    if (
-        not sonlu_hepsi(kab, rtt, dol)
-        or kab <= 0
-        or not kab.is_integer()
-        or rtt <= 0
-        or not (0 < dol <= 1.0)
-    ):
-        raise ValueError(
-            "Kabin kişi sayısı pozitif tam sayı; RTT pozitif; doluluk (0,1] ve tümü sonlu olmalıdır"
-        )
-    return kab * dol * 300.0 / rtt
+    passengers = pozitif_tam_sayi(kabin_kisi, "kabin_kisi")
+    round_trip_time = pozitif(sefer_sure_s, "sefer_sure_s")
+    occupancy = sonlu_sayi(doluluk, "doluluk")
+    if not (0 < occupancy <= 1.0):
+        raise ValueError("doluluk (0,1] araliginda olmali")
+    transported_passengers = sonuc_sonlu(passengers * occupancy, "hesaplanan yolcu")
+    return sonuc_sonlu(
+        transported_passengers * 300.0 / round_trip_time,
+        "bes dakikalik asansor tasima kapasitesi",
+    )
