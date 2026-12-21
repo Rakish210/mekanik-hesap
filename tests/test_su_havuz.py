@@ -24,8 +24,9 @@ class TestHavuz(unittest.TestCase):
         )
         for value in invalid:
             for name, function in checks:
-                with self.subTest(function=name, value=value), self.assertRaises(
-                    ValueError
+                with (
+                    self.subTest(function=name, value=value),
+                    self.assertRaises(ValueError),
                 ):
                     function(value)
 
