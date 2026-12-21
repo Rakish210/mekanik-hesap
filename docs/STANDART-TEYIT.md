@@ -851,7 +851,7 @@ Aşağıdaki iki yardımcı fonksiyon katalogdaki 88 fonksiyonluk teyit listesin
 
 ### mekanik_hesap/medikal/__init__.py
 
-**Modül kapsamı ve kaynak durumu:** Altı herkese açık fonksiyon bulunur. Kod docstring'lerinde önceki HTM 02-01 atfı baskı yılı belirtilmeden kullanılmıştı. NHS England, HTM 02-01'in yenilenmiş Part A (tasarım, kurulum, validasyon ve doğrulama) ve Part B (işletme yönetimi) bölümlerini 19.08.2026'da yayımlamıştır. Bu, İngiltere sağlık tesisleri için kılavuzdur; Türkiye'de TSE/TS EN kabulü veya mevzuat dayanağı yerine geçmez. ISO 7396-1:2016 (3. baskı) ve Amd 1:2017 yayımlıdır; ISO 7396-1'in 4. baskısı 21.12.2026 itibarıyla 60.00 "under publication" aşamasındadır, beklenen yayım tarihi 2027-01'dir. Bu nedenle 4. baskı henüz yayımlanmış yürürlükteki metin olarak kullanılmamıştır.
+**Modül kapsamı ve kaynak durumu:** Altı herkese açık fonksiyon bulunur. Kod docstring'lerinde önceki HTM 02-01 atfı baskı yılı belirtilmeden kullanılmıştı. NHS England, HTM 02-01'in yenilenmiş Part A (tasarım, kurulum, validasyon ve doğrulama) ve Part B (işletme yönetimi) bölümlerini 19.08.2026'da yayımlamıştır. Bu, İngiltere sağlık tesisleri için kılavuzdur; Türkiye'de TSE/TS EN kabulü veya mevzuat dayanağı yerine geçmez. ISO 7396-1:2016 (3. baskı) ve Amd 1:2017 yayımlıdır; ISO 7396-1'in 4. baskısı 21.12.2026 itibarıyla 60.00 "under publication" aşamasındadır, beklenen yayım tarihi 2027-01'dir. Bu nedenle 4. baskı henüz yayımlanmış yürürlükteki metin olarak kullanılmamıştır. Proje/klinik girdisi olması gereken tüm varsayılanlar (eşzamanlılık, günlük tüketim referansları, otonomi, tüp su hacmi/dolum basıncı, boru hızı ve zon başı priz sayısı) artık parametre atlandığında RuntimeWarning ile bildirilir; değer açıkça girilirse uyarı üretilmez. Sayısal varsayılanlar geriye dönük sonuç uyumluluğu için korunmuştur.
 
 **Modülün sonuç sınırı:** Fonksiyonlar terminal debi tahmini, basit tüp hacim yaklaşımı, ideal süreklilik bağıntısı ve sayısal zon adet tahmini sağlar. Kaynak istasyonu kapasite/yedeklilik tasarımı, gaz saflığı, tedarik güvenliği, hat basınç kaybı, boru şebekesi, alarm ve izleme, kaynak değişimi, terminal basıncı, validasyon/test/devreye alma veya hastane tesisatı onayı sağlamaz.
 
@@ -866,37 +866,37 @@ Aşağıdaki iki yardımcı fonksiyon katalogdaki 88 fonksiyonluk teyit listesin
 
 #### `oksijen_debi`
 
-- **Kod:** Mevcut. İmza: `def oksijen_debi(kalemler, eszamanlilik=0.3)`.
+- **Kod:** Mevcut. İmza: `def oksijen_debi(kalemler, eszamanlilik=None)`.
 - **Elle türetilmiş örnek:** `(10 L/dk × 2 + 20 L/dk × 1) × 0,3 = 12 L/dk`. Test: `tests/test_matematik_referans.py::test_medikal_debiler`.
 - **Sonuç:** Formülün verilen girdiler için aritmetik uygulaması tutarlı; 10/20 L/dk birim değerleri ve %30 katsayı normatif değer olarak doğrulanmadı.
 
 #### `manifold_ihtiyaci`
 
-- **Kod:** Mevcut. İmza: `def manifold_ihtiyaci(gunluk_m3, otonomi_gun=7.0, tup_su_hacmi_l=50.0, dolum_bar=200.0)`.
+- **Kod:** Mevcut. İmza: `def manifold_ihtiyaci(gunluk_m3, otonomi_gun=None, tup_su_hacmi_l=None, dolum_bar=None)`.
 - **Elle türetilmiş örnek:** `10 m³/gün × 7 gün = 70 m³`; yaklaşık bir tüp kullanılabilir gazı `50 L × 200 bar / 1 bar = 10 m³`; `ceil(70/10)=7 tüp`.
 - **Kritik sınır:** Bu hesap, 200 bar değerini 1 bar referansına göre basit ideal gaz oranı gibi ele alır. Tüp basıncı gösterge basıncıysa mutlak basınca çevrilmesi; kullanılabilir son basınç, sıcaklık ve gerçek gaz sıkıştırılabilirliği dikkate alınması gerekir. Yedi günlük otonomi, 50 L tüp ve 200 bar dolum, standart zorunluluğu olarak doğrulanmamıştır.
 
 #### `vakum_kapasitesi`
 
-- **Kod:** Mevcut. İmza: `def vakum_kapasitesi(priz_adet, birim_l_dk=40.0, eszaman=0.3)`.
+- **Kod:** Mevcut. İmza: `def vakum_kapasitesi(priz_adet, birim_l_dk=None, eszaman=None)`.
 - **Elle türetilmiş örnek:** `10 × 40 × 0,3 = 120 L/dk`.
 - **Sonuç:** Verilen varsayımlar için aritmetik tutarlı; terminal çekişi, simultane kullanım, vakum seviyesi, sızıntı ve pompa yedekliliği standartla teyit edilmedi.
 
 #### `medikal_hava_debisi`
 
-- **Kod:** Mevcut. İmza: `def medikal_hava_debisi(priz_adet, birim_l_dk=50.0, eszaman=0.3)`.
+- **Kod:** Mevcut. İmza: `def medikal_hava_debisi(priz_adet, birim_l_dk=None, eszaman=None)`.
 - **Elle türetilmiş örnek:** `10 × 50 × 0,3 = 150 L/dk`.
 - **Sonuç:** Verilen varsayımlar için aritmetik tutarlı; priz debisi, simultane kullanım ve %10-20 rezerv bir standart/proje girdisi olarak teyit edilmedi.
 
 #### `medikal_boru_capi`
 
-- **Kod:** Mevcut. İmza: `def medikal_boru_capi(debi_l_dk, hiz_ms=8.0)`.
+- **Kod:** Mevcut. İmza: `def medikal_boru_capi(debi_l_dk, hiz_ms=None)`.
 - **Elle türetilmiş örnek:** `60 L/dk = 0,001 m³/s`; `d=√(4×0,001/(π×8))=0,0126157 m=12,6157 mm`.
 - **Sonuç:** Gerçek hat koşullarındaki debi ve seçilen hız için teorik iç çap matematiksel olarak tutarlı. Standart nominal çap, boru sürtünmesi, fittings ve basınç düşümü hesabı değildir; 8 m/s kabulü doğrulanmadı.
 
 #### `zon_vana`
 
-- **Kod:** Mevcut. İmza: `def zon_vana(priz_adet, zon_max_priz=20)`.
+- **Kod:** Mevcut. İmza: `def zon_vana(priz_adet, zon_max_priz=None)`.
 - **Elle türetilmiş örnek:** `ceil(45/20)=3 zon`.
 - **Sonuç:** Sabit adet eşiğine göre sayım doğru; 20 priz/zon eşiği ve gerçek alan vanası/alan alarmı yerleşimi standart ve proje verileriyle teyit edilmedi.
 
