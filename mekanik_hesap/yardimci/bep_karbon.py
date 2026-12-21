@@ -28,12 +28,12 @@ def faktor_metaverisi(yakit: str) -> dict:
 
     key = str(yakit).strip().lower()
     if key not in FAKTOR_METAVERISI:
-        raise ValueError(f"Bilinmeyen yakıt: {yakit!r}")
+        raise ValueError(f"Bilinmeyen yakıt: {yakıt!r}")
     return copy.deepcopy(FAKTOR_METAVERISI[key])
 
 
 def yakitlar() -> list[str]:
-    """Kayitli yakit adlari listesi."""
+    """Kayitli yakıt adlari listesi."""
     return sorted(YAKIT_KATSAYI)
 
 
@@ -44,13 +44,13 @@ def birincil_enerji(
 ) -> float:
     """Birincil enerji, kWh. tüketim * çevrim_katsayı.
 
-    çevrim verilirse tablo yerine kullanilir.
+    çevrim verilirse tablo yerine kullanılır.
     """
     consumption = negatif_olmayan(tuketim_kwh, "tuketim_kwh")
     key = str(yakit).strip().lower()
     if cevrim is None:
         if key not in YAKIT_KATSAYI:
-            raise ValueError(f"bilinmeyen yakit: {yakit!r}")
+            raise ValueError(f"bilinmeyen yakıt: {yakıt!r}")
         factor = YAKIT_KATSAYI[key][0]
         if factor is None:
             raise ValueError(
@@ -77,14 +77,14 @@ def karbon_emisyon(
     key = str(yakit).strip().lower()
     if faktor is None:
         if key not in YAKIT_KATSAYI:
-            raise ValueError(f"bilinmeyen yakit: {yakit!r}")
+            raise ValueError(f"bilinmeyen yakıt: {yakıt!r}")
         factor = YAKIT_KATSAYI[key][1]
         if factor is None:
             raise ValueError(
                 "Bu yakıt için evrensel emisyon faktörü tanımlı değil; "
-                "raporlama sınırına uygun faktor= değeri girilmelidir"
+                "raporlama sınırına uygun faktör= değeri girilmelidir"
             )
-        factor = negatif_olmayan(factor, "tablo emisyon faktoru")
+        factor = negatif_olmayan(factor, "tablo emisyon faktörü")
     else:
         factor = negatif_olmayan(faktor, "faktor")
     return sonuc_sonlu(consumption * factor, "karbon emisyonu")
@@ -102,7 +102,7 @@ def toplam_emisyon(kalemler_kwh: list[tuple[str, int | float]]) -> float:
             yakit, tuketim = kalem
         except (TypeError, ValueError) as exc:
             raise ValueError(
-                f"{sira}. emisyon kalemi (yakit, tüketim) ikilisi olmalı"
+                f"{sira}. emisyon kalemi (yakıt, tüketim) ikilisi olmalı"
             ) from exc
         line_emission = karbon_emisyon(tuketim, yakit)
         toplam = sonuc_sonlu(toplam + line_emission, "toplam karbon emisyonu")
