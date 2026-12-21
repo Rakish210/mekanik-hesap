@@ -1,7 +1,7 @@
 """Sabit tablolarin JSON veri dosyalarindan yuklenmesi.
 
-Veri dosyalari ``mekanik_hesap/veri/<ad>.json`` konumundadir. Her dosya
-su alanlara sahiptir: ``ad``, ``aciklama``, ``kapsayici`` ("dict",
+Veri dosyaları ``mekanik_hesap/veri/<ad>.json`` konumundadir. Her dosya
+su alanlara sahiptir: ``ad``, ``açıklama``, ``kapsayici`` ("dict",
 "list" veya "tuple"), ``anahtar_tipi`` ("int", "str" veya null) ve
 ``veri``.
 """
