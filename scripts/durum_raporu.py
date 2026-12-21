@@ -1,14 +1,14 @@
-"""docs/DURUM.md dosyasini tek kaynaklardan uretir.
+"""docs/DURUM.md dosyasını tek kaynaklardan üretir.
 
 Kaynaklar:
-- docs/KATALOG.md: kategori basliklari (declared sayi) ve madde listesi.
-- mekanik_hesap/**/*.py: genel (alt cizgisiz) fonksiyonlar ve
-  DOGRULAMA_DURUMU isaretli modüller.
-- docs/STANDART-TEYIT.md: "Genel sonuc" tablosundaki dogrulama sayilari.
+- docs/KATALOG.md: kategori başlıkları (bildirilen sayı) ve madde listesi.
+- mekanik_hesap/**/*.py: genel (alt çizgisiz) fonksiyonlar ve
+  DOGRULAMA_DURUMU işaretli modüller.
+- docs/STANDART-TEYIT.md: "Genel sonuç" tablosundaki doğrulama sayıları.
 
 Kullanim:
   python scripts/durum_raporu.py          # docs/DURUM.md yazar
-  python scripts/durum_raporu.py --check  # dosya guncel degilse hata verir
+  python scripts/durum_raporu.py --check  # dosya güncel değilse hata verir
 """
 
 from __future__ import annotations
@@ -31,7 +31,7 @@ _DURUM = re.compile(r'^DOGRULAMA_DURUMU = "dogrulanmamis"', re.M)
 
 
 def katalog_ozeti() -> tuple[list[tuple[str, int, int]], list[str]]:
-    """Kategori adi, bildirilen sayi, gercek madde sayisi listesini dondurur."""
+    """Kategori adı, bildirilen sayı, gerçek madde sayısı listesini döndürür."""
     kategoriler: list[tuple[str, int, int]] = []
     hatalar: list[str] = []
     aktif: tuple[str, int] | None = None
@@ -42,7 +42,7 @@ def katalog_ozeti() -> tuple[list[tuple[str, int, int]], list[str]]:
             kategoriler.append((aktif[0], aktif[1], gercek))
             if aktif[1] != gercek:
                 hatalar.append(
-                    f"{aktif[0]}: basliktaki sayi {aktif[1]}, gercek madde {gercek}"
+                    f"{aktif[0]}: başlıktaki sayı {aktif[1]}, gerçek madde {gercek}"
                 )
 
     for satir in KATALOG.read_text(encoding="utf-8").splitlines():
@@ -61,7 +61,7 @@ def katalog_ozeti() -> tuple[list[tuple[str, int, int]], list[str]]:
 
 
 def genel_fonksiyonlar() -> list[str]:
-    """Genel API'deki (ozel olmayan modul, alt cizgisiz) fonksiyon adlarini dondurur."""
+    """Genel API'deki (özel olmayan modül, alt çizgisiz) fonksiyon adlarını döndürür."""
     adlar: list[str] = []
     for yol in sorted(PAKET.rglob("*.py")):
         if yol.name.startswith("_") and yol.name != "__init__.py":
@@ -74,7 +74,7 @@ def genel_fonksiyonlar() -> list[str]:
 
 
 def isaretli_modüller() -> list[str]:
-    """DOGRULAMA_DURUMU = 'dogrulanmamis' isaretli dosyalari dondurur."""
+    """DOGRULAMA_DURUMU = 'dogrulanmamis' işaretli dosyaları döndürür."""
     return sorted(
         str(yol.relative_to(ROOT))
         for yol in PAKET.rglob("*.py")
@@ -83,7 +83,7 @@ def isaretli_modüller() -> list[str]:
 
 
 def standart_tablosu() -> list[tuple[str, str]]:
-    """STANDART-TEYIT.md 'Genel sonuc' tablosundaki satirlari dondurur."""
+    """STANDART-TEYIT.md 'Genel sonuç' tablosundaki satırları döndürür."""
     satirlar: list[tuple[str, str]] = []
     icerde = False
     for satir in STANDART.read_text(encoding="utf-8").splitlines():
@@ -108,15 +108,15 @@ def uret() -> tuple[str, list[str]]:
     satirlar = [
         "# Durum raporu",
         "",
-        "> Bu dosya `scripts/durum_raporu.py` tarafindan uretilir. Elle duzenlemeyin;",
-        "> sayilar kaynak dosyalardan okunur.",
+        "> Bu dosya `scripts/durum_raporu.py` tarafından üretilir. Elle düzenlemeyin;",
+        "> sayılar kaynak dosyalardan okunur.",
         "",
         "## Katalog",
         "",
-        f"- Kategori sayisi: {len(kategoriler)}",
-        f"- Katalog hesabi: {sum(g for _, _, g in kategoriler)}",
+        f"- Kategori sayısı: {len(kategoriler)}",
+        f"- Katalog hesabı: {sum(g for _, _, g in kategoriler)}",
         "",
-        "| Kategori | Bildirilen | Gercek |",
+        "| Kategori | Bildirilen | Gerçek |",
         "|---|---:|---:|",
     ]
     satirlar += [
@@ -126,15 +126,15 @@ def uret() -> tuple[str, list[str]]:
         "",
         "## Kod",
         "",
-        f"- Genel (alt cizgisiz) fonksiyon sayisi: {len(fonksiyonlar)}",
-        f"- Dogrulanmamis olarak isaretli dosya sayisi: {len(isaretliler)}",
+        f"- Genel (alt çizgisiz) fonksiyon sayısı: {len(fonksiyonlar)}",
+        f"- Doğrulanmamış olarak işaretli dosya sayısı: {len(isaretliler)}",
     ]
     satirlar += [f"  - `{yol}`" for yol in isaretliler]
     satirlar += [
         "",
-        "## Dogrulama (STANDART-TEYIT.md'den)",
+        "## Doğrulama (STANDART-TEYIT.md'den)",
         "",
-        "| Olcut | Durum |",
+        "| Ölçüt | Durum |",
         "|---|---:|",
     ]
     satirlar += [f"| {ad} | {durum} |" for ad, durum in tablo]
@@ -145,19 +145,19 @@ def uret() -> tuple[str, list[str]]:
 def main(argv: list[str]) -> int:
     icerik, hatalar = uret()
     if hatalar:
-        print("Katalog tutarsiz:", *hatalar, sep="\n  - ")
+        print("Katalog tutarsız:", *hatalar, sep="\n  - ")
         return 1
     if "--check" in argv:
         mevcut = CIKTI.read_text(encoding="utf-8") if CIKTI.exists() else ""
         if mevcut != icerik:
             print(
-                "docs/DURUM.md guncel degil. 'python scripts/durum_raporu.py' calistirin."
+                "docs/DURUM.md güncel değil. 'python scripts/durum_raporu.py' çalıştırın."
             )
             return 1
-        print("docs/DURUM.md guncel.")
+        print("docs/DURUM.md güncel.")
         return 0
     CIKTI.write_text(icerik, encoding="utf-8")
-    print(f"Yazildi: {CIKTI.relative_to(ROOT)}")
+    print(f"Yazıldı: {CIKTI.relative_to(ROOT)}")
     return 0
 
 
