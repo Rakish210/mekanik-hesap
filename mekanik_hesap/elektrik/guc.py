@@ -1,6 +1,6 @@
-"""Guc ve yuk hesaplari: guc ucgeni, kompanzasyon, jenerator, UPS, trafo, aydinlatma, motor yol verme, pano isi, talep ve enerji.
+"""Güç ve yük hesapları: güç üçgeni, kompanzasyon, jeneratör, UPS, trafo, aydınlatma, motor yol verme, pano isi, talep ve enerji.
 
-Dayanak: IEC 60831, TS EN 12464-1, IEC 60364. Tum fonksiyonlar on hesaptir."""
+Dayanak: IEC 60831, TS EN 12464-1, IEC 60364. Tüm fonksiyonlar ön hesaptir."""
 
 import math
 
@@ -8,8 +8,8 @@ from mekanik_hesap import _veri
 from mekanik_hesap._dogrulama import sonlu_hepsi, sonlu_sayi, sonuc_kontrol
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
-# Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
-# uygulama kararlarinda kullanilmamalidir (bkz. docs/STANDART-TEYIT.md).
+# Standart madde/baskı teyidi ve proje onayı tamamlanmadı; üretim veya
+# uygulama kararlarında kullanılmamalıdır (bkz. docs/STANDART-TEYIT.md).
 
 
 def guc_ucgeni(
@@ -18,9 +18,9 @@ def guc_ucgeni(
     q_kvar: float | None = None,
     cosfi: float | None = None,
 ) -> tuple[float, float, float, float]:
-    """Aktif/gorunur/reaktif guc donusumu: (P_kW, S_kVA, Q_kVAr, cosfi).
+    """Aktif/gorunur/reaktif güç dönüşümü: (P_kW, S_kVA, Q_kVAr, cosfi).
 
-    Verilen ikiden digerleri bulunur: S=kok(P2+Q2), cos=P/S.
+    Verilen ikiden diğerleri bulunur: S=kok(P2+Q2), cos=P/S.
     En az iki girdi verilmelidir.
     """
     vals = [p_kw, s_kva, q_kvar, cosfi]
@@ -31,10 +31,10 @@ def guc_ucgeni(
     q = sonlu_sayi(q_kvar) if q_kvar is not None else None
     c = sonlu_sayi(cosfi) if cosfi is not None else None
     if c is not None and not (0 < c <= 1.0):
-        raise ValueError("cosfi (0,1] araliginda olmali")
+        raise ValueError("cosfi (0,1] araliginda olmalı")
     if p is not None and s is not None:
         if s <= 0 or p < 0 or p > s:
-            raise ValueError("0 <= P <= S olmali")
+            raise ValueError("0 <= P <= S olmalı")
         q = math.sqrt(max(s * s - p * p, 0.0))
         c = p / s if s else 1.0
     elif p is not None and q is not None:
@@ -44,7 +44,7 @@ def guc_ucgeni(
         c = p / s if s else 1.0
     elif s is not None and q is not None:
         if s <= 0 or q < 0 or q > s:
-            raise ValueError("0 <= Q <= S olmali")
+            raise ValueError("0 <= Q <= S olmalı")
         p = math.sqrt(max(s * s - q * q, 0.0))
         c = p / s if s else 1.0
     elif p is not None and c is not None:
@@ -54,7 +54,7 @@ def guc_ucgeni(
         q = math.sqrt(max(s * s - p * p, 0.0))
     elif s is not None and c is not None:
         if s <= 0:
-            raise ValueError("S pozitif olmali")
+            raise ValueError("S pozitif olmalı")
         p = s * c
         q = math.sqrt(max(s * s - p * p, 0.0))
     else:
@@ -69,24 +69,24 @@ def guc_ucgeni(
         if supplied is not None and not math.isclose(
             sonlu_sayi(supplied, name), calculated, rel_tol=1e-9, abs_tol=1e-9
         ):
-            raise ValueError(f"verilen {name} degeri diger girdilerle tutarsiz")
-    return sonuc_kontrol((p, s, q, c), "guc ucgeni")
+            raise ValueError(f"verilen {name} değeri diğer girdilerle tutarsız")
+    return sonuc_kontrol((p, s, q, c), "güç üçgeni")
 
 
 def kompanzasyon(p_kw: float, cos_mevcut: float, cos_hedef: float = 0.95) -> float:
-    """Kompanzasyon gucu, kVAr. Qc=P(tan1-tan2). IEC 60831 esasli.
+    """Kompanzasyon gucu, kVAr. Qc=P(tan1-tan2). IEC 60831 esaslı.
 
-    Hedef guc katsayisi dagitim sirketi sartina gore secilir
-    (or. 0.95); kademe sayisi pano projesine aittir.
+    Hedef güç katsayısı dağıtım şirketi şartına göre seçilir
+    (ör. 0.95); kademe sayısı pano projesine aittir.
     """
     p = sonlu_sayi(p_kw)
     c1, c2 = sonlu_sayi(cos_mevcut), sonlu_sayi(cos_hedef)
     if p <= 0:
-        raise ValueError("guc pozitif olmali")
+        raise ValueError("güç pozitif olmalı")
     if not (0 < c1 < 1.0) or not (0 < c2 <= 1.0):
-        raise ValueError("cos degerleri (0,1] araliginda olmali")
+        raise ValueError("cos degerleri (0,1] araliginda olmalı")
     if c2 <= c1:
-        raise ValueError("hedef cos mevcuttan buyuk olmali")
+        raise ValueError("hedef cos mevcuttan büyük olmalı")
     t1 = math.sqrt(1.0 - c1 * c1) / c1
     t2 = math.sqrt(1.0 - c2 * c2) / c2
     return sonuc_kontrol(p * (t1 - t2), "kompanzasyon gucu")
@@ -98,20 +98,20 @@ def jenerator_gucu(
     cosfi: float = 0.8,
     kalkis_payi: float = 1.25,
 ) -> float:
-    """Jenerator gucu, kVA. S=P esz k/cos.
+    """Jeneratör gucu, kVA. S=P esz k/cos.
 
-    Eszamanlilik ve motor kalkis payi pratik kabul
-    [STANDART-TEYIT: TS HD 60364, IEC 60364]; kritik yuk listesi projede teyit edilir.
+    Eszamanlilik ve motor kalkış payi pratik kabul
+    [STANDART-TEYIT: TS HD 60364, IEC 60364]; kritik yük listesi projede teyit edilir.
     """
     p = sonlu_sayi(kurulu_kw)
     esz = sonlu_sayi(eszaman)
     cosf = sonlu_sayi(cosfi)
     pay = sonlu_sayi(kalkis_payi)
     if p <= 0 or not (0 < esz <= 1.0) or pay <= 0:
-        raise ValueError("girisler gecerli olmali")
+        raise ValueError("girişler geçerli olmalı")
     if not (0 < cosf <= 1.0):
-        raise ValueError("cosfi (0,1] araliginda olmali")
-    return sonuc_kontrol(p * esz * pay / cosf, "jenerator gucu")
+        raise ValueError("cosfi (0,1] araliginda olmalı")
+    return sonuc_kontrol(p * esz * pay / cosf, "jeneratör gucu")
 
 
 def ups_secimi(
@@ -121,10 +121,10 @@ def ups_secimi(
     aku_v: float = 12.0,
     hucre: float = 32.0,
 ) -> tuple[float, float]:
-    """UPS ve aku: (ups_kVA, aku_Ah). UPS bir ust %25 payla secilir;
-    aku Ah=VA*(t/60)/(V*seri_aku_adedi*verim) yaklasimidir.
-    VA degerinin W yerine kullanilmasi guvenli tarafta basit onsecimdir;
-    yuk guc faktoru, DC gerilim araligi, deşarj karakteristigi, sicaklik,
+    """UPS ve akü: (ups_kVA, akü_Ah). UPS bir üst %25 payla seçilir;
+    akü Ah=VA*(t/60)/(V*seri_akü_adedi*verim) yaklasimidir.
+    VA degerinin W yerine kullanılması güvenli tarafta basit onsecimdir;
+    yük güç faktoru, DC gerilim araligi, deşarj karakteristigi, sicaklik,
     yaslanma ve rezerv paylari akü üreticisi verileriyle ayrıca kontrol edilir.
     """
     s = sonlu_sayi(yuk_va)
@@ -142,27 +142,27 @@ def ups_secimi(
         raise ValueError("verim (0,1] aralığında olmalıdır")
     ups = s * 1.25 / 1000.0
     ah = s * (t / 60.0) / (v * n * ver)
-    return sonuc_kontrol((ups, ah), "UPS/aku sonucu")
+    return sonuc_kontrol((ups, ah), "UPS/akü sonucu")
 
 
-# Trafo standart guc dizisi, kVA.
+# Trafo standart güç dizisi, kVA.
 _TRAFO = _veri.yukle("trafo")
 
 
 def trafo_gucu(kurulu_kva: float, talep: float = 0.7) -> float:
-    """Trafo gucu, kVA. Ihtiyac=kurulu*talep; bir ust standart secilir.
+    """Trafo gucu, kVA. Ihtiyaç=kurulu*talep; bir üst standart seçilir.
 
-    Talep katsayisi yuk etudune aittir [STANDART-TEYIT: TS HD 60364, IEC 60364].
+    Talep katsayısı yük etüdüne aittir [STANDART-TEYIT: TS HD 60364, IEC 60364].
     """
     k = sonlu_sayi(kurulu_kva)
     t = sonlu_sayi(talep)
     if k <= 0 or not (0 < t <= 1.0):
-        raise ValueError("girisler gecerli olmali")
+        raise ValueError("girişler geçerli olmalı")
     ihtiyac = k * t
     for guc in _TRAFO:
         if guc >= ihtiyac:
             return sonlu_sayi(guc)
-    raise ValueError("guc trafo dizisini asiyor")
+    raise ValueError("güç trafo dizisini aşıyor")
 
 
 def aydinlatma_armatur(
@@ -172,10 +172,10 @@ def aydinlatma_armatur(
     kullanim: float = 0.6,
     bakim: float = 0.8,
 ) -> int:
-    """Aydinlatma armatur sayisi, adet. N=E A/(F UF MF).
+    """Aydınlatma armatur sayısı, adet. N=E A/(F UF MF).
 
-    Aydinlik duzeyi TS EN 12464-1 tablosundan secilir
-    (or. ofis 500 lx); kullanim/bakim katsayisi pratik
+    Aydinlik duzeyi TS EN 12464-1 tablosundan seçilir
+    (ör. ofis 500 lx); kullanim/bakim katsayısı pratik
     [STANDART-TEYIT: TS HD 60364, IEC 60364].
     """
     a = sonlu_sayi(alan_m2)
@@ -183,9 +183,9 @@ def aydinlatma_armatur(
     f = sonlu_sayi(lamba_lumen)
     uf, mf = sonlu_sayi(kullanim), sonlu_sayi(bakim)
     if a <= 0 or e <= 0 or f <= 0:
-        raise ValueError("alan, lux ve lumen pozitif olmali")
+        raise ValueError("alan, lux ve lumen pozitif olmalı")
     if not (0 < uf <= 1.0) or not (0 < mf <= 1.0):
-        raise ValueError("katsayilar (0,1] araliginda olmali")
+        raise ValueError("katsayilar (0,1] araliginda olmalı")
     return int(math.ceil(e * a / (f * uf * mf)))
 
 
@@ -196,22 +196,22 @@ def motor_yol_verme(
     verim: float = 0.9,
     tip: str = "dogrudan",
 ) -> tuple[float, float]:
-    """Motor yol verme: (anma_A, kalkis_A). Kalkis katsayisi: dogrudan
-    7, yildiz-ucgen 2.5, soft-starter 3.5, surucu 1.5 yalnizca kaba
-    tahmin katsayilaridir; standart tarafindan garanti edilmez. Kalkis akimi,
-    moment-yuk egrisi, yol verici ayari ve koruma koordinasyonu motor/yol verici
+    """Motor yol verme: (anma_A, kalkış_A). Kalkış katsayısı: dogrudan
+    7, yildiz-ucgen 2.5, soft-starter 3.5, surucu 1.5 yalnızca kaba
+    tahmin katsayilaridir; standart tarafindan garanti edilmez. Kalkış akimi,
+    moment-yük egrisi, yol verici ayari ve koruma koordinasyonu motor/yol verici
     katalog verileriyle projede teyit edilmelidir.
     """
     p = sonlu_sayi(guc_kw)
     u = sonlu_sayi(gerilim_v)
     if p <= 0 or u <= 0:
-        raise ValueError("guc ve gerilim pozitif olmali")
+        raise ValueError("güç ve gerilim pozitif olmalı")
     if not (0 < sonlu_sayi(cosfi) <= 1.0) or not (0 < sonlu_sayi(verim) <= 1.0):
-        raise ValueError("cosfi ve verim (0,1] araliginda olmali")
+        raise ValueError("cosfi ve verim (0,1] araliginda olmalı")
     katsayi = {"dogrudan": 7.0, "yildiz-ucgen": 2.5, "soft": 3.5, "surucu": 1.5}
     key = str(tip).lower()
     if key not in katsayi:
-        raise ValueError("tip dogrudan/yildiz-ucgen/soft/surucu olmali")
+        raise ValueError("tip dogrudan/yildiz-ucgen/soft/surucu olmalı")
     anma = p * 1000.0 / (math.sqrt(3.0) * u * sonlu_sayi(cosfi) * sonlu_sayi(verim))
     return anma, anma * katsayi[key]
 
@@ -225,17 +225,17 @@ def pano_isi(
     debi_m3h verilirse mevcut fan debisi kabul edilir ve yetersizse hata
     verilir; bu parametre artık sessizce yok sayılmaz. Hava yogunlugu ve
     sicaklik artisi tasarim kabulleridir; pano kayip dagilimi, IP derecesi,
-    filtre kirlenmesi, rakim ve uretici isinma limitleri ayrica kontrol edilir.
+    filtre kirlenmesi, rakim ve uretici isinma limitleri ayrıca kontrol edilir.
     """
     p = sonlu_sayi(kayip_w)
     dt = sonlu_sayi(dt_k)
     if not sonlu_hepsi(p) or not sonlu_hepsi(dt) or p < 0 or dt <= 0:
-        raise ValueError("kayip sonlu/non-negatif, dt sonlu/pozitif olmali")
+        raise ValueError("kayip sonlu/non-negatif, dt sonlu/pozitif olmalı")
     gerekli_debi = p / (1.2 * 1.005 * 1000.0 * dt) * 3600.0
     if debi_m3h is not None:
         mevcut_debi = sonlu_sayi(debi_m3h)
         if not sonlu_hepsi(mevcut_debi) or mevcut_debi < 0:
-            raise ValueError("mevcut fan debisi sonlu ve negatif olmayan olmali")
+            raise ValueError("mevcut fan debisi sonlu ve negatif olmayan olmalı")
         if mevcut_debi + 1e-9 < gerekli_debi:
             raise ValueError(
                 f"mevcut fan debisi yetersiz: {mevcut_debi:.3f} < "
@@ -247,20 +247,20 @@ def pano_isi(
 def talep_guc(
     kalemler_kw: float | list[float], eszaman: float = 0.7
 ) -> tuple[float, float]:
-    """Talep guc, kW. Talep=kurulu*eszaman.
+    """Talep güç, kW. Talep=kurulu*eszaman.
 
-    Eszamanlilik katsayisi yuk tipine gore secilir, pratik kabul
-    [STANDART-TEYIT: TS HD 60364, IEC 60364]; dagitim sirketi sarti projede teyit edilir.
+    Eszamanlilik katsayısı yük tipine göre seçilir, pratik kabul
+    [STANDART-TEYIT: TS HD 60364, IEC 60364]; dağıtım şirketi sarti projede teyit edilir.
     """
     if isinstance(kalemler_kw, int | float):
         kalemler = [sonlu_sayi(kalemler_kw)]
     else:
         kalemler = [sonlu_sayi(x) for x in kalemler_kw]
     if not kalemler or any(x < 0 for x in kalemler):
-        raise ValueError("kalemler gecerli olmali")
+        raise ValueError("kalemler geçerli olmalı")
     esz = sonlu_sayi(eszaman)
     if not (0 < esz <= 1.0):
-        raise ValueError("eszaman (0,1] araliginda olmali")
+        raise ValueError("eszaman (0,1] araliginda olmalı")
     kurulu = sum(kalemler)
     return kurulu, kurulu * esz
 
@@ -271,16 +271,16 @@ def enerji_tuketim(guc_kw: float, sure_h: float, adet: float = 1) -> float:
     t = sonlu_sayi(sure_h)
     n = sonlu_sayi(adet)
     if p < 0 or t < 0 or n <= 0:
-        raise ValueError("girisler gecerli olmali")
+        raise ValueError("girişler geçerli olmalı")
     return sonuc_kontrol(p * t * n, "enerji tuketimi")
 
 
 def data_limit(protokol: str = "ethernet") -> float:
     """Data hattina iliskin kaba uzunluk kabulleri, m.
 
-    Ethernet/RS-485/USB/HDMI/fiber/KNX degerleri ayni standarda ait degildir;
+    Ethernet/RS-485/USB/HDMI/fiber/KNX degerleri ayni standarda ait değildir;
     protokol surumu, hiz, kablo kategorisi, topoloji ve aktif cihazlar sonucu
-    degistirir. Ozellikle HDMI ve fiber icin tek bir evrensel azami uzunluk yoktur.
+    degistirir. Ozellikle HDMI ve fiber için tek bir evrensel azami uzunluk yoktur.
     Bu tablo uygunluk siniri veya standart garantisi olarak kullanilamaz.
     """
     tablo = {
@@ -293,5 +293,5 @@ def data_limit(protokol: str = "ethernet") -> float:
     }
     key = str(protokol).lower()
     if key not in tablo:
-        raise ValueError("protokol ethernet/rs485/usb2/hdmi/fiber/knx olmali")
+        raise ValueError("protokol ethernet/rs485/usb2/hdmi/fiber/knx olmalı")
     return tablo[key]
