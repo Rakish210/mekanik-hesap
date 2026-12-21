@@ -4,7 +4,7 @@ Dayanak: SI birim sistemi. Sicaklik donusumu ayri fonksiyondadir
 (fark ve mutlak deger karisikligini onlemek icin convert disinda).
 """
 
-from mekanik_hesap._dogrulama import pozitif, sonuc_sonlu, sonlu_sayi
+from mekanik_hesap._dogrulama import pozitif, sonlu_sayi, sonuc_sonlu
 
 _LENGTH = {"mm": 0.001, "cm": 0.01, "m": 1.0, "km": 1000.0}
 _PRESSURE = {
