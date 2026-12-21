@@ -9,8 +9,8 @@ sartnamesi ile netlestirilir.
 from mekanik_hesap._dogrulama import pozitif, sonuc_sonlu
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
-# Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
-# uygulama kararlarinda kullanilmamalidir (bkz. docs/STANDART-TEYIT.md).
+# Standart madde/baskı teyidi ve proje onayı tamamlanmadı; üretim veya
+# uygulama kararlarında kullanılmamalıdır (bkz. docs/STANDART-TEYIT.md).
 
 
 def havuz_hacim(uzunluk_m: float, genislik_m: float, derinlik_m: float) -> float:
