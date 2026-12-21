@@ -61,8 +61,7 @@ def kanal_basinc_kaybi(
     density = pozitif(rho, "rho")
     friction = negatif_olmayan(lamda, "lamda")
     local_loss = negatif_olmayan(zeta, "zeta")
-    result = (
-(friction * length / diameter + local_loss) * density * velocity**2 / 2.0
+    result = (friction * length / diameter + local_loss) * density * velocity**2 / 2.0
     return sonuc_sonlu(result, "kanal basinc kaybi")
 
 
