@@ -264,7 +264,7 @@ Aşağıdaki iki yardımcı fonksiyon katalogdaki 88 fonksiyonluk teyit listesin
 - **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
 
 
-### mekanik_hesap/elektrik (guc.py, kablo.py, koruma.py ve alt modüller)
+### elektrik_hesap (guc.py, kablo.py, koruma.py)
 
 **Modülün beyan ettiği kaynak/dayanak (aday kaynak; henüz doğrulanmadı):** Elektrik tesisat arayuz hesaplari (KATALOG.md 14. baslik, 20 hesap). Dayanak: IEC 60364 (alcak gerilim tesisleri: 4-41 koruma, 4-43 asiri akim, 5-52 kablo, 5-54 topraklama), IEC 62305 (paratoner/YKS), TS EN 12464-1 (ic aydinlatma), EN 54-14 (yangin algilama tasarim), EN 1838 (acil aydinlatma), EN 50173 (data kablolama), IEC 60831 (kompanzasyon kondansatoru), IEC 61537 (kablo tasiyi sistemi). Tasima akimi tablolari, eszamanlilik katsayilari, aydinlatma duzey secimi ve pratik kabuller projeye aittir. Bu fonksiyonlarin cogu yalnizca tekil on hesap yapar; kisa devre dayanimi, acma suresi, selektivite, kablo koruma koordinasyonu, doseme/ortam duzeltmeleri ve topraklama olcumleri tam koruma tasarimi olarak kapsanmaz. Yetkin elektrik muhendisi ve guncel mevzuatla teyit edilmeden uygulamaya esas alinmamali; degeri bilinmeyen baslik [STANDART-TEYIT: TS HD 60364, IEC 60364] ile isaretlidir.
 
