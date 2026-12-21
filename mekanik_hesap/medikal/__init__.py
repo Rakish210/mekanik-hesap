@@ -5,7 +5,7 @@ işletme), ISO 7396-1 (Tıbbi gaz boru sistemleri).
 Priz birim debileri, eşzamanlılık katsayıları, boru hız sınırları
 ve manifold otonomi süreleri hastane tipine göre değişir; değer
 seçimi projeye aittir, pratik kabuller [STANDART-TEYIT: HTM 02-01, ISO 7396-1] ile
-işaretlidir. Teyit edilmeden imalata esas alınmaz. Bu fonksiyonlar yalnızca ihtiyaç/kapasite ön tahminidir; hastane gaz sistemi tasarimi değildir. Birim tüketim ve eşzamanlılık katsayıları, pik talep senaryolari, kaynak kapasitesi ve N+1 yedeklilik, depo/manifold otonomisi, gaz safligi, basınç kaybı ve terminal priz basinci, alarm/izleme, kaynak degistirme, zon vana konumu, çap/hız, test ve devreye alma kosullari proje ve guncel ulusal standart metniyle ayri ayri dogrulanmalidir. Yetkin medikal gaz tasarım incelemesi olmadan uygulama veya imalat karari verilemez. ISO katalog metaverisine göre 19.12.2026 itibariyla yayimlanmis metin ISO 7396-1:2016 ve Amd 1:2017'dir; 4. baski 2027-01 icin yayin asamasindadir, henuz yayimlanmis değildir. TSE ulusal benimsemesi ayrica kontrol edilmelidir.
+işaretlidir. Teyit edilmeden imalata esas alınmaz. Bu fonksiyonlar yalnızca ihtiyaç/kapasite ön tahminidir; hastane gaz sistemi tasarımı değildir. Birim tüketim ve eşzamanlılık katsayıları, pik talep senaryolari, kaynak kapasitesi ve N+1 yedeklilik, depo/manifold otonomisi, gaz safligi, basınç kaybı ve terminal priz basıncı, alarm/izleme, kaynak degistirme, zon vana konumu, çap/hız, test ve devreye alma kosullari proje ve güncel ulusal standart metniyle ayrı ayrı dogrulanmalidir. Yetkin medikal gaz tasarım incelemesi olmadan uygulama veya imalat karari verilemez. ISO katalog metaverisine göre 19.12.2026 itibariyla yayimlanmis metin ISO 7396-1:2016 ve Amd 1:2017'dir; 4. baski 2027-01 icin yayın asamasindadir, henuz yayimlanmis değildir. TSE ulusal benimsemesi ayrıca kontrol edilmelidir.
 """
 
 import math
@@ -59,7 +59,7 @@ def oksijen_debi(
 
     esz = sonlu_sayi(eszamanlilik, "eszamanlilik")
     if not (0 < esz <= 1.0):
-        raise ValueError("eşzamanlılık (0,1] araliginda olmalı")
+        raise ValueError("eşzamanlılık (0,1] aralığında olmalı")
     return sonuc_sonlu(top * esz, "oksijen debisi")
 
 
@@ -72,7 +72,7 @@ def manifold_ihtiyaci(
     """Manifold: (toplam_m3, tüp_adet).
 
     toplam = günlük*otonomi; tek tüp gaz m3 = su_hacmi_L/1000*bar.
-    Otonomi suresi ve tüp verisi projedir [STANDART-TEYIT: HTM 02-01, ISO 7396-1];
+    Otonomi süresi ve tüp verisi projedir [STANDART-TEYIT: HTM 02-01, ISO 7396-1];
     HTM 02-01 manifold yedekliliğine göre teyit edilir.
     """
     gun = pozitif(gunluk_m3, "gunluk_m3")
@@ -80,7 +80,7 @@ def manifold_ihtiyaci(
     su_l = pozitif(tup_su_hacmi_l, "tup_su_hacmi_l")
     bar = pozitif(dolum_bar, "dolum_bar")
 
-    toplam = sonuc_sonlu(gun * oto, "toplam manifold ihtiyacı")
+    toplam = sonuc_sonlu(gun * oto, "toplam manifold ihtiyaçı")
     tek = sonuc_sonlu(su_l / 1000.0 * bar, "tek tüp gaz hacmi")
     tup_orani = sonuc_sonlu(toplam / tek, "tüp adedi orani")
     return toplam, math.ceil(tup_orani)
@@ -91,14 +91,14 @@ def vakum_kapasitesi(
 ) -> float:
     """Vakum pompası kapasitesi, L/dk (m3/h icin *0.06).
 
-    Birim çekiş ve eszaman pratik kabul [STANDART-TEYIT: HTM 02-01, ISO 7396-1];
+    Birim çekiş ve eşzaman pratik kabul [STANDART-TEYIT: HTM 02-01, ISO 7396-1];
     HTM 02-01 / ISO 7396-1 vakum zon degerlerine göre teyit edilir.
     """
     adet = pozitif_tam_sayi(priz_adet, "priz_adet")
     birim = pozitif(birim_l_dk, "birim_l_dk")
     esz = sonlu_sayi(eszaman, "eszaman")
     if not (0 < esz <= 1.0):
-        raise ValueError("eszaman (0,1] araliginda olmalı")
+        raise ValueError("eşzaman (0,1] aralığında olmalı")
     return sonuc_sonlu(adet * birim * esz, "vakum kapasitesi")
 
 
@@ -107,23 +107,23 @@ def medikal_hava_debisi(
 ) -> float:
     """Medikal basınçlı hava debisi, L/dk.
 
-    Birim debi ve eszaman pratik kabul [STANDART-TEYIT: HTM 02-01, ISO 7396-1];
+    Birim debi ve eşzaman pratik kabul [STANDART-TEYIT: HTM 02-01, ISO 7396-1];
     HTM 02-01 / ISO 7396-1 hava zon degerlerine göre teyit edilir.
-    Kompresor seciminde %10-20 yedek pay ayrica eklenir.
+    Kompresor seciminde %10-20 yedek pay ayrıca eklenir.
     """
     adet = pozitif_tam_sayi(priz_adet, "priz_adet")
     birim = pozitif(birim_l_dk, "birim_l_dk")
     esz = sonlu_sayi(eszaman, "eszaman")
     if not (0 < esz <= 1.0):
-        raise ValueError("eszaman (0,1] araliginda olmalı")
+        raise ValueError("eşzaman (0,1] aralığında olmalı")
     return sonuc_sonlu(adet * birim * esz, "medikal hava debisi")
 
 
 def medikal_boru_capi(debi_l_dk: int | float, hiz_ms: float = 8.0) -> float:
-    """Medikal gaz boru iç capi, mm. d = kok(4Q/pi v).
+    """Medikal gaz boru iç çapı, mm. d = kok(4Q/pi v).
 
-    Gaz hizi siniri HTM 02-01 esasli pratik kabul
-    [STANDART-TEYIT: HTM 02-01, ISO 7396-1]; hat basinci ve gaz tipine göre teyit edilir.
+    Gaz hızı sınırı HTM 02-01 esasli pratik kabul
+    [STANDART-TEYIT: HTM 02-01, ISO 7396-1]; hat basıncı ve gaz tipine göre teyit edilir.
     """
     debi = pozitif(debi_l_dk, "debi_l_dk")
     hiz = pozitif(hiz_ms, "hiz_ms")
