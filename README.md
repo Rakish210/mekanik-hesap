@@ -21,6 +21,15 @@ Sayılar `docs/DURUM.md` dosyasında kaynak dosyalardan otomatik üretilir (`pyt
 
 Testlerin geçmesi, kodun bulunması veya sınırlı bir örnek hesabın karşılaştırılması tek başına standart uygunluğu ya da projede kullanılabilirlik anlamına gelmez. Ayrıntılı kapsam ve her fonksiyonun durumu için `docs/KATALOG.md` ve `docs/STANDART-TEYIT.md` dosyalarına bakın.
 
+## Paket yapısı
+
+Depo iki ayrı Python paket dizini içerir:
+
+- `mekanik_hesap/`: mekanik tesisat hesapları
+- `elektrik_hesap/`: elektrik tesisat hesapları (`import elektrik_hesap`)
+
+Elektrik hesapları, `mekanik_hesap` paketinin alt modülü değildir.
+
 ## Kurulum
 
 ```bash
