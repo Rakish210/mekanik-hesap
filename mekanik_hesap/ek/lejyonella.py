@@ -5,11 +5,11 @@ Skor agirliklari pratik [STANDART-TEYIT]; sahada su guvenlik
 plani esastir.
 """
 
+from mekanik_hesap._dogrulama import negatif_olmayan, sonlu_sayi, sonuc_sonlu
+
 DOGRULAMA_DURUMU = "dogrulanmamis"
 # Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
 # uygulama kararlarinda kullanilmamalidir (bkz. docs/STANDART-TEYIT.md).
-
-from mekanik_hesap._dogrulama import negatif_olmayan, sonlu_sayi, sonuc_sonlu
 
 # Skor -> seviye esikleri [STANDART-TEYIT]
 SEVIYE = ((34, "dusuk"), (66, "orta"), (100, "yuksek"))
