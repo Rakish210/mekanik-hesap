@@ -36,7 +36,7 @@ def kanal_degerlendirme(hiz_ms: int | float) -> tuple[str, str]:
     if speed <= 3.0:
         return "sessiz", "düşük hiz: gürültü riski düşük"
     if speed <= 5.0:
-        return "kabul", "normal hiz: menfez secimine dikkat"
+        return "kabul", "normal hız: menfez seçimine dikkat"
     return "gurultulu", "yüksek hiz: kesit büyüt veya susturucu"
 
 
@@ -55,5 +55,5 @@ def nc_karsilastir(
     hedef = NC_HEDEF[ad]
     nc = sonuc_sonlu(dba - 7.0, "NC kestirimi")
     if nc <= hedef:
-        return hedef, True, "saglaniyor"
+        return hedef, True, "sağlanıyor"
     return hedef, False, "aşılıyor: susturucu/hiz dusurme gerekir"
