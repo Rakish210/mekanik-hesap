@@ -133,6 +133,8 @@ def konsol_guvenli_mi(F: int | float, Pmax: int | float) -> bool:
     load = negatif_olmayan(F, "F")
     capacity = pozitif(Pmax, "Pmax")
     return capacity > load
+
+
 # Kuru hava yogunlugu, kg/m3 (0 C, 101.325 kPa); dogalgaz bagil yogunlugu ~0.6.
 _RHO_HAVA = 1.293
 _GAZ_BAGIL = 0.6
@@ -227,6 +229,8 @@ def boru_capi(
         if nominal_diameter >= diameter:
             return float(nominal_diameter)
     return float(math.ceil(diameter))
+
+
 # Anma debisine gore sayac sinifi (m3/h), pratik secim.
 _SAYAC = (
     ("G4", 6.0),
