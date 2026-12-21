@@ -53,8 +53,8 @@ print(sayac_secimi(6.1))  # G6
 ## Test ve kalite kontrolleri
 
 ```bash
-ruff check mekanik_hesap tests
-ruff format --check mekanik_hesap tests
+ruff check mekanik_hesap elektrik_hesap tests
+ruff format --check mekanik_hesap elektrik_hesap tests
 mypy
 python scripts/durum_raporu.py --check
 coverage run -m pytest -q
