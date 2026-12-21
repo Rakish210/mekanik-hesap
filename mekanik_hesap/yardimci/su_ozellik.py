@@ -3,7 +3,7 @@
 Dayanak: IAPWS-IF97 doymus su tablolari (NIST Chemistry WebBook
 su verileri) [STANDART-TEYIT]. Bu modul veri uretmez;
 mekanik_hesap.water fonksiyonlarini katalog kalemi olarak sarar.
-Sicaklik araligi 4-100 C.
+Sıcaklık aralığı 4-100 C.
 """
 
 from mekanik_hesap.water import (
