@@ -1,5 +1,6 @@
 """Gunes enerjisi testleri (5 hesap)."""
 
+import math
 import unittest
 
 from mekanik_hesap.gunes.gunes import (
@@ -13,6 +14,37 @@ from mekanik_hesap.gunes.gunes import (
 
 
 class TestGunes(unittest.TestCase):
+    def test_nonfinite_and_boolean_inputs_are_rejected(self):
+        invalid = (math.nan, math.inf, -math.inf, True)
+        checks = (
+            ("kolektor_alan", kolektor_alan),
+            ("gunluk_enerji", gunluk_enerji),
+            ("gunes_boyler", gunes_boyler),
+            ("solar_pompa", solar_pompa),
+            ("solar_genlesme", solar_genlesme),
+            ("geri_odeme", geri_odeme),
+        )
+        for value in invalid:
+            for name, function in checks:
+                with self.subTest(function=name, value=value), self.assertRaises(
+                    ValueError
+                ):
+                    function(value)
+
+    def test_fractional_person_count_is_rejected(self):
+        with self.assertRaises(ValueError):
+            gunluk_enerji(2.5)
+
+    def test_overflow_results_are_rejected(self):
+        for function in (
+            lambda: kolektor_alan(1e308, 1e-308, 1e-308),
+            lambda: gunluk_enerji(10**20, 1e308, 0.0, 1e308),
+            lambda: solar_pompa(1e308, 1e308),
+            lambda: solar_genlesme(1e308, 10.0, 1e308, 1.0, 1.0000000001, 1e308),
+        ):
+            with self.assertRaises(ValueError):
+                function()
+
     def test_alan(self):
         self.assertAlmostEqual(kolektor_alan(10, 5, 0.5), 4.0)
 
