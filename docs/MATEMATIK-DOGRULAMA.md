@@ -32,7 +32,7 @@ Bu maddelerde kod matematiksel olarak tutarlıdır ama **katsayının kaynağı 
 - `elektrik.kablo_kesit` / `_KESIT_AKIM`: tablo değerleri (ör. 10 mm² → 46 A) IEC 60364-5-52 Tablo B.52.4 ile karşılaştırılmadı; erişilemediği için kaynak teyidi yapılmadı.
 - `ek.sismik_aski.tbdy_donanim_yuku`: yatay kuvvet (Eq. 6.1 ve Eq. 6.5) TBDY ile uyumlu; düşey yükün `0.3*m*I*SDS*g` olarak alınması (6.2.4) ve 1,4W askı kuralı (6.2.5) resmi metinle doğrulanamadı.
 - `yangin.duman_plumu_debisi`: Heskestad bağıntısı sabitleri ile aritmetik tutarlıdır; deneysel doğrulama yapılmamıştır.
-- `gaz.basinc_kaybi`: Darcy kaybı giriş yoğunluğu ile hesaplanır. Ölçüm: dP/p ≤ %15 durumunda ortalama-yoğunluk çözümüne göre hata %0,05–0,35. Cikis basinci pozitif kalmazsa (dP ≥ p_giris) artik ValueError verilir.
+- `gaz.basinc_kaybi`: Darcy kaybı giriş yoğunluğu ile hesaplanır. Ölçüm: dP/p ≤ %15 durumunda ortalama-yoğunluk çözümüne göre hata %0,05–0,35. Çıkış basıncı pozitif kalmazsa (dP ≥ p_giris) artık ValueError verilir.
 - `elektrik.ups_secimi`: `Ah = VA*(t/60)/(V*n*η)` aritmetiği (VA ≈ W kabulü, 32 seri 12 V varsayılanı = 384 V DC). Deşarj eğrisi ve yaşlanma yoktur.
 - `asansor.sefer_suresi` / `tasiyabilirlik`: basitleştirilmiş RTT modeli; ISO 8100-32 tam yöntem değildir (kendi belgesinde belirtilmiştir).
 - `temiz_oda` ACH tabloları ve `risk_skoru`/`nc_karsilastir` eşikleri: tasarım kabulleri, fiziksel yasa değildir.
