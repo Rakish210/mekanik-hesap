@@ -156,39 +156,39 @@ Testlerde 100 m² alan ve 12 m²/başlık açık kapsama girdisiyle 9 başlık g
 Bu değişiklik standart uygunluğu veya sprinkler sistem tasarım onayı değildir. Uygulanabilir TS EN baskısı, tehlike sınıfı, tasarım alanı, başlık aralıkları/yerleşimi ve hidrolik ağ hesabı ayrıca doğrulanmalıdır.
 
 
-## 9. Gazli sondurme varsayilan girdileri — uyariyla geri yukleme — 20.12.2026
+## 9. Gazlı söndürme varsayılan girdileri — uyarıyla geri yükleme — 20.12.2026
 
-Kullanicinin tasarim girdilerini bilmemesi halinde fonksiyonun hic calismamasi yerine, onceki referans kabuller on hesap amaciyla geri yuklendi. Varsayilan degerler sessiz kullanilmaz; ilgili parametrelerden biri veya ikisi atlandiginda Python `RuntimeWarning` uretilir.
+Kullanıcının tasarım girdilerini bilmemesi hâlinde fonksiyonun hiç çalışmaması yerine, önceki referans kabuller ön hesap amacıyla geri yüklendi. Varsayılan değerler sessiz kullanılmaz; ilgili parametrelerden biri veya ikisi atlandığında Python `RuntimeWarning` üretilir.
 
-- `fm200`: konsantrasyon girilmezse %8.7; ozgul hacim girilmezse 0.1373 m3/kg.
-- `novec1230`: konsantrasyon girilmezse %5.6; ozgul hacim girilmezse 0.0733 m3/kg.
-- Kullanici her iki degeri veya yalnizca degistirmek istedigi degeri acikca verebilir. Acikca verilen degerler icin varsayim uyarisi uretilmez.
-- Varsayim kullanildiginda uyarida degerler ve tasarim sicakligi, tehlike/yakit sinifi, uygulanabilir standart ve ajan ureticisi verileriyle dogrulama geregi bildirilir.
+- `fm200`: konsantrasyon girilmezse %8.7; özgül hacim girilmezse 0.1373 m3/kg.
+- `novec1230`: konsantrasyon girilmezse %5.6; özgül hacim girilmezse 0.0733 m3/kg.
+- Kullanıcı her iki değeri veya yalnızca değiştirmek istediği değeri açıkça verebilir. Açıkça verilen değerler için varsayım uyarısı üretilmez.
+- Varsayım kullanıldığında uyarıda değerler ve tasarım sıcaklığı, tehlike/yakıt sınıfı, uygulanabilir standart ve ajan üreticisi verileriyle doğrulama gereği bildirilir.
 
-**Onemli:** Bu sayilar evrensel standart degerleri veya tasarim onayi degildir. Referans/on hesap kabulleridir. Gercek sistem miktari; ajan, tehlike/yakit sinifi, net korunan hacim, tasarim sicakligi, irtifa ve uygulanabilir standart/uretici tasarim verileriyle belirlenmelidir. Sicaklik/irtifa duzeltmesi, bosalma suresi, nozul-boru hidroligi ve personel guvenligi fonksiyon kapsaminda degildir.
+**Önemli:** Bu sayılar evrensel standart değerleri veya tasarım onayı değildir. Referans/ön hesap kabulleridir. Gerçek sistem miktarı; ajan, tehlike/yakıt sınıfı, net korunan hacim, tasarım sıcaklığı, irtifa ve uygulanabilir standart/üretici tasarım verileriyle belirlenmelidir. Sıcaklık/irtifa düzeltmesi, boşalma süresi, nozul-boru hidrolikleri ve personel güvenliği fonksiyon kapsamına dahil değildir.
 
-Bu degisiklik, bolum 7'deki zorunlu parametre API kararini gunceller: parametreler artik atlanabilir, ancak atlanan her parametre icin ilgili referans kabul ve calisma zamani uyarisi devreye girer. Standart uygunlugu veya uygulama onayi anlamina gelmez.
+Bu değişiklik, bölüm 7'deki zorunlu parametre API kararını günceller: parametreler artık atlanabilir, ancak atlanan her parametre için ilgili referans kabul ve çalışma zamanı uyarısı devreye girer. Standart uygunluğu veya uygulama onayı anlamına gelmez.
 
-## 10. Ortak sayisal girdi ve sonuc guvenligi — 20.12.2026
+## 10. Ortak sayısal girdi ve sonuç güvenliği — 20.12.2026
 
-Yangin modulu fonksiyonlarinda sayisal girdiler ortak bir dogrulama katmanina alindi. Sonlu olmayan degerler (NaN/sonsuz), bool degerleri, pozitif olmasi gereken alanlarda sifir/negatif degerler ve tam sayi olmasi gereken adetlerde kesirli degerler reddedilir. Sifira izin verilen Hazen-Williams uzunluk/debi ve hidrant statik/artik basinc girdileri ayri olarak ele alinir.
+Yangın modülü fonksiyonlarında sayısal girdiler ortak bir doğrulama katmanına alındı. Sonlu olmayan değerler (NaN/sonsuz), bool değerleri, pozitif olması gereken alanlarda sıfır/negatif değerler ve tam sayı olması gereken adetlerde kesirli değerler reddedilir. Sıfıra izin verilen Hazen-Williams uzunluk/debi ve hidrant statik/artık basınç girdileri ayrı olarak ele alınır.
 
-Ayrica aritmetik tasma sonucu olusabilecek sonsuz/temsil edilemeyen hesap sonuclari sessizce dondurulmez; acik ValueError ile bildirilir. Bu koruma, fiziksel uygulanabilirlik veya standart uygunlugu kontrolu degildir; yalnizca sayisal API guvenligidir.
+Ayrıca aritmetik taşma sonucu oluşabilecek sonsuz/temsil edilemeyen hesap sonuçları sessizce döndürülmez; açık ValueError ile bildirilir. Bu koruma, fiziksel uygulanabilirlik veya standart uygunluğu kontrolü değildir; yalnızca sayısal API güvenliğidir.
 
-Guncellenen testler Hazen-Williams icin bagimsiz SI sayisal referansi (100 m, 60 m3/h, 100 mm, C=120 -> 5.693569627 mSS), NaN/sonsuz/bool ve tasma durumlarini; diger fonksiyonlarda da girdi sinirlari ve tasma durumlarini kapsar. Bu testlerin CI'da basarili oldugu, ilgili GitHub Actions calismasi tamamlanmadan iddia edilmez.
+Güncellenen testler Hazen-Williams için bağımsız SI sayısal referansı (100 m, 60 m3/h, 100 mm, C=120 -> 5.693569627 mSS), NaN/sonsuz/bool ve taşma durumlarını; diğer fonksiyonlarda da girdi sınırları ve taşma durumlarını kapsar. Bu testlerin CI'da başarılı olduğu, ilgili GitHub Actions çalışması tamamlanmadan iddia edilmez.
 
-Modulde KATALOG.md ile eslesen 10 yangin hesabi, bunlarin kullandigi 1 public Hazen-Williams yardimci fonksiyonu ve 1 private ortak gaz bagintisi bulunur. Bu sayisal dogrulamalar, yangin tesisati standartlarina veya projeye ozel tasarim onayi vermez. Uygulanabilir TS EN/TSE baskilari, mevzuat maddeleri, uretici verileri, hidrolik ag/nozul tasarimi ve yetkin muhendis incelemesi ayri gerekliliklerdir.
+Modülde KATALOG.md ile eşleşen 10 yangın hesabı, bunların kullandığı 1 public Hazen-Williams yardımcı fonksiyonu ve 1 private ortak gaz bağıntısı bulunur. Bu sayısal doğrulamalar, yangın tesisatı standartlarına veya projeye özel tasarım onayı vermez. Uygulanabilir TS EN/TSE baskıları, mevzuat maddeleri, üretici verileri, hidrolik ağ/nozul tasarımı ve yetkin mühendis incelemesi ayrı gerekliliklerdir.
 
-## 11. On hesap varsayimlarinin acik uyarilmasi — 20.12.2026
+## 11. Ön hesap varsayımlarının açıkça uyarılması — 20.12.2026
 
-Yangin modulu icinde proje/tehlike sinifina gore secilmesi gereken bazi pratik varsayimlar sessiz varsayilan olmaktan cikarildi. Parametre atlandiginda eski referans degeri korunur ancak RuntimeWarning verilir; kullanici acik deger girdiginde bu varsayim uyarisi uretilmez.
+Yangın modülü içinde proje/tehlike sınıfına göre seçilmesi gereken bazı pratik varsayımlar sessiz varsayılan olmaktan çıkarıldı. Parametre atlandığında eski referans değeri korunur ancak RuntimeWarning verilir; kullanıcı açık değer girdiğinde bu varsayım uyarısı üretilmez.
 
-- Hazen-Williams: C=120 celik boru kabulü.
-- Yangin dolabi: 100 L/dk birim debi ve 2 eszamanli dolap.
-- Hidrant hatti: 1900 L/dk BYKHY minimum kabulü ile birlikte, verilmezse 100 m hat, 100 mm cap, 10 mSS statik yukseklik ve C=120 Hazen-Williams katsayisi. C degeri c_hazen girdisiyle acikca verilebilir.
-- Pompa: %1 jokey debi orani.
-- Su deposu: 60 dakika rezerv suresi.
-- FM-200 nozul adedi on tahmini: alan verildiginde, verilmemis kapsama alani icin 30 m2/nozul.
-- Kopuk: 6.5 L/dk/m2 uygulama yogunlugu, 15 dakika sure ve %3 konsantre orani.
+- Hazen-Williams: C=120 çelik boru kabulü.
+- Yangın dolabı: 100 L/dk birim debi ve 2 eşzamanlı dolap.
+- Hidrant hattı: 1900 L/dk BYKHY minimum kabulü ile birlikte, verilmezse 100 m hat, 100 mm çap, 10 mSS statik yükseklik ve C=120 Hazen-Williams katsayısı. C değeri c_hazen girdisiyle açıkça verilebilir.
+- Pompa: %1 jokey debi oranı.
+- Su deposu: 60 dakika rezerv süresi.
+- FM-200 nozul adedi ön tahmini: alan verildiğinde, verilmemiş kapsama alanı için 30 m2/nozul.
+- Köpük: 6.5 L/dk/m2 uygulama yoğunluğu, 15 dakika süre ve %3 konsantre oranı.
 
-Bu degerler standartlarin evrensel zorunlu degerleri degildir. Uyarilar kullaniciyi proje verisi ve uygulanabilir standart/uretici talimatina yonlendirir; fonksiyonlarin on hesap niteligini degistirmez. Varsayilan ve acik girdilerin uyarı davranisi icin test eklendi.
+Bu değerler standartların evrensel zorunlu değerleri değildir. Uyarılar kullanıcıyı proje verisi ve uygulanabilir standart/üretici talimatına yönlendirir; fonksiyonların ön hesap niteliğini değiştirmez. Varsayılan ve açık girdilerin uyarı davranışı için test eklendi.
