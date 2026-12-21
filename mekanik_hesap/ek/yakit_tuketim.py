@@ -6,7 +6,7 @@ Hu değeri esastır.
 """
 
 # Hu: kWh birimi başına (m3 veya kg). [STANDART-TEYIT]
-from mekanik_hesap._dogrulama import negatif_olmayan, pozitif, sonlu_sayi, sonuc_sonlu
+from yardimci_veri._dogrulama import negatif_olmayan, pozitif, sonlu_sayi, sonuc_sonlu
 
 YAKIT_HU: dict[str, dict[str, float | str]] = {
     "dogalgaz": {"hu": 9.64, "tuketim_birim": "m3/h"},

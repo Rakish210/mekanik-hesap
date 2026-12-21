@@ -11,8 +11,8 @@ detayını veya göreli yer değiştirme tahkikini yapmaz. Bu modül yalnızca k
 import math
 import warnings
 
-from mekanik_hesap import _veri
-from mekanik_hesap._dogrulama import (
+from yardimci_veri import _veri
+from yardimci_veri._dogrulama import (
     negatif_olmayan,
     pozitif,
     pozitif_tam_sayi,

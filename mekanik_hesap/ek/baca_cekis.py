@@ -8,7 +8,7 @@ TS 13384 şartları esastır.
 
 import math
 
-from mekanik_hesap._dogrulama import pozitif, sonlu_sayi, sonuc_sonlu
+from yardimci_veri._dogrulama import pozitif, sonlu_sayi, sonuc_sonlu
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
 # Standart madde/baskı teyidi ve proje onayı tamamlanmadı; üretim veya

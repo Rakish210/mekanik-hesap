@@ -5,7 +5,7 @@ verileri). Ara sicakliklar tablodan enterpolasyonla bulunur
 (doyma basincinda logaritmik enterpolasyon).
 """
 
-from mekanik_hesap import _veri
+from yardimci_veri import _veri
 
 _T = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
 _RHO = _veri.yukle("rho")

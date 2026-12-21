@@ -5,7 +5,7 @@ Q = A*i/3600 (L/s). Yağış şiddeti MGM/yerel idareden seçilir
 [STANDART-TEYIT: TS EN 12056-3]. Çap tablosu pratik [STANDART-TEYIT: TS EN 12056-3].
 """
 
-from mekanik_hesap._dogrulama import pozitif, sonuc_sonlu
+from yardimci_veri._dogrulama import pozitif, sonuc_sonlu
 
 # Debi aralığı -> ön seçim çapı, mm. Bu ampirik tablo yalnızca
 # 25 L/s değerine kadar kullanılabilir; üstü için DIN/TS EN 12056-3

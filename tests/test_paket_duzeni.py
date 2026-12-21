@@ -14,6 +14,23 @@ class TestPaketDuzeni(unittest.TestCase):
         self.assertIn("gaz", mekanik_hesap.__all__)
         self.assertNotIn("gas", mekanik_hesap.__all__)
 
+    def test_yardimci_yapilar_mekanik_hesap_disinda_toplanmistir(self):
+        for old_path in (
+            "mekanik_hesap._dogrulama",
+            "mekanik_hesap._veri",
+            "mekanik_hesap.iklim_verisi",
+            "mekanik_hesap.yardimci",
+        ):
+            self.assertIsNone(importlib.util.find_spec(old_path))
+
+        for new_path in (
+            "yardimci_veri._dogrulama",
+            "yardimci_veri._veri",
+            "yardimci_veri.iklim_verisi",
+            "yardimci_veri.yardimci",
+        ):
+            self.assertIsNotNone(importlib.util.find_spec(new_path))
+
     def test_elektrik_hesap_mekanik_hesaptan_ayri_pakettir(self):
         self.assertIsNotNone(importlib.util.find_spec("elektrik_hesap"))
         self.assertIsNone(importlib.util.find_spec("mekanik_hesap.elektrik_hesap"))

@@ -4,7 +4,7 @@ import math
 import unittest
 
 from mekanik_hesap import colebrook, units, water
-from mekanik_hesap.yardimci import (
+from yardimci_veri.yardimci import (
     bep_karbon,
     birim,
     hesap_makinesi,

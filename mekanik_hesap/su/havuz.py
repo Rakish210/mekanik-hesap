@@ -6,7 +6,7 @@ ve ısıtma kabulleri tip seçimidir [STANDART-TEYIT: DIN 19643, TS 11899]; işl
 şartnamesi ile netlestirilir.
 """
 
-from mekanik_hesap._dogrulama import pozitif, sonuc_sonlu
+from yardimci_veri._dogrulama import pozitif, sonuc_sonlu
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
 # Standart madde/baskı teyidi ve proje onayı tamamlanmadı; üretim veya

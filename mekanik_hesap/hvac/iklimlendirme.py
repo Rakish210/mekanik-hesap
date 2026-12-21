@@ -7,7 +7,7 @@ katsayıları pratik/ampiriktir, [STANDART-TEYIT: TS EN 13779, ASHRAE Handbook] 
 
 import math
 
-from mekanik_hesap._dogrulama import (
+from yardimci_veri._dogrulama import (
     negatif_olmayan,
     pozitif,
     sonlu_sayi,

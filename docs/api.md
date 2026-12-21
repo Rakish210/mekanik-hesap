@@ -1,6 +1,6 @@
 # API referansi
 
-Bu sayfa `mekanik_hesap` public modüllerini `mkdocstrings` ile docstring'lerden üretir. Fonksiyon birimleri ve dayanakları docstring'lerde belirtilmiştir; doğrulama durumu için `DURUM.md` ve `STANDART-TEYIT.md` dosyalarına bakın.
+Bu sayfa `mekanik_hesap` ve `yardimci_veri` public modüllerini `mkdocstrings` ile docstring'lerden üretir. Fonksiyon birimleri ve dayanakları docstring'lerde belirtilmiştir; doğrulama durumu için `DURUM.md` ve `STANDART-TEYIT.md` dosyalarına bakın.
 
 ## `mekanik_hesap`
 

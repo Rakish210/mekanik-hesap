@@ -9,8 +9,8 @@ teyit edilir; sözleşme/güzergâh kararı için kullanılmaz.
 
 import math
 
-from mekanik_hesap import _veri
-from mekanik_hesap._dogrulama import (
+from yardimci_veri import _veri
+from yardimci_veri._dogrulama import (
     negatif_olmayan,
     pozitif,
     sonlu_sayi,

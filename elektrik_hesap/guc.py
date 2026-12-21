@@ -4,8 +4,8 @@ Dayanak: IEC 60831, TS EN 12464-1, IEC 60364. Tüm fonksiyonlar ön hesaptir."""
 
 import math
 
-from mekanik_hesap import _veri
-from mekanik_hesap._dogrulama import sonlu_hepsi, sonlu_sayi, sonuc_kontrol
+from yardimci_veri import _veri
+from yardimci_veri._dogrulama import sonlu_hepsi, sonlu_sayi, sonuc_kontrol
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
 # Standart madde/baskı teyidi ve proje onayı tamamlanmadı; üretim veya

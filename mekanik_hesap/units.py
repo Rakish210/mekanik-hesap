@@ -4,7 +4,7 @@ Dayanak: SI birim sistemi. Sıcaklık dönüşümü ayrı fonksiyondadir
 (fark ve mutlak değer karisikligini önlemek icin convert dışında).
 """
 
-from mekanik_hesap._dogrulama import pozitif, sonlu_sayi, sonuc_sonlu
+from yardimci_veri._dogrulama import pozitif, sonlu_sayi, sonuc_sonlu
 
 _LENGTH = {"mm": 0.001, "cm": 0.01, "m": 1.0, "km": 1000.0}
 _PRESSURE = {

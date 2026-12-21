@@ -7,7 +7,7 @@ tarife ve şartnamesi ile TEYIT EDILMEDEN sözleşmede
 kullanılmaz. Standart uydurulmaz.
 """
 
-from mekanik_hesap import _veri
+from yardimci_veri import _veri
 
 # Yapı sınıfı -> katsayı, pratik ön hesap [STANDART-TEYIT].
 SINIF_KATSAYI = _veri.yukle("sinif_katsayi")

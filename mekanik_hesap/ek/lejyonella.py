@@ -5,7 +5,7 @@ Skor ağırlıkları pratik [STANDART-TEYIT]; sahada su güvenlik
 plani esastir.
 """
 
-from mekanik_hesap._dogrulama import negatif_olmayan, sonlu_sayi, sonuc_sonlu
+from yardimci_veri._dogrulama import negatif_olmayan, sonlu_sayi, sonuc_sonlu
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
 # Standart madde/baskı teyidi ve proje onayı tamamlanmadı; üretim veya

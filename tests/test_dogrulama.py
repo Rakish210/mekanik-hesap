@@ -3,7 +3,7 @@
 import math
 import unittest
 
-from mekanik_hesap._dogrulama import (
+from yardimci_veri._dogrulama import (
     negatif_olmayan,
     pozitif,
     pozitif_tam_sayi,

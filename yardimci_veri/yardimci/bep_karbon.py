@@ -8,8 +8,8 @@ katsayılar ile TEYIT EDILMEDEN belgelendirmede kullanılmaz.
 Standart uydurulmaz.
 """
 
-from mekanik_hesap import _veri
-from mekanik_hesap._dogrulama import negatif_olmayan, pozitif, sonuc_sonlu
+from yardimci_veri import _veri
+from yardimci_veri._dogrulama import negatif_olmayan, pozitif, sonuc_sonlu
 
 # Yakıt -> (birincil enerji dönüşüm katsayısı, emisyon katsayısı).
 # Emisyon katsayısı kg CO2/kWh veya kg CO2-eşd./kWh; yakıtın kaynağına

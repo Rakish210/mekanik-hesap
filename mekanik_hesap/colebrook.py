@@ -6,7 +6,7 @@ p: pürüzlülük (m), D: iç çap (m), Re: Reynolds sayısı.
 
 import math
 
-from mekanik_hesap._dogrulama import sonlu_hepsi
+from yardimci_veri._dogrulama import sonlu_hepsi
 
 
 def reynolds(

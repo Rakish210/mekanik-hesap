@@ -4,8 +4,8 @@ Dayanak: IEC 60364-4-41/4-43, IEC 62305, EN 54-14, EN 1838. Tüm fonksiyonlar ö
 
 import math
 
-from mekanik_hesap import _veri
-from mekanik_hesap._dogrulama import sonlu_sayi, sonuc_kontrol
+from yardimci_veri import _veri
+from yardimci_veri._dogrulama import sonlu_sayi, sonuc_kontrol
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
 # Standart madde/baskı teyidi ve proje onayı tamamlanmadı; üretim veya

@@ -6,8 +6,8 @@ oktaiv bant verisi esastir. NC hedefleri pratik [STANDART-TEYIT: TS ISO 3744, AS
 
 import math
 
-from mekanik_hesap import _veri
-from mekanik_hesap._dogrulama import pozitif, sonuc_sonlu
+from yardimci_veri import _veri
+from yardimci_veri._dogrulama import pozitif, sonuc_sonlu
 
 # Mahal turu -> hedef NC [STANDART-TEYIT: TS ISO 3744, ASHRAE Handbook]
 NC_HEDEF = _veri.yukle("nc_hedef")

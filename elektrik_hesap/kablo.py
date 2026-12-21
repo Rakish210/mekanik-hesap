@@ -4,8 +4,8 @@ Dayanak: IEC 60364-5-52 (kablo), IEC 60364 (gerilim düşümü). Tüm fonksiyonl
 
 import math
 
-from mekanik_hesap import _veri
-from mekanik_hesap._dogrulama import sonlu_hepsi, sonlu_sayi, sonuc_kontrol, tam_sayi
+from yardimci_veri import _veri
+from yardimci_veri._dogrulama import sonlu_hepsi, sonlu_sayi, sonuc_kontrol, tam_sayi
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
 # Standart madde/baskı teyidi ve proje onayı tamamlanmadı; üretim veya

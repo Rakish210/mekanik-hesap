@@ -6,7 +6,7 @@ Işınım ve verim kabulleri yöresel katalog/ölçüm ile
 netleştirilir [STANDART-TEYIT: TS EN 12975, TS EN 15316-4-3].
 """
 
-from mekanik_hesap._dogrulama import (
+from yardimci_veri._dogrulama import (
     pozitif,
     pozitif_tam_sayi,
     sonlu_sayi,

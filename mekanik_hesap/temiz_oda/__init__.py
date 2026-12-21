@@ -12,7 +12,7 @@ MACO (izin verilen azami taşıma) farmasötik temizlik validasyonu ve toksikolo
 import math
 import warnings
 
-from mekanik_hesap._dogrulama import (
+from yardimci_veri._dogrulama import (
     negatif_olmayan,
     pozitif,
     sonlu_sayi,

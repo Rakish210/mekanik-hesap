@@ -37,7 +37,7 @@ Bu sayfadaki örnekler `tests/test_kullanim_belgeleri.py` tarafından
 ## Şehirler arası mesafe (tablodan)
 
 ```python
->>> from mekanik_hesap.yardimci import mesafe
+>>> from yardimci_veri.yardimci import mesafe
 >>> len(mesafe.sehirler()) > 0
 True
 >>> mesafe.sehirler()[0]
