@@ -1,5 +1,6 @@
 """Asansor testleri (2 hesap + tasiyabilirlik)."""
 
+import math
 import unittest
 
 from mekanik_hesap.asansor.asansor import (
@@ -10,6 +11,33 @@ from mekanik_hesap.asansor.asansor import (
 
 
 class TestAsansor(unittest.TestCase):
+    def test_bool_and_nonfinite_inputs_are_rejected(self):
+        invalid = (math.nan, math.inf, -math.inf, True)
+        for value in invalid:
+            for name, function in (
+                ("kisi", lambda x: tip_secimi(kisi=x)),
+                ("yuk", lambda x: tip_secimi(yuk_kg=x)),
+                ("kat", lambda x: sefer_suresi(x, 3.0, 1.6)),
+                ("kat_araligi", lambda x: sefer_suresi(10, x, 1.6)),
+                ("hiz", lambda x: sefer_suresi(10, 3.0, x)),
+                ("kapi_suresi", lambda x: sefer_suresi(10, 3.0, 1.6, x)),
+                ("durak", lambda x: sefer_suresi(10, 3.0, 1.6, 10.0, x)),
+                ("kabin_kisi", lambda x: tasiyabilirlik(x, 100.0)),
+                ("rtt", lambda x: tasiyabilirlik(8, x)),
+                ("doluluk", lambda x: tasiyabilirlik(8, 100.0, x)),
+            ):
+                with (
+                    self.subTest(field=name, value=value),
+                    self.assertRaises(ValueError),
+                ):
+                    function(value)
+
+    def test_overflowing_results_are_rejected(self):
+        with self.assertRaises(ValueError):
+            sefer_suresi(10, 1e308, 1e-308, 1e308)
+        with self.assertRaises(ValueError):
+            tasiyabilirlik(8, 1e-308, 1.0)
+
     def test_tip(self):
         self.assertEqual(tip_secimi(kisi=5), (6.0, 450.0))
         self.assertEqual(tip_secimi(yuk_kg=600), (8.0, 630.0))
