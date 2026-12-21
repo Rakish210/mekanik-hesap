@@ -2,8 +2,8 @@
 
 Kaynaklar:
 - docs/KATALOG.md: kategori başlıkları (bildirilen sayı) ve madde listesi.
-- mekanik_hesap/**/*.py: genel (alt çizgisiz) fonksiyonlar ve
-  DOGRULAMA_DURUMU işaretli modüller.
+- mekanik_hesap/**/*.py ve elektrik_hesap/**/*.py: genel (alt çizgisiz)
+  fonksiyonlar ve DOGRULAMA_DURUMU işaretli modüller.
 - docs/STANDART-TEYIT.md: "Genel sonuç" tablosundaki doğrulama sayıları.
 
 Kullanim:
@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 KATALOG = ROOT / "docs" / "KATALOG.md"
 STANDART = ROOT / "docs" / "STANDART-TEYIT.md"
-PAKET = ROOT / "mekanik_hesap"
+PAKETLER = (ROOT / "mekanik_hesap", ROOT / "elektrik_hesap")
 CIKTI = ROOT / "docs" / "DURUM.md"
 
 _KATEGORI = re.compile(r"^## (\d+)\. (.+?) \((\d+)\)\s*$")
@@ -63,7 +63,7 @@ def katalog_ozeti() -> tuple[list[tuple[str, int, int]], list[str]]:
 def genel_fonksiyonlar() -> list[str]:
     """Genel API'deki (özel olmayan modül, alt çizgisiz) fonksiyon adlarını döndürür."""
     adlar: list[str] = []
-    for yol in sorted(PAKET.rglob("*.py")):
+    for yol in sorted(y for paket in PAKETLER for y in paket.rglob("*.py")):
         if yol.name.startswith("_") and yol.name != "__init__.py":
             continue
         agac = ast.parse(yol.read_text(encoding="utf-8"))
