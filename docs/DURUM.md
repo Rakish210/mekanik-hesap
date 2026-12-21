@@ -35,10 +35,10 @@
   - `mekanik_hesap/ek/baca_cekis.py`
   - `mekanik_hesap/ek/lejyonella.py`
   - `mekanik_hesap/ek/sismik_aski.py`
-  - `mekanik_hesap/elektrik/__init__.py`
-  - `mekanik_hesap/elektrik/guc.py`
-  - `mekanik_hesap/elektrik/kablo.py`
-  - `mekanik_hesap/elektrik/koruma.py`
+  - `mekanik_hesap/elektrik_hesap/__init__.py`
+  - `mekanik_hesap/elektrik_hesap/guc.py`
+  - `mekanik_hesap/elektrik_hesap/kablo.py`
+  - `mekanik_hesap/elektrik_hesap/koruma.py`
   - `mekanik_hesap/gaz/__init__.py`
   - `mekanik_hesap/gunes/gunes.py`
   - `mekanik_hesap/hvac/havalandirma.py`
