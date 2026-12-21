@@ -14,13 +14,13 @@ class TestPaketDuzeni(unittest.TestCase):
         self.assertIn("gaz", mekanik_hesap.__all__)
         self.assertNotIn("gas", mekanik_hesap.__all__)
 
-    def test_elektrik_hesap_yeni_paket_yoludur(self):
-        self.assertIsNotNone(
-            importlib.util.find_spec("mekanik_hesap.elektrik_hesap")
-        )
+    def test_elektrik_hesap_mekanik_hesaptan_ayri_pakettir(self):
+        self.assertIsNotNone(importlib.util.find_spec("elektrik_hesap"))
+        self.assertIsNone(importlib.util.find_spec("mekanik_hesap.elektrik_hesap"))
         self.assertIsNone(importlib.util.find_spec("mekanik_hesap.elektrik"))
-        elektrik_hesap = importlib.import_module("mekanik_hesap.elektrik_hesap")
-        self.assertIs(mekanik_hesap.elektrik_hesap, elektrik_hesap)
+        elektrik_hesap = importlib.import_module("elektrik_hesap")
+        self.assertEqual(elektrik_hesap.__name__, "elektrik_hesap")
+        self.assertNotIn("elektrik_hesap", mekanik_hesap.__all__)
 
 
 if __name__ == "__main__":
