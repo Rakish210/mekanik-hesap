@@ -12,7 +12,12 @@ MACO (izin verilen azami tasima) farmasotik temizlik validasyonu ve toksikolojik
 import math
 import warnings
 
-from mekanik_hesap._dogrulama import sonlu_hepsi
+from mekanik_hesap._dogrulama import (
+    negatif_olmayan,
+    pozitif,
+    sonlu_sayi,
+    sonuc_sonlu,
+)
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
 # Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
@@ -34,12 +39,9 @@ CP_HAVA = 1.005
 
 def ach_debi(hacim_m3: int | float, ach: int | float) -> float:
     """Besleme debisi, m3/h. Q = V*ACH."""
-    v, n = float(hacim_m3), float(ach)
-    if not sonlu_hepsi(v, n) or v <= 0 or n <= 0:
-        raise ValueError("Hacim ve ACH sonlu ve pozitif olmalıdır")
-    return v * n
-
-
+    volume = pozitif(hacim_m3, "hacim_m3")
+    air_changes = pozitif(ach, "ach")
+    return sonuc_sonlu(volume * air_changes, "temiz oda besleme debisi")
 def sinif_debisi(hacim_m3: int | float, iso_sinif: str = "ISO7") -> float:
     """Sinifa gore besleme debisi, m3/h. ACH tablosu pratik
     [STANDART-TEYIT: ISO 14644-1/2/4]."""
@@ -87,25 +89,17 @@ def iso_ust_limit(
     """ISO 14644-1:2015 maximum concentration, particles/m3.
 
     Integer classes and listed sizes use Table 1; half-step classes and listed
-    sizes use Annex E, Table E.1. Cells marked not applicable / inappropriate
-    raise ValueError. For particle sizes not listed in Table 1, Annex E,
-    Formula E.1 applies: Cn = 10^N * (0.1/D)^2.08, rounded to <=3 significant
-    figures. ISO Class 8.5 is only applicable in the in-operation state and
-    therefore requires durum="operasyon".
+    sizes use Annex E, Table E.1. For sizes not listed, Annex E Formula E.1 applies.
+    ISO Class 8.5 is only applicable in the in-operation state.
     """
-    n = float(sinif_n)
-    if n == 8.5 and str(durum).lower() != "operasyon":
+    n = sonlu_sayi(sinif_n, "sinif_n")
+    d = pozitif(partikul_um, "partikul_um")
+    if not (1 <= n <= 9) or not (0.1 <= d <= 5.0):
+        raise ValueError("sinif 1-9, cap 0.1-5 um olmali")
+    if n == 8.5 and str(durum).strip().lower() != "operasyon":
         raise ValueError(
             "ISO Class 8.5 yalnizca operasyon durumunda uygulanir; durum='operasyon' belirtin"
         )
-    d = float(partikul_um)
-    if (
-        not sonlu_hepsi(n)
-        or not sonlu_hepsi(d)
-        or not (1 <= n <= 9)
-        or not (0.1 <= d <= 5.0)
-    ):
-        raise ValueError("sinif 1-9, cap 0.1-5 um olmali")
     size_key = round(d * 10)
     listed_size = abs(d - size_key / 10.0) < 1e-9 and size_key in {1, 2, 3, 5, 10, 50}
     if listed_size:
@@ -121,61 +115,24 @@ def iso_ust_limit(
             raise ValueError(
                 "ISO 14644-1 bu sinif/parcacik boyutu icin limit tanimlamiyor"
             )
-        return limit
+        return sonuc_sonlu(limit, "ISO partikül konsantrasyon limiti")
     if n.is_integer() or n in _ISO_HALF_CLASS_LIMITS:
         concentration = (10.0**n) * ((0.1 / d) ** 2.08)
-        return _round_three_significant(concentration)
+        rounded = _round_three_significant(concentration)
+        return sonuc_sonlu(rounded, "ISO partikül konsantrasyon limiti")
     raise ValueError("ISO sinifi tam sayi veya 0.5 artisli olmali")
-
-
-# ISO 14644-1:2015 Annex A, A.4.1/Table A.1.
-# For areas > 1,000 m2, A.4.3/Formula A.1 applies.
-_SAMPLE_LOCATIONS = (
-    (2.0, 1),
-    (4.0, 2),
-    (6.0, 3),
-    (8.0, 4),
-    (10.0, 5),
-    (24.0, 6),
-    (28.0, 7),
-    (32.0, 8),
-    (36.0, 9),
-    (52.0, 10),
-    (56.0, 11),
-    (64.0, 12),
-    (68.0, 13),
-    (72.0, 14),
-    (76.0, 15),
-    (104.0, 16),
-    (108.0, 17),
-    (116.0, 18),
-    (148.0, 19),
-    (156.0, 20),
-    (192.0, 21),
-    (232.0, 22),
-    (276.0, 23),
-    (352.0, 24),
-    (436.0, 25),
-    (636.0, 26),
-    (1000.0, 27),
-)
-
-
 def ornek_nokta(alan_m2: int | float) -> int:
     """ISO 14644-1:2015 minimum sample locations, count.
 
     Use Annex A, A.4.1/Table A.1 up to 1,000 m2; for larger areas
     use A.4.3/Formula A.1: NL = ceil(27 * A / 1,000).
     """
-    area = float(alan_m2)
-    if not sonlu_hepsi(area) or area <= 0:
-        raise ValueError("alan sonlu ve pozitif olmali")
+    area = pozitif(alan_m2, "alan_m2")
     for area_limit, locations in _SAMPLE_LOCATIONS:
         if area <= area_limit:
             return locations
-    return int(math.ceil(27.0 * area / 1000.0))
-
-
+    estimate = sonuc_sonlu(27.0 * area / 1000.0, "ornekleme noktasi sayisi")
+    return math.ceil(estimate)
 def basinc_kacak_debi(
     aciklik_m2: int | float,
     dp_pa: float = 12.5,
@@ -185,32 +142,25 @@ def basinc_kacak_debi(
     """Fark basincta kacis debisi, m3/h. Q = Cd*A*kok(2 dp/rho).
 
     Basinc kademesi ve Cd pratik kabullerdir; aciklik etkili sizinti alanidir.
-    Kapilar/derzler, birden cok sizinti yolu ve basinç kontrolu ayri modellenir.
+    Kapilar/derzler, birden cok sizinti yolu ve basinc kontrolu ayri modellenir.
     """
-    a, dp, density, discharge = map(float, (aciklik_m2, dp_pa, rho, cd))
-    if (
-        not sonlu_hepsi(a, dp, density, discharge)
-        or a <= 0
-        or dp <= 0
-        or density <= 0
-        or not (0 < discharge <= 1)
-    ):
-        raise ValueError("alan, basinc, yogunluk ve Cd sonlu/gecerli olmali (0<Cd<=1)")
-    q = discharge * a * math.sqrt(2.0 * dp / density)
-    return q * 3600.0
-
-
+    area = pozitif(aciklik_m2, "aciklik_m2")
+    pressure = pozitif(dp_pa, "dp_pa")
+    density = pozitif(rho, "rho")
+    discharge = sonlu_sayi(cd, "cd")
+    if not (0 < discharge <= 1.0):
+        raise ValueError("cd (0,1] araliginda olmali")
+    volume_flow = discharge * area * math.sqrt(2.0 * pressure / density) * 3600.0
+    return sonuc_sonlu(volume_flow, "basinc kacak debisi")
 def hepa_sayisi(debi_m3h: int | float, birim_m3h: float = 1000.0) -> int:
     """HEPA filtre adedi. Adet = tavan(debi/birim).
 
     Birim kapasite katalog degeridir [STANDART-TEYIT: ISO 14644-1/2/4].
     """
-    debi, birim = float(debi_m3h), float(birim_m3h)
-    if not sonlu_hepsi(debi, birim) or debi <= 0 or birim <= 0:
-        raise ValueError("Debi ve birim kapasite sonlu ve pozitif olmalıdır")
-    return int(math.ceil(debi / birim))
-
-
+    flow = pozitif(debi_m3h, "debi_m3h")
+    unit_capacity = pozitif(birim_m3h, "birim_m3h")
+    count = sonuc_sonlu(flow / unit_capacity, "HEPA adet orani")
+    return math.ceil(count)
 def isi_nem_yuku(
     debi_m3h: int | float, dt_k: float = 5.0, dn_g_kg: float = 2.0
 ) -> tuple[float, float]:
@@ -220,17 +170,15 @@ def isi_nem_yuku(
     h_fg = 2500 kJ/kg. dT ve nem farki proje kabuludur
     [STANDART-TEYIT: ISO 14644-1/2/4].
     """
-    debi = float(debi_m3h)
-    dt, dn = float(dt_k), float(dn_g_kg)
-    if not sonlu_hepsi(debi, dt, dn) or debi <= 0 or dt < 0 or dn < 0:
-        raise ValueError(
-            "Debi sonlu/pozitif; sıcaklık ve nem farkları sonlu/non-negatif olmalıdır"
-        )
-    duy = RHO_HAVA * CP_HAVA * (debi / 3600.0) * dt
-    giz = RHO_HAVA * (debi / 3600.0) * (dn / 1000.0) * 2500.0
-    return duy, giz
-
-
+    flow = pozitif(debi_m3h, "debi_m3h")
+    delta_t = negatif_olmayan(dt_k, "dt_k")
+    delta_humidity = negatif_olmayan(dn_g_kg, "dn_g_kg")
+    sensible = RHO_HAVA * CP_HAVA * (flow / 3600.0) * delta_t
+    latent = RHO_HAVA * (flow / 3600.0) * (delta_humidity / 1000.0) * 2500.0
+    return (
+        sonuc_sonlu(sensible, "duyulur isi yuku"),
+        sonuc_sonlu(latent, "gizli isi yuku"),
+    )
 def maco(
     onceki_gunluk_doz_mg: int | float,
     sonraki_gunluk_doz_mg: int | float,
@@ -250,27 +198,26 @@ def maco(
     2.0 sürümüne kadar kullanımdan kaldırılacaktır. MACO kütlesinin parçası
     değildir. Alan başına yüzey limiti için maco_yuzey_limiti() kullanın.
     """
-    tdda = float(onceki_gunluk_doz_mg)
-    tddb = float(sonraki_gunluk_doz_mg)
-    mbs = float(parti_buyuklugu_kg if sonraki_parti_kg is None else sonraki_parti_kg)
-    sf = float(guvenlik)
-    if not sonlu_hepsi(tdda, tddb, mbs, sf):
-        raise ValueError("Doz, parti kütlesi ve güvenlik faktörü sonlu olmalı")
-    if tdda <= 0 or tddb <= 0 or mbs <= 0 or sf <= 0:
-        raise ValueError("Doz, parti kütlesi ve güvenlik faktörü pozitif olmalı")
+    previous_dose = pozitif(onceki_gunluk_doz_mg, "onceki_gunluk_doz_mg")
+    next_dose = pozitif(sonraki_gunluk_doz_mg, "sonraki_gunluk_doz_mg")
+    batch_mass = pozitif(
+        parti_buyuklugu_kg if sonraki_parti_kg is None else sonraki_parti_kg,
+        "sonraki_parti_kg",
+    )
+    safety = pozitif(guvenlik, "guvenlik")
+    denominator = sonuc_sonlu(safety * next_dose, "MACO paydasi")
+    if denominator <= 0:
+        raise ValueError("MACO paydasi sifirdan buyuk olmali")
+    numerator = sonuc_sonlu(previous_dose * (batch_mass * 1000000.0), "MACO payi")
     if paylasilan_alan_m2 is not None:
-        area = float(paylasilan_alan_m2)
-        if not sonlu_hepsi(area) or area <= 0:
-            raise ValueError("Paylaşılan alan sonlu ve pozitif olmalı")
+        pozitif(paylasilan_alan_m2, "paylasilan_alan_m2")
         warnings.warn(
             "paylasilan_alan_m2 maco() içinde kullanılmaz; "
             "yüzey limiti için maco_yuzey_limiti() kullanın.",
             DeprecationWarning,
             stacklevel=2,
         )
-    return tdda * (mbs * 1000000.0) / (sf * tddb)
-
-
+    return sonuc_sonlu(numerator / denominator, "MACO kütlesi")
 def maco_yuzey_limiti(
     onceki_gunluk_doz_mg: int | float,
     sonraki_gunluk_doz_mg: int | float,
@@ -279,15 +226,8 @@ def maco_yuzey_limiti(
     guvenlik: float = 1000.0,
     sonraki_parti_kg: int | float | None = None,
 ) -> float:
-    """Paylaşılan yüzey için ortalama MACO sınırı, mg/m².
-
-    MACO kütlesini paylaşılan ekipman yüzey alanına böler. Yüzey dağılımının
-    homojen olduğu varsayımıyla verilen bu değer temizlik validasyon sonucu
-    değildir; swab/rinse planı, HBEL/PDE ve yüzey alanı envanteri ayrıca onaylanır.
-    """
-    area = float(paylasilan_alan_m2)
-    if not sonlu_hepsi(area) or area <= 0:
-        raise ValueError("Paylaşılan alan sonlu ve pozitif olmalı")
+    """Paylaşılan yüzey için ortalama MACO sınırı, mg/m²."""
+    area = pozitif(paylasilan_alan_m2, "paylasilan_alan_m2")
     mass_mg = maco(
         onceki_gunluk_doz_mg,
         sonraki_gunluk_doz_mg,
@@ -295,4 +235,4 @@ def maco_yuzey_limiti(
         guvenlik=guvenlik,
         sonraki_parti_kg=sonraki_parti_kg,
     )
-    return mass_mg / area
+    return sonuc_sonlu(mass_mg / area, "MACO yuzey limiti")
