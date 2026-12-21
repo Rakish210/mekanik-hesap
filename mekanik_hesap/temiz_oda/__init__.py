@@ -123,6 +123,8 @@ def iso_ust_limit(
         rounded = _round_three_significant(concentration)
         return sonuc_sonlu(rounded, "ISO partikül konsantrasyon limiti")
     raise ValueError("ISO sinifi tam sayi veya 0.5 artisli olmali")
+
+
 # ISO 14644-1:2015 Annex A, A.4.1/Table A.1.
 # For areas > 1,000 m2, A.4.3/Formula A.1 applies.
 _SAMPLE_LOCATIONS = (
