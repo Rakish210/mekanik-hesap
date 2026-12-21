@@ -28,7 +28,7 @@ def faktor_metaverisi(yakit: str) -> dict:
 
     key = str(yakit).strip().lower()
     if key not in FAKTOR_METAVERISI:
-        raise ValueError(f"Bilinmeyen yakıt: {yakıt!r}")
+        raise ValueError(f"Bilinmeyen yakıt: {yakit!r}")
     return copy.deepcopy(FAKTOR_METAVERISI[key])
 
 
@@ -50,7 +50,7 @@ def birincil_enerji(
     key = str(yakit).strip().lower()
     if cevrim is None:
         if key not in YAKIT_KATSAYI:
-            raise ValueError(f"bilinmeyen yakıt: {yakıt!r}")
+            raise ValueError(f"bilinmeyen yakıt: {yakit!r}")
         factor = YAKIT_KATSAYI[key][0]
         if factor is None:
             raise ValueError(
@@ -77,7 +77,7 @@ def karbon_emisyon(
     key = str(yakit).strip().lower()
     if faktor is None:
         if key not in YAKIT_KATSAYI:
-            raise ValueError(f"bilinmeyen yakıt: {yakıt!r}")
+            raise ValueError(f"bilinmeyen yakıt: {yakit!r}")
         factor = YAKIT_KATSAYI[key][1]
         if factor is None:
             raise ValueError(
