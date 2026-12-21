@@ -3,7 +3,7 @@
 Dayanak: TBDY (bina disi/mekanik donanım eşdeğer sismik yuk).
 Eski sismik_kuvvet() bağıntısı yalnızca kaba taramadır. TBDY 2018
 Bölüm 6 kapsamındaki donanım eşdeğer deprem yükü için yeni
-tbdy_donanım_yükü() fonksiyonu kullanılabilir; bina analizinden Aie,
+tbdy_donanim_yuku() fonksiyonu kullanılabilir; bina analizinden Aie,
 yerel SDS ve bina önem katsayısı girilmelidir. Bu hesap ankraj/askı
 detayını veya göreli yer değiştirme tahkikini yapmaz. Bu modül yalnızca kaba ön inceleme/eğitim aracıdır; yatay kuvvet bağıntısı ve DN'ye göre askı mesafesi TBDY uygunluğunun kanıtı değildir. Yerel deprem parametreleri, bina/eleman davranışı, ekipman önem ve performans kategorisi, bağlantı/ankraj kapasitesi, taşıyıcı altlık, bracing geometrisi, boru doluluk ve ağırlıkları, katlar arası göreli yer değiştirme, yük birleşimleri ve uretici/ankraj onaylari projeye özel hesaplanmalıdır. Bağımsız yetkin mühendis incelemesi olmadan imalat için kullanılamaz.
 """
@@ -57,8 +57,8 @@ def tbdy_donanim_yuku(
     1.4*W büyüklüğündeki yatay ve düşey yükler kullanılır; bu durumda
     A_ie, S_DS ve Be/Re kullanılmaz.
 
-    Dönüş anahtarları: yatay_hesap_N, yatay_alt_sınır_N, yatay_tasarim_N,
-    düşey_yuk_mutlak_N, Be, Re, ağırlık_N. Bu, bağlantı tasarımı değildir:
+    Dönüş anahtarları: yatay_hesap_N, yatay_alt_sinir_N, yatay_tasarim_N,
+    dusey_yuk_mutlak_N, Be, Re, agirlik_N. Bu, bağlantı tasarımı değildir:
     ankraj/bulon/kaynak/taşıyıcı kapasitesi, yük kombinasyonu, bağlantı
     noktalarına dağıtım, göreli yer değiştirme (6.3) ve tesisatın
     esnek bağlantı/boşluk detayları ayrıca kontrol edilmelidir.
@@ -83,9 +83,9 @@ def tbdy_donanim_yuku(
             "agirlik_N": weight_n,
         }
     if connection != "sabit":
-        raise ValueError("bağlantı_tipi 'sabit' veya 'askı' olmalıdır")
+        raise ValueError("Bağlantı tipi 'sabit' veya 'askı' olmalıdır")
     if donanim_tipi not in TBDY_TABLO_6_2:
-        raise ValueError("donanım_tipi TBDY_TABLO_6_2 anahtarlarından biri olmalıdır")
+        raise ValueError("Donanım tipi TBDY_TABLO_6_2 anahtarlarından biri olmalıdır")
     if kat_ivmesi_ms2 is None or sds is None:
         raise ValueError("Sabit bağlantıda kat_ivmesi_ms2 ve sds zorunludur")
 
@@ -125,7 +125,7 @@ def sismik_kuvvet(
 
     TBDY Bölüm 6 için bina analizinden alınan Aie ve Tablo 6.2 Be/Re
     katsayıları gerekir. Bu eski arayüz bunları içermediğinden yalnızca
-    karşılaştırma/eğitim amaçlıdır; yeni hesap için tbdy_donanım_yükü() kullanın.
+    karşılaştırma/eğitim amaçlıdır; yeni hesap için tbdy_donanim_yuku() kullanın.
     """
     w = pozitif(agirlik_kg, "agirlik_kg")
     s = pozitif(sds, "sds")
