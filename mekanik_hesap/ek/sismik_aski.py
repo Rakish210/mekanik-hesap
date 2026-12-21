@@ -15,7 +15,6 @@ from mekanik_hesap._dogrulama import (
     negatif_olmayan,
     pozitif,
     pozitif_tam_sayi,
-    sonlu_sayi,
     sonuc_sonlu,
 )
 
