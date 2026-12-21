@@ -36,6 +36,7 @@ def _varsayim_uyarisi(fonksiyon: str, varsayilanlar: list[str]) -> None:
             stacklevel=3,
         )
 
+
 # Sınıfa göre tipik hava değişim sayısı, 1/h.
 # Pratik aralık [STANDART-TEYIT: ISO 14644-1/2/4]; ISO 14644 sınıf + geri kazanım
 # süresine göre teyit edilir.
