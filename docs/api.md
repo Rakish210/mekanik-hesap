@@ -170,9 +170,16 @@ Bu sayfa `mekanik_hesap` public modüllerini `mkdocstrings` ile docstring'lerden
           show_root_heading: false
           show_source: false
 
-## `mekanik_hesap.iklim_verisi`
+## `yardimci_veri`
 
-::: mekanik_hesap.iklim_verisi
+::: yardimci_veri
+        options:
+          show_root_heading: false
+          show_source: false
+
+## `yardimci_veri.iklim_verisi`
+
+::: yardimci_veri.iklim_verisi
         options:
           show_root_heading: false
           show_source: false
@@ -233,58 +240,58 @@ Bu sayfa `mekanik_hesap` public modüllerini `mkdocstrings` ile docstring'lerden
           show_root_heading: false
           show_source: false
 
-## `mekanik_hesap.yardimci`
+## `yardimci_veri.yardimci`
 
-::: mekanik_hesap.yardimci
+::: yardimci_veri.yardimci
         options:
           show_root_heading: false
           show_source: false
 
-## `mekanik_hesap.yardimci.bep_karbon`
+## `yardimci_veri.yardimci.bep_karbon`
 
-::: mekanik_hesap.yardimci.bep_karbon
+::: yardimci_veri.yardimci.bep_karbon
         options:
           show_root_heading: false
           show_source: false
 
-## `mekanik_hesap.yardimci.birim`
+## `yardimci_veri.yardimci.birim`
 
-::: mekanik_hesap.yardimci.birim
+::: yardimci_veri.yardimci.birim
         options:
           show_root_heading: false
           show_source: false
 
-## `mekanik_hesap.yardimci.hesap_makinesi`
+## `yardimci_veri.yardimci.hesap_makinesi`
 
-::: mekanik_hesap.yardimci.hesap_makinesi
+::: yardimci_veri.yardimci.hesap_makinesi
         options:
           show_root_heading: false
           show_source: false
 
-## `mekanik_hesap.yardimci.mesafe`
+## `yardimci_veri.yardimci.mesafe`
 
-::: mekanik_hesap.yardimci.mesafe
+::: yardimci_veri.yardimci.mesafe
         options:
           show_root_heading: false
           show_source: false
 
-## `mekanik_hesap.yardimci.mmo_bedel`
+## `yardimci_veri.yardimci.mmo_bedel`
 
-::: mekanik_hesap.yardimci.mmo_bedel
+::: yardimci_veri.yardimci.mmo_bedel
         options:
           show_root_heading: false
           show_source: false
 
-## `mekanik_hesap.yardimci.su_ozellik`
+## `yardimci_veri.yardimci.su_ozellik`
 
-::: mekanik_hesap.yardimci.su_ozellik
+::: yardimci_veri.yardimci.su_ozellik
         options:
           show_root_heading: false
           show_source: false
 
-## `mekanik_hesap.yardimci.surtunme`
+## `yardimci_veri.yardimci.surtunme`
 
-::: mekanik_hesap.yardimci.surtunme
+::: yardimci_veri.yardimci.surtunme
         options:
           show_root_heading: false
           show_source: false
