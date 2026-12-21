@@ -4,6 +4,8 @@ Dayanak: SI birim sistemi. Sicaklik donusumu ayri fonksiyondadir
 (fark ve mutlak deger karisikligini onlemek icin convert disinda).
 """
 
+from mekanik_hesap._dogrulama import pozitif, sonuc_sonlu, sonlu_sayi
+
 _LENGTH = {"mm": 0.001, "cm": 0.01, "m": 1.0, "km": 1000.0}
 _PRESSURE = {
     "pa": 1.0,
@@ -18,8 +20,6 @@ _POWER = {"w": 1.0, "kw": 1000.0, "mw": 1.0e6}
 _ENERGY = {"j": 1.0, "kj": 1000.0, "kwh": 3.6e6, "kcal": 4184.0}
 
 _TABLES = (_LENGTH, _PRESSURE, _FLOW, _POWER, _ENERGY)
-
-from mekanik_hesap._dogrulama import pozitif, sonuc_sonlu, sonlu_sayi
 
 
 def convert(value: int | float, from_unit: str, to_unit: str) -> float:
