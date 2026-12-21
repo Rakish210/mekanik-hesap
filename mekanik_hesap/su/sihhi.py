@@ -1,7 +1,7 @@
 """Sihhi tesisat hesapları (docs/KATALOG.md 4. başlık, 13 hesap).
 
 Dayanak: TS EN 806 (bina ici temiz su tesisatı), DIN 1988
-(boru capi tayini ve hiz sınırları), TS EN 12056 (pis su ve
+(boru çapı tayini ve hız sınırları), TS EN 12056 (pis su ve
 yağmur suyu drenajı). Mahal tüketim ve cihaz birim debi
 katalog değerleri projeye göre seçilir [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056];
 standart uydurulmaz.
@@ -20,8 +20,8 @@ from mekanik_hesap._dogrulama import (
 )
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
-# Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
-# uygulama kararlarinda kullanilmamalidir (bkz. docs/STANDART-TEYIT.md).
+# Standart madde/baski teyidi ve proje onayı tamamlanmadi; üretim veya
+# uygulama kararlarinda kullanılmamalıdır (bkz. docs/STANDART-TEYIT.md).
 
 _STANDART_CAP = (15, 20, 25, 32, 40, 50, 65, 80, 100, 125, 150, 200)
 
@@ -52,7 +52,7 @@ def cihaz_toplam_debi(cihazlar: list[tuple[str, int | float]]) -> float:
 def temiz_su_boru_capi(debi_ls: int | float, hiz_ms: float = 1.5) -> float:
     """Temiz su boru çapı, mm; bir üst standart çapa yuvarlanır.
 
-    Q = A*v bagintisi. Hiz siniri DIN 1988 esasli pratik
+    Q = A*v bağıntısı. Hız sınırı DIN 1988 esasli pratik
     (dağıtımda ~1.0-2.0 m/s); seçim projeye aittir [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056].
     """
     debi = pozitif(debi_ls, "debi_ls")
@@ -73,10 +73,10 @@ def hidrofor(
     kayip_mss: int | float,
     p_min_bar: float = 2.0,
 ) -> tuple[float, float, float]:
-    """Hidrofor secimi: (debi_m3h, basınç_mSS, basınç_bar).
+    """Hidrofor seçimi: (debi_m3h, basınç_mSS, basınç_bar).
 
-    H = Hgeo + kayip + p_min dönüşümü. TS EN 806 basınç
-    gereksinimi esasli; bina kayip katsayisi pratik.
+    H = Hgeo + kayıp + p_min dönüşümü. TS EN 806 basınç
+    gereksinimi esasli; bina kayıp katsayısı pratik.
     """
     q = pozitif(debi_m3h, "debi_m3h")
     hg = negatif_olmayan(h_geo_m, "h_geo_m")
@@ -98,7 +98,7 @@ def su_deposu(
 
 
 def pis_su_boru_cap(debi_ls: int | float, egim_oran: float = 0.02) -> float:
-    """Pis su boru capi, mm. TS EN 12056 esasli pratik seçim.
+    """Pis su boru çapı, mm. TS EN 12056 esasli pratik seçim.
 
     [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056]: parsel ici minimum çap ve egim tablosu
     icin; burada debi araligina göre çap onerilir.
@@ -135,7 +135,7 @@ def yag_tutucu(debi_ls: int | float, bekleme_dk: float = 3.0) -> float:
 def fosseptik(kisi: int | float, gun: float = 1.0, kisi_basi_l: float = 120.0) -> float:
     """Fosseptik hacmi, L. V = n*q*t.
 
-    Sizdirmazlik ve bolme sartlari yerel idare onayina tabidir.
+    Sizdirmazlik ve bolme şartları yerel idare onayina tabidir.
     """
     n = pozitif_tam_sayi(kisi, "kisi")
     t = pozitif(gun, "gun")
@@ -177,10 +177,10 @@ def boyler(
     per_person = pozitif(kisi_basi_l, "kisi_basi_l")
     cold_temp = sonlu_sayi(t_soguk, "t_soguk")
     hot_temp = sonlu_sayi(t_sicak, "t_sicak")
-    delta_t = sonuc_sonlu(hot_temp - cold_temp, "sıcaklık farki")
+    delta_t = sonuc_sonlu(hot_temp - cold_temp, "sıcaklık farkı")
     duration = pozitif(isitma_saati, "isitma_saati")
     if delta_t <= 0:
-        raise ValueError("sıcak su sicakligi soguk su sicakligindan buyuk olmali")
+        raise ValueError("sıcak su sıcaklığı soğuk su sicakligindan büyük olmalı")
     volume = sonuc_sonlu(n * per_person, "boyler hacmi")
     power = sonuc_sonlu(volume * 1.161 * delta_t / 1000.0 / duration, "boyler gücü")
     return volume, power
