@@ -9,6 +9,7 @@ detayını veya göreli yer değiştirme tahkikini yapmaz. Bu modül yalnızca k
 """
 
 import math
+import warnings
 
 from mekanik_hesap import _veri
 from mekanik_hesap._dogrulama import (
@@ -35,10 +36,10 @@ TBDY_TABLO_6_2 = _veri.yukle("tbdy_tablo_6_2")
 def tbdy_donanim_yuku(
     agirlik_kg: int | float,
     baglanti_tipi: str = "sabit",
-    donanim_tipi: str = "diger_mekanik_elektrik",
+    donanim_tipi: str | None = None,
     kat_ivmesi_ms2: int | float | None = None,
     sds: int | float | None = None,
-    bina_onem: int | float = 1.0,
+    bina_onem: int | float | None = None,
 ) -> dict[str, float]:
     """TBDY 2018 Bölüm 6'ya göre donanım deprem yükü ön hesabı, N.
 
@@ -67,8 +68,6 @@ def tbdy_donanim_yuku(
     https://www.resmigazete.gov.tr/eskiler/2018/03/20180318M1-2.htm
     """
     mass = pozitif(agirlik_kg, "agirlik_kg")
-    importance = pozitif(bina_onem, "bina_onem")
-
     weight_n = sonuc_sonlu(mass * 9.80665, "donanım ağırlığı")
     connection = str(baglanti_tipi).strip().lower()
     if connection == "aski":
@@ -84,6 +83,27 @@ def tbdy_donanim_yuku(
         }
     if connection != "sabit":
         raise ValueError("Bağlantı tipi 'sabit' veya 'askı' olmalıdır")
+
+    if donanim_tipi is None:
+        donanim_tipi = "diger_mekanik_elektrik"
+        warnings.warn(
+            "donanim_tipi belirtilmedi; 'diger_mekanik_elektrik' için "
+            "Be/Re katsayıları ön kabul olarak kullanılıyor. Donanımı "
+            "TBDY 2018 Tablo 6.2'deki doğru sınıfa göre açıkça seçin.",
+            RuntimeWarning,
+            stacklevel=2,
+        )
+    if bina_onem is None:
+        bina_onem = 1.0
+        warnings.warn(
+            "bina_onem belirtilmedi; I=1.0 ön kabulü kullanılıyor. "
+            "TBDY 2018 Tablo 3.1'deki bina önem katsayısını proje için "
+            "doğrulayarak açıkça girin.",
+            RuntimeWarning,
+            stacklevel=2,
+        )
+    importance = pozitif(bina_onem, "bina_onem")
+
     if donanim_tipi not in TBDY_TABLO_6_2:
         raise ValueError("Donanım tipi TBDY_TABLO_6_2 anahtarlarından biri olmalıdır")
     if kat_ivmesi_ms2 is None or sds is None:
