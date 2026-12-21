@@ -10,7 +10,12 @@ teyit edilir; sozlesme/guzergah karari icin kullanilmaz.
 import math
 
 from mekanik_hesap import _veri
-from mekanik_hesap._dogrulama import negatif_olmayan, pozitif, sonuc_sonlu, sonlu_sayi
+from mekanik_hesap._dogrulama import (
+    negatif_olmayan,
+    pozitif,
+    sonlu_sayi,
+    sonuc_sonlu,
+)
 
 _R = 6371.0  # yer yari capi, km.
 
