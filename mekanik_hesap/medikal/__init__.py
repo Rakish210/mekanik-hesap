@@ -69,7 +69,7 @@ def manifold_ihtiyaci(
     tup_su_hacmi_l: float = 50.0,
     dolum_bar: float = 200.0,
 ) -> tuple[float, int]:
-    """Manifold: (toplam_m3, tüp_adet).
+    """Manifold: (toplam_m3, tup_adet).
 
     toplam = günlük*otonomi; tek tüp gaz m3 = su_hacmi_L/1000*bar.
     Otonomi süresi ve tüp verisi projedir [STANDART-TEYIT: HTM 02-01, ISO 7396-1];
@@ -82,8 +82,8 @@ def manifold_ihtiyaci(
 
     toplam = sonuc_sonlu(gun * oto, "toplam manifold ihtiyaçı")
     tek = sonuc_sonlu(su_l / 1000.0 * bar, "tek tüp gaz hacmi")
-    tüp_orani = sonuc_sonlu(toplam / tek, "tüp adedi orani")
-    return toplam, math.ceil(tüp_orani)
+    tup_orani = sonuc_sonlu(toplam / tek, "tüp adedi orani")
+    return toplam, math.ceil(tup_orani)
 
 
 def vakum_kapasitesi(
