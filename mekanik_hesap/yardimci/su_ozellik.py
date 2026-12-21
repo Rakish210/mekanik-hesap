@@ -30,5 +30,5 @@ def su_kinematik_viskozite(t_c: int | float) -> float:
 
 
 def su_doyma_basinci(t_c: int | float) -> float:
-    """Doyma basinci, kPa. 4-100 C (logaritmik enterpolasyon)."""
+    """Doyma basıncı, kPa. 4-100 C (logaritmik enterpolasyon)."""
     return sat_pressure(t_c)
