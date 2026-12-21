@@ -1,4 +1,4 @@
-"""Baca cekisi ve yogusma kontrolu (docs/KATALOG.md Ek, 2. hesap).
+"""Baca çekişi ve yoğuşma kontrolü (docs/KATALOG.md Ek, 2. hesap).
 
 Dayanak: TS 13384 (baca tasarımı; çekiş ve kesit hesabı).
 Cekis: dp = p/R * (1/Tdis - 1/Tbaca) * g * H.
@@ -24,7 +24,7 @@ def cekis(
     t_dis_c: int | float,
     p_pa: float = 101325.0,
 ) -> float:
-    """Baca cekisi, Pa. Tbaca > Tdis olmalidir."""
+    """Baca çekişi, Pa. Tbaca > Tdis olmalidir."""
     height = pozitif(h_m, "h_m")
     flue_temp_c = sonlu_sayi(t_baca_c, "t_baca_c")
     outside_temp_c = sonlu_sayi(t_dis_c, "t_dis_c")
@@ -32,7 +32,7 @@ def cekis(
     flue_kelvin = sonuc_sonlu(flue_temp_c + 273.15, "baca mutlak sıcaklığı")
     outside_kelvin = sonuc_sonlu(outside_temp_c + 273.15, "dış hava mutlak sıcaklığı")
     if flue_kelvin <= 0 or outside_kelvin <= 0:
-        raise ValueError("mutlak sicakliklar pozitif olmalı")
+        raise ValueError("mutlak sıcaklıklar pozitif olmalı")
     if flue_kelvin <= outside_kelvin:
         raise ValueError("baca gazi dis havadan sıcak olmalı")
     result = (
@@ -49,7 +49,7 @@ def yogusma_kontrol(t_baca_c: int | float, yakit: str = "dogalgaz") -> tuple[boo
     """
     temperature = sonlu_sayi(t_baca_c, "t_baca_c")
     if temperature <= -273.15:
-        raise ValueError("baca sicakligi mutlak sifirin ustunde olmalı")
+        raise ValueError("baca sıcaklığı mutlak sıfırın üstünde olmalı")
     fuel = str(yakit).strip().lower()
     thresholds = {
         "dogalgaz": 55.0,
@@ -69,11 +69,11 @@ def yogusma_kontrol(t_baca_c: int | float, yakit: str = "dogalgaz") -> tuple[boo
 def baca_capi(debi_m3h: int | float, hiz_ms: float = 4.0) -> float:
     """Baca iç çapı, mm; bir üst 10 mm'ye yuvarlanir.
 
-    Hız kabulu pratik [STANDART-TEYIT: TS 13384, TS 7363]; TS 13384 basin kaybi
-    sarti saglanmalidir.
+    Hız kabulü pratik [STANDART-TEYIT: TS 13384, TS 7363]; TS 13384 basınç kaybı
+    şartı sağlanmalıdır.
     """
     flow = pozitif(debi_m3h, "debi_m3h")
     velocity = pozitif(hiz_ms, "hiz_ms")
     diameter = math.sqrt(4.0 * (flow / 3600.0) / math.pi / velocity) * 1000.0
-    diameter = sonuc_sonlu(diameter, "baca ic capi")
+    diameter = sonuc_sonlu(diameter, "baca iç çapı")
     return float(math.ceil(diameter / 10.0) * 10)
