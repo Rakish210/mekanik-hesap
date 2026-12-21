@@ -1,10 +1,10 @@
-"""Yardimci 6/7: sehirlerarasi mesafe onhesabi.
+"""Yardimci 6/7: sehirlerarasi mesafe ön hesabı.
 
-Dayanak: [STANDART-TEYIT]. Kus ucusu Haversine bagintisidir
-(R = 6371 km); yol mesafesi = kus_ucusu * yol_katsayi (varsayilan
-1.3 pratik); sure = mesafe / hiz. Koordinat tablosu yaklasik
-WGS84 pratik degerlerdir [SEHIR-TEYIT], harita/guzergah ile
-teyit edilir; sozlesme/guzergah karari icin kullanilmaz.
+Dayanak: [STANDART-TEYIT]. Kuş uçuşu Haversine bagintisidir
+(R = 6371 km); yol mesafesi = kuş_uçuşu * yol_katsayı (varsayilan
+1.3 pratik); sure = mesafe / hiz. Koordinat tablosu yaklaşık
+WGS84 pratik değerlerdir [SEHIR-TEYIT], harita/güzergâh ile
+teyit edilir; sözleşme/güzergâh karari icin kullanılmaz.
 """
 
 import math
@@ -19,7 +19,7 @@ from mekanik_hesap._dogrulama import (
 
 _R = 6371.0  # yer yari capi, km.
 
-# sehir -> (enlem_deg, boylam_deg) yaklasik [SEHIR-TEYIT].
+# sehir -> (enlem_deg, boylam_deg) yaklaşık [SEHIR-TEYIT].
 SEHIR_KOORD = _veri.yukle("sehir_koord")
 
 YOL_KATSAYI = 1.3  # pratik kabul [STANDART-TEYIT].
@@ -36,7 +36,7 @@ def kus_ucusu_km(
     enlem2: int | float,
     boylam2: int | float,
 ) -> float:
-    """Iki koordinat arasi kus ucusu, km (Haversine)."""
+    """Iki koordinat arasi kuş uçuşu, km (Haversine)."""
     lat1 = sonlu_sayi(enlem1, "enlem1")
     lon1 = sonlu_sayi(boylam1, "boylam1")
     lat2 = sonlu_sayi(enlem2, "enlem2")
@@ -53,13 +53,13 @@ def kus_ucusu_km(
         + math.cos(la1) * math.cos(la2) * math.sin(dlon / 2.0) ** 2
     )
     distance = 2.0 * _R * math.asin(math.sqrt(max(0.0, min(1.0, a))))
-    return sonuc_sonlu(distance, "kus ucusu mesafesi")
+    return sonuc_sonlu(distance, "kuş uçuşu mesafesi")
 
 
 def sehir_mesafesi(
     sehir1: str, sehir2: str, yol_katsayi: float = YOL_KATSAYI
 ) -> tuple[float, float]:
-    """Iki kayitli sehir arasi: (kus_ucusu_km, yol_km).
+    """Iki kayitli sehir arasi: (kuş_uçuşu_km, yol_km).
 
     Bilinmeyen sehir KeyError verir [SEHIR-TEYIT].
     """
@@ -67,16 +67,16 @@ def sehir_mesafesi(
     a = str(sehir1).strip().lower()
     b = str(sehir2).strip().lower()
     if a not in SEHIR_KOORD:
-        raise KeyError(f"kayitli sehir degil [SEHIR-TEYIT]: {sehir1!r}")
+        raise KeyError(f"kayitli sehir değil [SEHIR-TEYIT]: {sehir1!r}")
     if b not in SEHIR_KOORD:
-        raise KeyError(f"kayitli sehir degil [SEHIR-TEYIT]: {sehir2!r}")
+        raise KeyError(f"kayitli sehir değil [SEHIR-TEYIT]: {sehir2!r}")
     direct_distance = kus_ucusu_km(*SEHIR_KOORD[a], *SEHIR_KOORD[b])
     road_distance = sonuc_sonlu(direct_distance * factor, "yol mesafesi")
     return direct_distance, road_distance
 
 
 def yol_mesafesi(kus_km: int | float, yol_katsayi: float = YOL_KATSAYI) -> float:
-    """Kus ucusundan yol mesafesi, km. yol = kus * katsayi."""
+    """Kuş ucusundan yol mesafesi, km. yol = kuş * katsayı."""
     direct_distance = negatif_olmayan(kus_km, "kus_km")
     factor = pozitif(yol_katsayi, "yol_katsayi")
     return sonuc_sonlu(direct_distance * factor, "yol mesafesi")
