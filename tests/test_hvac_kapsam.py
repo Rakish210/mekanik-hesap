@@ -91,6 +91,41 @@ class TestHavalandirmaFormul(unittest.TestCase):
         with self.assertRaises(ValueError):
             H.duman_plumu_debisi(math.nan, 1.0, 5.0, 20.0)
 
+    def test_nonfinite_and_boolean_inputs_are_rejected(self):
+        invalid = (math.nan, math.inf, -math.inf, True)
+        checks = (
+            ("taze_hava", lambda x: H.taze_hava(x)),
+            ("hava_degisim", lambda x: H.hava_degisim(x, 2.0)),
+            ("kanal_basinc_kaybi", lambda x: H.kanal_basinc_kaybi(10.0, 0.3, x)),
+            ("fan_gucu", lambda x: H.fan_gucu(1000.0, x)),
+            ("duman_zonu", lambda x: H.duman_zonu(x, 3.0)),
+            ("otopark_debi", lambda x: H.otopark_debi(x)),
+            ("davlumbaz_debi", lambda x: H.davlumbaz_debi(x)),
+            ("siginak_debi", lambda x: H.siginak_debi(x)),
+            ("merdiven_basinc", lambda x: H.merdiven_basinc(x)),
+            ("tuvalet_egzoz", lambda x: H.tuvalet_egzoz(1, 0, x)),
+            ("endustriyel_egzoz", lambda x: H.endustriyel_egzoz(x, 1.0)),
+            ("susturucu_kaybi", lambda x: H.susturucu_kaybi(x, 1.0, 1.0)),
+        )
+        for value in invalid:
+            for name, function in checks:
+                with self.subTest(function=name, value=value), self.assertRaises(
+                    ValueError
+                ):
+                    function(value)
+
+    def test_integer_counts_must_not_be_fractional(self):
+        for function in (
+            lambda: H.taze_hava(2.5),
+            lambda: H.otopark_debi(2.5),
+            lambda: H.siginak_debi(2.5),
+            lambda: H.merdiven_basinc(2.5),
+            lambda: H.tuvalet_egzoz(1.5),
+            lambda: H.merdiven_basinc_senaryosu(1.5, 1.0, 2.0, 1.0, 0, 0.0, 50.0, 1.0),
+        ):
+            with self.assertRaises(ValueError):
+                function()
+
     def test_merdiven_basinc_senaryosu_girdi_denetimi(self):
         with self.assertRaises(ValueError):
             H.merdiven_basinc_senaryosu(1, 1.0, 2.0, 1.0, 0, 0.0, 50.0, 1.0, cd=0.0)
