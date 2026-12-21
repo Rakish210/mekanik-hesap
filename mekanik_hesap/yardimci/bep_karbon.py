@@ -101,7 +101,9 @@ def toplam_emisyon(kalemler_kwh: list[tuple[str, int | float]]) -> float:
         try:
             yakit, tuketim = kalem
         except (TypeError, ValueError) as exc:
-            raise ValueError(f"{sira}. emisyon kalemi (yakit, tuketim) ikilisi olmali") from exc
+            raise ValueError(
+                f"{sira}. emisyon kalemi (yakit, tuketim) ikilisi olmali"
+            ) from exc
         line_emission = karbon_emisyon(tuketim, yakit)
         toplam = sonuc_sonlu(toplam + line_emission, "toplam karbon emisyonu")
     return toplam
