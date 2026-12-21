@@ -30,15 +30,15 @@
 
 - Genel (alt çizgisiz) fonksiyon sayısı: 213
 - Doğrulanmamış olarak işaretli dosya sayısı: 17
+  - `elektrik_hesap/__init__.py`
+  - `elektrik_hesap/guc.py`
+  - `elektrik_hesap/kablo.py`
+  - `elektrik_hesap/koruma.py`
   - `mekanik_hesap/asansor/asansor.py`
   - `mekanik_hesap/basincli_hava/basincli_hava.py`
   - `mekanik_hesap/ek/baca_cekis.py`
   - `mekanik_hesap/ek/lejyonella.py`
   - `mekanik_hesap/ek/sismik_aski.py`
-  - `elektrik_hesap/__init__.py`
-  - `elektrik_hesap/guc.py`
-  - `elektrik_hesap/kablo.py`
-  - `elektrik_hesap/koruma.py`
   - `mekanik_hesap/gaz/__init__.py`
   - `mekanik_hesap/gunes/gunes.py`
   - `mekanik_hesap/hvac/havalandirma.py`
