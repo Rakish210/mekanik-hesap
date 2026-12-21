@@ -12,7 +12,7 @@ import warnings
 
 import pytest
 
-from mekanik_hesap import elektrik as el
+from mekanik_hesap import elektrik_hesap as el
 from mekanik_hesap import gaz as gz
 from mekanik_hesap import medikal as med
 from mekanik_hesap import temiz_oda as to
