@@ -1,7 +1,7 @@
 """Yardimci 5/7: MMO proje bedeli ön hesabı.
 
 Dayanak: [STANDART-TEYIT]. Bağıntı basit ve şeffaftır:
-bedel = alan_m2 * birim_fiyat_TL_m2 * sınıf_katsayı.
+bedel = alan_m2 * birim_fiyat_TL_m2 * sinif_katsayi.
 Sınıf katsayilari ve birim fiyat pratik kabuldur; MMO güncel
 tarife ve şartnamesi ile TEYIT EDILMEDEN sözleşmede
 kullanılmaz. Standart uydurulmaz.
