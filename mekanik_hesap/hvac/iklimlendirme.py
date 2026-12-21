@@ -7,129 +7,114 @@ katsayilari pratik/ampiriktir, [STANDART-TEYIT: TS EN 13779, ASHRAE Handbook] il
 
 import math
 
+from mekanik_hesap._dogrulama import (
+    negatif_olmayan,
+    pozitif,
+    sonlu_sayi,
+    sonuc_sonlu,
+)
+
 _HAVA_HACIMSEL = 1.2 * 1.005 / 3600.0  # kW per (m3/h*K): ~0.000335
 _SU_KATSAYI = 1.161  # kW per (m3/h*K), su
 
 
 def sogutma_yuku(bilesenler_w: list[int | float], emniyet: float = 0.10) -> float:
-    """Sogutma yuku, W. ASHRAE bilesen toplami + emniyet.
-
-    bilesenler_w: [iletim, ic kazanc, aydinlatma, insan, havalandirma...].
-    """
-    if not bilesenler_w or any(float(b) < 0 for b in bilesenler_w):
-        raise ValueError("bilesen yukleri gecerli olmali")
-    toplam = sum(float(b) for b in bilesenler_w)
-    return toplam * (1.0 + float(emniyet))
-
-
+    """Sogutma yuku, W. ASHRAE bilesen toplami + emniyet."""
+    if not bilesenler_w:
+        raise ValueError("bilesen yukleri bos olamaz")
+    components = [negatif_olmayan(value, "bilesen_yuku") for value in bilesenler_w]
+    margin = negatif_olmayan(emniyet, "emniyet")
+    total = sum(components)
+    return sonuc_sonlu(total * (1.0 + margin), "sogutma yuku")
 def fancoil_secimi(
     q_oda_w: int | float, katalog_w: list[int | float], emniyet: float = 1.1
 ) -> float:
-    """Fancoil secimi: yuku karsilayan ilk katalog cihazi, W.
-
-    [STANDART-TEYIT: TS EN 13779, ASHRAE Handbook]: uretici katalog eslestirmesi pratiktir.
-    """
-    hedef = float(q_oda_w) * float(emniyet)
-    if hedef <= 0 or not katalog_w:
-        raise ValueError("yuk ve katalog gecerli olmali")
-    for kap in sorted(float(k) for k in katalog_w):
-        if kap >= hedef:
-            return kap
+    """Fancoil secimi: yuku karsilayan ilk katalog cihazi, W."""
+    load = pozitif(q_oda_w, "q_oda_w")
+    factor = pozitif(emniyet, "emniyet")
+    if not katalog_w:
+        raise ValueError("katalog bos olamaz")
+    capacities = sorted(pozitif(value, "katalog_w") for value in katalog_w)
+    target = sonuc_sonlu(load * factor, "fancoil hedef kapasitesi")
+    for capacity in capacities:
+        if capacity >= target:
+            return capacity
     raise ValueError("katalogda yeterli cihaz yok")
-
-
 def santral_debi(q_kw: int | float, dt_k: float = 8.0) -> float:
     """Klima santrali hava debisi, m3/h. V = Q/(rho*cp*dT)."""
-    q_kw, dt_k = float(q_kw), float(dt_k)
-    if q_kw <= 0 or dt_k <= 0:
-        raise ValueError("yuk ve sicaklik farki pozitif olmali")
-    return q_kw / (_HAVA_HACIMSEL * dt_k)
-
-
+    load = pozitif(q_kw, "q_kw")
+    delta_t = pozitif(dt_k, "dt_k")
+    return sonuc_sonlu(load / (_HAVA_HACIMSEL * delta_t), "santral debisi")
 def vrf_dagilimi(ic_kapasiteler_kw: list[int | float], diversity: float = 0.9) -> float:
     """VRF dis unite kapasitesi, kW. Pratik cesitlilik katsayili."""
     if not ic_kapasiteler_kw:
         raise ValueError("ic unite listesi bos olamaz")
-    toplam = sum(float(k) for k in ic_kapasiteler_kw)
-    if toplam <= 0 or not (0 < float(diversity) <= 1.0):
-        raise ValueError("girisler gecerli olmali")
-    return toplam * float(diversity)
-
-
+    capacities = [pozitif(value, "ic_kapasite_kw") for value in ic_kapasiteler_kw]
+    factor = sonlu_sayi(diversity, "diversity")
+    if not (0 < factor <= 1.0):
+        raise ValueError("diversity (0,1] araliginda olmali")
+    total = sonuc_sonlu(sum(capacities), "ic unite kapasite toplami")
+    return sonuc_sonlu(total * factor, "VRF dis unite kapasitesi")
 def chiller_kapasite(q_toplam_kw: int | float, emniyet: float = 0.10) -> float:
     """Chiller kapasitesi, kW. Toplam + emniyet (pratik secim)."""
-    if float(q_toplam_kw) <= 0:
-        raise ValueError("toplam yuk pozitif olmali")
-    return float(q_toplam_kw) * (1.0 + float(emniyet))
-
-
+    load = pozitif(q_toplam_kw, "q_toplam_kw")
+    margin = negatif_olmayan(emniyet, "emniyet")
+    return sonuc_sonlu(load * (1.0 + margin), "chiller kapasitesi")
 def kule_kapasite(
     q_chiller_kw: int | float, p_komp_kw: int | float, dt_k: float = 5.0
 ) -> tuple[float, float]:
     """Sogutma kulesi: (rejeksiyon_kW, su_debisi_m3h). Qrej = Q + P."""
-    q_ch, p_k = float(q_chiller_kw), float(p_komp_kw)
-    dt_k = float(dt_k)
-    if q_ch <= 0 or p_k < 0 or dt_k <= 0:
-        raise ValueError("girisler gecerli olmali")
-    qrej = q_ch + p_k
-    return qrej, qrej / (_SU_KATSAYI * dt_k)
-
-
+    chiller_load = pozitif(q_chiller_kw, "q_chiller_kw")
+    compressor_power = negatif_olmayan(p_komp_kw, "p_komp_kw")
+    delta_t = pozitif(dt_k, "dt_k")
+    rejected_heat = sonuc_sonlu(chiller_load + compressor_power, "rejeksiyon yuku")
+    water_flow = sonuc_sonlu(rejected_heat / (_SU_KATSAYI * delta_t), "kule su debisi")
+    return rejected_heat, water_flow
 def nem_miktari(debi_m3h: int | float, dx_grkg: int | float, rho: float = 1.2) -> float:
     """Nemlendirme/nem alma kapasitesi, kg/h. m = V*rho*dx."""
-    debi, dx = float(debi_m3h), float(dx_grkg)
-    if debi <= 0 or dx < 0:
-        raise ValueError("girisler gecerli olmali")
-    return debi * float(rho) * dx / 1000.0
-
-
+    flow = pozitif(debi_m3h, "debi_m3h")
+    delta_humidity = negatif_olmayan(dx_grkg, "dx_grkg")
+    density = pozitif(rho, "rho")
+    result = flow * density * delta_humidity / 1000.0
+    return sonuc_sonlu(result, "nem miktari")
 def soguk_su_boru(debi_m3h: int | float, hiz_ms: float = 1.0) -> float:
     """Soguk su boru capi, mm; bir ust standart capa yuvarlanir."""
-    debi_m3h, hiz_ms = float(debi_m3h), float(hiz_ms)
-    if debi_m3h <= 0 or hiz_ms <= 0:
-        raise ValueError("debi ve hiz pozitif olmali")
-    d_mm = math.sqrt(4.0 * (debi_m3h / 3600.0) / math.pi / hiz_ms) * 1000.0
-    for cap in (15, 20, 25, 32, 40, 50, 65, 80, 100, 125, 150, 200):
-        if cap >= d_mm:
-            return float(cap)
-    return float(math.ceil(d_mm))
-
-
+    flow = pozitif(debi_m3h, "debi_m3h")
+    velocity = pozitif(hiz_ms, "hiz_ms")
+    diameter_mm = math.sqrt(4.0 * (flow / 3600.0) / math.pi / velocity) * 1000.0
+    for nominal_diameter in (15, 20, 25, 32, 40, 50, 65, 80, 100, 125, 150, 200):
+        if nominal_diameter >= diameter_mm:
+            return float(nominal_diameter)
+    return sonuc_sonlu(math.ceil(diameter_mm), "soguk su boru capi")
 def kondens_drenaj(q_kw: int | float) -> int:
-    """Kondens drenaj capi, mm. Pratik tablo [STANDART-TEYIT: TS EN 13779, ASHRAE Handbook]."""
-    q = float(q_kw)
-    if q <= 0:
-        raise ValueError("kapasite pozitif olmali")
-    if q <= 7:
+    """Kondens drenaj capi, mm. Pratik tablo."""
+    load = pozitif(q_kw, "q_kw")
+    if load <= 7:
         return 20
-    if q <= 20:
+    if load <= 20:
         return 25
-    if q <= 60:
+    if load <= 60:
         return 32
     return 40
-
-
 def kanal_kesiti(debi_m3h: int | float, hiz_ms: float = 5.0) -> tuple[float, float]:
     """Hava kanali kesiti, m2 ve esdeger dairesel cap, mm."""
-    debi_m3h, hiz_ms = float(debi_m3h), float(hiz_ms)
-    if debi_m3h <= 0 or hiz_ms <= 0:
-        raise ValueError("debi ve hiz pozitif olmali")
-    alan = (debi_m3h / 3600.0) / hiz_ms
-    cap_mm = math.sqrt(4.0 * alan / math.pi) * 1000.0
-    return alan, cap_mm
-
-
+    flow = pozitif(debi_m3h, "debi_m3h")
+    velocity = pozitif(hiz_ms, "hiz_ms")
+    area = (flow / 3600.0) / velocity
+    diameter_mm = math.sqrt(4.0 * area / math.pi) * 1000.0
+    return (
+        sonuc_sonlu(area, "kanal kesiti"),
+        sonuc_sonlu(diameter_mm, "esdeger kanal capi"),
+    )
 def menfez_adet(debi_m3h: int | float, menfez_m3h: int | float) -> int:
-    """Menfez/difuzor adedi. Pratik katalog eslestirme [STANDART-TEYIT: TS EN 13779, ASHRAE Handbook]."""
-    debi, kap = float(debi_m3h), float(menfez_m3h)
-    if debi <= 0 or kap <= 0:
-        raise ValueError("debiler pozitif olmali")
-    return int(math.ceil(debi / kap))
-
-
+    """Menfez/difuzor adedi. Pratik katalog eslestirme."""
+    flow = pozitif(debi_m3h, "debi_m3h")
+    capacity = pozitif(menfez_m3h, "menfez_m3h")
+    return math.ceil(flow / capacity)
 def taze_hava_orani(v_taze_m3h: int | float, v_toplam_m3h: int | float) -> float:
     """Taze hava orani, %. TS EN 13779 debi orani."""
-    v_taze, v_top = float(v_taze_m3h), float(v_toplam_m3h)
-    if v_taze < 0 or v_top <= 0 or v_taze > v_top:
-        raise ValueError("debiler gecerli olmali")
-    return 100.0 * v_taze / v_top
+    fresh_flow = negatif_olmayan(v_taze_m3h, "v_taze_m3h")
+    total_flow = pozitif(v_toplam_m3h, "v_toplam_m3h")
+    if fresh_flow > total_flow:
+        raise ValueError("taze hava debisi toplam debiyi asamaz")
+    return sonuc_sonlu(100.0 * fresh_flow / total_flow, "taze hava orani")
