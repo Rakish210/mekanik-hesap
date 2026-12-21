@@ -1,7 +1,7 @@
 """Yardimci 2/7: surtunme faktoru (colebrook sarmalasi).
 
-Dayanak: Colebrook (1939) deneysel baginti, Haaland (1983) acik
-yaklasim [STANDART-TEYIT]. Bu modul formul uretmez;
+Dayanak: Colebrook (1939) deneysel bağıntı, Haaland (1983) açık
+yaklaşım [STANDART-TEYIT]. Bu modul formül uretmez;
 mekanik_hesap.colebrook fonksiyonlarini katalog kalemi olarak
 sarar ve Darcy-Weisbach basin kaybini ekler.
 """
@@ -15,7 +15,7 @@ def reynolds_sayisi(
     cap_m: int | float,
     mu: int | float,
 ) -> float:
-    """Reynolds sayisi: rho (kg/m3), hiz (m/s), cap (m), mu (Pa.s)."""
+    """Reynolds sayısı: rho (kg/m3), hiz (m/s), cap (m), mu (Pa.s)."""
     return reynolds(rho, hiz_ms, cap_m, mu)
 
 
@@ -30,7 +30,7 @@ def surtunme_faktoru(
 def haaland_faktoru(
     Re: int | float, puruzluluk_m: int | float, cap_m: int | float
 ) -> float:
-    """Haaland acik formu. Turbulansli akis (Re >= 2300) ister."""
+    """Haaland açık formu. Türbülanslı akış (Re >= 2300) ister."""
     return haaland(Re, puruzluluk_m, cap_m)
 
 
@@ -45,5 +45,5 @@ def darcy_kayip(
     ff, l_m, d = float(f), float(uzunluk_m), float(cap_m)
     r, v = float(rho), float(hiz_ms)
     if ff <= 0 or l_m < 0 or d <= 0 or r <= 0 or v < 0:
-        raise ValueError("f, L, D, rho gecerli; hiz negatif olamaz")
+        raise ValueError("f, L, D, rho geçerli; hiz negatif olamaz")
     return ff * (l_m / d) * r * v * v / 2.0
