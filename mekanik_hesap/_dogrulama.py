@@ -1,6 +1,6 @@
-"""Ortak girdi ve sonuç doğrulama yardimcilari.
+"""Ortak girdi ve sonuç doğrulama yardımcıları.
 
-Tüm hesap modulleri girdilerini bu modul uzerinden doğrular. Hata tipi her
+Tüm hesap modülleri girdilerini bu modül üzerinden doğrular. Hata tipi her
 zaman ValueError'dır; mesajlar kullanıcı girdisinin adini icerir.
 
 - sonlu_hepsi: birden fazla değerin sonlu olup olmadığını bool döndürür.
