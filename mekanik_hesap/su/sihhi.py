@@ -20,7 +20,7 @@ from mekanik_hesap._dogrulama import (
 )
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
-# Standart madde/baski teyidi ve proje onayı tamamlanmadi; üretim veya
+# Standart madde/baskı teyidi ve proje onayı tamamlanmadi; üretim veya
 # uygulama kararlarinda kullanılmamalıdır (bkz. docs/STANDART-TEYIT.md).
 
 _STANDART_CAP = (15, 20, 25, 32, 40, 50, 65, 80, 100, 125, 150, 200)
@@ -101,7 +101,7 @@ def pis_su_boru_cap(debi_ls: int | float, egim_oran: float = 0.02) -> float:
     """Pis su boru çapı, mm. TS EN 12056 esasli pratik seçim.
 
     [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056]: parsel ici minimum çap ve egim tablosu
-    icin; burada debi araligina göre çap onerilir.
+    için; burada debi araligina göre çap onerilir.
     """
     debi = pozitif(debi_ls, "debi_ls")
     pozitif(egim_oran, "egim_oran")
@@ -117,7 +117,7 @@ def pis_su_boru_cap(debi_ls: int | float, egim_oran: float = 0.02) -> float:
 def yagmur_suyu(alan_m2: int | float, yagis_mm_h: float = 150.0) -> float:
     """Yağmur suyu debisi, L/s. Q = A*i/3600. TS EN 12056.
 
-    Yagis siddeti yerel idare/MGM verisinden seçilir
+    Yağış siddeti yerel idare/MGM verisinden seçilir
     [STANDART-TEYIT: TS EN 806, DIN 1988, TS EN 12056]; varsayilan pratiktir.
     """
     alan = pozitif(alan_m2, "alan_m2")
@@ -126,7 +126,7 @@ def yagmur_suyu(alan_m2: int | float, yagis_mm_h: float = 150.0) -> float:
 
 
 def yag_tutucu(debi_ls: int | float, bekleme_dk: float = 3.0) -> float:
-    """Yag tutucu hacmi, L. V = Q*t (bekleme süresi pratik)."""
+    """Yağ tutucu hacmi, L. V = Q*t (bekleme süresi pratik)."""
     debi = pozitif(debi_ls, "debi_ls")
     bekleme = pozitif(bekleme_dk, "bekleme_dk")
     return sonuc_sonlu(debi * bekleme * 60.0, "yağ tutucu hacmi")
