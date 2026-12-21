@@ -146,7 +146,7 @@ def basinc_kaybi(
         absolute_pressure_bar * 100000.0, "giriş mutlak basıncı Pa"
     )
     if inlet_pressure <= 0:
-        raise ValueError("giriş mutlak basinci pozitif olmalı")
+        raise ValueError("giriş mutlak basıncı pozitif olmalı")
 
     temperature_k = 293.15
     reference_pressure_pa = 101325.0
