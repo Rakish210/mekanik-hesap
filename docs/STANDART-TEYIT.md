@@ -1051,11 +1051,13 @@ Aşağıdaki iki yardımcı fonksiyon katalogdaki 88 fonksiyonluk teyit listesin
 
 ### mekanik_hesap/temiz_oda/__init__.py
 
-**Modülün beyan ettiği kaynak/dayanak (aday kaynak; henüz doğrulanmadı):** Temiz oda hesaplari (KATALOG.md 12. baslik, 4 hesap). Dayanak: ISO 14644-1 (siniflandirma), ISO 14644-2 (izleme), ISO 14644-4 (tasarim). ACH tablosu, basinc kademesi, HEPA birim debisi ve ic yuk kabulleri pratik olup [STANDART-TEYIT: ISO 14644-1/2/4] ile isaretlidir; GMP/urun sinifi gereksinimi projede teyit edilir. ACH tablosu ISO sinifini tek basina belirlemez; partikül olcumleri, filtre son direnci, hava dagilimi, geri kazanim suresi ve proses kaynaklari ayrica tasarlanmalidir. MACO (izin verilen azami tasima) temizlik validasyonu bagintisidir; guvenlik faktoru urune gore secilir [STANDART-TEYIT: ISO 14644-1/2/4].
+**Modülün beyan ettiği kaynak/dayanak (kısmi teyit):** Temiz oda hesapları için ISO 14644-1:2015 (sınıflandırma), ISO 14644-2:2015 (izleme) ve ISO 14644-4:2022 (tasarım) aday kaynaklardır. ISO 14644-1:2015'in parçacık limitleri ve örnekleme noktası sayıları Tablo 1, Tablo A.1, Ek A Formül A.1 ve Ek E Tablo E.1/Formül E.1 ile karşılaştırılmıştır. ISO 14644-1'in kapsamı 0,1–5 µm aralığındaki havada asılı parçacık konsantrasyonuna dayalı sınıflandırmadır; parçacıkların kimyasal, fiziksel, radyolojik veya canlı/viable niteliklerini sınıflandırmaz. ACH tablosu, basınç farkı, HEPA birim kapasitesi, sıcaklık/nem farkı ve MACO güvenlik faktörü ISO 14644'ten türetilmiş normatif değerler değildir. Bu proje kabulleri fonksiyonlarda parametre atlandığında RuntimeWarning ile bildirilir; açık parametre verilirse uyarı oluşmaz. GMP/ürün sınıfı ve proses gereksinimleri ayrıca teyit edilmelidir.
+
+Varsayılan proje kabulleri (ISO7/ACH=60 1/h, Δp=12,5 Pa, Cd=0,65, HEPA=1000 m³/h, ΔT=5 K, Δx=2 g/kg ve SF=1000) artık RuntimeWarning ile bildirilir. ISO 14644-1:2015'in tablolardan/formüllerden kodlanmış sınıflandırma limitleri ve minimum örnekleme noktası hesabı bu uyarıdan ayrıdır.
 
 #### `sinif_debisi`
 
-- **Kod:** Mevcut. İmza: `def sinif_debisi(hacim_m3: Union[int, float], iso_sinif: str = "ISO7") -> float:`
+- **Kod:** Mevcut. İmza: `def sinif_debisi(hacim_m3, iso_sinif=None) -> float:`
 - **Regresyon testi:** `tests/test_temiz_oda.py` içinde `sinif_debisi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Sinifa gore besleme debisi, m3/h. ACH tablosu pratik [STANDART-TEYIT: ISO 14644-1/2/4].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
@@ -1067,7 +1069,7 @@ Aşağıdaki iki yardımcı fonksiyon katalogdaki 88 fonksiyonluk teyit listesin
 
 #### `basinc_kacak_debi`
 
-- **Kod:** Mevcut. İmza: `def basinc_kacak_debi( aciklik_m2: Union[int, float], dp_pa: float = 12.5, rho: float = RHO_HAVA, cd: float = 0.65, ) -> float:`
+- **Kod:** Mevcut. İmza: `def basinc_kacak_debi(aciklik_m2, dp_pa=None, rho=None, cd=None) -> float:`
 - **Regresyon testi:** `tests/test_temiz_oda.py` içinde `basinc_kacak_debi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Fark basincta kacis debisi, m3/h. Q = Cd*A*kok(2 dp/rho). Basinc kademesi (or. 10-15 Pa) ve Cd pratik kabul [STANDART-TEYIT: ISO 14644-1/2/4]; kapi/derz sizdirmazligina gore teyit edilir.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
@@ -1079,7 +1081,7 @@ Aşağıdaki iki yardımcı fonksiyon katalogdaki 88 fonksiyonluk teyit listesin
 
 #### `hepa_sayisi`
 
-- **Kod:** Mevcut. İmza: `def hepa_sayisi(debi_m3h: Union[int, float], birim_m3h: float = 1000.0) -> int:`
+- **Kod:** Mevcut. İmza: `def hepa_sayisi(debi_m3h, birim_m3h=None) -> int:`
 - **Regresyon testi:** `tests/test_temiz_oda.py` içinde `hepa_sayisi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** HEPA filtre adedi. Adet = tavan(debi/birim). Birim kapasite katalog degeridir [STANDART-TEYIT: ISO 14644-1/2/4].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
@@ -1091,7 +1093,7 @@ Aşağıdaki iki yardımcı fonksiyon katalogdaki 88 fonksiyonluk teyit listesin
 
 #### `isi_nem_yuku`
 
-- **Kod:** Mevcut. İmza: `def isi_nem_yuku( debi_m3h: Union[int, float], dt_k: float = 5.0, dn_g_kg: float = 2.0 ) -> tuple[float, float]:`
+- **Kod:** Mevcut. İmza: `def isi_nem_yuku(debi_m3h, dt_k=None, dn_g_kg=None) -> tuple[float, float]:`
 - **Regresyon testi:** `tests/test_temiz_oda.py` içinde `isi_nem_yuku` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Sicaklik ve nem kontrol yuku: (duyulur_kW, gizli_kW). Duyulur = rho*cp*Q*dT/3600; gizli = rho*Q*dn*h_fg/3600, h_fg = 2500 kJ/kg. dT ve nem farki proje kabuludur [STANDART-TEYIT: ISO 14644-1/2/4].
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
@@ -1103,7 +1105,7 @@ Aşağıdaki iki yardımcı fonksiyon katalogdaki 88 fonksiyonluk teyit listesin
 
 #### `maco`
 
-- **Kod:** Mevcut. İmza: `def maco( onceki_gunluk_doz_mg: Union[int, float], sonraki_gunluk_doz_mg: Union[int, float], parti_buyuklugu_kg: Union[int, float], paylasilan_alan_m2: Optional[Union[int, float]] = None, guvenlik: float = 1000.0, sonraki_parti_kg: Optional[Union[int, float]] = None, ) -> float:`
+- **Kod:** Mevcut. İmza: `def maco(onceki_gunluk_doz_mg, sonraki_gunluk_doz_mg, parti_buyuklugu_kg, guvenlik=None, sonraki_parti_kg=None) -> float:`
 - **Regresyon testi:** `tests/test_temiz_oda.py` içinde `maco` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
 - **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** MACO, mg. MACO = TDDa*MBS / (SF*TDDb). TDD: gunluk terapotik doz; MBS: sonraki parti buyuklugu (kg); SF: guvenlik faktoru (oral 1000 pratik). Doz ve SF urune gore secilir [STANDART-TEYIT: ISO 14644-1/2/4]; validasyon protokolunde teyit edilir. paylasilan_alan_m2 parametresi eski API uyumlulugu icin tutulur ve MACO kutle sonucuna dahil edilmez; alan basina yuzey limiti ayri hesaplanmalidir.
 - **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
