@@ -38,7 +38,7 @@ Her fonksiyonda kod formülü ve tüm giriş/çıkış birimleri, boyut analizi,
 
 Bu bölüm yalnızca yayımlanma/baskı durumunu kaydeder. Standartların tam metni, madde hükümleri ve Türkiye'deki TS EN benimsemesi kontrol edilmeden fonksiyonlar standartla doğrulanmış sayılmaz.
 
-- **Medikal gaz:** ISO 7396-1:2016 (3. baskı) ve Amd 1:2017 yayımlanmıştır. ISO kataloğu 4. baskıyı 2027-01 için yayım aşamasında göstermektedir; 19.12.2026 itibarıyla yayımlanmış sürüm değildir. [ISO 7396-1:2016](https://www.iso.org/standard/60061.html) · [Amd 1:2017](https://www.iso.org/standard/72456.html) · [4. baskı süreci](https://www.iso.org/standard/87169.html)
+- **Medikal gaz:** ISO 7396-1:2016 (3. baskı) ve Amd 1:2017 yayımlıdır. ISO kataloğunda 4. baskı (ISO 7396-1:2027) 21.12.2026 itibarıyla aşama 60.00 "under publication" durumundadır; beklenen yayım tarihi 2027-01'dir ve henüz yayımlanmış değildir. NHS England'ın yenilenmiş HTM 02-01 Part A (tasarım, kurulum, validasyon ve doğrulama) ve Part B (işletme yönetimi) bölümleri 19.08.2026'da yayımlanmıştır. HTM İngiltere rehberidir; Türkiye'deki TSE/TS EN kabulünü kanıtlamaz. [HTM 02-01, NHS England 2026](https://www.england.nhs.uk/publication/health-technical-memorandum-02-01-medical-gas-pipeline-systems/) · [ISO 7396-1:2016](https://www.iso.org/standard/60061.html) · [Amd 1:2017](https://www.iso.org/standard/72456.html) · [4. baskı yaşam döngüsü](https://www.iso.org/standard/87169.html)
 - **Temiz oda:** Yayımlanmış baskı ISO 14644-1:2015 (2. baskı) olup ISO sayfa özetinde 2021'de teyit edildiği ve sürümün güncel kaldığı belirtilir. Aynı yaşam döngüsü kaydı 2026-07-15'te yeni sistematik inceleme başlatıldığını ve 2026-12-03'te inceleme kapanışını gösterir; 90.92 (revizyon) ve 90.93 (teyit) durum kodları sayfada tarihsiz olası sonuçlar olarak birlikte listelenir. Bu nedenle 2026 incelemesinin nihai kararını katalog sayfasından tek başına belirlemek mümkün değildir; yeni baskı yayımlanmış görünmez ve durum TSE/ISO kaydı üzerinden ayrıca teyit edilmelidir. Standart parçacık konsantrasyonuna göre sınıflandırmayı ele alır; evrensel ACH tablosu vermez. [ISO 14644-1:2015 ve yaşam döngüsü](https://www.iso.org/standard/14644-1)
 - **Gazlı söndürme:** ISO 14520-1:2023 (4. baskı) genel hükümler; HFC-227ea/FM-200 için ISO 14520-9:2019; FK-5-1-12/Novec için ISO 14520-5:2024 yayımlanmıştır. ISO 14520-1 CO₂'yi kapsamaz. [14520-1:2023](https://www.iso.org/standard/79444.html) · [14520-9:2019](https://www.iso.org/standard/74524.html) · [14520-5:2024](https://www.iso.org/standard/85067.html)
 - **CO₂ söndürme:** ayrı standart ISO 6183:2022 (3. baskı) yayımlanmıştır. [ISO 6183:2022](https://www.iso.org/standard/74513.html)
@@ -831,80 +831,61 @@ Aşağıdaki iki yardımcı fonksiyon katalogdaki 88 fonksiyonluk teyit listesin
 
 ### mekanik_hesap/medikal/__init__.py
 
-**Modülün beyan ettiği kaynak/dayanak (aday kaynak; henüz doğrulanmadı):** Medikal gaz hesaplari (KATALOG.md 11. baslik, 5 hesap). Dayanak: HTM 02-01 (medikal gaz boru sistemleri tasarim ve isletme), ISO 7396-1 (Tibbi gaz boru sistemleri). Priz birim debileri, eszamanlilik katsayilari, boru hiz sinirlari ve manifold otonomi sureleri hastane tipine gore degisir; deger secimi projeye aittir, pratik kabuller [STANDART-TEYIT: HTM 02-01, ISO 7396-1] ile isaretlidir. Teyit edilmeden imalata esas alinmaz.
+**Modül kapsamı ve kaynak durumu:** Altı herkese açık fonksiyon bulunur. Kod docstring'lerinde önceki HTM 02-01 atfı baskı yılı belirtilmeden kullanılmıştı. NHS England, HTM 02-01'in yenilenmiş Part A (tasarım, kurulum, validasyon ve doğrulama) ve Part B (işletme yönetimi) bölümlerini 19.08.2026'da yayımlamıştır. Bu, İngiltere sağlık tesisleri için kılavuzdur; Türkiye'de TSE/TS EN kabulü veya mevzuat dayanağı yerine geçmez. ISO 7396-1:2016 (3. baskı) ve Amd 1:2017 yayımlıdır; ISO 7396-1'in 4. baskısı 21.12.2026 itibarıyla 60.00 "under publication" aşamasındadır, beklenen yayım tarihi 2027-01'dir. Bu nedenle 4. baskı henüz yayımlanmış yürürlükteki metin olarak kullanılmamıştır.
+
+**Modülün sonuç sınırı:** Fonksiyonlar terminal debi tahmini, basit tüp hacim yaklaşımı, ideal süreklilik bağıntısı ve sayısal zon adet tahmini sağlar. Kaynak istasyonu kapasite/yedeklilik tasarımı, gaz saflığı, tedarik güvenliği, hat basınç kaybı, boru şebekesi, alarm ve izleme, kaynak değişimi, terminal basıncı, validasyon/test/devreye alma veya hastane tesisatı onayı sağlamaz.
+
+| Fonksiyon | Kodda uygulanan denklem | Matematiksel inceleme | Açık tasarım / standart girdileri |
+|---|---|---|---|
+| `oksijen_debi` | `Q = Σ(q_i × n_i) × f`, L/dk | Toplama ve boyutsuz eşzamanlılık katsayısı çarpımı aritmetik olarak tutarlı. | Birim terminal debileri, klinik alan/terminal envanteri ve `f=0,3` proje/standart tablosundan gelmeli; varsayılan katsayı teyit edilmedi. |
+| `manifold_ihtiyaci` | `V_toplam = q_günlük × t_otonomi`; `V_tüp ≈ V_su × p_dolum / 1 bar`; `N = ceil(V_toplam/V_tüp)` | İdeal gaz, sabit sıcaklık ve yaklaşık 1 bar referans kabulü altındaki kaba hacim aritmetiği tutarlı. | 7 gün, 50 L, 200 bar varsayımları; basıncın mutlak/gösterge tanımı, artık kullanılabilir basınç, sıcaklık, sıkıştırılabilirlik (`Z`), tüp/banka yedekliliği ve talep senaryosu teyit edilmedi. |
+| `vakum_kapasitesi` | `Q_vakum = N_priz × q_birim × f`, L/dk | Verilen priz debileri ve katsayı için doğrusal çarpım tutarlı. | 40 L/dk/priz ve `f=0,3` klinik/HTM talep senaryosu ve kaynak kapasitesiyle teyit edilmedi; sızıntı, yedeklilik ve basınç seviyesi yok. |
+| `medikal_hava_debisi` | `Q_hava = N_priz × q_birim × f`, L/dk | Verilen priz debileri ve katsayı için doğrusal çarpım tutarlı. | 50 L/dk/priz, `f=0,3` ve ayrıca bahsedilen %10-20 kompresör rezervi kaynak hükümleri/proje talebiyle teyit edilmedi; kompresör ve kurutucu seçimi yapılmıyor. |
+| `medikal_boru_capi` | `d = √(4Q/(πv))`, mm | Süreklilik denkleminden teorik çap; `Q` gerçek hat koşullarındaki hacimsel debi ise boyutsal olarak tutarlı. | 8 m/s varsayılanı doğrulanmış limit değildir. Debinin referans koşulu/hat basıncı-sıcaklığı ve gaz türüyle gerçek debiye dönüşümü, basınç kaybı, fittings, boru pürüzlülüğü, nominal çap ve terminal basıncı yok. |
+| `zon_vana` | `N_zon = ceil(N_priz / N_azami)` | Sabit azami adet kabulüyle tamsayı paketleme hesabı doğru. | Varsayılan 20 priz/zon bir tasarım sınırı olarak teyit edilmedi. Bölüm/mahal zonlaması, alan vanası ve alarm paneli yerleşimi, klinik risk ve ulusal hükümler yok. |
 
 #### `oksijen_debi`
 
-- **Kod:** Mevcut. İmza: `def oksijen_debi( kalemler: list[tuple[Union[int, float], Union[int, float]]], eszamanlilik: float = 0.3, ) -> float:`
-- **Regresyon testi:** `tests/test_medikal.py` içinde `oksijen_debi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
-- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Oksijen toplami, L/dk. kalemler: [(birim_debi_Ldk, adet), ...]; sonuc = toplam*eszamanlilik. Birim debi (or. servis 10 L/dk, yogun bakim 20 L/dk) ve eszamanlilik pratik kabul [STANDART-TEYIT: HTM 02-01, ISO 7396-1]; HTM 02-01 bolumune gore teyit edilir.
-- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
-- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
-- **Madde/tablo/ek:** Doğrulanmadı.
-- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
-- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
-- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+- **Kod:** Mevcut. İmza: `def oksijen_debi(kalemler, eszamanlilik=0.3)`.
+- **Elle türetilmiş örnek:** `(10 L/dk × 2 + 20 L/dk × 1) × 0,3 = 12 L/dk`. Test: `tests/test_matematik_referans.py::test_medikal_debiler`.
+- **Sonuç:** Formülün verilen girdiler için aritmetik uygulaması tutarlı; 10/20 L/dk birim değerleri ve %30 katsayı normatif değer olarak doğrulanmadı.
 
 #### `manifold_ihtiyaci`
 
-- **Kod:** Mevcut. İmza: `def manifold_ihtiyaci( gunluk_m3: Union[int, float], otonomi_gun: float = 7.0, tup_su_hacmi_l: float = 50.0, dolum_bar: float = 200.0, ) -> tuple[float, int]:`
-- **Regresyon testi:** `tests/test_medikal.py` içinde `manifold_ihtiyaci` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
-- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Manifold: (toplam_m3, tup_adet). toplam = gunluk*otonomi; tek tup gaz m3 = su_hacmi_L/1000*bar. Otonomi suresi ve tup verisi projedir [STANDART-TEYIT: HTM 02-01, ISO 7396-1]; HTM 02-01 manifold yedekliligine gore teyit edilir.
-- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
-- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
-- **Madde/tablo/ek:** Doğrulanmadı.
-- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
-- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
-- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+- **Kod:** Mevcut. İmza: `def manifold_ihtiyaci(gunluk_m3, otonomi_gun=7.0, tup_su_hacmi_l=50.0, dolum_bar=200.0)`.
+- **Elle türetilmiş örnek:** `10 m³/gün × 7 gün = 70 m³`; yaklaşık bir tüp kullanılabilir gazı `50 L × 200 bar / 1 bar = 10 m³`; `ceil(70/10)=7 tüp`.
+- **Kritik sınır:** Bu hesap, 200 bar değerini 1 bar referansına göre basit ideal gaz oranı gibi ele alır. Tüp basıncı gösterge basıncıysa mutlak basınca çevrilmesi; kullanılabilir son basınç, sıcaklık ve gerçek gaz sıkıştırılabilirliği dikkate alınması gerekir. Yedi günlük otonomi, 50 L tüp ve 200 bar dolum, standart zorunluluğu olarak doğrulanmamıştır.
 
 #### `vakum_kapasitesi`
 
-- **Kod:** Mevcut. İmza: `def vakum_kapasitesi( priz_adet: int, birim_l_dk: float = 40.0, eszaman: float = 0.3 ) -> float:`
-- **Regresyon testi:** `tests/test_medikal.py` içinde `vakum_kapasitesi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
-- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Vakum pompasi kapasitesi, L/dk (m3/h icin *0.06). Birim cekis ve eszaman pratik kabul [STANDART-TEYIT: HTM 02-01, ISO 7396-1]; HTM 02-01 / ISO 7396-1 vakum zon degerlerine gore teyit edilir.
-- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
-- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
-- **Madde/tablo/ek:** Doğrulanmadı.
-- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
-- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
-- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+- **Kod:** Mevcut. İmza: `def vakum_kapasitesi(priz_adet, birim_l_dk=40.0, eszaman=0.3)`.
+- **Elle türetilmiş örnek:** `10 × 40 × 0,3 = 120 L/dk`.
+- **Sonuç:** Verilen varsayımlar için aritmetik tutarlı; terminal çekişi, simultane kullanım, vakum seviyesi, sızıntı ve pompa yedekliliği standartla teyit edilmedi.
 
 #### `medikal_hava_debisi`
 
-- **Kod:** Mevcut. İmza: `def medikal_hava_debisi( priz_adet: int, birim_l_dk: float = 50.0, eszaman: float = 0.3 ) -> float:`
-- **Regresyon testi:** `tests/test_medikal.py` içinde `medikal_hava_debisi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
-- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Medikal basincli hava debisi, L/dk. Birim debi ve eszaman pratik kabul [STANDART-TEYIT: HTM 02-01, ISO 7396-1]; HTM 02-01 / ISO 7396-1 hava zon degerlerine gore teyit edilir. Kompresor seciminde %10-20 yedek pay ayrica eklenir.
-- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
-- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
-- **Madde/tablo/ek:** Doğrulanmadı.
-- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
-- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
-- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+- **Kod:** Mevcut. İmza: `def medikal_hava_debisi(priz_adet, birim_l_dk=50.0, eszaman=0.3)`.
+- **Elle türetilmiş örnek:** `10 × 50 × 0,3 = 150 L/dk`.
+- **Sonuç:** Verilen varsayımlar için aritmetik tutarlı; priz debisi, simultane kullanım ve %10-20 rezerv bir standart/proje girdisi olarak teyit edilmedi.
 
 #### `medikal_boru_capi`
 
-- **Kod:** Mevcut. İmza: `def medikal_boru_capi(debi_l_dk: Union[int, float], hiz_ms: float = 8.0) -> float:`
-- **Regresyon testi:** `tests/test_medikal.py` içinde `medikal_boru_capi` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
-- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Medikal gaz boru ic capi, mm. d = kok(4Q/pi v). Gaz hizi siniri HTM 02-01 esasli pratik kabul [STANDART-TEYIT: HTM 02-01, ISO 7396-1]; hat basinci ve gaz tipine gore teyit edilir.
-- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
-- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
-- **Madde/tablo/ek:** Doğrulanmadı.
-- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
-- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
-- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+- **Kod:** Mevcut. İmza: `def medikal_boru_capi(debi_l_dk, hiz_ms=8.0)`.
+- **Elle türetilmiş örnek:** `60 L/dk = 0,001 m³/s`; `d=√(4×0,001/(π×8))=0,0126157 m=12,6157 mm`.
+- **Sonuç:** Gerçek hat koşullarındaki debi ve seçilen hız için teorik iç çap matematiksel olarak tutarlı. Standart nominal çap, boru sürtünmesi, fittings ve basınç düşümü hesabı değildir; 8 m/s kabulü doğrulanmadı.
 
 #### `zon_vana`
 
-- **Kod:** Mevcut. İmza: `def zon_vana(priz_adet: int, zon_max_priz: int = 20) -> tuple[int, int]:`
-- **Regresyon testi:** `tests/test_medikal.py` içinde `zon_vana` için doğrudan çağrı ve örnek bulunmaktadır. Bu test, bağımsız kaynak/madde teyidi yerine geçmez.
-- **Formül ve birim (kod dokstringi beyanı; bağımsız teyit değildir):** Priz ve zon vana yerlesimi: (priz_adet, zon_vana_adet). Zon basina azami priz pratik kabul [STANDART-TEYIT: HTM 02-01, ISO 7396-1]; HTM 02-01 zon vana/alan alarm yerlesimine gore teyit edilir.
-- **Kaynak:** Modül açıklamasındaki aday kaynak; özgün kaynak sayfası/bölümü henüz doğrulanmadı.
-- **Standart baskısı/yılı:** Tam nüsha ve TSE/EN ulusal benimseme kaydı üzerinden doğrulanmadı.
-- **Madde/tablo/ek:** Doğrulanmadı.
-- **Kabuller ve geçerlilik aralığı:** Dokstring/varsayılanlar ön bilgi sağlar; doğrulanmış sayısal geçerlilik zarfı oluşturulmadı.
-- **Bağımsız referans hesabı:** Yapılmadı; bekliyor.
-- **Sonuç:** Kodlanmış = evet; matematiksel doğrulama = hayır; standart doğrulama = hayır; proje onayı = hayır.
+- **Kod:** Mevcut. İmza: `def zon_vana(priz_adet, zon_max_priz=20)`.
+- **Elle türetilmiş örnek:** `ceil(45/20)=3 zon`.
+- **Sonuç:** Sabit adet eşiğine göre sayım doğru; 20 priz/zon eşiği ve gerçek alan vanası/alan alarmı yerleşimi standart ve proje verileriyle teyit edilmedi.
 
+**Bağımsızlık ve doğrulama sonucu:** Altı fonksiyonun yukarıdaki örnekleri elle yeniden türetilmiş aritmetik kontrollerdir; yayımlı standarttan alınmış normatif sayısal örnek değildir. Modül için yayımlı standart örneğiyle bağımsız sayısal karşılaştırma **0/6**, madde/baskı bazında standart doğrulaması **0/6**, Türkiye'deki TS/TS EN benimseme teyidi **yok**, proje onayı **yok** olarak kalır. Modül işareti `DOGRULAMA_DURUMU = "dogrulanmamis"` korunur.
+
+**Başlıca kaynaklar:**
+- NHS England, *HTM 02-01: Medical gas pipeline systems*, Part A (Design, installation, validation and verification) ve Part B (Operational management), 19.08.2026. [Resmî yayın kaydı](https://www.england.nhs.uk/publication/health-technical-memorandum-02-01-medical-gas-pipeline-systems/)
+- ISO 7396-1:2016, 3. baskı, [yayıncı kaydı](https://www.iso.org/standard/60061.html); Amd 1:2017, [yayıncı kaydı](https://www.iso.org/standard/72456.html).
+- ISO 7396-1, 4. baskı, beklenen yayın 2027-01; 21.12.2026 itibarıyla aşama 60.00 "under publication". [Yaşam döngüsü kaydı](https://www.iso.org/standard/87169.html).
 
 ### mekanik_hesap/su/havuz.py
 
@@ -1242,13 +1223,13 @@ Aşağıdaki iki yardımcı fonksiyon katalogdaki 88 fonksiyonluk teyit listesin
 88 hedef fonksiyonun envanteri ve kayıt şablonu tamamdır. Yedi hedef fonksiyon için yalnızca tanımlanmış denklem/örnek girdileri düzeyinde kısmi bağımsız matematiksel karşılaştırma yapılmıştır (7/88); bunlar tüm fonksiyon davranışının, tasarım kabullerinin veya standart uygunluğunun doğrulandığı anlamına gelmez. Kalan 81 hedef için bağımsız matematiksel karşılaştırma yapılmamıştır. 88 hedefin tamamında Türkiye'de uygulanacak standart baskısı/maddesi teyidi 0/88 ve projeye özel kullanım onayı 0/88 olarak açık durumdadır. Bu ayrım güvenlik gerekçesiyle korunur.
 
 
-## Standart baskısı kontrolü — ek teyit kaydı (20.12.2026)
+## Standart baskısı kontrolü — ek teyit kaydı (21.12.2026)
 
-Bu ek kayıt, 19.12.2026 tarihli metaveri özetini yeni bulunan birincil katalog kayıtlarıyla tamamlar. **Uluslararası yayın durumu ile Türkiye'deki TS/TS EN kabulü birbirinden ayrıdır.** TSE'nin çevrimiçi standart kataloğu bu incelemede sorgulanabilir sonuç vermedi; bu nedenle aşağıdaki ulusal kabul durumları teyitsiz bırakılmıştır.
+Bu ek kayıt, 19.12.2026 tarihli metaveri özetini yeni bulunan yayıncı katalog kayıtlarıyla tamamlar. **Uluslararası yayın durumu ile Türkiye'deki TS/TS EN kabulü birbirinden ayrıdır.** TSE'nin çevrimiçi standart kataloğu bu incelemede sorgulanabilir sonuç vermedi; bu nedenle aşağıdaki ulusal kabul durumları teyitsiz bırakılmıştır.
 
 | Alan | Uluslararası kaynakta teyit edilen durum | Türkiye'de TS/TS EN kabulü | Uygulama sınırı / açık iş |
 |---|---|---|---|
-| Medikal gaz boru sistemleri | ISO 7396-1:2016 (3. baskı) ve Amd 1:2017 yayımlanmış. ISO kataloğu 4. baskıyı 2027-01 için yayım aşamasında gösteriyor; 20.12.2026 itibarıyla yayımlanmış standart değil. | TSE kayıt numarası, yürürlük ve değişikliklerin kabulü teyitsiz. | Proje tarihindeki yürürlükteki ulusal baskı belirlenmeden ISO 7396-1:2016/Amd 1:2017 tek başına yerel mevzuat kabulü sayılmamalı. Yeni baskı yayımlandığında tekrar kontrol edilmeli. [ISO 7396-1 katalog/lifecycle](https://www.iso.org/standard/87169.html) · [2016 baskısı](https://www.iso.org/standard/60061.html) · [Amd 1:2017](https://www.iso.org/standard/72456.html) |
+| Medikal gaz boru sistemleri | ISO 7396-1:2016 (3. baskı) ve Amd 1:2017 yayımlanmış. ISO 7396-1:2027, 21.12.2026 itibarıyla aşama 60.00 "under publication"; beklenen yayın 2027-01. NHS England yenilenmiş HTM 02-01 Part A/B'yi 19.08.2026'da yayımladı (İngiltere rehberi). | TSE kayıt numarası, yürürlük ve değişikliklerin kabulü teyitsiz. | Proje tarihindeki yürürlükteki ulusal baskı belirlenmeden ISO 7396-1:2016/Amd 1:2017 tek başına yerel mevzuat kabulü sayılmamalı. HTM 02-01:2026 da İngiltere sağlık rehberidir; Türkiye TSE/TS EN benimsemesinin yerine geçmez. Yeni ISO baskısı yayımlandığında tekrar kontrol edilmeli. [ISO 7396-1 katalog/lifecycle](https://www.iso.org/standard/87169.html) · [2016 baskısı](https://www.iso.org/standard/60061.html) · [Amd 1:2017](https://www.iso.org/standard/72456.html) |
 | Alçak gerilim tesislerinin genel esasları | IEC 60364-1:2025, 6. baskı, 05.09.2025 tarihinde yayımlanmış ve IEC kataloğunda geçerli. Eski IEC 60364-1:2005 baskısı 2025-09-05 tarihinde geri çekilmiş. | TS HD/TS IEC karşılığı, ulusal farklılıklar ve yürürlük tarihi teyitsiz. | Bu bilgi serinin diğer bölümlerinin 2025 baskısına geçtiğini göstermez. Her hesap için ilgili bölüm (ör. kablo, koruma, topraklama) kendi baskı ve değişiklikleriyle ayrı incelenmeli. [IEC 60364-1:2025](https://webstore.iec.ch/en/publication/63699) · [Eski IEC 60364-1:2005 lifecycle](https://webstore.iec.ch/en/publication/1865) |
 | Temiz oda sınıflandırması | ISO 14644-1:2015, 2. baskı; ISO tarafından 2021'de gözden geçirilip teyit edilmiş ve katalogda güncel sürüm olarak listeleniyor. | TS EN ISO benimseme numarası, yürürlük ve ulusal ek durumu teyitsiz. | Kapsam parçacık konsantrasyonuna göre hava temizliği sınıflandırmasıdır. ACH, HEPA seçimi, basınç kademesi, mikrobiyolojik kalite veya proses validasyonunun tümünü tek başına tanımlamaz. [ISO 14644-1:2015](https://www.iso.org/standard/14644-1) |
 | Pozitif deplasmanlı kompresör kabul testleri | ISO 1217:2009 (4. baskı) ve Amd 1:2016 yayımlanmış. ISO kataloğu 5. baskı için yeni çalışma kalemi (ISO/AWI 1217) gösteriyor; yeni baskı henüz yayımlanmış değil. | TS EN ISO kabulü, değişiklik ve yürürlük teyitsiz. | ISO 1217 performans/kabul test yöntemidir; kompresör kapasite seçiminin tüm sistem tasarım koşullarını tek başına belirlemez. [ISO 1217:2009](https://www.iso.org/standard/44769.html) · [ISO/AWI 1217 çalışma kaydı](https://www.iso.org/standard/93261.html) |
