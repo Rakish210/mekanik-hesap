@@ -1,14 +1,14 @@
 # Durum raporu
 
-> Bu dosya `scripts/durum_raporu.py` tarafindan uretilir. Elle duzenlemeyin;
-> sayilar kaynak dosyalardan okunur.
+> Bu dosya `scripts/durum_raporu.py` tarafından üretilir. Elle düzenlemeyin;
+> sayılar kaynak dosyalardan okunur.
 
 ## Katalog
 
-- Kategori sayisi: 15
-- Katalog hesabi: 126
+- Kategori sayısı: 15
+- Katalog hesabı: 126
 
-| Kategori | Bildirilen | Gercek |
+| Kategori | Bildirilen | Gerçek |
 |---|---:|---:|
 | Isıtma | 14 | 14 |
 | İklimlendirme | 12 | 12 |
@@ -28,8 +28,8 @@
 
 ## Kod
 
-- Genel (alt cizgisiz) fonksiyon sayisi: 213
-- Dogrulanmamis olarak isaretli dosya sayisi: 17
+- Genel (alt çizgisiz) fonksiyon sayısı: 213
+- Doğrulanmamış olarak işaretli dosya sayısı: 17
   - `mekanik_hesap/asansor/asansor.py`
   - `mekanik_hesap/basincli_hava/basincli_hava.py`
   - `mekanik_hesap/ek/baca_cekis.py`
@@ -48,9 +48,9 @@
   - `mekanik_hesap/temiz_oda/__init__.py`
   - `mekanik_hesap/yangin/__init__.py`
 
-## Dogrulama (STANDART-TEYIT.md'den)
+## Doğrulama (STANDART-TEYIT.md'den)
 
-| Olcut | Durum |
+| Ölçüt | Durum |
 |---|---:|
 | Kodda mevcut | 86 / 86 |
 | Testlerde doğrudan fonksiyon çağrısı bulunan | 86 / 86 |
