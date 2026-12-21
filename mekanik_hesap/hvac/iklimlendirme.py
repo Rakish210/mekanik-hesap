@@ -17,6 +17,7 @@ from mekanik_hesap._dogrulama import (
 _HAVA_HACIMSEL = 1.2 * 1.005 / 3600.0  # kW per (m3/h*K): ~0.000335
 _SU_KATSAYI = 1.161  # kW per (m3/h*K), su
 
+
 def sogutma_yuku(bilesenler_w: list[int | float], emniyet: float = 0.10) -> float:
     """Sogutma yuku, W. ASHRAE bilesen toplami + emniyet."""
     if not bilesenler_w:
@@ -25,6 +26,8 @@ def sogutma_yuku(bilesenler_w: list[int | float], emniyet: float = 0.10) -> floa
     margin = negatif_olmayan(emniyet, "emniyet")
     total = sum(components)
     return sonuc_sonlu(total * (1.0 + margin), "sogutma yuku")
+
+
 def fancoil_secimi(
     q_oda_w: int | float, katalog_w: list[int | float], emniyet: float = 1.1
 ) -> float:
@@ -39,11 +42,15 @@ def fancoil_secimi(
         if capacity >= target:
             return capacity
     raise ValueError("katalogda yeterli cihaz yok")
+
+
 def santral_debi(q_kw: int | float, dt_k: float = 8.0) -> float:
     """Klima santrali hava debisi, m3/h. V = Q/(rho*cp*dT)."""
     load = pozitif(q_kw, "q_kw")
     delta_t = pozitif(dt_k, "dt_k")
     return sonuc_sonlu(load / (_HAVA_HACIMSEL * delta_t), "santral debisi")
+
+
 def vrf_dagilimi(ic_kapasiteler_kw: list[int | float], diversity: float = 0.9) -> float:
     """VRF dis unite kapasitesi, kW. Pratik cesitlilik katsayili."""
     if not ic_kapasiteler_kw:
@@ -54,11 +61,15 @@ def vrf_dagilimi(ic_kapasiteler_kw: list[int | float], diversity: float = 0.9) -
         raise ValueError("diversity (0,1] araliginda olmali")
     total = sonuc_sonlu(sum(capacities), "ic unite kapasite toplami")
     return sonuc_sonlu(total * factor, "VRF dis unite kapasitesi")
+
+
 def chiller_kapasite(q_toplam_kw: int | float, emniyet: float = 0.10) -> float:
     """Chiller kapasitesi, kW. Toplam + emniyet (pratik secim)."""
     load = pozitif(q_toplam_kw, "q_toplam_kw")
     margin = negatif_olmayan(emniyet, "emniyet")
     return sonuc_sonlu(load * (1.0 + margin), "chiller kapasitesi")
+
+
 def kule_kapasite(
     q_chiller_kw: int | float, p_komp_kw: int | float, dt_k: float = 5.0
 ) -> tuple[float, float]:
@@ -69,6 +80,8 @@ def kule_kapasite(
     rejected_heat = sonuc_sonlu(chiller_load + compressor_power, "rejeksiyon yuku")
     water_flow = sonuc_sonlu(rejected_heat / (_SU_KATSAYI * delta_t), "kule su debisi")
     return rejected_heat, water_flow
+
+
 def nem_miktari(debi_m3h: int | float, dx_grkg: int | float, rho: float = 1.2) -> float:
     """Nemlendirme/nem alma kapasitesi, kg/h. m = V*rho*dx."""
     flow = pozitif(debi_m3h, "debi_m3h")
@@ -76,6 +89,8 @@ def nem_miktari(debi_m3h: int | float, dx_grkg: int | float, rho: float = 1.2) -
     density = pozitif(rho, "rho")
     result = flow * density * delta_humidity / 1000.0
     return sonuc_sonlu(result, "nem miktari")
+
+
 def soguk_su_boru(debi_m3h: int | float, hiz_ms: float = 1.0) -> float:
     """Soguk su boru capi, mm; bir ust standart capa yuvarlanir."""
     flow = pozitif(debi_m3h, "debi_m3h")
@@ -85,6 +100,8 @@ def soguk_su_boru(debi_m3h: int | float, hiz_ms: float = 1.0) -> float:
         if nominal_diameter >= diameter_mm:
             return float(nominal_diameter)
     return sonuc_sonlu(math.ceil(diameter_mm), "soguk su boru capi")
+
+
 def kondens_drenaj(q_kw: int | float) -> int:
     """Kondens drenaj capi, mm. Pratik tablo."""
     load = pozitif(q_kw, "q_kw")
@@ -95,6 +112,8 @@ def kondens_drenaj(q_kw: int | float) -> int:
     if load <= 60:
         return 32
     return 40
+
+
 def kanal_kesiti(debi_m3h: int | float, hiz_ms: float = 5.0) -> tuple[float, float]:
     """Hava kanali kesiti, m2 ve esdeger dairesel cap, mm."""
     flow = pozitif(debi_m3h, "debi_m3h")
@@ -105,11 +124,15 @@ def kanal_kesiti(debi_m3h: int | float, hiz_ms: float = 5.0) -> tuple[float, flo
         sonuc_sonlu(area, "kanal kesiti"),
         sonuc_sonlu(diameter_mm, "esdeger kanal capi"),
     )
+
+
 def menfez_adet(debi_m3h: int | float, menfez_m3h: int | float) -> int:
     """Menfez/difuzor adedi. Pratik katalog eslestirme."""
     flow = pozitif(debi_m3h, "debi_m3h")
     capacity = pozitif(menfez_m3h, "menfez_m3h")
     return math.ceil(flow / capacity)
+
+
 def taze_hava_orani(v_taze_m3h: int | float, v_toplam_m3h: int | float) -> float:
     """Taze hava orani, %. TS EN 13779 debi orani."""
     fresh_flow = negatif_olmayan(v_taze_m3h, "v_taze_m3h")
