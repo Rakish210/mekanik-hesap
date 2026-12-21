@@ -1,9 +1,9 @@
 """Isıtma hesapları (docs/KATALOG.md 1. başlık, 14 hesap).
 
 Dayanak: TS EN 12831 (ısıtma yükü), TS 825 (yalıtım),
-TS 2164 (kalorifer tesisati esaslari), TS EN 1264 (yerden ısıtma),
-TS EN 12828 (kapali ısıtma sistemleri). Pratik/ampirik bagintilar
-ayrica işaretlidir; katsayısı bilinmeyen basliga [STANDART-TEYIT: TS EN 12831, TS 2164]
+TS 2164 (kalorifer tesisatı esaslari), TS EN 1264 (yerden ısıtma),
+TS EN 12828 (kapalı ısıtma sistemleri). Pratik/ampirik bagintilar
+ayrıca işaretlidir; katsayısı bilinmeyen basliga [STANDART-TEYIT: TS EN 12831, TS 2164]
 yazılır, standart uydurulmaz.
 """
 
@@ -39,7 +39,7 @@ def isi_kaybi_mahal(
     outdoor_temp = sonlu_sayi(td_c, "td_c")
     delta_t = sonuc_sonlu(indoor_temp - outdoor_temp, "sıcaklık farkı")
     if delta_t <= 0:
-        raise ValueError("iç sıcaklık dış sicakliktan buyuk olmalı")
+        raise ValueError("iç sıcaklık dış sicakliktan büyük olmalı")
     transmission = 0.0
     for u_value, area in ua_list:
         u = negatif_olmayan(u_value, "U")
@@ -59,7 +59,7 @@ def isi_kaybi_mahal(
 def radyatör_secimi(
     q_mahal_w: int | float, q_dilim_w: int | float, artirim: float = 1.15
 ) -> int:
-    """Radyatör dilim sayısı. Pratik: secim artırım katsayılı (TS 2164)."""
+    """Radyatör dilim sayısı. Pratik: seçim artırım katsayılı (TS 2164)."""
     load = pozitif(q_mahal_w, "q_mahal_w")
     section_power = pozitif(q_dilim_w, "q_dilim_w")
     factor = pozitif(artirim, "artirim")
@@ -69,7 +69,7 @@ def radyatör_secimi(
 
 
 def yerden_isitma_hatve(q_m2: int | float) -> int:
-    """Yerden ısıtma boru araligi, cm. TS EN 1264 esasli pratik secim."""
+    """Yerden ısıtma boru aralığı, cm. TS EN 1264 esasli pratik seçim."""
     heat_flux = pozitif(q_m2, "q_m2")
     if heat_flux <= 50:
         return 30
@@ -88,23 +88,23 @@ def devre_debisi(q_w: int | float, dt_k: float = 8.0) -> float:
 
 
 def boru_capi(debi_m3h: int | float, hiz_ms: int | float) -> float:
-    """Boru iç capi, mm; bir ust standart capa yuvarlanır. Pratik (TS 2164)."""
+    """Boru iç çapı, mm; bir ust standart capa yuvarlanır. Pratik (TS 2164)."""
     flow = pozitif(debi_m3h, "debi_m3h")
     velocity = pozitif(hiz_ms, "hiz_ms")
     diameter_mm = sonuc_sonlu(
         math.sqrt(4.0 * (flow / 3600.0) / math.pi / velocity) * 1000.0,
-        "boru iç capi",
+        "boru iç çapı",
     )
     for nominal_diameter in _STANDART_CAP:
         if nominal_diameter >= diameter_mm:
             return float(nominal_diameter)
-    return sonuc_sonlu(math.ceil(diameter_mm), "boru iç capi")
+    return sonuc_sonlu(math.ceil(diameter_mm), "boru iç çapı")
 
 
 def pompa_isitma(
     q_kw: int | float, dt_k: float = 20.0, kayip_kpa: float = 30.0
 ) -> tuple[float, float]:
-    """Sirkulasyon pompası: (debi_m3h, basma_mSS). Pratik secim (TS 2164)."""
+    """Sirkulasyon pompası: (debi_m3h, basma_mSS). Pratik seçim (TS 2164)."""
     heat_load = pozitif(q_kw, "q_kw")
     delta_t = pozitif(dt_k, "dt_k")
     pressure_loss = negatif_olmayan(kayip_kpa, "kayip_kpa")
@@ -120,7 +120,7 @@ def genlesme_tanki(
     p_min_bar: float = 1.5,
     p_maks_bar: float = 3.0,
 ) -> float:
-    """Kapali genleşme tankı nominal hacmi, L. TS EN 12828 basitlesmis."""
+    """Kapalı genleşme tankı nominal hacmi, L. TS EN 12828 basitlesmis."""
     volume = pozitif(v_sistem_l, "v_sistem_l")
     cold_temp = sonlu_sayi(t_soguk, "t_soguk")
     hot_temp = sonlu_sayi(t_sicak, "t_sicak")
@@ -128,7 +128,7 @@ def genlesme_tanki(
     min_pressure = negatif_olmayan(p_min_bar, "p_min_bar")
     max_pressure = pozitif(p_maks_bar, "p_maks_bar")
     if delta_t <= 0 or max_pressure <= min_pressure:
-        raise ValueError("sıcaklık farkı ve basınç araligi pozitif olmalı")
+        raise ValueError("sıcaklık farkı ve basınç aralığı pozitif olmalı")
     expansion_volume = sonuc_sonlu(volume * 0.00043 * delta_t, "genleşme suyu hacmi")
     result = expansion_volume * (max_pressure + 1.0) / (max_pressure - min_pressure)
     return sonuc_sonlu(result, "genleşme tankı hacmi")
@@ -149,14 +149,14 @@ def baca_cekisi(
     t_dis_c: int | float,
     t_baca_c: int | float,
 ) -> float:
-    """Baca cekisi (tabii çekiş), Pa. Fizik: dP = H*g*(rho_dış-rho_baca)."""
+    """Baca çekişi (tabii çekiş), Pa. Fizik: dP = H*g*(rho_dış-rho_baca)."""
     height = pozitif(yukseklik_m, "yukseklik_m")
     outside_temp = sonlu_sayi(t_dis_c, "t_dis_c")
     flue_temp = sonlu_sayi(t_baca_c, "t_baca_c")
     outside_temp_k = sonuc_sonlu(outside_temp + 273.15, "dış hava mutlak sıcaklığı")
     flue_temp_k = sonuc_sonlu(flue_temp + 273.15, "baca mutlak sıcaklığı")
     if outside_temp_k <= 0 or flue_temp_k <= 0:
-        raise ValueError("Mutlak sicakliklar sifirdan buyuk olmalı")
+        raise ValueError("Mutlak sicakliklar sıfırdan büyük olmalı")
     rho_outside = 353.0 / outside_temp_k
     rho_flue = 353.0 / flue_temp_k
     return sonuc_sonlu(9.81 * height * (rho_outside - rho_flue), "baca çekişi")
@@ -189,7 +189,7 @@ def uc_yollu_kvs(
     other_drop = negatif_olmayan(dp_diger_bar, "dp_diger_bar")
     authority_min = sonlu_sayi(otorite_min, "otorite_min")
     if not (0 < authority_min <= 1.0):
-        raise ValueError("otorite_min (0,1] araliginda olmalı")
+        raise ValueError("otorite_min (0,1] aralığında olmalı")
     kv = balans_kv(flow, valve_drop)
     authority = valve_drop / (valve_drop + other_drop)
     return sonuc_sonlu(kv, "vana Kv"), authority >= authority_min
@@ -204,7 +204,7 @@ def esanjor_kapasite(
     outlet_temp = sonlu_sayi(t_cikis, "t_cikis")
     delta_t = abs(inlet_temp - outlet_temp)
     if delta_t <= 0:
-        raise ValueError("giriş ve çıkış sıcaklıkları farkli olmalı")
+        raise ValueError("giriş ve çıkış sıcaklıkları farklı olmalı")
     return sonuc_sonlu(flow * _SU_OMZGUL_ISI * delta_t, "eşanjör kapasitesi")
 
 
@@ -239,15 +239,15 @@ def yakit_tuketimi(
     verim: float = 0.9,
     saat: float = 1.0,
 ) -> float:
-    """Yakıt tuketimi, birim (hu birimine göre kg veya m3). B = Q*h/(Hu*n)."""
+    """Yakıt tüketimi, birim (hu birimine göre kg veya m3). B = Q*h/(Hu*n)."""
     heat_load = pozitif(q_kw, "q_kw")
     heating_value = pozitif(hu_kj_birim, "hu_kj_birim")
     efficiency = sonlu_sayi(verim, "verim")
     duration = pozitif(saat, "saat")
     if not (0 < efficiency <= 1.0):
-        raise ValueError("verim (0,1] araliginda olmalı")
+        raise ValueError("verim (0,1] aralığında olmalı")
     result = heat_load * 3600.0 * duration / (heating_value * efficiency)
-    return sonuc_sonlu(result, "yakıt tuketimi")
+    return sonuc_sonlu(result, "yakıt tüketimi")
 
 
 def yalitim_kalinligi(
