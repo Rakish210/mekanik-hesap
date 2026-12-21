@@ -35,6 +35,8 @@ def _varsayim_uyarisi(fonksiyon: str, varsayilanlar: list[str]) -> None:
             RuntimeWarning,
             stacklevel=3,
         )
+
+
 # Standart madde/baskı teyidi ve proje onayı tamamlanmadı; üretim veya
 # uygulama kararlarında kullanılmamalıdır (bkz. docs/STANDART-TEYIT.md).
 
@@ -114,7 +116,9 @@ def manifold_ihtiyaci(
 
 
 def vakum_kapasitesi(
-    priz_adet: int, birim_l_dk: float | None = None, eszaman: float | None = None
+    priz_adet: int,
+    birim_l_dk: float | None = None,
+    eszaman: float | None = None,
 ) -> float:
     """Vakum pompası kapasitesi, L/dk (m3/h için *0.06).
 
@@ -138,7 +142,9 @@ def vakum_kapasitesi(
 
 
 def medikal_hava_debisi(
-    priz_adet: int, birim_l_dk: float | None = None, eszaman: float | None = None
+    priz_adet: int,
+    birim_l_dk: float | None = None,
+    eszaman: float | None = None,
 ) -> float:
     """Medikal basınçlı hava debisi, L/dk.
 
@@ -162,7 +168,9 @@ def medikal_hava_debisi(
     return sonuc_sonlu(adet * birim * esz, "medikal hava debisi")
 
 
-def medikal_boru_capi(debi_l_dk: int | float, hiz_ms: float | None = None) -> float:
+def medikal_boru_capi(
+    debi_l_dk: int | float, hiz_ms: float | None = None
+) -> float:
     """Medikal gaz borusu için teorik iç çap, mm. d = √(4Q/(πv)); burada Q gerçek hat koşullarındaki hacimsel debidir.
 
     8 m/s varsayılanı doğrulanmış bir standart sınırı değildir. Uygulanacak HTM 02-01 Part A (2026), ISO 7396-1, ulusal kabul, gaz türü, basınç, debinin referans koşulu ve hat basınç kaybına göre mühendis tarafından belirlenmelidir.
@@ -177,7 +185,9 @@ def medikal_boru_capi(debi_l_dk: int | float, hiz_ms: float | None = None) -> fl
     return sonuc_sonlu(cap_mm, "medikal gaz boru çapı")
 
 
-def zon_vana(priz_adet: int, zon_max_priz: int | None = None) -> tuple[int, int]:
+def zon_vana(
+    priz_adet: int, zon_max_priz: int | None = None
+) -> tuple[int, int]:
     """Priz ve zon vana yerleşimi: (priz_adet, zon_vana_adet).
 
     Zon başına azami priz sayısı proje girdisidir; mevcut 20 değeri yalnızca örnek varsayılandır. Zon vana ve alan alarmı yerleşimi, HTM 02-01 Part A (2026), ISO 7396-1, ilgili sağlık tesisi gereklilikleri ve proje zon planına göre belirlenir.
