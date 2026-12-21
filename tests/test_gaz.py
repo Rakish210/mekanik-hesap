@@ -1,5 +1,6 @@
 """gaz (FAZ 4 ekleri) testleri."""
 
+import math
 import unittest
 
 from mekanik_hesap import gaz as gas
@@ -20,6 +21,43 @@ from mekanik_hesap.gaz import (
 
 
 class TestGaz(unittest.TestCase):
+    def test_nonfinite_and_boolean_inputs_are_rejected(self):
+        invalid = (math.nan, math.inf, -math.inf, True)
+        checks = (
+            ("ttt_birim", lambda x: ttt_toplam([(x, 1)])),
+            ("ttt_adet", lambda x: ttt_toplam([(1.0, x)])),
+            ("hbk_debi", lambda x: hbk_hiz(x, 1.1, 25.0)),
+            ("hbk_basinc", lambda x: hbk_hiz(10.0, x, 25.0)),
+            ("genlesme", lambda x: isil_genlesme(x, 1.2e-5, 30.0)),
+            ("konsol_kapasite", lambda x: konsol_pmax(x, 5.0, 0.5, 1.5)),
+            ("konsol_yuk", lambda x: konsol_guvenli_mi(x, 100.0)),
+            ("gaz_yogunlugu", gaz_yogunlugu),
+            ("basinc_kaybi", lambda x: basinc_kaybi(x, 10.0, 50.0, 21.0)),
+            ("boru_capi", lambda x: boru_capi(x, 21.0)),
+            ("sayac_secimi", sayac_secimi),
+            ("menfez", havalandirma_menfezi),
+            ("baca", baca_kesiti),
+            ("alarm_adet", alarm_zonu),
+        )
+        for value in invalid:
+            for name, function in checks:
+                with self.subTest(function=name, value=value), self.assertRaises(
+                    ValueError
+                ):
+                    function(value)
+
+    def test_integer_counts_and_overflow_are_rejected(self):
+        with self.assertRaises(ValueError):
+            ttt_toplam([(1.0, 1.5)])
+        with self.assertRaises(ValueError):
+            alarm_zonu(4.5, 4)
+        with self.assertRaises(ValueError):
+            ttt_toplam([(1e308, 1e308)])
+        with self.assertRaises(ValueError):
+            konsol_pmax(1e308, 1e308, 1.0, 1.0)
+        with self.assertRaises(ValueError):
+            hbk_hiz(1e308, 1e-308, 25.0)
+
     def test_ttt_genlesme_konsol(self):
         self.assertEqual(ttt_toplam([(2.0, 3), (1.5, 2)]), (9.0, [6.0, 3.0]))
         self.assertAlmostEqual(isil_genlesme(10.0, 1.2e-5, 30.0), 0.0036)
