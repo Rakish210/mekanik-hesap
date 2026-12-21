@@ -2,7 +2,7 @@
 
 Bu belge, `STANDART-TEYIT.md` içinde atıf yapılan standart ve mevzuatın **internet üzerinden ne kadar erişilebildiğini** ve hangi kısmının kontrol edilebildiğini kaydeder. Kontrol tarihi: 20.12.2026. Burada yazılanlar **standart teyidi değildir**; yalnızca erişim durumu ve kısmi karşılaştırma sonucudur.
 
-Kural: Ücretli ya da erişilemeyen metinler "doğrulandı" olarak işaretlenmez. Ikincil veya izinsiz kopyalar teyit kaynağı olarak kullanılmaz.
+Kural: Ücretli ya da erişilemeyen metinler "doğrulandı" olarak işaretlenmez. İkincil veya izinsiz kopyalar teyit kaynağı olarak kullanılmaz.
 
 ## Özet
 
