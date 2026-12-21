@@ -77,7 +77,7 @@ def tam_sayi(deger: Any, ad: str = "girdi") -> int:
 
 def pozitif_tam_sayi(deger: Any, ad: str = "girdi") -> int:
     """Sonlu, tam ve sıfırdan büyük girdi; int olarak döndürür."""
-    sayı = tam_sayi(deger, ad)
+    sayi = tam_sayi(deger, ad)
     if sayi <= 0:
         raise ValueError(f"{ad} sonlu ve pozitif olmalı")
     return sayi
