@@ -61,6 +61,8 @@ def birincil_enerji(
     else:
         factor = pozitif(cevrim, "cevrim")
     return sonuc_sonlu(consumption * factor, "birincil enerji")
+
+
 def karbon_emisyon(
     tuketim_kwh: int | float,
     yakit: str = "dogalgaz",
@@ -86,6 +88,8 @@ def karbon_emisyon(
     else:
         factor = negatif_olmayan(faktor, "faktor")
     return sonuc_sonlu(consumption * factor, "karbon emisyonu")
+
+
 def toplam_emisyon(kalemler_kwh: list[tuple[str, int | float]]) -> float:
     """Aynı emisyon birimi ve raporlama sınırındaki yakıt kalemlerinin toplamı.
 
@@ -101,6 +105,8 @@ def toplam_emisyon(kalemler_kwh: list[tuple[str, int | float]]) -> float:
         line_emission = karbon_emisyon(tuketim, yakit)
         toplam = sonuc_sonlu(toplam + line_emission, "toplam karbon emisyonu")
     return toplam
+
+
 def birim_alan_gosterge(deger: int | float, alan_m2: int | float) -> float:
     """m2 basina gosterge: deger / alan (kWh/m2 veya kgCO2/m2)."""
     value = negatif_olmayan(deger, "deger")
