@@ -54,6 +54,8 @@ def kus_ucusu_km(
     )
     distance = 2.0 * _R * math.asin(math.sqrt(max(0.0, min(1.0, a))))
     return sonuc_sonlu(distance, "kus ucusu mesafesi")
+
+
 def sehir_mesafesi(
     sehir1: str, sehir2: str, yol_katsayi: float = YOL_KATSAYI
 ) -> tuple[float, float]:
@@ -71,11 +73,15 @@ def sehir_mesafesi(
     direct_distance = kus_ucusu_km(*SEHIR_KOORD[a], *SEHIR_KOORD[b])
     road_distance = sonuc_sonlu(direct_distance * factor, "yol mesafesi")
     return direct_distance, road_distance
+
+
 def yol_mesafesi(kus_km: int | float, yol_katsayi: float = YOL_KATSAYI) -> float:
     """Kus ucusundan yol mesafesi, km. yol = kus * katsayi."""
     direct_distance = negatif_olmayan(kus_km, "kus_km")
     factor = pozitif(yol_katsayi, "yol_katsayi")
     return sonuc_sonlu(direct_distance * factor, "yol mesafesi")
+
+
 def seyahat_suresi(mesafe_km: int | float, hiz_kmh: float = 90.0) -> float:
     """Seyahat suresi, saat. sure = mesafe / hiz."""
     distance = negatif_olmayan(mesafe_km, "mesafe_km")
