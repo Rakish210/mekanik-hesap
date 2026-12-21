@@ -79,9 +79,7 @@ class TestTemizOda(unittest.TestCase):
             lambda: hepa_sayisi(6000.0, 1000.0),
             lambda: isi_nem_yuku(3600.0, 5.0, 2.0),
             lambda: maco(10.0, 20.0, 100.0, guvenlik=1000.0),
-            lambda: maco_yuzey_limiti(
-                10.0, 20.0, 100.0, 50.0, guvenlik=1000.0
-            ),
+            lambda: maco_yuzey_limiti(10.0, 20.0, 100.0, 50.0, guvenlik=1000.0),
         )
         with warnings.catch_warnings(record=True) as caught:
             warnings.simplefilter("always")
