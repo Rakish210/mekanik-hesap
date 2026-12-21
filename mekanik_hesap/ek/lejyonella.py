@@ -22,7 +22,7 @@ def risk_skoru(
 ) -> tuple[float, str]:
     """Risk skoru -> (skor 0-100, seviye).
 
-    Sicaklik: 25-45 C yüksek risk; <20 veya >60 düşük.
+    Sıcaklık: 25-45 °C yüksek risk; <20 veya >60 düşük.
     Bekleme >7 gün ve dead-leg >2 m skoru artirir.
     """
     t = sonlu_sayi(sicaklik_c, "sicaklik_c")
