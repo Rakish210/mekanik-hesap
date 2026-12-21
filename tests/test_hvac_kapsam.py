@@ -132,6 +132,37 @@ class TestHavalandirmaFormul(unittest.TestCase):
 
 
 class TestIklimlendirmeFormul(unittest.TestCase):
+    def test_nonfinite_and_boolean_inputs_are_rejected(self):
+        invalid = (math.nan, math.inf, -math.inf, True)
+        checks = (
+            ("sogutma_yuku", lambda x: I.sogutma_yuku([x])),
+            ("fancoil_secimi", lambda x: I.fancoil_secimi(x, [1000.0])),
+            ("santral_debi", lambda x: I.santral_debi(10.0, x)),
+            ("vrf_dagilimi", lambda x: I.vrf_dagilimi([x])),
+            ("chiller_kapasite", lambda x: I.chiller_kapasite(10.0, x)),
+            ("kule_kapasite", lambda x: I.kule_kapasite(10.0, x)),
+            ("nem_miktari", lambda x: I.nem_miktari(10.0, x)),
+            ("soguk_su_boru", lambda x: I.soguk_su_boru(x)),
+            ("kondens_drenaj", I.kondens_drenaj),
+            ("kanal_kesiti", lambda x: I.kanal_kesiti(x)),
+            ("menfez_adet", lambda x: I.menfez_adet(x, 100.0)),
+            ("taze_hava_orani", lambda x: I.taze_hava_orani(x, 100.0)),
+        )
+        for value in invalid:
+            for name, function in checks:
+                with self.subTest(function=name, value=value), self.assertRaises(
+                    ValueError
+                ):
+                    function(value)
+
+    def test_overflow_outputs_are_rejected(self):
+        with self.assertRaises(ValueError):
+            I.sogutma_yuku([1e308, 1e308])
+        with self.assertRaises(ValueError):
+            I.vrf_dagilimi([1e308, 1e308])
+        with self.assertRaises(ValueError):
+            I.chiller_kapasite(1e308, 1e308)
+
     def test_sogutma_yuku(self):
         self.assertAlmostEqual(I.sogutma_yuku([1000.0, 500.0]), 1650.0)
         with self.assertRaises(ValueError):
