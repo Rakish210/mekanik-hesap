@@ -4,7 +4,7 @@ Kural (docs/BIRIM-SISTEMI.md): dimensional bir parametrenin adi birim
 sonekiyle bitmeli veya icermeli (ornek: debi_m3h, alan_m2, dt_k).
 Eski, sonek icermeyen parametreler docs/birim-taban.txt icinde dondurulur;
 yeni eklenen veya yeniden adlandirilan parametreler bu listede yoksa
-denetim basarisiz olur. Taban listesi zamanla kuculmelidir.
+denetim başarısız olur. Taban listesi zamanla kuculmelidir.
 
 Kullanim:
   python scripts/birim_denetimi.py            # denetle (CI)
@@ -113,12 +113,12 @@ def main(argv: list[str]) -> int:
     mevcut = sorted(set(ihlaller()))
     if "--update" in argv:
         baslik = (
-            "# Birim soneki olmayan public parametreler (dondurulmus taban).\n"
+            "# Birim soneki olmayan public parametreler (dondurulmuş taban).\n"
             "# Yeni parametreler birim soneki tasimali; bu liste yalnizca kucultulmelidir.\n"
             "# Uretim: python scripts/birim_denetimi.py --update\n"
         )
         TABAN.write_text(baslik + "\n".join(mevcut) + "\n", encoding="utf-8")
-        print(f"Taban yazildi: {len(mevcut)} kayit")
+        print(f"Taban yazıldı: {len(mevcut)} kayit")
         return 0
 
     taban = taban_oku()
