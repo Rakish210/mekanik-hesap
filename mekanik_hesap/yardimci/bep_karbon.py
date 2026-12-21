@@ -9,7 +9,7 @@ Standart uydurulmaz.
 """
 
 from mekanik_hesap import _veri
-from mekanik_hesap._dogrulama import sonlu_hepsi
+from mekanik_hesap._dogrulama import negatif_olmayan, pozitif, sonuc_sonlu
 
 # Yakıt -> (birincil enerji dönüşüm katsayısı, emisyon katsayısı).
 # Emisyon katsayısı kg CO2/kWh veya kg CO2-eşd./kWh; yakıtın kaynağına
@@ -46,26 +46,21 @@ def birincil_enerji(
 
     cevrim verilirse tablo yerine kullanilir.
     """
-    t = float(tuketim_kwh)
-    if not sonlu_hepsi(t) or t < 0:
-        raise ValueError("Tüketim sonlu ve negatif olmayan olmalıdır")
+    consumption = negatif_olmayan(tuketim_kwh, "tuketim_kwh")
     key = str(yakit).strip().lower()
     if cevrim is None:
         if key not in YAKIT_KATSAYI:
             raise ValueError(f"bilinmeyen yakit: {yakit!r}")
-        k = YAKIT_KATSAYI[key][0]
-        if k is None:
+        factor = YAKIT_KATSAYI[key][0]
+        if factor is None:
             raise ValueError(
                 "Bu yakıt için birincil enerji katsayısı tanımlı değil; "
                 "cevrim= değeri girilmelidir"
             )
+        factor = pozitif(factor, "tablo cevrim katsayisi")
     else:
-        k = float(cevrim)
-        if not sonlu_hepsi(k) or k <= 0:
-            raise ValueError("Çevrim katsayısı sonlu ve pozitif olmalıdır")
-    return t * k
-
-
+        factor = pozitif(cevrim, "cevrim")
+    return sonuc_sonlu(consumption * factor, "birincil enerji")
 def karbon_emisyon(
     tuketim_kwh: int | float,
     yakit: str = "dogalgaz",
@@ -76,26 +71,21 @@ def karbon_emisyon(
     Dönüş değeri seçilen faktörün birimini taşır: kg CO2 veya kg CO2-eşd.
     Farklı gaz/raporlama sınırı kullanan faktörler tek toplamda birleştirilmemelidir.
     """
-    t = float(tuketim_kwh)
-    if not sonlu_hepsi(t) or t < 0:
-        raise ValueError("Tüketim sonlu ve negatif olmayan bir değer olmalıdır")
+    consumption = negatif_olmayan(tuketim_kwh, "tuketim_kwh")
     key = str(yakit).strip().lower()
     if faktor is None:
         if key not in YAKIT_KATSAYI:
             raise ValueError(f"bilinmeyen yakit: {yakit!r}")
-        f = YAKIT_KATSAYI[key][1]
-        if f is None:
+        factor = YAKIT_KATSAYI[key][1]
+        if factor is None:
             raise ValueError(
                 "Bu yakıt için evrensel emisyon faktörü tanımlı değil; "
                 "raporlama sınırına uygun faktor= değeri girilmelidir"
             )
+        factor = negatif_olmayan(factor, "tablo emisyon faktoru")
     else:
-        f = float(faktor)
-        if not sonlu_hepsi(f) or f < 0:
-            raise ValueError("Emisyon faktörü sonlu ve negatif olmayan olmalıdır")
-    return t * f
-
-
+        factor = negatif_olmayan(faktor, "faktor")
+    return sonuc_sonlu(consumption * factor, "karbon emisyonu")
 def toplam_emisyon(kalemler_kwh: list[tuple[str, int | float]]) -> float:
     """Aynı emisyon birimi ve raporlama sınırındaki yakıt kalemlerinin toplamı.
 
@@ -103,14 +93,16 @@ def toplam_emisyon(kalemler_kwh: list[tuple[str, int | float]]) -> float:
     bu fonksiyon kullanılmamalı; her kalem ayrı raporlanmalıdır.
     """
     toplam = 0.0
-    for yakit, kwh in kalemler_kwh:
-        toplam += karbon_emisyon(kwh, yakit)
+    for sira, kalem in enumerate(kalemler_kwh, start=1):
+        try:
+            yakit, tuketim = kalem
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"{sira}. emisyon kalemi (yakit, tuketim) ikilisi olmali") from exc
+        line_emission = karbon_emisyon(tuketim, yakit)
+        toplam = sonuc_sonlu(toplam + line_emission, "toplam karbon emisyonu")
     return toplam
-
-
 def birim_alan_gosterge(deger: int | float, alan_m2: int | float) -> float:
     """m2 basina gosterge: deger / alan (kWh/m2 veya kgCO2/m2)."""
-    d, a = float(deger), float(alan_m2)
-    if d < 0 or a <= 0:
-        raise ValueError("girisler gecerli olmali")
-    return d / a
+    value = negatif_olmayan(deger, "deger")
+    area = pozitif(alan_m2, "alan_m2")
+    return sonuc_sonlu(value / area, "birim alan gostergesi")
