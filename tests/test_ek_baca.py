@@ -1,5 +1,6 @@
 """Ek: baca cekisi testleri."""
 
+import math
 import unittest
 
 from mekanik_hesap.ek.baca_cekis import baca_capi, cekis, yogusma_kontrol
@@ -24,6 +25,30 @@ class TestBaca(unittest.TestCase):
         self.assertEqual(baca_capi(3600, 4.0), 570.0)
         with self.assertRaises(ValueError):
             baca_capi(-1)
+
+    def test_nonfinite_boolean_inputs_and_overflow_are_rejected(self):
+        invalid = (math.nan, math.inf, -math.inf, True)
+        for value in invalid:
+            for name, function in (
+                ("cekis_yukseklik", lambda x: cekis(x, 180.0, 0.0)),
+                ("cekis_baca_sicakligi", lambda x: cekis(10.0, x, 0.0)),
+                ("cekis_dis_sicakligi", lambda x: cekis(10.0, 180.0, x)),
+                ("cekis_basinc", lambda x: cekis(10.0, 180.0, 0.0, x)),
+                ("yogusma_sicakligi", yogusma_kontrol),
+                ("baca_debi", baca_capi),
+                ("baca_hiz", lambda x: baca_capi(100.0, x)),
+            ):
+                with (
+                    self.subTest(field=name, value=value),
+                    self.assertRaises(ValueError),
+                ):
+                    function(value)
+        for function in (
+            lambda: cekis(1e308, 1e308, 0.0),
+            lambda: baca_capi(1e308, 1e-308),
+        ):
+            with self.assertRaises(ValueError):
+                function()
 
     def test_hatalar(self):
         for fn in (
