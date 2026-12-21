@@ -1,18 +1,18 @@
-# Guvenlik politikasi
+# Güvenlik politikası
 
-## Desteklenen surumler
+## Desteklenen sürümler
 
-Yalnizca en son yayimlanan surum (`0.x` serisinin son surumu) duzeltme alir.
+Yalnızca en son yayımlanan sürüm (`0.x` serisinin son sürümü) düzeltme alır.
 
-## Guvenlik acigi bildirme
+## Güvenlik açığı bildirme
 
-Bir guvenlik acigi (ornegin kod calistirma, bagimlilik zafiyeti) veya **hatali hesap sonucu** dusunuyorsaniz, lutfen herkese acik bir issue acmadan once bildirin:
+Bir güvenlik açığı (örneğin kod çalıştırma, bağımlılık zafiyeti) veya **hatalı hesap sonucu** düşünüyorsanız, lütfen herkese açık bir issue açmadan önce bildirin:
 
-- GitHub uzerinde **Security > Report a vulnerability** (ozel guvenlik bildirimi) yolunu kullanin; bu ozellik depo ayarlarinda etkinse calisir.
-- Ozel bildirim mumkun degilse, sorunu tekrar uretecek minimum girdiyle ozetleyen bir issue acin ve ayrintili bilgiyi paylasmayin.
+- GitHub üzerinde **Security > Report a vulnerability** (özel güvenlik bildirimi) yolunu kullanın; bu özellik depo ayarlarında etkinse çalışır.
+- Özel bildirim mümkün değilse, sorunu tekrar üretecek minimum girdiyi özetleyen bir issue açın ve ayrıntılı bilgiyi paylaşmayın.
 
-Bildirimde su bilgileri verin: etkilenen fonksiyon, girdiler, beklenen ve elde edilen sonuc, kullanilan surum.
+Bildirimde şu bilgileri verin: etkilenen fonksiyon, girdiler, beklenen ve elde edilen sonuç, kullanılan sürüm.
 
-## Muhendislik sorumlulugu
+## Mühendislik sorumluluğu
 
-Bu kutuphane on boyutlandirma amaclidir ve tek basina mevzuata uygunluk, uygulama projesi veya imalat onayi saglamaz (bkz. README). Can guvenligiyle ilgili sonuclar yetkin bir muhendis tarafindan bagimsiz olarak dogrulanmalidir. Hesap hatalari guvenlik sorunu olarak degerlendirilir.
+Bu kütüphane ön boyutlandırma amaçlıdır ve tek başına mevzuata uygunluk, uygulama projesi veya imalat onayı sağlamaz (bkz. README). Can güvenliğiyle ilgili sonuçlar yetkin bir mühendis tarafından bağımsız olarak doğrulanmalıdır. Hesap hataları güvenlik sorunu olarak değerlendirilir.
