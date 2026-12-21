@@ -8,8 +8,16 @@ yerel SDS ve bina onem katsayisi girilmelidir. Bu hesap ankraj/askı
 detayini veya goreli yerdegistirme tahkikini yapmaz. Bu modul yalnizca kaba on inceleme/egitim aracidir; yatay kuvvet bagintisi ve DN'ye gore aski mesafesi TBDY uygunlugunun kaniti degildir. Yerel deprem parametreleri, bina/eleman davranisi, ekipman onem ve performans kategorisi, baglanti/ankraj kapasitesi, tasiyici altlik, bracing geometrisi, boru doluluk ve agirliklari, katlar arasi goreli yerdegistirme, yuk birlesimleri ve uretici/ankraj onaylari projeye ozel hesaplanmalidir. Bagimsiz yetkin muhendis incelemesi olmadan imalat icin kullanilamaz.
 """
 
+import math
+
 from mekanik_hesap import _veri
-from mekanik_hesap._dogrulama import sonlu_hepsi
+from mekanik_hesap._dogrulama import (
+    negatif_olmayan,
+    pozitif,
+    pozitif_tam_sayi,
+    sonlu_sayi,
+    sonuc_sonlu,
+)
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
 # Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
@@ -59,17 +67,13 @@ def tbdy_donanim_yuku(
     Kaynak: TBDY 2018, 6.2.1-6.2.5 ve Tablo 6.2.
     https://www.resmigazete.gov.tr/eskiler/2018/03/20180318M1-2.htm
     """
-    mass = float(agirlik_kg)
-    importance = float(bina_onem)
-    if not sonlu_hepsi(mass) or mass <= 0:
-        raise ValueError("Donanım kütlesi sonlu ve pozitif olmalıdır")
-    if not sonlu_hepsi(importance) or importance <= 0:
-        raise ValueError("Bina önem katsayısı sonlu ve pozitif olmalıdır")
+    mass = pozitif(agirlik_kg, "agirlik_kg")
+    importance = pozitif(bina_onem, "bina_onem")
 
-    weight_n = mass * 9.80665
+    weight_n = sonuc_sonlu(mass * 9.80665, "donanim agirligi")
     connection = str(baglanti_tipi).strip().lower()
     if connection == "aski":
-        hanging_load = 1.4 * weight_n
+        hanging_load = sonuc_sonlu(1.4 * weight_n, "aski yatay/dusey yuku")
         return {
             "yatay_hesap_N": hanging_load,
             "yatay_alt_sinir_N": hanging_load,
@@ -86,15 +90,17 @@ def tbdy_donanim_yuku(
     if kat_ivmesi_ms2 is None or sds is None:
         raise ValueError("Sabit bağlantıda kat_ivmesi_ms2 ve sds zorunludur")
 
-    a_ie, s_ds = float(kat_ivmesi_ms2), float(sds)
-    if not sonlu_hepsi(a_ie) or not sonlu_hepsi(s_ds) or a_ie < 0 or s_ds <= 0:
-        raise ValueError(
-            "Kat ivmesi sonlu/negatif olmayan, SDS sonlu/pozitif olmalıdır"
-        )
+    a_ie = negatif_olmayan(kat_ivmesi_ms2, "kat_ivmesi_ms2")
+    s_ds = pozitif(sds, "sds")
 
-    be, re = TBDY_TABLO_6_2[donanim_tipi]
-    force_calculated = mass * a_ie * be / re
-    force_minimum = 0.3 * mass * importance * s_ds * 9.80665
+    be_raw, re_raw = TBDY_TABLO_6_2[donanim_tipi]
+    be = pozitif(be_raw, "Be")
+    re = pozitif(re_raw, "Re")
+    force_calculated = sonuc_sonlu(mass * a_ie * be / re, "hesaplanan yatay deprem yuku")
+    force_minimum = sonuc_sonlu(
+        0.3 * mass * importance * s_ds * 9.80665,
+        "yatay deprem yuku alt siniri",
+    )
     force_design = max(force_calculated, force_minimum)
     vertical = force_minimum
     return {
@@ -120,10 +126,14 @@ def sismik_kuvvet(
     katsayıları gerekir. Bu eski arayüz bunları içermediğinden yalnızca
     karşılaştırma/eğitim amaçlıdır; yeni hesap için tbdy_donanim_yuku() kullanın.
     """
-    w, s, i, r = (float(agirlik_kg), float(sds), float(onem), float(rp))
-    if not sonlu_hepsi(w, s, i, r) or w <= 0 or s <= 0 or i <= 0 or r <= 0:
-        raise ValueError("Girdiler sonlu ve pozitif olmalıdır")
-    return w * 9.81 * s * i / r
+    w = pozitif(agirlik_kg, "agirlik_kg")
+    s = pozitif(sds, "sds")
+    importance = pozitif(onem, "onem")
+    response_factor = pozitif(rp, "rp")
+    return sonuc_sonlu(
+        w * 9.81 * s * importance / response_factor,
+        "sismik yatay kuvvet",
+    )
 
 
 def aski_tasarim_yuku(
@@ -136,17 +146,18 @@ def aski_tasarim_yuku(
 
     Dusey = agirlik; yatay = sismik kuvvet; bileske vektorel.
     """
-    import math as _m
-
-    w = float(agirlik_kg)
-    dusey = w * 9.81
-    yatay = sismik_kuvvet(w, sds, onem, rp)
-    return dusey, yatay, _m.sqrt(dusey**2 + yatay**2)
+    weight = pozitif(agirlik_kg, "agirlik_kg")
+    vertical = sonuc_sonlu(weight * 9.81, "aski dusey yuku")
+    horizontal = sismik_kuvvet(agirlik_kg, sds, onem, rp)
+    resultant = sonuc_sonlu(
+        math.hypot(vertical, horizontal), "aski bileske yuku"
+    )
+    return vertical, horizontal, resultant
 
 
 def max_aski_mesafe(dn: int) -> float:
     """DN'ye gore max aski araligi, m [STANDART-TEYIT: TS 498, Eurocode 8]."""
-    d = int(dn)
+    d = pozitif_tam_sayi(dn, "dn")
     if d not in ASKI_MESAFE:
         raise ValueError(f"tabloda yok DN: {dn!r}")
-    return ASKI_MESAFE[d]
+    return pozitif(ASKI_MESAFE[d], "aski_mesafesi")
