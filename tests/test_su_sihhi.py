@@ -1,5 +1,6 @@
 """Sihhi tesisat testleri (13 hesap)."""
 
+import math
 import unittest
 
 from mekanik_hesap.su.sihhi import (
@@ -21,6 +22,51 @@ from mekanik_hesap.su.sihhi import (
 
 
 class TestSihhi(unittest.TestCase):
+    def test_nonfinite_and_boolean_inputs_are_rejected(self):
+        invalid = (math.nan, math.inf, -math.inf, True)
+        checks = (
+            ("cihaz_toplam_debi", lambda x: cihaz_toplam_debi([("lavabo", x)])),
+            ("temiz_su_boru_capi", temiz_su_boru_capi),
+            ("hidrofor", lambda x: hidrofor(x, 10.0, 5.0)),
+            ("su_deposu", su_deposu),
+            ("pis_su_boru_cap", pis_su_boru_cap),
+            ("yagmur_suyu", yagmur_suyu),
+            ("yag_tutucu", yag_tutucu),
+            ("fosseptik", fosseptik),
+            ("dalgic_pompa", lambda x: dalgic_pompa(x, 5.0)),
+            ("sicak_su_sirkulasyon", sicak_su_sirkulasyon),
+            ("boyler", boyler),
+            ("yumusatma", yumusatma),
+            ("basinc_dusurucu_kademe", lambda x: basinc_dusurucu_kademe(x, 2.0)),
+            ("bahce_sulama", bahce_sulama),
+        )
+        for value in invalid:
+            for name, function in checks:
+                with self.subTest(function=name, value=value), self.assertRaises(
+                    ValueError
+                ):
+                    function(value)
+
+    def test_integer_counts_reject_fractional_values(self):
+        for function in (
+            lambda: cihaz_toplam_debi([("lavabo", 1.5)]),
+            lambda: su_deposu(1.5),
+            lambda: fosseptik(1.5),
+            lambda: bahce_sulama(100.0, zon_sayisi=1.5),
+        ):
+            with self.assertRaises(ValueError):
+                function()
+
+    def test_overflow_results_are_rejected(self):
+        for function in (
+            lambda: yagmur_suyu(1e308, 1e308),
+            lambda: su_deposu(10**20, 1e308, 1e308),
+            lambda: hidrofor(1e308, 1e308, 1e308, 1e308),
+            lambda: bahce_sulama(1e308, 1e308, 1e-308, 1),
+        ):
+            with self.assertRaises(ValueError):
+                function()
+
     def test_cihaz(self):
         self.assertAlmostEqual(cihaz_toplam_debi([("lavabo", 2), ("klozet", 1)]), 0.35)
         with self.assertRaises(ValueError):
