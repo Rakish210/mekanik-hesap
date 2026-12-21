@@ -1,10 +1,10 @@
 """Doğalgaz hesap motoru: TTT, HBK-hiz, ısıl genleşme, konsol,
 basın kaybı, boru çapı, sayaç, baca ve havalandırma menfezi,
-alarm/selenoid zonu (docs/KATALOG.md 8. baslik).
+alarm/selenoid zonu (docs/KATALOG.md 8. başlık).
 
 Dayanak: TS 7363 (iç tesisat), TS 13384 (baca). Basın kaybı
 Darcy-Weisbach ile gaz yoğunluğu üzerinden bulunur (fizik tabanlı;
-colebrook modulu kullanılır). TTT/HBK-hiz/ısıl-genleşme/konsol
+colebrook modülü kullanılır). TTT/HBK-hiz/ısıl-genleşme/konsol
 formülleri kaynak modülden alınmıştır.
 """
 
@@ -60,7 +60,7 @@ def _hiz_katsayisi(
     """V = katsayı * Q / (P_abs * D^2) icin katsayı (P_abs bar, D mm).
 
     Q_act = Q_ref * (p_ref / P_abs) * (T_gaz / T_ref) (ideal gaz, Kelvin).
-    Varsayilan (p_ref=1,01325 bar, T_ref=0 C, T_gaz=15 C) muhafazakar
+    Varsayilan (p_ref=1,01325 bar, T_ref=0 C, T_gaz=15 C) muhafazakâr
     katsayı 378,0 verir; Q 15 C referanslı ise t_ref_c=15 girilmelidir (~358,4).
     """
     reference_pressure = pozitif(p_ref, "p_ref")
@@ -69,9 +69,9 @@ def _hiz_katsayisi(
     reference_kelvin = sonuc_sonlu(273.15 + reference_temp, "referans mutlak sıcaklık")
     gas_kelvin = sonuc_sonlu(273.15 + gas_temp, "gaz mutlak sıcaklığı")
     if reference_kelvin <= 0 or gas_kelvin <= 0:
-        raise ValueError("referans ve gaz mutlak sicakliklari pozitif olmalı")
-    ratio = sonuc_sonlu(gas_kelvin / reference_kelvin, "sıcaklık orani")
-    return sonuc_sonlu(_K0_HIZ * reference_pressure * ratio, "gaz hiz katsayisi")
+        raise ValueError("referans ve gaz mutlak sıcaklıkları pozitif olmalı")
+    ratio = sonuc_sonlu(gas_kelvin / reference_kelvin, "sıcaklık oranı")
+    return sonuc_sonlu(_K0_HIZ * reference_pressure * ratio, "gaz hız katsayısı")
 
 
 _KATSAYI_VARSAYILAN = _hiz_katsayisi()  # ~378,0
@@ -89,7 +89,7 @@ def hbk_hiz(
     """Hat ici gaz hızı, m/s; V = katsayı*Q/(D^2*P_abs).
 
     Q: debi (m3/h, referans koşullarında). P: mutlak basınç (bar).
-    D: gerçek iç cap (mm). Referans kosullari ve gaz sıcaklığı anahtar parametrelerdir.
+    D: gerçek iç çap (mm). Referans koşulları ve gaz sıcaklığı anahtar parametrelerdir.
     """
     flow = negatif_olmayan(Q, "Q")
     pressure = pozitif(P, "P")
@@ -116,20 +116,20 @@ def konsol_pmax(
     L_m: int | float,
     EF: int | float,
 ) -> float:
-    """Konsol tasiyici yük, kg."""
+    """Konsol taşıyıcı yük, kg."""
     area = pozitif(A_cm2, "A_cm2")
     diameter = pozitif(D_cm, "D_cm")
     length = pozitif(L_m, "L_m")
     safety_factor = pozitif(EF, "EF")
-    denominator = sonuc_sonlu(length * safety_factor, "konsol paydasi")
+    denominator = sonuc_sonlu(length * safety_factor, "konsol paydası")
     if denominator <= 0:
-        raise ValueError("konsol paydasi sayısal hassasiyet araliginda sifira dustu")
-    numerator = sonuc_sonlu(885.0 * area * diameter, "konsol tasima payi")
-    return sonuc_sonlu(numerator / denominator, "konsol tasima kapasitesi")
+        raise ValueError("konsol paydası sayısal hassasiyet araliginda sifira dustu")
+    numerator = sonuc_sonlu(885.0 * area * diameter, "konsol taşıma payı")
+    return sonuc_sonlu(numerator / denominator, "konsol taşıma kapasitesi")
 
 
 def konsol_guvenli_mi(F: int | float, Pmax: int | float) -> bool:
-    """Tasiyici yük güvenlik taramasi; bu bir yapi tasarım kontrolu degildir."""
+    """Taşıyıcı yük güvenlik taraması; bu bir yapi tasarım kontrolu değildir."""
     load = negatif_olmayan(F, "F")
     capacity = pozitif(Pmax, "Pmax")
     return capacity > load
@@ -142,7 +142,7 @@ _G = 9.81
 
 
 def gaz_yogunlugu(basinc_mbar: int | float) -> float:
-    """Isletme basincinda gaz yoğunluğu, kg/m3 (izotermal ideal gaz)."""
+    """İşletme basıncında gaz yoğunluğu, kg/m3 (izotermal ideal gaz)."""
     pressure = pozitif(basinc_mbar, "basinc_mbar")
     return sonuc_sonlu(
         _RHO_HAVA * _GAZ_BAGIL * (1013.25 + pressure) / 1013.25,
@@ -158,11 +158,11 @@ def basinc_kaybi(
     puruzluluk_mm: int | float = 0.05,
     zeta: int | float = 2.0,
 ) -> float:
-    """Boru basın kaybı, mbar. Darcy-Weisbach + colebrook surtunmesi.
+    """Boru basın kaybı, mbar. Darcy-Weisbach + colebrook sürtünmesi.
 
-    Düşük basincli dagitimda (dP/p <= %15) mean-yoğunluk yaklasimi kullanılır.
-    Cikis basinci pozitif kalmazsa hata verilir. Standart ve proje kabulleri
-    docs/STANDART-TEYIT.md dosyasinda izlenir.
+    Düşük basınçlı dağıtımda (dP/p <= %15) mean-yoğunluk yaklaşımı kullanılır.
+    Çıkış basıncı pozitif kalmazsa hata verilir. Standart ve proje kabulleri
+    docs/STANDART-TEYIT.md dosyasında izlenir.
     """
     length = negatif_olmayan(uzunluk_m, "uzunluk_m")
     flow = negatif_olmayan(debi_m3h, "debi_m3h")
@@ -177,11 +177,11 @@ def basinc_kaybi(
     diameter_m = diameter / 1000.0
     operating_flow = sonuc_sonlu(
         flow / 3600.0 * 1013.25 / (1013.25 + inlet_pressure),
-        "isletme debisi",
+        "işletme debisi",
     )
-    area = sonuc_sonlu(math.pi * diameter_m * diameter_m / 4.0, "boru kesit alani")
+    area = sonuc_sonlu(math.pi * diameter_m * diameter_m / 4.0, "boru kesit alanı")
     if area <= 0:
-        raise ValueError("boru kesit alani pozitif aralikta olmalı")
+        raise ValueError("boru kesit alanı pozitif aralikta olmalı")
     velocity = sonuc_sonlu(operating_flow / area, "gaz boru hızı")
     viscosity = 1.1e-5  # doğalgaz dinamik viskozite, Pa.s (pratik)
     reynolds = sonuc_sonlu(
@@ -189,7 +189,7 @@ def basinc_kaybi(
     )
     friction = sonuc_sonlu(
         colebrook.colebrook(reynolds, roughness / 1000.0, diameter_m),
-        "Darcy surtunme katsayisi",
+        "Darcy sürtünme katsayısı",
     )
     pressure_drop_pa = sonuc_sonlu(
         (friction * length / diameter_m + local_loss)
@@ -202,7 +202,7 @@ def basinc_kaybi(
     pressure_drop_mbar = sonuc_sonlu(pressure_drop_pa / 100.0, "boru basınç kaybı mbar")
     if pressure_drop_mbar >= inlet_pressure:
         raise ValueError(
-            "basınç kaybı giris basincini asiyor; cap veya debi yeniden boyutlandirilmali"
+            "basınç kaybı giriş basıncını aşıyor; çap veya debi yeniden boyutlandırılmalı"
         )
     return pressure_drop_mbar
 
@@ -214,8 +214,8 @@ def boru_capi(
 ) -> float:
     """Ön gaz boru çapı seçimi, mm; bir üst dizin çapına yuvarlanır.
 
-    V = 378*Q/(P_abs*D²) bagintisina gore hiz sinirini saglayan çapı secer.
-    Bu, basınç kaybı ve nihai tesisat tasariminin yerine gecmez.
+    V = 378*Q/(P_abs*D²) bağıntısına göre hız sınırını sağlayan çapı seçer.
+    Bu, basınç kaybı ve nihai tesisat tasarımının yerine geçmez.
     """
     flow = pozitif(debi_m3h, "debi_m3h")
     pressure = negatif_olmayan(basinc_mbar, "basinc_mbar")
@@ -224,14 +224,14 @@ def boru_capi(
     diameter = math.sqrt(_KATSAYI_VARSAYILAN * flow / pressure_bar / velocity_limit)
     diameter = sonuc_sonlu(diameter, "gerekli gaz boru çapı")
     if diameter <= 0:
-        raise ValueError("gerekli gaz boru çapı sifirdan buyuk olmalı")
+        raise ValueError("gerekli gaz boru çapı sıfırdan büyük olmalı")
     for nominal_diameter in (15, 20, 25, 32, 40, 50, 65, 80, 100, 150, 200):
         if nominal_diameter >= diameter:
             return float(nominal_diameter)
     return float(math.ceil(diameter))
 
 
-# Anma debisine gore sayaç sinifi (m3/h), pratik secim.
+# Anma debisine göre sayaç sınıfı (m3/h), pratik seçim.
 _SAYAC = (
     ("G4", 6.0),
     ("G6", 10.0),
@@ -245,23 +245,23 @@ _SAYAC = (
 
 
 def sayac_secimi(debi_m3h: int | float) -> str:
-    """Sayaç sinifi secimi. Debiyi karsilayan ilk G sinifi doner."""
+    """Sayaç sınıfı seçimi. Debiyi karşılayan ilk G sınıfı döner."""
     flow = pozitif(debi_m3h, "debi_m3h")
     for sinif, qmaks in _SAYAC:
         if flow <= qmaks:
             return sinif
-    raise ValueError("debi sayaç araligini asiyor")
+    raise ValueError("debi sayaç aralığını aşıyor")
 
 
 def havalandirma_menfezi(guc_kw: int | float, katsayi_cm2_kw: float = 3.0) -> float:
-    """Havalandırma menfez alani, cm2. A = P*k."""
+    """Havalandırma menfez alanı, cm2. A = P*k."""
     power = pozitif(guc_kw, "guc_kw")
     coefficient = pozitif(katsayi_cm2_kw, "katsayi_cm2_kw")
     return sonuc_sonlu(power * coefficient, "havalandırma menfez alani")
 
 
 def baca_kesiti(guc_kw: int | float, katsayi_cm2_kw: float = 0.5) -> float:
-    """Baca kesit alani, cm2. A = P*k."""
+    """Baca kesit alanı, cm2. A = P*k."""
     power = pozitif(guc_kw, "guc_kw")
     coefficient = pozitif(katsayi_cm2_kw, "katsayi_cm2_kw")
     return sonuc_sonlu(power * coefficient, "baca kesit alani")
