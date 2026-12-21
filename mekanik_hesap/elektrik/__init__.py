@@ -1,7 +1,7 @@
-"""Elektrik tesisat arayuz hesaplari (docs/KATALOG.md 14. baslik, 20 hesap).
+"""Elektrik tesisat arayüz hesapları (docs/KATALOG.md 14. başlık, 20 hesap).
 
-Hesaplar konu bazinda alt modullere bolunmustur: kablo, koruma, guc.
-Tum fonksiyonlar bu pakette disari acik kalir (geriye uyumluluk).
+Hesaplar konu bazında alt modullere bölünmüştür: kablo, koruma, güç.
+Tüm fonksiyonlar bu pakette dışarı acik kalir (geriye uyumluluk).
 """
 
 from mekanik_hesap.elektrik.guc import (  # noqa: F401
@@ -39,8 +39,8 @@ from mekanik_hesap.elektrik.koruma import (  # noqa: F401
 )
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
-# Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
-# uygulama kararlarinda kullanilmamalidir (bkz. docs/STANDART-TEYIT.md).
+# Standart madde/baskı teyidi ve proje onayı tamamlanmadı; üretim veya
+# uygulama kararlarında kullanılmamalıdır (bkz. docs/STANDART-TEYIT.md).
 
 __all__ = [
     "yuk_akimi",
