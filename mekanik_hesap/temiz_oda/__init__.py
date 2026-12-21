@@ -5,7 +5,7 @@ ISO 14644-4 (tasarım). ISO parçacık konsantrasyon limitleri ve örnekleme
 noktası sayısı yardımcı hesapları ISO 14644-1:2015 Tablo 1, Tablo A.1,
 Ek A Formül A.1 ve Ek E Tablo E.1/Formül E.1 ile karşılaştırılmıştır.
 ACH tablosu, basınç kademesi, HEPA birim debisi ve iç yük kabulleri pratik olup
-[STANDART-TEYIT: ISO 14644-1/2/4] ile işaretlidir; GMP/urun sınıfı gereksinimi projede teyit edilir. ACH tablosu ISO sinifini tek basina belirlemez ve ISO 14644-1 evrensel bir ACH değeri tanimlamaz; partikül olcumleri, filtre son direnci, hava dagilimi, geri kazanım süresi ve proses kaynaklari ayrıca tasarlanmalidir. Bu modul yalnızca ön boyutlandırma/hesap destegidir; GMP/urun ve proses gereksinimleri, kontaminasyon kontrol stratejisi, HEPA seçim ve sizdirmazlik testi, basınç kademeleri, HVAC kontrol senaryolari ve kalifikasyon/validasyon tamamlanmadan tasarım veya imalat onayı vermez. ISO katalog metaverisinde ISO 14644-1:2015 yayımlanmış ve 2021 tarihli gözden geçirmede teyit edilmiş baskıdır; bu tarihte yeni bir baskı yayımlanmamıştır.
+[STANDART-TEYIT: ISO 14644-1/2/4] ile işaretlidir; GMP/urun sınıfı gereksinimi projede teyit edilir. ACH tablosu ISO sinifini tek başına belirlemez ve ISO 14644-1 evrensel bir ACH değeri tanimlamaz; partikül olcumleri, filtre son direnci, hava dagilimi, geri kazanım süresi ve proses kaynaklari ayrıca tasarlanmalidir. Bu modul yalnızca ön boyutlandırma/hesap destegidir; GMP/urun ve proses gereksinimleri, kontaminasyon kontrol stratejisi, HEPA seçim ve sizdirmazlik testi, basınç kademeleri, HVAC kontrol senaryolari ve kalifikasyon/validasyon tamamlanmadan tasarım veya imalat onayı vermez. ISO katalog metaverisinde ISO 14644-1:2015 yayımlanmış ve 2021 tarihli gözden geçirmede teyit edilmiş baskıdır; bu tarihte yeni bir baskı yayımlanmamıştır.
 MACO (izin verilen azami taşıma) farmasötik temizlik validasyonu ve toksikolojik risk değerlendirmesi konusudur; ISO 14644 temiz oda sınıflandırma standardi MACO kabulünü belirlemez. Güvenlik faktörü HBEL/PDE, önceki/sonraki urun, ekipman paylasimi ve validasyon protokolu uzerinden yetkin kalite/toksikoloji ekibince secilmelidir.
 """
 
@@ -20,7 +20,7 @@ from mekanik_hesap._dogrulama import (
 )
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
-# Standart madde/baski teyidi ve proje onayı tamamlanmadi; üretim veya
+# Standart madde/baskı teyidi ve proje onayı tamamlanmadi; üretim veya
 # uygulama kararlarinda kullanılmamalıdır (bkz. docs/STANDART-TEYIT.md).
 
 # Sınıfa göre tipik hava değişim sayısı, 1/h.
@@ -115,7 +115,7 @@ def iso_ust_limit(
             )
         if limit is None:
             raise ValueError(
-                "ISO 14644-1 bu sınıf/parcacik boyutu icin limit tanımlamıyor"
+                "ISO 14644-1 bu sınıf/parcacik boyutu için limit tanımlamıyor"
             )
         return sonuc_sonlu(limit, "ISO partikül konsantrasyon limiti")
     if n.is_integer() or n in _ISO_HALF_CLASS_LIMITS:
