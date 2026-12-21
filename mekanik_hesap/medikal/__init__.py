@@ -5,7 +5,7 @@ işletme), ISO 7396-1 (Tıbbi gaz boru sistemleri).
 Priz birim debileri, eşzamanlılık katsayıları, boru hız sınırları
 ve manifold otonomi süreleri hastane tipine göre değişir; değer
 seçimi projeye aittir, pratik kabuller [STANDART-TEYIT: HTM 02-01, ISO 7396-1] ile
-işaretlidir. Teyit edilmeden imalata esas alınmaz. Bu fonksiyonlar yalnızca ihtiyaç/kapasite ön tahminidir; hastane gaz sistemi tasarımı değildir. Birim tüketim ve eşzamanlılık katsayıları, pik talep senaryolari, kaynak kapasitesi ve N+1 yedeklilik, depo/manifold otonomisi, gaz safligi, basınç kaybı ve terminal priz basıncı, alarm/izleme, kaynak degistirme, zon vana konumu, çap/hız, test ve devreye alma kosullari proje ve güncel ulusal standart metniyle ayrı ayrı dogrulanmalidir. Yetkin medikal gaz tasarım incelemesi olmadan uygulama veya imalat karari verilemez. ISO katalog metaverisine göre 19.12.2026 itibariyla yayimlanmis metin ISO 7396-1:2016 ve Amd 1:2017'dir; 4. baski 2027-01 icin yayın asamasindadir, henuz yayimlanmis değildir. TSE ulusal benimsemesi ayrıca kontrol edilmelidir.
+işaretlidir. Teyit edilmeden imalata esas alınmaz. Bu fonksiyonlar yalnızca ihtiyaç/kapasite ön tahminidir; hastane gaz sistemi tasarımı değildir. Birim tüketim ve eşzamanlılık katsayıları, pik talep senaryolari, kaynak kapasitesi ve N+1 yedeklilik, depo/manifold otonomisi, gaz safligi, basınç kaybı ve terminal priz basıncı, alarm/izleme, kaynak degistirme, zon vana konumu, çap/hız, test ve devreye alma kosullari proje ve güncel ulusal standart metniyle ayrı ayrı dogrulanmalidir. Yetkin medikal gaz tasarım incelemesi olmadan uygulama veya imalat karari verilemez. ISO katalog metaverisine göre 19.12.2026 itibariyla yayimlanmis metin ISO 7396-1:2016 ve Amd 1:2017'dir; 4. baskı 2027-01 için yayın asamasindadir, henuz yayimlanmis değildir. TSE ulusal benimsemesi ayrıca kontrol edilmelidir.
 """
 
 import math
@@ -89,7 +89,7 @@ def manifold_ihtiyaci(
 def vakum_kapasitesi(
     priz_adet: int, birim_l_dk: float = 40.0, eszaman: float = 0.3
 ) -> float:
-    """Vakum pompası kapasitesi, L/dk (m3/h icin *0.06).
+    """Vakum pompası kapasitesi, L/dk (m3/h için *0.06).
 
     Birim çekiş ve eşzaman pratik kabul [STANDART-TEYIT: HTM 02-01, ISO 7396-1];
     HTM 02-01 / ISO 7396-1 vakum zon degerlerine göre teyit edilir.
@@ -135,7 +135,7 @@ def medikal_boru_capi(debi_l_dk: int | float, hiz_ms: float = 8.0) -> float:
 def zon_vana(priz_adet: int, zon_max_priz: int = 20) -> tuple[int, int]:
     """Priz ve zon vana yerleşimi: (priz_adet, zon_vana_adet).
 
-    Zon basina azami priz pratik kabul [STANDART-TEYIT: HTM 02-01, ISO 7396-1];
+    Zon başına azami priz pratik kabul [STANDART-TEYIT: HTM 02-01, ISO 7396-1];
     HTM 02-01 zon vana/alan alarm yerlesimine göre teyit edilir.
     """
     adet = pozitif_tam_sayi(priz_adet, "priz_adet")
