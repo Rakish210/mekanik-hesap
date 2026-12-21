@@ -123,55 +123,79 @@ def basinc_kaybi(
     sürtünme faktörü, ısı geçişi, kot farkı ve gerçek gaz sıkıştırılabilirliği
     dahil değildir; uzun/karmaşık hatlar için segmentli akış analizi gerekir.
     """
-    l_m = float(uzunluk_m)
-    d_m = float(cap_mm) / 1000.0
-    q_free_m3h = float(debi_m3h)
-    p1_pa = float(p_mutlak_bar) * 100000.0
-    f = float(katsayi)
-    t_k = 293.15
-    p_ref_pa = 101325.0
-    gas_constant = 287.05
-
-    if not sonlu_hepsi(l_m, d_m, q_free_m3h, p1_pa, f):
-        raise ValueError("Girişler sonlu sayılar olmalıdır")
-    if l_m < 0 or d_m <= 0 or q_free_m3h <= 0 or p1_pa <= 0 or not (0 < f < 1):
-        raise ValueError(
-            "Uzunluk negatif olamaz; çap, debi ve mutlak basınç pozitif olmalı; f (0,1) aralığında olmalı"
-        )
-    if l_m == 0:
+    length = negatif_olmayan(uzunluk_m, "uzunluk_m")
+    diameter_mm = pozitif(cap_mm, "cap_mm")
+    free_flow = pozitif(debi_m3h, "debi_m3h")
+    absolute_pressure_bar = pozitif(p_mutlak_bar, "p_mutlak_bar")
+    friction_factor = sonlu_sayi(katsayi, "katsayi")
+    if not (0 < friction_factor < 1):
+        raise ValueError("Darcy katsayisi (0,1) araliginda olmali")
+    if length == 0:
         return 0.0
 
-    # Serbest hava debisinden kütlesel debi (kg/s) hesaplanır.
-    rho_ref = p_ref_pa / (gas_constant * t_k)
-    mass_flow = rho_ref * q_free_m3h / 3600.0
-    area = math.pi * d_m**2 / 4.0
-    mass_flux = mass_flow / area
-    friction_length = f * l_m / d_m
-    flow_parameter = mass_flux**2 * gas_constant * t_k / p1_pa**2
+    diameter_m = sonuc_sonlu(diameter_mm / 1000.0, "boru capi metre")
+    if diameter_m <= 0:
+        raise ValueError("boru capi sayisal hassasiyet araliginda sifira dustu")
+    inlet_pressure = sonuc_sonlu(
+        absolute_pressure_bar * 100000.0, "giris mutlak basinci Pa"
+    )
+    if inlet_pressure <= 0:
+        raise ValueError("giris mutlak basinci pozitif olmali")
 
-    if not sonlu_hepsi(friction_length, flow_parameter):
-        raise ValueError("Hesaplanan akış parametreleri sonlu aralık dışında")
+    temperature_k = 293.15
+    reference_pressure_pa = 101325.0
+    gas_constant = 287.05
+    rho_ref = sonuc_sonlu(
+        reference_pressure_pa / (gas_constant * temperature_k),
+        "referans hava yogunlugu",
+    )
+    mass_flow = sonuc_sonlu(rho_ref * free_flow / 3600.0, "kutlesel debi")
+    area = sonuc_sonlu(math.pi * diameter_m**2 / 4.0, "boru kesit alani")
+    if area <= 0:
+        raise ValueError("boru kesit alani sayisal hassasiyet araliginda sifira dustu")
+    mass_flux = sonuc_sonlu(mass_flow / area, "kutlesel akis")
+    friction_length = sonuc_sonlu(
+        friction_factor * length / diameter_m, "sur tunme boyutsuz uzunlugu"
+    )
+    try:
+        flow_parameter_raw = (
+            mass_flux**2 * gas_constant * temperature_k / inlet_pressure**2
+        )
+    except (OverflowError, ZeroDivisionError) as exc:
+        raise ValueError("akış parametresi sayısal aralığı aştı") from exc
+    flow_parameter = sonuc_sonlu(flow_parameter_raw, "akış parametresi")
 
     # With x=ln(p1/p2), the complete isothermal equation becomes:
     # flow_parameter = (1-exp(-2*x)) / (f*L/D + 2*x).
     # The right-hand side has a maximum at the critical (choked) condition.
     lo_critical, hi_critical = 0.0, 1.0
-    while 2.0 * hi_critical - math.log(friction_length + 2.0 * hi_critical + 1.0) < 0.0:
+    for _ in range(100):
+        residual = 2.0 * hi_critical - math.log(
+            friction_length + 2.0 * hi_critical + 1.0
+        )
+        if residual >= 0:
+            break
         hi_critical *= 2.0
-        if hi_critical > 1024.0:
+        if not math.isfinite(hi_critical) or hi_critical > 1024.0:
             raise ValueError("Kritik akış sınırı sayısal aralık dışında")
+    else:
+        raise ValueError("Kritik akış sınırı yakınsamadı")
 
     for _ in range(100):
         mid = (lo_critical + hi_critical) / 2.0
-        residual = 2.0 * mid - math.log(friction_length + 2.0 * mid + 1.0)
+        residual = 2.0 * mid - math.log(
+            friction_length + 2.0 * mid + 1.0
+        )
         if residual < 0.0:
             lo_critical = mid
         else:
             hi_critical = mid
 
     x_critical = (lo_critical + hi_critical) / 2.0
-    critical_capacity = (1.0 - math.exp(-2.0 * x_critical)) / (
-        friction_length + 2.0 * x_critical
+    critical_capacity = sonuc_sonlu(
+        (1.0 - math.exp(-2.0 * x_critical))
+        / (friction_length + 2.0 * x_critical),
+        "kritik akis kapasitesi",
     )
     if flow_parameter > critical_capacity * (1.0 + 1e-12):
         raise ValueError(
@@ -181,17 +205,22 @@ def basinc_kaybi(
     lo, hi = 0.0, x_critical
     for _ in range(100):
         x_mid = (lo + hi) / 2.0
-        capacity = (1.0 - math.exp(-2.0 * x_mid)) / (friction_length + 2.0 * x_mid)
+        capacity = (
+            1.0 - math.exp(-2.0 * x_mid)
+        ) / (friction_length + 2.0 * x_mid)
         if capacity < flow_parameter:
             lo = x_mid
         else:
             hi = x_mid
 
     x_out = (lo + hi) / 2.0
-    p2_pa = p1_pa * math.exp(-x_out)
-    return (p1_pa - p2_pa) / 100000.0
-
-
+    outlet_pressure = sonuc_sonlu(
+        inlet_pressure * math.exp(-x_out), "cikis mutlak basinci"
+    )
+    return sonuc_sonlu(
+        (inlet_pressure - outlet_pressure) / 100000.0,
+        "basinc kaybi",
+    )
 def kurutucu_secimi(debi_nm3h: float, artirim: float = 0.15) -> float:
     """Kurutucu/filtre kapasitesi, Nm3/h. Kapasite = debi*(1+artirim)."""
     flow = pozitif(debi_nm3h, "debi_nm3h")
