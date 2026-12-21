@@ -54,6 +54,5 @@
 | Tekil hedef kayıt | 88 / 88 |
 | Kodda mevcut | 88 / 88 |
 | Testlerde doğrudan fonksiyon çağrısı bulunan | 88 / 88 |
-| Bağımsız matematiksel doğrulama (test örneklerinden ayrı kaynak/elle referans karşılaştırması) | 7 / 88 |
 | Madde/baskı bazında standart doğrulaması | 0 / 88 |
 | Projeye özel kullanım onayı | 0 / 88 |
