@@ -201,21 +201,14 @@ class TestWaterInterpolasyon(unittest.TestCase):
         self.assertEqual(water._lin(water._T[-1] + 1.0, ys), ys[-1])
 
 
-class TestGasKullanimdanKaldirma(unittest.TestCase):
-    def test_gas_shim_uyari_uretir(self):
-        import importlib
-        import sys
-        import warnings
+class TestGazPaketDuzeni(unittest.TestCase):
+    def test_gas_klasoru_tamamen_kaldirildi(self):
+        import importlib.util
 
-        sys.modules.pop("mekanik_hesap.gas", None)
-        with warnings.catch_warnings(record=True) as kayitlar:
-            warnings.simplefilter("always")
-            importlib.import_module("mekanik_hesap.gas")
-        self.assertTrue(
-            any(issubclass(k.category, DeprecationWarning) for k in kayitlar)
-        )
+        self.assertIsNone(importlib.util.find_spec("mekanik_hesap.gas"))
 
-    def test_paket_gas_olmadan_yuklenir(self):
+    def test_gaz_paketi_kullanilmaya_devam_ediyor(self):
         import mekanik_hesap
 
+        self.assertIn("gaz", mekanik_hesap.__all__)
         self.assertNotIn("gas", mekanik_hesap.__all__)
