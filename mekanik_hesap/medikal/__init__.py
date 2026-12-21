@@ -9,6 +9,16 @@ isaretlidir. Teyit edilmeden imalata esas alinmaz. Bu fonksiyonlar yalnizca ihti
 """
 
 import math
+from collections.abc import Iterable
+
+from mekanik_hesap._dogrulama import (
+    negatif_olmayan,
+    pozitif,
+    pozitif_tam_sayi,
+    sonlu_sayi,
+    sonuc_sonlu,
+    tam_sayi,
+)
 
 DOGRULAMA_DURUMU = "dogrulanmamis"
 # Standart madde/baski teyidi ve proje onayi tamamlanmadi; uretim veya
@@ -26,15 +36,31 @@ def oksijen_debi(
     yogun bakim 20 L/dk) ve eszamanlilik pratik kabul
     [STANDART-TEYIT: HTM 02-01, ISO 7396-1]; HTM 02-01 bolumune gore teyit edilir.
     """
+    if not isinstance(kalemler, Iterable):
+        raise ValueError("kalemler yinelenebilir bir liste olmali")
+
     top = 0.0
-    for birim, adet in kalemler:
-        if float(birim) < 0 or float(adet) < 0:
-            raise ValueError("birim debi ve adet negatif olamaz")
-        top += float(birim) * float(adet)
-    esz = float(eszamanlilik)
+    for sira, kalem in enumerate(kalemler, start=1):
+        try:
+            birim, adet = kalem
+        except (TypeError, ValueError) as exc:
+            raise ValueError(
+                f"{sira}. kalem (birim_debi, adet) ikilisi olmali"
+            ) from exc
+
+        birim_debi = negatif_olmayan(birim, f"{sira}. kalem birim debisi")
+        adet_sayisi = tam_sayi(adet, f"{sira}. kalem adedi")
+        if adet_sayisi < 0:
+            raise ValueError(f"{sira}. kalem adedi negatif olamaz")
+        top = sonuc_sonlu(
+            top + sonuc_sonlu(birim_debi * adet_sayisi, "kalem debisi"),
+            "toplam oksijen debisi",
+        )
+
+    esz = sonlu_sayi(eszamanlilik, "eszamanlilik")
     if not (0 < esz <= 1.0):
         raise ValueError("eszamanlilik (0,1] araliginda olmali")
-    return top * esz
+    return sonuc_sonlu(top * esz, "oksijen debisi")
 
 
 def manifold_ihtiyaci(
@@ -49,14 +75,15 @@ def manifold_ihtiyaci(
     Otonomi suresi ve tup verisi projedir [STANDART-TEYIT: HTM 02-01, ISO 7396-1];
     HTM 02-01 manifold yedekliligine gore teyit edilir.
     """
-    gun = float(gunluk_m3)
-    oto = float(otonomi_gun)
-    su_l, bar = float(tup_su_hacmi_l), float(dolum_bar)
-    if gun <= 0 or oto <= 0 or su_l <= 0 or bar <= 0:
-        raise ValueError("girisler pozitif olmali")
-    toplam = gun * oto
-    tek = su_l / 1000.0 * bar
-    return toplam, int(math.ceil(toplam / tek))
+    gun = pozitif(gunluk_m3, "gunluk_m3")
+    oto = pozitif(otonomi_gun, "otonomi_gun")
+    su_l = pozitif(tup_su_hacmi_l, "tup_su_hacmi_l")
+    bar = pozitif(dolum_bar, "dolum_bar")
+
+    toplam = sonuc_sonlu(gun * oto, "toplam manifold ihtiyaci")
+    tek = sonuc_sonlu(su_l / 1000.0 * bar, "tek tup gaz hacmi")
+    tup_orani = sonuc_sonlu(toplam / tek, "tup adedi orani")
+    return toplam, math.ceil(tup_orani)
 
 
 def vakum_kapasitesi(
@@ -67,11 +94,12 @@ def vakum_kapasitesi(
     Birim cekis ve eszaman pratik kabul [STANDART-TEYIT: HTM 02-01, ISO 7396-1];
     HTM 02-01 / ISO 7396-1 vakum zon degerlerine gore teyit edilir.
     """
-    adet = int(priz_adet)
-    birim, esz = float(birim_l_dk), float(eszaman)
-    if adet <= 0 or birim <= 0 or not (0 < esz <= 1.0):
-        raise ValueError("girisler gecerli olmali")
-    return adet * birim * esz
+    adet = pozitif_tam_sayi(priz_adet, "priz_adet")
+    birim = pozitif(birim_l_dk, "birim_l_dk")
+    esz = sonlu_sayi(eszaman, "eszaman")
+    if not (0 < esz <= 1.0):
+        raise ValueError("eszaman (0,1] araliginda olmali")
+    return sonuc_sonlu(adet * birim * esz, "vakum kapasitesi")
 
 
 def medikal_hava_debisi(
@@ -83,11 +111,12 @@ def medikal_hava_debisi(
     HTM 02-01 / ISO 7396-1 hava zon degerlerine gore teyit edilir.
     Kompresor seciminde %10-20 yedek pay ayrica eklenir.
     """
-    adet = int(priz_adet)
-    birim, esz = float(birim_l_dk), float(eszaman)
-    if adet <= 0 or birim <= 0 or not (0 < esz <= 1.0):
-        raise ValueError("girisler gecerli olmali")
-    return adet * birim * esz
+    adet = pozitif_tam_sayi(priz_adet, "priz_adet")
+    birim = pozitif(birim_l_dk, "birim_l_dk")
+    esz = sonlu_sayi(eszaman, "eszaman")
+    if not (0 < esz <= 1.0):
+        raise ValueError("eszaman (0,1] araliginda olmali")
+    return sonuc_sonlu(adet * birim * esz, "medikal hava debisi")
 
 
 def medikal_boru_capi(debi_l_dk: int | float, hiz_ms: float = 8.0) -> float:
@@ -96,11 +125,11 @@ def medikal_boru_capi(debi_l_dk: int | float, hiz_ms: float = 8.0) -> float:
     Gaz hizi siniri HTM 02-01 esasli pratik kabul
     [STANDART-TEYIT: HTM 02-01, ISO 7396-1]; hat basinci ve gaz tipine gore teyit edilir.
     """
-    debi, hiz = float(debi_l_dk), float(hiz_ms)
-    if debi <= 0 or hiz <= 0:
-        raise ValueError("debi ve hiz pozitif olmali")
+    debi = pozitif(debi_l_dk, "debi_l_dk")
+    hiz = pozitif(hiz_ms, "hiz_ms")
     q = debi / 1000.0 / 60.0
-    return math.sqrt(4.0 * q / math.pi / hiz) * 1000.0
+    cap_mm = math.sqrt(4.0 * q / math.pi / hiz) * 1000.0
+    return sonuc_sonlu(cap_mm, "medikal gaz boru capi")
 
 
 def zon_vana(priz_adet: int, zon_max_priz: int = 20) -> tuple[int, int]:
@@ -109,8 +138,6 @@ def zon_vana(priz_adet: int, zon_max_priz: int = 20) -> tuple[int, int]:
     Zon basina azami priz pratik kabul [STANDART-TEYIT: HTM 02-01, ISO 7396-1];
     HTM 02-01 zon vana/alan alarm yerlesimine gore teyit edilir.
     """
-    adet = int(priz_adet)
-    zmax = int(zon_max_priz)
-    if adet <= 0 or zmax <= 0:
-        raise ValueError("adetler pozitif olmali")
-    return adet, int(math.ceil(adet / zmax))
+    adet = pozitif_tam_sayi(priz_adet, "priz_adet")
+    zmax = pozitif_tam_sayi(zon_max_priz, "zon_max_priz")
+    return adet, math.ceil(adet / zmax)
