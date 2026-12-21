@@ -10,16 +10,19 @@ class TestLejyonella(unittest.TestCase):
     def test_nonfinite_and_boolean_inputs_are_rejected(self):
         invalid = (math.nan, math.inf, -math.inf, True)
         for value in invalid:
-            with self.subTest(field="sicaklik", value=value), self.assertRaises(
-                ValueError
+            with (
+                self.subTest(field="sicaklik", value=value),
+                self.assertRaises(ValueError),
             ):
                 risk_skoru(value, 1.0, 0.5)
-            with self.subTest(field="bekleme", value=value), self.assertRaises(
-                ValueError
+            with (
+                self.subTest(field="bekleme", value=value),
+                self.assertRaises(ValueError),
             ):
                 risk_skoru(35.0, value, 0.5)
-            with self.subTest(field="dead_leg", value=value), self.assertRaises(
-                ValueError
+            with (
+                self.subTest(field="dead_leg", value=value),
+                self.assertRaises(ValueError),
             ):
                 risk_skoru(35.0, 1.0, value)
 
