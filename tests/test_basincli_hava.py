@@ -1,5 +1,6 @@
 """Basincli hava testleri (4 hesap)."""
 
+import math
 import unittest
 
 from mekanik_hesap.basincli_hava.basincli_hava import (
@@ -77,6 +78,52 @@ class TestBasincliHava(unittest.TestCase):
 
     def test_kurutucu(self):
         self.assertAlmostEqual(kurutucu_secimi(100), 115.0)
+
+    def test_nonfinite_boolean_and_fractional_count_inputs_are_rejected(self):
+        invalid = (math.nan, math.inf, -math.inf, True)
+        checks = (
+            ("tuketim", lambda x: tuketim_toplam([(x, 1)])),
+            ("adet", lambda x: tuketim_toplam([(1.0, x)])),
+            ("eszamanlilik", lambda x: tuketim_toplam([(1.0, 1)], eszamanlilik=x)),
+            ("kacak", lambda x: tuketim_toplam([(1.0, 1)], kacak_pay=x)),
+            ("kompresor_debi", lambda x: kompresor_secimi(x)),
+            ("kompresor_yedek", lambda x: kompresor_secimi(10.0, x)),
+            ("tank_debi", lambda x: tank_hacmi(x)),
+            ("tank_dp", lambda x: tank_hacmi(1.0, dp_bar=x)),
+            ("tank_sure", lambda x: tank_hacmi(1.0, bos_sure_dk=x)),
+            ("tank_atmosfer", lambda x: tank_hacmi(1.0, p_atm_bar=x)),
+            ("boru_debi", lambda x: boru_capi(x)),
+            ("boru_hiz", lambda x: boru_capi(100.0, hiz_ms=x)),
+            ("boru_basinc", lambda x: boru_capi(100.0, p_mutlak_bar=x)),
+            ("kayip_uzunluk", lambda x: basinc_kaybi(x, 50.0, 100.0)),
+            ("kayip_cap", lambda x: basinc_kaybi(100.0, x, 100.0)),
+            ("kayip_debi", lambda x: basinc_kaybi(100.0, 50.0, x)),
+            ("kayip_basinc", lambda x: basinc_kaybi(100.0, 50.0, 100.0, x)),
+            ("kayip_katsayi", lambda x: basinc_kaybi(100.0, 50.0, 100.0, katsayi=x)),
+            ("kurutucu_debi", kurutucu_secimi),
+            ("kurutucu_artirim", lambda x: kurutucu_secimi(100.0, x)),
+        )
+        for value in invalid:
+            for name, function in checks:
+                with (
+                    self.subTest(function=name, value=value),
+                    self.assertRaises(ValueError),
+                ):
+                    function(value)
+        with self.assertRaises(ValueError):
+            tuketim_toplam([(1.0, 1.5)])
+
+    def test_overflowing_intermediate_and_result_values_are_rejected(self):
+        for function in (
+            lambda: tuketim_toplam([(1e308, 1e308)]),
+            lambda: kompresor_secimi(1e308, 1e308),
+            lambda: tank_hacmi(1e308, 1e-308, 1e308, 1e308),
+            lambda: boru_capi(1e308, hiz_ms=1e-308, p_mutlak_bar=1e-308),
+            lambda: basinc_kaybi(100.0, 0.001, 1e308, 1e-308),
+            lambda: kurutucu_secimi(1e308, 1e308),
+        ):
+            with self.assertRaises(ValueError):
+                function()
 
     def test_hatalar(self):
         for fn in (
