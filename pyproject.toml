@@ -24,7 +24,7 @@ dev = [
 ]
 
 [tool.setuptools.packages.find]
-include = ["mekanik_hesap*"]
+include = ["mekanik_hesap*", "elektrik_hesap*"]
 
 [tool.setuptools.package-data]
 mekanik_hesap = ["py.typed", "veri/*.json"]
@@ -39,13 +39,13 @@ ignore = ["E501"]  # satir uzunlugu ruff format ile yonetilir
 
 [tool.mypy]
 python_version = "3.11"
-files = ["mekanik_hesap"]
+files = ["mekanik_hesap", "elektrik_hesap"]
 warn_unused_ignores = true
 warn_redundant_casts = true
 
 [tool.coverage.run]
 branch = true
-source = ["mekanik_hesap"]
+source = ["mekanik_hesap", "elektrik_hesap"]
 
 [tool.coverage.report]
 show_missing = true
